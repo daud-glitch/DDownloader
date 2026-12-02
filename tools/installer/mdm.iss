@@ -245,6 +245,7 @@ Filename: "{app}\{#AppExe}"; Parameters: "/show extension"; Description: "{cm:Ad
 ; as the user (not as the administrator an all-users update asked for).
 Filename: "{app}\{#AppExe}"; Parameters: "/updated"; Flags: nowait runasoriginaluser; Check: Relaunch
 
+
 [UninstallRun]
 #ifndef OldPrograms
 Filename: "{app}\{#HostExe}"; Parameters: "--unregister"; Flags: runhidden; RunOnceId: "UnregisterUser"; Check: not IsAdminInstallMode
