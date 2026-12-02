@@ -156,7 +156,7 @@ pub(super) fn origin(id: &str) -> String {
 pub(super) fn our_caller(args: &[String]) -> bool {
     args.first()
         .is_some_and(|a| chromium_ids().iter().any(|id| *a == origin(id)))
-        || args.get(1).is_some_and(|a| a == FIREFOX_ID)
+        || args.get(1).is_some_and(|a| a == FIREFOX_ID || a == FIREFOX_LEGACY_ID)
 }
 
 /// Which copy of the extension the browser started this host for (one of ours: `our_caller`).
@@ -168,7 +168,7 @@ pub(super) fn caller_copy(args: &[String]) -> &'static str {
             .map(copy_of)
     });
     chromium.unwrap_or_else(|| {
-        if args.get(1).is_some_and(|a| a == FIREFOX_ID) {
+        if args.get(1).is_some_and(|a| a == FIREFOX_ID || a == FIREFOX_LEGACY_ID) {
             "firefox"
         } else {
             ""
