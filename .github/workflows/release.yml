@@ -138,7 +138,7 @@ jobs:
           GH_TOKEN: ${{ github.token }} # downloads the build's helpers signed in (fetch_release.py)
         run: |
           $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
-          $exes = "dannexdownloadmanager", "dannexdownloadmanager-nmhost", "dannexdownloadmanager-cli", "dannexdownloadmanager-mcp" |
+          $exes = "ddownloader", "ddownloader-nmhost", "ddownloader-cli", "ddownloader-mcp" |
             ForEach-Object { "target/release/$_.exe" }
           python tools/installer/symbols.py windows-x64 $v target/dist @exes
           if ($LASTEXITCODE) { throw "symbols failed" }
@@ -182,12 +182,12 @@ jobs:
           node tools/extension/check-pack.mjs
           $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
           New-Item -ItemType Directory -Force target/dist | Out-Null
-          Copy-Item target/extension/ddm-chromium.zip "target/dist/DannexDownloadManager-$v-extension-chromium.zip"
-          Copy-Item target/extension/ddm-firefox.xpi "target/dist/DannexDownloadManager-$v-extension-firefox.xpi"
+          Copy-Item target/extension/ddm-chromium.zip "target/dist/DDownloader-$v-extension-chromium.zip"
+          Copy-Item target/extension/ddm-firefox.xpi "target/dist/DDownloader-$v-extension-firefox.xpi"
           # For the Chrome Web Store (the next step, or its dashboard by hand): kept with the
           # build, not the release.
           New-Item -ItemType Directory -Force target/store | Out-Null
-          Copy-Item target/extension/ddm-chrome-store.zip "target/store/DannexDownloadManager-$v-chrome-web-store.zip"
+          Copy-Item target/extension/ddm-chrome-store.zip "target/store/DDownloader-$v-chrome-web-store.zip"
 
       # The stores' tools, at the exact versions and hashes of tools/release/package-lock.json.
       - name: Store tools
@@ -363,7 +363,7 @@ jobs:
           $files = Get-ChildItem dist -File | Sort-Object Name
           $sums = $files | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
           Set-Content -Encoding ascii dist/SHA256SUMS.txt $sums
-          # Signed with Dannex's release key (fingerprint
+          # Signed with DDownloader's release key (fingerprint
           # 72A43319B2A706C5BF9C435A37D0745C2ABFA010, since 0.6.2), whose public half the app
           # carries: DDM updates itself only from a list it signed
           # (crates/tools/src/update/download.rs; the public key is crates/tools/keys/mdm-release.asc).
@@ -386,7 +386,7 @@ jobs:
           $v = "${{ github.ref_name }}".TrimStart("v")
           $log = Get-Content CHANGELOG.md -Raw -ErrorAction SilentlyContinue
           $m = [regex]::Match("$log", "(?ms)^## \[$([regex]::Escape($v))\][^\n]*\n(.*?)(?=^## |\z)")
-          $title = "Dannex Download Manager ${{ github.ref_name }}"
+          $title = "DDownloader ${{ github.ref_name }}"
           $invite = ""
           if ($files.Name -like "*-experimental*") {
             $invite = "**On a Mac?** The ``-experimental`` files are fresh builds for Mac " +

@@ -4,7 +4,7 @@ title: Crash and freeze reports you read before you send
 headline: When something breaks, you see why.
 line: A crash or freeze opens a report you read first, then send on GitHub yourself if you want.
 lede: If DDM closes unexpectedly or stops responding, a window opens with a report of what happened. You can read all of it, and send it to the developers on GitHub if you want to.
-description: Dannex Download Manager's crash and freeze reports: readable, free of your addresses and file names, and sent only by you, through your browser and GitHub.
+description: DDownloader's crash and freeze reports: readable, free of your addresses and file names, and sent only by you, through your browser and GitHub.
 group: app
 order: 320
 since: 0.2.3
@@ -16,9 +16,9 @@ help: crash-reports.md
 
 ## A crash or a freeze doesn't go unnoticed
 
-A second copy of DDM watches the first. When DDM crashes, the report window says **Dannex
+A second copy of DDM watches the first. When DDM crashes, the report window says **DDownloader
 Download Manager closed unexpectedly**. When its window hasn't answered for 8 seconds, it says
-**Dannex Download Manager stopped responding**, and **End and restart DDM** closes the frozen
+**DDownloader stopped responding**, and **End and restart DDM** closes the frozen
 copy and starts a fresh one. If DDM comes back by itself, the window says so.
 
 The report names what happened and where in DDM's code, so the problem can be found and fixed.

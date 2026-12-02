@@ -102,7 +102,7 @@ fn seg_rows() -> impl Iterator<Item = (Color32, Color32, Color32)> {
 // i18n: checkbox (progress window's When done tab, the Scheduler): end the dial-up connection once the download or the queue is done
 pub const HANG_UP: &str = crate::i18n::mark("End the dial-up connection when done");
 // i18n: checkbox (progress window's When done tab, the Scheduler): quit the program once the download or the queue is done
-pub const EXIT_WHEN_DONE: &str = crate::i18n::mark("Close Dannex Download Manager when done");
+pub const EXIT_WHEN_DONE: &str = crate::i18n::mark("Close DDownloader when done");
 // i18n: checkbox (progress window's When done tab, the Scheduler), followed by a drop-down: Shut down, Sleep or Hibernate
 pub const TURN_OFF: &str = crate::i18n::mark("When done, turn off the computer");
 // i18n: checkbox under "When done, turn off the computer": programs that would hold the shutdown up (asking to save) are closed anyway
@@ -202,7 +202,7 @@ pub enum Action {
     /// Download with the browser (#376): a download the site's bot check refused goes to the
     /// browser (crate::handback); the dialog closes.
     WithBrowser,
-    /// A torrent's video or sound in the Dannex Player while it downloads (crate::app::player).
+    /// A torrent's video or sound in the DDownloader Player while it downloads (crate::app::player).
     Play,
     /// Keep it: a torrent watched without saving (Watch now) becomes a normal download.
     Keep,

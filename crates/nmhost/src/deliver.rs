@@ -11,7 +11,7 @@ pub(super) enum Undelivered {
     Refused(String),
 }
 
-/// How long a Dannex Download Manager just started gets to open its channel (a first start, a
+/// How long a DDownloader just started gets to open its channel (a first start, a
 /// slow disk or an antivirus scan can take a while); the browser's download waits meanwhile.
 pub(super) const START_WAIT: Duration = Duration::from_secs(20);
 
@@ -56,7 +56,7 @@ pub(super) fn bundle_of(exe: &std::path::Path) -> Option<PathBuf> {
         .map(PathBuf::from)
 }
 
-/// Hand `cmd` to Dannex Download Manager, starting it only if none is running.
+/// Hand `cmd` to DDownloader, starting it only if none is running.
 pub(super) fn deliver(cmd: &mdm_ipc::Command) -> Result<(), Undelivered> {
     // Whatever it asks may open a window: the app may bring it to the front (Windows only: Linux
     // and macOS have no foreground lock for a host to lift).
@@ -75,9 +75,9 @@ pub(super) fn deliver(cmd: &mdm_ipc::Command) -> Result<(), Undelivered> {
     let app = match std::fs::read_to_string(dir.join("app-path")) {
         Ok(path) if !path.trim().is_empty() => PathBuf::from(path.trim()),
         _ => dir.join(if cfg!(windows) {
-            "dannexdownloadmanager.exe"
+            "ddownloader.exe"
         } else {
-            "dannexdownloadmanager"
+            "ddownloader"
         }),
     };
     let safari = SAFARI.load(std::sync::atomic::Ordering::Relaxed);
@@ -121,9 +121,7 @@ pub(super) fn deliver(cmd: &mdm_ipc::Command) -> Result<(), Undelivered> {
             break;
         }
     }
-    Err(Undelivered::NotRunning(
-        "Dannex Download Manager did not start".into(),
-    ))
+    Err(Undelivered::NotRunning("DDownloader did not start".into()))
 }
 
 /// Start the app outside the browser's reach: browsers end a host's whole process tree (on

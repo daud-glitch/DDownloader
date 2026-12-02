@@ -89,7 +89,7 @@ pub fn wanted_but_missing() -> bool {
     mdm_tools::mpv::installs() && found(None).is_some_and(|l| l.wanted && l.player.is_none())
 }
 
-/// Options → Archives → Dannex Player: get it by itself, and keep it up to date, or not. Written
+/// Options → Archives → DDownloader Player: get it by itself, and keep it up to date, or not. Written
 /// beside the window; the look answers it then (the checkbox follows).
 pub fn set_wanted(on: bool) {
     let Some(dir) = mdm_tools::tools_dir() else {

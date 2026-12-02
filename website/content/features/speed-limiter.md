@@ -4,7 +4,7 @@ title: Download speed limiter
 headline: Fast downloads that leave room for everyone else.
 line: One cap for all of DDM, a limit per file, and full speed when you're away.
 lede: A download manager can fill your whole connection. The Speed Limiter caps DDM so that browsing, video calls and games stay smooth, and can give it full speed again while you're away from the computer.
-description: The speed limiter in Dannex Download Manager: one cap for all downloads, a limit per file or per download, and full speed when you're away.
+description: The speed limiter in DDownloader: one cap for all downloads, a limit per file or per download, and full speed when you're away.
 group: organising
 order: 120
 since: 0.1.0
@@ -28,7 +28,7 @@ keyboard. After a minute without input, DDM goes back to full speed.
 
 **Limit each download to** holds each download to the same speed. Set it first, since it
 starts at a very slow 10 KBytes/sec, then choose **Downloads → Speed Limiter → Turn on**.
-**Turn off** gives full speed back, and **Turn the limiter on whenever Dannex Download Manager
+**Turn off** gives full speed back, and **Turn the limiter on whenever DDownloader
 starts** keeps it on from the start.
 
 To slow down a single download, open its progress window and the **Speed Limiter** tab. The new

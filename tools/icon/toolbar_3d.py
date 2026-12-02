@@ -1,5 +1,5 @@
 """DDM's "3D style" toolbar icons (View → Toolbar → 3D style), drawn from geometry with Pillow
-so anyone can rebuild them exactly. Original to Dannex: glossy, shaded, colourful objects, every
+so anyone can rebuild them exactly. Original to DDownloader: glossy, shaded, colourful objects, every
 one lit the same way (from above and a little to the left), in one palette:
 
 - Add URL: a green plus; Add Torrent: a purple horseshoe magnet with steel poles;

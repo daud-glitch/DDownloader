@@ -1,4 +1,4 @@
-# Publishing Dannex Download Manager
+# Publishing DDownloader
 
 How a new version reaches people, what is automatic, and the few steps only the maintainer can
 do (accounts, store forms, payments). Secrets are named here, never written here.
@@ -10,7 +10,7 @@ do (accounts, store forms, payments). Secrets are named here, never written here
 | Browser extension in each release's files | automatic | Release workflow |
 | Extension in the Chrome Web Store | listed (submitted 2026-11-22) | done: `STORE_LISTED = true` |
 | Extension in Edge Add-ons / Firefox add-ons | not listed yet | you: one form per store (Edge also installs from the Chrome Web Store) |
-| Website (https://dannex.kavangi.co.ke) | online: GitHub Pages, DNS in Vercel | automatic |
+| Website (https://www.ddownloader.tech) | online: GitHub Pages, DNS in Vercel | automatic |
 | Windows code signing (no SmartScreen warning) | not set up | optional, a certificate |
 | Private vulnerability reporting, Dependabot alerts | on (since 2026-11-22) | done |
 
@@ -21,7 +21,7 @@ do (accounts, store forms, payments). Secrets are named here, never written here
    `## [Unreleased]` notes their heading `## [X.Y.Z] - YYYY-MM-DD`. Commit.
 3. Tag and push:
    ```
-   git tag -a vX.Y.Z -m "Dannex Download Manager X.Y.Z"
+   git tag -a vX.Y.Z -m "DDownloader X.Y.Z"
    git push origin main vX.Y.Z
    ```
 4. The **Release** workflow (about 45 minutes) builds Windows, Linux, macOS and the extensions,
@@ -32,8 +32,8 @@ do (accounts, store forms, payments). Secrets are named here, never written here
    updates**) and installs it after checking the signature and each file's checksum.
 
 Check a release by hand: download `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`, then
-`gpg --import dannex-release-public.asc` and `gpg --verify SHA256SUMS.txt.sig SHA256SUMS.txt`
-(must say *Good signature from "Dannex Download Manager Releases"*).
+`gpg --import ddownloader-release-public.asc` and `gpg --verify SHA256SUMS.txt.sig SHA256SUMS.txt`
+(must say *Good signature from "DDownloader Releases"*).
 
 ## 2. The release key
 
@@ -52,14 +52,14 @@ Check a release by hand: download `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`, the
 
 ## 3. The browser extension
 
-The extension (named **Dannex Download Manager**, like the app) is in every release (`…-extension-chromium.zip`,
+The extension (named **DDownloader**, like the app) is in every release (`…-extension-chromium.zip`,
 `…-extension-firefox.xpi`) and inside the app, which offers it at the
 first start. Until it is in the stores:
 
 - **Chrome, Edge, Brave, Opera, Vivaldi:** DDM's first-start window opens the browser's
   extensions page and the extension's folder; or by hand: `chrome://extensions` (or
   `brave://`, `edge://`…) → **Developer mode** on → **Load unpacked** → the folder
-  `%LOCALAPPDATA%\Programs\Dannex Download Manager\extension\chromium`. It stays installed;
+  `%LOCALAPPDATA%\Programs\DDownloader\extension\chromium`. It stays installed;
   the browser may remind you that developer-mode extensions are on.
 - **Firefox:** an add-on must be signed by Mozilla to stay installed, so until it is on
   addons.mozilla.org it can only be loaded for one session (`about:debugging` → This Firefox →
@@ -68,14 +68,14 @@ first start. Until it is in the stores:
 The listing texts, permission justifications and pictures for every store are in
 [Store listing texts](#store-listing-texts), at the end of this file, and
 [tools/extension/store/images/](tools/extension/store/images/). The privacy policy the stores
-ask for: https://dannex.kavangi.co.ke/privacy.html
+ask for: https://www.ddownloader.tech/privacy.html
 
 ### 3a. Chrome Web Store (Chrome, Brave, Opera, Vivaldi, Edge too)
 
 1. Go to https://chrome.google.com/webstore/devconsole, sign in with the Google account that will
    own the listing, accept the developer agreement and pay the one-time **US$5** registration.
    Verify the contact email it asks for.
-2. **New item** → upload `DannexDownloadManager-<version>-chrome-web-store.zip`: the **Release**
+2. **New item** → upload `DDownloader-<version>-chrome-web-store.zip`: the **Release**
    run's artifact `chrome-web-store` (GitHub → Actions → Release → the version's run →
    Artifacts; `gh run download <run> -n chrome-web-store`), or `tools/extension/pack.ps1`'s
    `target/extension/ddm-chrome-store.zip`. It is the chromium folder without the `key` line the
@@ -101,10 +101,10 @@ ask for: https://dannex.kavangi.co.ke/privacy.html
    developer console's account page. Then save them yourself as repository secrets (each command
    asks for the value; paste it there, never in a file or chat):
    ```
-   gh secret set CWS_CLIENT_ID -R Riskraptor/dannexdownloadmanager
-   gh secret set CWS_CLIENT_SECRET -R Riskraptor/dannexdownloadmanager
-   gh secret set CWS_REFRESH_TOKEN -R Riskraptor/dannexdownloadmanager
-   gh secret set CWS_PUBLISHER_ID -R Riskraptor/dannexdownloadmanager
+   gh secret set CWS_CLIENT_ID -R Muhammad Daud/ddownloader
+   gh secret set CWS_CLIENT_SECRET -R Muhammad Daud/ddownloader
+   gh secret set CWS_REFRESH_TOKEN -R Muhammad Daud/ddownloader
+   gh secret set CWS_PUBLISHER_ID -R Muhammad Daud/ddownloader
    ```
    From then on every release uploads the new zip and sends it for review by itself. Without
    them, upload each release's zip by hand in the console (**Package → Upload new package**).
@@ -124,7 +124,7 @@ ask for: https://dannex.kavangi.co.ke/privacy.html
 
 1. https://addons.mozilla.org/developers/ → sign in (or create a free Mozilla account).
 2. **Submit a New Add-on** → *On this site* → upload
-   `DannexDownloadManager-<version>-extension-firefox.xpi`.
+   `DDownloader-<version>-extension-firefox.xpi`.
 3. "Do you need to submit source code?" → **No** (the package is the source, not minified).
 4. Listing: name and summary come from the package; description, categories (*Download
    Management*), license (*GPL-3.0-or-later*), support and homepage links, the privacy policy,
@@ -133,12 +133,12 @@ ask for: https://dannex.kavangi.co.ke/privacy.html
 5. Once approved, its page (`https://addons.mozilla.org/firefox/addon/<its-slug>/`) goes into
    `crates/ipc/src/extension.rs` as `FIREFOX_PAGE`, then release (DDM's Firefox setup then opens
    it; the website follows it by itself; the guide's Firefox steps, in the same files as for the
-   Chrome Web Store and `docs/browser-help.md`, go back to **Add to Firefox**). The add-on's ID is already fixed in the package: `integration@dannexdownloadmanager.com`.
+   Chrome Web Store and `docs/browser-help.md`, go back to **Add to Firefox**). The add-on's ID is already fixed in the package: `integration@ddownloader.tech`.
 6. Automatic submissions with each release (optional): Developer Hub → **Tools → Manage API
    Keys** → generate; save them yourself:
    ```
-   gh secret set AMO_JWT_ISSUER -R Riskraptor/dannexdownloadmanager
-   gh secret set AMO_JWT_SECRET -R Riskraptor/dannexdownloadmanager
+   gh secret set AMO_JWT_ISSUER -R Muhammad Daud/ddownloader
+   gh secret set AMO_JWT_SECRET -R Muhammad Daud/ddownloader
    ```
 
 ### 3d. Opera add-ons (optional)
@@ -149,16 +149,16 @@ with the Chrome Web Store zip; its ID goes into `OTHER_STORE_IDS` in place of
 
 ## 4. The website
 
-The site is at **https://dannex.kavangi.co.ke**, a subdomain of the maintainer's own domain
+The site is at **https://www.ddownloader.tech**, a subdomain of the maintainer's own domain
 kavangi.co.ke. The **Website** workflow builds it on every change to `website/`, `docs/` or the
 changelog, and once a day, and GitHub Pages publishes it.
 
 - **DNS:** kavangi.co.ke's DNS is in Vercel (the team "DANIEL MWENDWA's projects"). One record
-  makes the subdomain: `dannex` CNAME `riskraptor.github.io`. It is more specific than the
+  makes the subdomain: `ddownloader` CNAME `riskraptor.github.io`. It is more specific than the
   domain's wildcard, so it wins over it; the domain's CAA records already allow Let's Encrypt,
   which GitHub uses for the certificate.
 - **GitHub Pages:** Settings → Pages: Source **GitHub Actions**, custom domain
-  `dannex.kavangi.co.ke`, **Enforce HTTPS**. The site is made for that address (`SITE` in
+  `www.ddownloader.tech`, **Enforce HTTPS**. The site is made for that address (`SITE` in
   `tools/website/build.py` and `crates/app/src/help/mod.rs`; the `CNAME` file `build.py` writes).
 - **Google Search Console:** kavangi.co.ke is a verified Domain property of the Google account
   that owns the Chrome Web Store listing (a `google-site-verification` TXT record in Vercel: keep
@@ -172,7 +172,7 @@ changelog, and once a day, and GitHub Pages publishes it.
 - **Visit counts** (optional): off. With a Statcounter project of your own, set the repository
   variables `STATCOUNTER_PROJECT` and `STATCOUNTER_SECURITY`, and give
   `website/content/privacy.md`'s "This website" section its paragraph about it again.
-- **dannexdownloadmanager.com**, the address the original plan named, is not registered: DDM
+- **ddownloader.com**, the address the original plan named, is not registered: DDM
   0.6.0 and 0.6.1 still open it from their Help menu (0.6.2 and later open GitHub, then this
   site). Registering it some day and forwarding it to the site would catch those clicks.
 
@@ -192,7 +192,7 @@ Secret scanning and push protection were on already.
 
 ## 4c. Donations (optional)
 
-Dannex has no donation page yet, so the site shows no Sponsor button and the repository none.
+DDownloader has no donation page yet, so the site shows no Sponsor button and the repository none.
 With one of your own (GitHub Sponsors, for example): set the repository variable
 `SPONSORS_URL` to its address (the site's header, footer and home page then show it), and add
 `.github/FUNDING.yml` (`github: <your login>`) for the repository's Sponsor button.
@@ -218,7 +218,7 @@ base64) and `CODESIGN_PASSWORD`; the Release workflow then signs every program a
 
 ## Store listing texts
 
-What to type into each store's form for the **Dannex Download Manager** extension, the same
+What to type into each store's form for the **DDownloader** extension, the same
 everywhere so the listings match. The pictures are in
 [tools/extension/store/images/](tools/extension/store/images/)
 (`tools/extension/store/make_images.py` makes them again from DDM's own windows). The
@@ -228,25 +228,25 @@ step-by-step of each store is in [3. The browser extension](#3-the-browser-exten
 
 | Store | File (from each release, or `tools/extension/pack.ps1` → `target/extension/`) |
 |---|---|
-| Chrome Web Store | `DannexDownloadManager-<version>-chrome-web-store.zip` (`ddm-chrome-store.zip`: no `key` in its manifest, the store signs it) |
+| Chrome Web Store | `DDownloader-<version>-chrome-web-store.zip` (`ddm-chrome-store.zip`: no `key` in its manifest, the store signs it) |
 | Microsoft Edge Add-ons | the same Chrome Web Store zip |
-| Firefox add-ons (AMO) | `DannexDownloadManager-<version>-extension-firefox.xpi` (`ddm-firefox.xpi`) |
+| Firefox add-ons (AMO) | `DDownloader-<version>-extension-firefox.xpi` (`ddm-firefox.xpi`) |
 
 ### Name and short description
 
-- **Name:** Dannex Download Manager (it comes from the extension's own `_locales`, in 51 languages;
+- **Name:** DDownloader (it comes from the extension's own `_locales`, in 51 languages;
   the extension has the app's name, it is the app's part in the browser)
 - **Short description / summary** (from the manifest, also translated):
-  Sends the files, links and videos you download in your browser to the Dannex Download Manager
+  Sends the files, links and videos you download in your browser to the DDownloader
   app on your computer.
 
 ### Detailed description
 
 ```
-This is the browser part of Dannex Download Manager (DDM), a free, open-source download
-manager for Windows, Linux and macOS made by Riskraptor. The extension does nothing alone: it
+This is the browser part of DDownloader (DDM), a free, open-source download
+manager for Windows, Linux and macOS made by Muhammad Daud. The extension does nothing alone: it
 works with the DDM app installed on the same computer, which you get from
-https://dannex.kavangi.co.ke/download.html
+https://www.ddownloader.tech/download.html
 
 What it does
 • Downloads you start in the browser go to DDM, which downloads each file in several parts at
@@ -269,7 +269,7 @@ What it does
 Privacy
 The extension talks only to DDM on your own computer (or to another DDM you paired yourself).
 No accounts, no analytics, no ads, no remote code. Free and open source (GPL-3.0-or-later):
-every line can be read at https://github.com/Riskraptor/dannexdownloadmanager
+every line can be read at https://www.ddownloader.tech
 ```
 
 ### Category, language, links
@@ -278,10 +278,10 @@ every line can be read at https://github.com/Riskraptor/dannexdownloadmanager
 - **Edge category:** Productivity
 - **Firefox categories:** Download Management (main), Privacy & Security is **not** right for it
 - **Language:** English (the extension carries 51 translations itself)
-- **Homepage:** https://dannex.kavangi.co.ke/
-- **Help:** https://dannex.kavangi.co.ke/help/browser-help.html
-- **Support (issues):** https://github.com/Riskraptor/dannexdownloadmanager/issues
-- **Privacy policy URL:** https://dannex.kavangi.co.ke/privacy.html
+- **Homepage:** https://www.ddownloader.tech/
+- **Help:** https://www.ddownloader.tech/help/browser-help.html
+- **Support (issues):** https://www.ddownloader.tech/issues
+- **Privacy policy URL:** https://www.ddownloader.tech/privacy.html
 - **License (Firefox asks):** GNU General Public License v3.0 or later
 
 ### Chrome Web Store: Privacy practices tab
@@ -289,7 +289,7 @@ every line can be read at https://github.com/Riskraptor/dannexdownloadmanager
 **Single purpose:**
 ```
 Sends the downloads you start in the browser (and the links and videos you choose from its
-right-click menu or its button over videos) to the Dannex Download Manager app installed on the
+right-click menu or its button over videos) to the DDownloader app installed on the
 same computer, which downloads and saves them.
 ```
 
@@ -299,7 +299,7 @@ counting DDM's downloads: nothing to justify for it any more):
 | Permission | Why |
 |---|---|
 | downloads | To see a download as the browser starts it, hand it to DDM, and cancel the browser's copy once DDM took it. |
-| nativeMessaging | To talk to Dannex Download Manager on the same computer (its native messaging host, installed with it). |
+| nativeMessaging | To talk to DDownloader on the same computer (its native messaging host, installed with it). |
 | cookies | So downloads that need you to be signed in keep working in DDM: the site's cookies for that address go with it to DDM on your computer. |
 | contextMenus | For the right-click items: Download with DDM, selected links, all links, all images, all videos and audio. |
 | storage | For the extension's own settings (paused or not, DDM's file types and excluded sites), on your computer. |
@@ -319,10 +319,10 @@ purpose; not used to determine creditworthiness or for lending.
 ### Firefox add-ons: notes for the reviewer
 
 ```
-The extension needs Dannex Download Manager installed (its native messaging host,
-com.dannexdownloadmanager.host). Without it, the toolbar button opens a page that shows how to install it; the
+The extension needs DDownloader installed (its native messaging host,
+tech.ddownloader.host). Without it, the toolbar button opens a page that shows how to install it; the
 download hand-off can't be tried. The code is not minified or bundled: the package is the source
-(https://github.com/Riskraptor/dannexdownloadmanager/tree/main/extension).
+(https://www.ddownloader.tech/tree/main/extension).
 data_collection_permissions: none.
 ```
 
@@ -333,13 +333,13 @@ extension has its own name and description (above). In the dashboard: upload the
 the listing's text and pictures with these, then **Build > Status > Appeal** with:
 
 ```
-This is the only extension of this developer account. It is the browser part of Dannex Download
-Manager, a desktop download manager published by Riskraptor
-(https://dannex.kavangi.co.ke/, source at https://github.com/Riskraptor/dannexdownloadmanager).
-It talks only to that app, through its own native messaging host com.dannexdownloadmanager.host,
-installed with the app; it shows no ads and no notifications, and sends nothing on the user's behalf. Version 1.1.2 renames it from "DDM Integration Module" to "Dannex Download Manager", and
+This is the only extension of this developer account. It is the browser part of DDownloader Download
+Manager, a desktop download manager published by Muhammad Daud
+(https://www.ddownloader.tech/, source at https://www.ddownloader.tech).
+It talks only to that app, through its own native messaging host tech.ddownloader.host,
+installed with the app; it shows no ads and no notifications, and sends nothing on the user's behalf. Version 1.1.2 renames it from "DDM Integration Module" to "DDownloader", and
 its description and pictures were rewritten so that it can't be mistaken for another product.
-The app's code started from an open-source project (GPL-3.0), but Dannex is a separate product
+The app's code started from an open-source project (GPL-3.0), but DDownloader is a separate product
 with its own app, name, website and native host; it shares no listing, account or publisher with
 any other store item.
 ```

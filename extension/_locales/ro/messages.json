@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Trimite fișierele, linkurile și videoclipurile pe care le descărcați în browser către aplicația Dannex Download Manager de pe computer."
+    "message": "Trimite fișierele, linkurile și videoclipurile pe care le descărcați în browser către aplicația DDownloader de pe computer."
   },
   "menu": {
     "message": "Descărcați cu DDM"
@@ -36,7 +36,7 @@
     "message": "Trimis la DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager nu este instalat sau nu a pornit"
+    "message": "DDownloader nu este instalat sau nu a pornit"
   },
   "video_drag": {
     "message": "Trageți pentru a-l muta de-a lungul marginii videoclipului"
@@ -54,28 +54,28 @@
     "message": "Descărcați toate videoclipurile și fișierele audio cu DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager nu este instalat"
+    "message": "DDownloader nu este instalat"
   },
   "status_installed": {
-    "message": "Dannex Download Manager este instalat"
+    "message": "DDownloader este instalat"
   },
   "status_forbidden": {
-    "message": "Actualizare Dannex Download Manager"
+    "message": "Actualizare DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager nu a pornit"
+    "message": "DDownloader nu a pornit"
   },
   "status_host_failed": {
-    "message": "Ceva blochează Dannex Download Manager"
+    "message": "Ceva blochează DDownloader"
   },
   "status_too_large": {
-    "message": "Ultima descărcare nu a putut merge către Dannex Download Manager"
+    "message": "Ultima descărcare nu a putut merge către DDownloader"
   },
   "status_update_app": {
-    "message": "Actualizați Dannex Download Manager pentru a beneficia de tot ce poate face această extensie."
+    "message": "Actualizați DDownloader pentru a beneficia de tot ce poate face această extensie."
   },
   "popup_take": {
-    "message": "Trimitere descărcări către Dannex Download Manager"
+    "message": "Trimitere descărcări către DDownloader"
   },
   "popup_proxy": {
     "message": "Descărcare prin VPN-ul sau proxy-ul acestui browser"
@@ -105,28 +105,28 @@
     "message": "Ultima dvs. descărcare a rămas în browser."
   },
   "declined_file_type": {
-    "message": "Tipul lui de fișier nu se află în lista Dannex Download Manager (Opțiuni → Tipuri de fișiere)."
+    "message": "Tipul lui de fișier nu se află în lista DDownloader (Opțiuni → Tipuri de fișiere)."
   },
   "declined_site": {
-    "message": "Site-ul lui se află în lista de site-uri pe care Dannex Download Manager le lasă deoparte (Opțiuni → Tipuri de fișiere)."
+    "message": "Site-ul lui se află în lista de site-uri pe care DDownloader le lasă deoparte (Opțiuni → Tipuri de fișiere)."
   },
   "declined_address": {
-    "message": "Adresa lui se află în lista de adrese pe care Dannex Download Manager le lasă deoparte (Opțiuni → Tipuri de fișiere)."
+    "message": "Adresa lui se află în lista de adrese pe care DDownloader le lasă deoparte (Opțiuni → Tipuri de fișiere)."
   },
   "declined_small": {
-    "message": "Este mai mic decât cel mai mic fișier preluat de Dannex Download Manager (Opțiuni → Tipuri de fișiere)."
+    "message": "Este mai mic decât cel mai mic fișier preluat de DDownloader (Opțiuni → Tipuri de fișiere)."
   },
   "declined_browser": {
-    "message": "Acest browser nu este bifat în Opțiuni → General din Dannex Download Manager."
+    "message": "Acest browser nu este bifat în Opțiuni → General din DDownloader."
   },
   "declined_integration_off": {
-    "message": "Integrarea cu browserul este dezactivată în Opțiuni → General din Dannex Download Manager."
+    "message": "Integrarea cu browserul este dezactivată în Opțiuni → General din DDownloader."
   },
   "declined_site_access": {
     "message": "Această extensie nu este permisă pe acel site."
   },
   "declined_handed_back": {
-    "message": "Ați ales „Descărcare cu browserul” pentru acest fișier în Dannex Download Manager."
+    "message": "Ați ales „Descărcare cu browserul” pentru acest fișier în DDownloader."
   },
   "video_off": {
     "message": "Butonul de descărcare este dezactivat pe acest site"
@@ -159,7 +159,7 @@
     "message": "Nu există niciun videoclip de descărcat aici"
   },
   "video_playlist": {
-    "message": "O listă de videoclipuri: alegeți-le în Dannex Download Manager"
+    "message": "O listă de videoclipuri: alegeți-le în DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM se pregătește pentru videoclipuri. Încercați din nou într-un moment."
@@ -168,7 +168,7 @@
     "message": "Căutarea a durat prea mult"
   },
   "video_busy": {
-    "message": "Dannex Download Manager este ocupat cu alte videoclipuri"
+    "message": "DDownloader este ocupat cu alte videoclipuri"
   },
   "video_queued": {
     "message": "Adăugat la coadă"
@@ -225,7 +225,7 @@
     "message": "Acest computer"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager pe alt computer"
+    "message": "DDownloader pe alt computer"
   },
   "popup_remote_code": {
     "message": "Cod de asociere"
@@ -273,13 +273,13 @@
     "message": "OFF"
   },
   "tip_on": {
-    "message": "Dannex Download Manager este activat."
+    "message": "DDownloader este activat."
   },
   "tip_off": {
-    "message": "Dannex Download Manager este dezactivat."
+    "message": "DDownloader este dezactivat."
   },
   "tip_remote": {
-    "message": "Descărcările sunt trimise către Dannex Download Manager de la $address$.",
+    "message": "Descărcările sunt trimise către DDownloader de la $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Dezactivat în Dannex Download Manager"
+    "message": "Dezactivat în DDownloader"
   },
   "status_duplicate": {
     "message": "Este instalată o altă copie a acestei extensii"
@@ -318,19 +318,19 @@
     "message": "Mai mult"
   },
   "page_checking": {
-    "message": "Se caută Dannex Download Manager…"
+    "message": "Se caută DDownloader…"
   },
   "page_on_lead": {
-    "message": "Descărcările pe care le porniți în acest browser merg către Dannex Download Manager."
+    "message": "Descărcările pe care le porniți în acest browser merg către DDownloader."
   },
   "page_off_lead": {
     "message": "Este dezactivată, așa că descărcările rămân în acest browser."
   },
   "page_remote_title": {
-    "message": "Descărcările merg către alt Dannex Download Manager"
+    "message": "Descărcările merg către alt DDownloader"
   },
   "page_remote_lead": {
-    "message": "Descărcările pe care le porniți în acest browser merg către Dannex Download Manager de la $address$.",
+    "message": "Descărcările pe care le porniți în acest browser merg către DDownloader de la $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Această extensie are nevoie de aplicația gratuită Dannex Download Manager. Instalați-o, iar această pagină se va actualiza singură."
+    "message": "Această extensie are nevoie de aplicația gratuită DDownloader. Instalați-o, iar această pagină se va actualiza singură."
   },
   "page_lead_not_running": {
-    "message": "Browserul a încercat să îl pornească, dar a durat prea mult. Porniți Dannex Download Manager chiar dvs., apoi încercați din nou."
+    "message": "Browserul a încercat să îl pornească, dar a durat prea mult. Porniți DDownloader chiar dvs., apoi încercați din nou."
   },
   "page_lead_host_failed": {
-    "message": "De obicei, cauza este software-ul de securitate. Permiteți Dannex Download Manager în programul antivirus sau reinstalați-l."
+    "message": "De obicei, cauza este software-ul de securitate. Permiteți DDownloader în programul antivirus sau reinstalați-l."
   },
   "page_lead_forbidden": {
-    "message": "Această versiune de Dannex Download Manager este prea veche pentru această extensie. Instalați-o pe cea mai recentă."
+    "message": "Această versiune de DDownloader este prea veche pentru această extensie. Instalați-o pe cea mai recentă."
   },
   "page_lead_too_large": {
     "message": "Site-ul a trimis prea multe date de conectare. Deconectați-vă de pe site, conectați-vă din nou și încercați iar."
   },
   "page_download": {
-    "message": "Descărcare Dannex Download Manager"
+    "message": "Descărcare DDownloader"
   },
   "page_files_windows": {
     "message": "Pentru Windows 10 și 11."
@@ -375,28 +375,28 @@
     "message": "Rulați programul de instalare descărcat."
   },
   "page_step_macos": {
-    "message": "Deschideți fișierul .dmg, trageți Dannex Download Manager în Applications și porniți-l o dată."
+    "message": "Deschideți fișierul .dmg, trageți DDownloader în Applications și porniți-l o dată."
   },
   "page_step_linux": {
-    "message": "Instalați fișierul .deb sau .rpm (sau rulați AppImage), apoi porniți Dannex Download Manager o dată."
+    "message": "Instalați fișierul .deb sau .rpm (sau rulați AppImage), apoi porniți DDownloader o dată."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager rulează pe computere cu Windows, Mac și Linux. Instalați-l pe unul dintre ele și adăugați această extensie într-un browser de acolo."
+    "message": "DDownloader rulează pe computere cu Windows, Mac și Linux. Instalați-l pe unul dintre ele și adăugați această extensie într-un browser de acolo."
   },
   "page_step_wait": {
-    "message": "Lăsați această pagină deschisă. Se schimbă singură când Dannex Download Manager este gata."
+    "message": "Lăsați această pagină deschisă. Se schimbă singură când DDownloader este gata."
   },
   "page_step_restart": {
     "message": "Nimic după un minut? Reporniți browserul."
   },
   "page_step_installed": {
-    "message": "Este deja instalat? În Dannex Download Manager, deschideți Opțiuni → General → Testați integrarea browserului."
+    "message": "Este deja instalat? În DDownloader, deschideți Opțiuni → General → Testați integrarea browserului."
   },
   "page_try_again": {
     "message": "Încercați din nou"
   },
   "page_app_options": {
-    "message": "Deschidere Opțiuni Dannex Download Manager"
+    "message": "Deschidere Opțiuni DDownloader"
   },
   "page_duplicate_title": {
     "message": "Eliminare copie"
@@ -411,10 +411,10 @@
     "message": "Deschidere pagină de extensii"
   },
   "page_update_app_how": {
-    "message": "În Dannex Download Manager, alegeți Ajutor → Căutați actualizări..."
+    "message": "În DDownloader, alegeți Ajutor → Căutați actualizări..."
   },
   "page_behind": {
-    "message": "O versiune mai nouă a acestei extensii a venit odată cu Dannex Download Manager $version$.",
+    "message": "O versiune mai nouă a acestei extensii a venit odată cu DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Reîncărcați extensia pentru a o folosi."
   },
   "page_behind_other": {
-    "message": "Adăugați-o pe cea nouă din folderul Dannex Download Manager, așa cum ați adăugat-o pe aceasta."
+    "message": "Adăugați-o pe cea nouă din folderul DDownloader, așa cum ați adăugat-o pe aceasta."
   },
   "page_check_updates": {
     "message": "Căutare actualizări"

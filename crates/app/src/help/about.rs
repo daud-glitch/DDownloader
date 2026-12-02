@@ -2,7 +2,7 @@
 
 use egui::{pos2, vec2};
 
-use super::{COMMIT, REPO, VERSION, home, open_page, sponsor};
+use super::{COMMIT, SITE, VERSION, home, open_page, sponsor};
 use crate::dialogs::{Outcome, window};
 use crate::winui::{self, ButtonKind, r};
 
@@ -15,7 +15,7 @@ impl About {
         window(
             ctx,
             "about",
-            "About Dannex Download Manager",
+            "About DDownloader",
             [420.0, 236.0 + extra],
             false,
             winui::BG(),
@@ -28,7 +28,7 @@ impl About {
                     &p,
                     o.x + 80.0,
                     o.y + 28.0,
-                    crate::i18n::t("Dannex Download Manager"),
+                    "DDownloader by Muhammad Daud",
                     ink,
                 );
                 let version = crate::i18n::fmt(
@@ -61,18 +61,18 @@ impl About {
                     x += w + 18.0;
                     at
                 };
-                let (home, source, credits, give) = (
+                let (home, guide, credits, give) = (
                     place("Home page"),
-                    place("Source code"),
+                    place("User guide"),
                     place("Licenses and credits"),
-                    // i18n: About: link to Dannex's donation page (GitHub Sponsors); keep the short name DDM as it is
+                    // i18n: About: link to DDownloader's website (the download and support page); keep the short name DDM as it is
                     place("Support DDM"),
                 );
                 if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
                     open_page("");
                 }
-                if winui::link(ui, &p, source.0, source.1, "Source code", "source") {
-                    crate::launch::open(REPO);
+                if winui::link(ui, &p, guide.0, guide.1, "User guide", "guide") {
+                    open_page("README.md");
                 }
                 if winui::link(
                     ui,
@@ -82,7 +82,7 @@ impl About {
                     "Licenses and credits",
                     "credits",
                 ) {
-                    crate::launch::open(format!("{REPO}/blob/main/ATTRIBUTION.md"));
+                    crate::launch::open(format!("{SITE}/license.html"));
                 }
                 if winui::link(ui, &p, give.0, give.1, "Support DDM", "sponsor") {
                     sponsor();
@@ -98,8 +98,8 @@ impl About {
                     o.x + 80.0,
                     y,
                     crate::i18n::t(
-                        // i18n: About: the copyright notice; keep the name Riskraptor as it is (the owner's name)
-                        "Copyright © 2026 Riskraptor",
+                        // i18n: About: the copyright notice; keep the name Muhammad Daud as it is (the owner's name)
+                        "Copyright © 2026 Muhammad Daud",
                     ),
                     winui::MUTED(),
                     o.x + 404.0,
@@ -269,7 +269,7 @@ impl TellFriend {
     fn message() -> String {
         crate::i18n::fmt(
             crate::i18n::t(
-                "I download with Dannex Download Manager: fast, free and built for powerful control. {link}",
+                "I download with DDownloader: fast, free and built for powerful control. {link}",
             ),
             &[("link", home())],
         )
@@ -388,7 +388,7 @@ impl TellFriend {
                             .collect::<String>()
                             .replace('+', "%20")
                     };
-                    let subject = crate::i18n::t("Dannex Download Manager");
+                    let subject = crate::i18n::t("DDownloader");
                     let opened = open::that_detached(format!(
                         "mailto:?subject={}&body={}",
                         enc(subject),

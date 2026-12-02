@@ -5,8 +5,8 @@
 #   torrent-menu.sh <label> add       start DDM, open Add torrent for the lab torrent (prints its frame)
 #   torrent-menu.sh <label> confirm   press Add torrent's default button
 . ~/lab/env.sh
-app=$HOME/lab/bin/$1/dannexdownloadmanager
-data=$HOME/.local/share/dannexdownloadmanager
+app=$HOME/lab/bin/$1/ddownloader
+data=$HOME/.local/share/ddownloader
 dir=$HOME/lab/t177
 frame() {
   local w=$1

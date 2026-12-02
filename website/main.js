@@ -1,4 +1,4 @@
-// Dannex Download Manager — site behaviour: light/dark, the language picker, the download for
+// DDownloader — site behaviour: light/dark, the language picker, the download for
 // your system, the split button's menu, the marquees' lights, the themes' switch and the lightbox.
 (function () {
   "use strict";

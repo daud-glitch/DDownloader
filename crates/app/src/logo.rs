@@ -1,5 +1,5 @@
-//! The app icon at each size (tools/icon/comet_logo.py, built by build_icon.py): the hand-tuned
-//! pictures of `assets/icons/app`, picked by the size they are shown at, so the title bar, the
+//! The app icon at each size (tools/icon/ddownloader_logo.py): the pictures of
+//! `assets/icons/app`, picked by the size they are shown at, so the title bar, the
 //! taskbar, Alt+Tab, the tray and the windows that show the icon get a drawing made for that
 //! size rather than the 256-pixel one scaled down by the system (blurry at 16 px). A size with no
 //! drawing of its own is made from the next larger one, scaled down smoothly. And the mark alone
@@ -125,20 +125,22 @@ mod tests {
         }
     }
 
-    /// The mark takes the ink in every pixel, its shape in the alpha: the comet's head at the
-    /// lower right and its tail from the upper left, held apart by a ring of nothing; the top
-    /// right corner empty.
+    /// The mark takes the ink in every pixel, its shape in the alpha: the download arrow's stem
+    /// and head, the landing bar under them, a gap between the head and the bar; the corners
+    /// empty.
     #[test]
     fn the_mark_is_one_ink_and_its_shape() {
         let side = 16;
         let px = mark_rgba(side, [0x1c, 0x1c, 0x1e]);
         assert!(px.chunks(4).all(|p| p[..3] == [0x1c, 0x1c, 0x1e]));
         let opaque = px.chunks(4).filter(|p| p[3] == 255).count();
-        assert!(opaque > 20 && opaque < 80, "{opaque}");
+        assert!(opaque > 15 && opaque < 80, "{opaque}");
         let at = |x: u32, y: u32| px[((y * side + x) * 4 + 3) as usize];
-        assert_eq!(at(10, 10), 255, "the head");
-        assert_eq!(at(5, 5), 255, "the tail");
-        assert!(at(8, 7) < 64 && at(7, 8) < 64, "the ring between them");
+        assert_eq!(at(7, 5), 255, "the stem");
+        assert_eq!(at(8, 8), 255, "the head");
+        assert_eq!(at(8, 13), 255, "the landing bar");
+        assert!(at(8, 12) < 64, "the gap between the head and the bar");
+        assert_eq!(at(2, 5), 0, "left of the stem");
         assert_eq!(at(13, 2), 0, "the empty corner");
     }
 }

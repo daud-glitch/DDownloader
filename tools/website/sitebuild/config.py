@@ -1,6 +1,6 @@
-"""Where everything is, and the facts every page is built with: the release (read from GitHub
-while building), its files, the extension's listings, the repository's numbers, and what
-the pages collect as they are written (PAGES, the help and FAQ texts for llms.txt)."""
+"""Where everything is, and the facts every page is built with: the release (read from the
+release feed while building), its files, the extension's listings, the project's numbers, and
+what the pages collect as they are written (PAGES, the help and FAQ texts for llms.txt)."""
 
 from __future__ import annotations
 
@@ -18,14 +18,14 @@ ROOT = Path(__file__).resolve().parents[3]
 WEB = ROOT / "website"
 CONTENT = WEB / "content"
 OUT = ROOT / "target" / "site"
-SITE = "https://dannex.kavangi.co.ke"
-REPO = "https://github.com/Riskraptor/dannexdownloadmanager"
+SITE = "https://www.ddownloader.tech"
+REPO = "https://www.ddownloader.tech"
 
 
 def extension_listings() -> tuple[str, str]:
     """The extension's Chrome Web Store ID and Firefox add-on page, as the app has them
     (crates/ipc/src/extension.rs STORE_ID and FIREFOX_PAGE): set once there, when the stores
-    list Dannex. A placeholder ID (not 32 letters a-p) or an empty page is no listing."""
+    list DDownloader. A placeholder ID (not 32 letters a-p) or an empty page is no listing."""
     src = (ROOT / "crates" / "ipc" / "src" / "extension.rs").read_text("utf-8")
     store = re.search(r'pub const STORE_ID: &str = "([^"]*)";', src).group(1)
     # Linked only once the store shows the listing (STORE_LISTED); before, the ID waits there.
@@ -42,13 +42,13 @@ EXTENSION_GUIDE = "/help/guide-catch-browser-downloads.html"
 AMO = FIREFOX_PAGE or EXTENSION_GUIDE
 # The extension's listing in the Chrome Web Store, for Chrome, Edge, Brave, Opera and Vivaldi:
 # {{CWS}} in pages; <!--@stores--> is both buttons.
-CWS = (f"https://chromewebstore.google.com/detail/dannex-download-manager/{STORE_ID}"
+CWS = (f"https://chromewebstore.google.com/detail/ddownloader-download-manager/{STORE_ID}"
        if STORE_ID else EXTENSION_GUIDE)
-# A donation page of Dannex's own (MDM_SPONSORS_URL, a GitHub Sponsors page say): the header's
-# heart, the menu, the footer and the home page's Support DDM (<!--@support-->). Dannex has none
+# A donation page of DDownloader's own (MDM_SPONSORS_URL, a GitHub Sponsors page say): the header's
+# heart, the menu, the footer and the home page's Support DDM (<!--@support-->). DDownloader has none
 # yet, and then they are left out.
 SPONSORS = os.environ.get("MDM_SPONSORS_URL", "").strip()
-NAME = "Dannex Download Manager"
+NAME = "DDownloader"
 # The next release, as the site announces it. What is in the source but not in a download yet
 # says "Coming with version <this>" (coming_banner(): the feature pages, the Themes page, the
 # features' tiles, and <!--@new X--> marks in the hand-written pages), shown for a feature whose
@@ -62,7 +62,7 @@ CARGO_VERSION = re.search(r'(?m)^version\s*=\s*"([^"]+)"', (ROOT / "Cargo.toml")
 def github(path: str):
     """GET api.github.com/<path> as JSON, or None (offline, rate-limited)."""
     req = urllib.request.Request(f"https://api.github.com/{path}", headers={
-        "Accept": "application/vnd.github+json", "User-Agent": "dannexdownloadmanager-site"})
+        "Accept": "application/vnd.github+json", "User-Agent": "ddownloader-site"})
     if os.environ.get("GITHUB_TOKEN"):
         req.add_header("Authorization", f"Bearer {os.environ['GITHUB_TOKEN']}")
     try:
@@ -110,7 +110,7 @@ def setup_size() -> str:
 def mac_file(arch: str) -> str:
     """The .dmg for a Mac with `arch` (arm64, x86_64): one per processor (#25), or the one
     universal .dmg of a release from before."""
-    universal = f"DannexDownloadManager-{VERSION}-macos-universal-experimental.dmg"
+    universal = f"DDownloader-{VERSION}-macos-universal-experimental.dmg"
     if any(a.get("name") == universal for a in LATEST.get("assets", [])):
         return f"{RELEASE}-macos-universal-experimental.dmg"
     return f"{RELEASE}-macos-{arch}-experimental.dmg"
@@ -120,7 +120,7 @@ def linux_file(ext: str) -> str:
     """The Linux file ending in `ext` (.AppImage, .deb, .rpm, .tar.gz): named without
     "-experimental" from the release after 0.2.4 (tools/installer/build-linux.sh), with it in a
     release from before."""
-    old = f"DannexDownloadManager-{VERSION}-linux-x86_64-experimental{ext}"
+    old = f"DDownloader-{VERSION}-linux-x86_64-experimental{ext}"
     if any(a.get("name") == old for a in LATEST.get("assets", [])):
         return f"{RELEASE}-linux-x86_64-experimental{ext}"
     return f"{RELEASE}-linux-x86_64{ext}"
@@ -132,7 +132,7 @@ SETUP_SIZE = setup_size()
 LANG_COUNT = sum(1 for l in (ROOT / "i18n" / "languages.tsv").read_text("utf-8").splitlines()
                  if l and not l.startswith("#"))
 TODAY = datetime.date.today().isoformat()
-RELEASE = f"{REPO}/releases/download/v{VERSION}/DannexDownloadManager-{VERSION}"
+RELEASE = f"{REPO}/releases/download/v{VERSION}/DDownloader-{VERSION}"
 FILES = {
     "setup": f"{RELEASE}-setup.exe",
     "portable": f"{RELEASE}-portable.zip",
@@ -159,9 +159,9 @@ FAQ_MD: list[tuple[str, str, str]] = []
 # site owner's own Statcounter project: MDM_STATCOUNTER_PROJECT and MDM_STATCOUNTER_SECURITY
 # (pages.yml passes the repository variables STATCOUNTER_PROJECT and STATCOUNTER_SECURITY).
 # Without them no page carries a counter: the code inherited from Mister Download Manager named
-# that project's own account, which a Dannex site must never report its visitors to.
-STATCOUNTER = """<!-- Default Statcounter code for Dannex Download Manager
-https://dannex.kavangi.co.ke/ -->
+# that project's own account, which a DDownloader site must never report its visitors to.
+STATCOUNTER = """<!-- Default Statcounter code for DDownloader
+https://www.ddownloader.tech/ -->
 <script type="text/javascript">
 var sc_project={project};
 var sc_invisible=1;

@@ -267,7 +267,7 @@ export function fakeApi({
       update: async (windowId, u) => calls.push(["window-update", windowId, u]),
     },
     // The browser's language: German here.
-    i18n: { getMessage: (key) => ({ menu: "Mit Dannex Download Manager herunterladen" })[key] ?? "" },
+    i18n: { getMessage: (key) => ({ menu: "Mit DDownloader herunterladen" })[key] ?? "" },
   };
   if (safari) delete api.downloads;
   if (!firefox && !safari) api.declarativeNetRequest = { getSessionRules: async () => [], updateSessionRules: async (r) => calls.push(["dnr", r]) };

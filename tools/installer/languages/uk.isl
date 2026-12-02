@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Ukrainian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Ukrainian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
@@ -6,19 +6,19 @@
 TaskBrowser=Налаштувати інтеграцію з &браузером (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Відкривати файли .&torrent і магнітні посилання за допомогою DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Інсталювати Dannex &Player, щоб дивитися відео просто під час завантаження
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Інсталювати DDownloader &Player, щоб дивитися відео просто під час завантаження
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Запускати DDM під час запуску &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Кілька налаштувань
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager може налаштувати це для вас.
+ChoicesDesc=DDownloader Download Manager може налаштувати це для вас.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Налаштування деяких компонентів завершиться, коли ви наступного разу будете в мережі.
 ;en Launch=Start {#AppName}
-Launch=Запустити Dannex Download Manager
+Launch=Запустити DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Додати Dannex Download Manager до &браузера
+AddExtension=Додати DDownloader Download Manager до &браузера
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Видалити також список завантажень і налаштування?%n%nВаші завантажені файли не будуть змінені в будь-якому випадку.

@@ -1,4 +1,4 @@
-//! The download list on disk: `%APPDATA%\dannexdownloadmanager\downloads.json`, written with craft-atomic.
+//! The download list on disk: `%APPDATA%\ddownloader\downloads.json`, written with craft-atomic.
 //! Also holds the list's column layout (order, widths, visibility, sort).
 //!
 //! Generations: `downloads.json.bak` is the list before the last save; `.1.bak` and `.2.bak`
@@ -159,7 +159,7 @@ fn load_from(p: &Path, empty: Loaded) -> Loaded {
                 // record of what is on disk. A video's download is yt-dlp's, which keeps no such
                 // state: not looked for (a playlist's thousands cost a second at start, #69).
                 if i.status != Status::Complete && i.video.is_none() {
-                    // Its files under a former name (`.mdm.part`, Dannex up to 0.6.5): they
+                    // Its files under a former name (`.mdm.part`, DDownloader up to 0.6.5): they
                     // take today's, so it resumes.
                     mdm_engine::state::migrate_legacy(&i.dest);
                 }

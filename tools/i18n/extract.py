@@ -124,7 +124,7 @@ PLACES = {
     "model.rs": "the download list (sizes, speeds, status)",
     "notify.rs": "a notification by the tray icon when downloads complete",
     "options.rs": "the Options window",
-    "player.rs": "the Dannex Player (DDM's own video and sound player window, its messages over the picture)",
+    "player.rs": "the DDownloader Player (DDM's own video and sound player window, its messages over the picture)",
     "progress.rs": "a download's progress window",
     "properties.rs": "a download's Properties window",
     "queue.rs": "the queues",
@@ -136,7 +136,7 @@ PLACES = {
     "speedgraph.rs": "the speed graphs (a download's progress window, the main window's status bar)",
     "stats.rs": "the download statistics",
     "statsdlg.rs": "the Statistics window (Downloads → Statistics)",
-    "subfind.rs": "the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)",
+    "subfind.rs": "the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)",
     "subscriptions.rs": "the Subscriptions window (Tasks → Subscriptions...)",
     "themepick.rs": "the theme picker (View → Theme → Choose a theme...)",
     "toolbar.rs": "the toolbar and its Customize toolbar window (View → Toolbar)",
@@ -475,7 +475,7 @@ def describe(texts, info):
 
 def render(rows, plurals):
     lines = [
-        "# Dannex Download Manager: every English text of the interface (tools/i18n/extract.py).",
+        "# DDownloader: every English text of the interface (tools/i18n/extract.py).",
         "# context\tsource\ttranslation; a catalog for another language has the same rows.",
         "# A '#.' line is the translator note for the row under it.",
         "@id\tlanguage.name\tEnglish",

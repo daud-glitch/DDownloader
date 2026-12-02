@@ -3,9 +3,9 @@
 // one scope.
 
 const ext = globalThis.browser ?? globalThis.chrome;
-const HOST = "com.dannexdownloadmanager.host";
+const HOST = "tech.ddownloader.host";
 const VERSION = ext.runtime.getManifest().version;
-const HELP = "https://dannex.kavangi.co.ke/help/browser-help.html";
+const HELP = "https://www.ddownloader.tech/help/browser-help.html";
 const action = ext.action ?? ext.browserAction;
 // The extension's own page that says how things stand: what the toolbar button opens when DDM
 // can't be reached, and its right-click menu's Help.

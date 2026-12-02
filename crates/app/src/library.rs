@@ -1,7 +1,7 @@
 //! The Library (beyond IDM): the finished videos and music DDM downloaded (plain downloads,
 //! videos, torrents' files), organized the way people think: Continue watching (started, not
 //! finished, the most recent first, how far along), Series (by show and season, the next
-//! episode offered), Movies, Music (by album), Recently added. One click plays in the Dannex
+//! episode offered), Movies, Music (by album), Recently added. One click plays in the DDownloader
 //! Player from where it was left, with what follows (its show's episodes, its album).
 //!
 //! Its node sits in the Categories tree (with how many wait in Continue watching, and those in

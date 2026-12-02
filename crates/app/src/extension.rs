@@ -127,7 +127,7 @@ impl Extension {
             ctx,
             "extension",
             // i18n: title of the window that offers the browser extension
-            "Add Dannex Download Manager to your browser",
+            "Add DDownloader to your browser",
             [W, h + extra],
             false,
             winui::BG(),
@@ -275,7 +275,7 @@ impl Extension {
                 o.x + 18.0,
                 o.y + y,
                 crate::i18n::t(
-                    "Browser integration isn't set up on this computer, so no browser can reach Dannex Download Manager yet.",
+                    "Browser integration isn't set up on this computer, so no browser can reach DDownloader yet.",
                 ),
                 winui::ERROR(),
                 o.x + fix_x - 10.0,
@@ -496,7 +496,7 @@ const STEPS: [&str; 8] = [
     // i18n: step 7 of turning on the Safari extension; the quoted tab name is what Safari's settings show in this language: use Apple's own word for it, or keep the English name when unsure
     "Switch to the \"Extensions\" tab (the puzzle piece).",
     // i18n: step 8 of turning on the Safari extension
-    "Turn on \"Dannex Download Manager\" and allow it on all websites.",
+    "Turn on \"DDownloader\" and allow it on all websites.",
 ];
 
 /// The browsers whose extension reached the app, by Options' names.
@@ -570,10 +570,8 @@ pub fn set_up(ctx: &egui::Context) {
             #[cfg(windows)]
             if let Ok(exe) = std::env::current_exe() {
                 crate::launch::run_within(
-                    std::process::Command::new(
-                        exe.with_file_name("dannexdownloadmanager-nmhost.exe"),
-                    )
-                    .arg("--register"),
+                    std::process::Command::new(exe.with_file_name("ddownloader-nmhost.exe"))
+                        .arg("--register"),
                     SET_UP_LIMIT,
                 );
             }
@@ -631,7 +629,7 @@ pub fn checks(settings: &crate::settings::Settings) -> Vec<Check> {
         Registration::Ready | Registration::Missing => check(
             registration == Registration::Ready,
             // i18n: a check of Test browser integration: the browsers find DDM's helper program
-            "The browsers can find Dannex Download Manager",
+            "The browsers can find DDownloader",
             Some("not-installed"),
         ),
         Registration::NoBrowser => check(
@@ -644,7 +642,7 @@ pub fn checks(settings: &crate::settings::Settings) -> Vec<Check> {
             tracing::warn!("browser integration: {} is missing", path.display());
             check(
                 false,
-                // i18n: a check of Test browser integration: the browsers are set up, but the small helper program they start (dannexdownloadmanager-nmhost) is gone
+                // i18n: a check of Test browser integration: the browsers are set up, but the small helper program they start (ddownloader-nmhost) is gone
                 "The helper program the browsers start is missing",
                 Some("not-installed"),
             )

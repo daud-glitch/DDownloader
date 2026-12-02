@@ -11,7 +11,7 @@ A control is greyed only while it can't apply: a box under a choice that is off,
 ![Options on its General page: start with the system, the clipboard, browser integration and the browsers DDM takes downloads from](images/help/options-general.webp)
 *General: how DDM starts, and what it takes from the clipboard and the browsers.*
 
-- **Start Dannex Download Manager with the computer** — start DDM when you sign in to Windows. It starts in the notification area, its window hidden, with its downloads, queues and Scheduler running; click its icon (or start DDM again) to show the window. On Linux and macOS it starts with your session the same way; where no notification area shows DDM's icon (some Linux desktops), it starts minimized, and the option's tooltip says so. DDM waits for the notification area up to 30 seconds after making its icon, its window hidden, as a desktop's can come up after DDM at sign-in. Off by default. Greyed in a [portable copy](portable.md), which writes nothing to the registry.
+- **Start DDownloader with the computer** — start DDM when you sign in to Windows. It starts in the notification area, its window hidden, with its downloads, queues and Scheduler running; click its icon (or start DDM again) to show the window. On Linux and macOS it starts with your session the same way; where no notification area shows DDM's icon (some Linux desktops), it starts minimized, and the option's tooltip says so. DDM waits for the notification area up to 30 seconds after making its icon, its window hidden, as a desktop's can come up after DDM at sign-in. Off by default. Greyed in a [portable copy](portable.md), which writes nothing to the registry.
 - **Offer to download links copied to the clipboard** — when you copy a link whose file type is on the **File types** page, **Download File Info** opens with it, ready to start (or the download starts at once, with **Show Download File Info first** off). It keeps to archives, programs, music, videos, PDF and any type you added yourself, so copying the address of a picture, a font or a 3D model to use somewhere else never starts a download. On by default.
 - **Take downloads from web browsers** — let the browser extension hand downloads to DDM. Turn it off to keep every download in the browser.
 - **Confirm before deleting downloads** — ask before taking downloads off the list. On by default; **Don't show this again** in that question turns it off, and ticking it here turns it back on.
@@ -139,7 +139,7 @@ Your debrid service accounts (Real-Debrid, AllDebrid, Premiumize, TorBox; experi
 
 Play a sound for **Download complete**, **Download failed**, **A queue starts** and **A queue stops or is done**. Tick an event, select it, click **Browse...** to choose a `.wav` file, and **Play** to hear it. The **Delete** key clears the selected event's sound.
 
-- **A queue starts** — a queue started by hand, at its time in the Scheduler, or as DDM starts (its **Start when Dannex Download Manager starts**).
+- **A queue starts** — a queue started by hand, at its time in the Scheduler, or as DDM starts (its **Start when DDownloader starts**).
 - **A queue stops or is done** — a queue stopped by hand, at its stop time, by **Stop All**, or because it has nothing left to download.
 
 ## Regional

@@ -82,7 +82,7 @@ fn a_start_asks_the_disk_beside_the_window() {
     }
 }
 
-/// A row Dannex 0.6.5 or earlier stopped, its files `file.zip.mdm.json` and
+/// A row DDownloader 0.6.5 or earlier stopped, its files `file.zip.mdm.json` and
 /// `file.zip.mdm.part` (left under those names: its drive was away when the list loaded):
 /// its start renames them to `.ddm.json` and `.ddm.part` and goes on from them.
 #[test]

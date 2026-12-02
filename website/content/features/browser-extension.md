@@ -4,7 +4,7 @@ title: Browser extension that sends downloads to a download manager
 headline: Click a download. DDM takes it from there.
 line: Downloads you click in Chrome, Edge, Brave, Opera, Vivaldi or Firefox go straight to DDM, sign-in included.
 lede: The free DDM extension hands each download you click over to DDM, with the page it came from and your sign-in for the site. A button over videos sends them to DDM too.
-description: The Dannex Download Manager extension for Chrome, Edge, Brave, Opera, Vivaldi and Firefox: downloads you click go to DDM with their cookies.
+description: The DDownloader extension for Chrome, Edge, Brave, Opera, Vivaldi and Firefox: downloads you click go to DDM with their cookies.
 group: downloading
 order: 20
 since: 0.1.0
@@ -30,7 +30,7 @@ download stays with the browser, so nothing is lost.
 
 ## Right-click, or the button over a video
 
-Right-click a link, a picture, a video or a sound and choose **Download with Dannex Download
+Right-click a link, a picture, a video or a sound and choose **Download with DDownloader Download
 Manager**: DDM downloads it whatever its type.
 
 ![The Download video button over a YouTube video in Chrome](images/help/video-button.webp)
@@ -45,7 +45,7 @@ off in **Options**.
 
 Install DDM with its setup and keep **Set up browser integration** ticked. Then add the
 extension: Chrome, Edge, Brave, Opera and Vivaldi take it from the Chrome Web Store, and the
-browser keeps it updated; DDM's **Add Dannex Download Manager to your browser** window opens
+browser keeps it updated; DDM's **Add DDownloader to your browser** window opens
 its page in each. Firefox 140 or later takes the copy that comes with DDM, until
 addons.mozilla.org lists it.
 

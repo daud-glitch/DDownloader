@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Georgian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Georgian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1-ის დეინსტალაცი�
 TaskBrowser=&ბრაუზერის ინტეგრაციის დაყენება (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=.&torrent ფაილების და მაგნიტური ბმულების გახსნა DDM-ით
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Dannex &Player-ის დაყენება ვიდეოების ჩამოტვირთვისას საყურებლად
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=DDownloader &Player-ის დაყენება ვიდეოების ჩამოტვირთვისას საყურებლად
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=DDM-ის გაშვება &Windows-ის გაშვებისას
 ;en ChoicesTitle=A few choices
 ChoicesTitle=რამდენიმე არჩევანი
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager-ს შეუძლია ეს პარამეტრები თქვენთვის დააყენოს.
+ChoicesDesc=DDownloader Download Manager-ს შეუძლია ეს პარამეტრები თქვენთვის დააყენოს.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=ზოგიერთი ნაწილის დაყენება დასრულდება, როცა შემდეგ ჯერზე ინტერნეტს დაუკავშირდებით.
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Manager-ის გაშვება
+Launch=DDownloader Download Manager-ის გაშვება
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dannex Download Manager-ის დამატება ჩემს &ბრაუზერში
+AddExtension=DDownloader Download Manager-ის დამატება ჩემს &ბრაუზერში
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=ასევე წაიშალოს თქვენი ჩამოტვირთვების სია და პარამეტრები?%n%nთქვენს ჩამოტვირთულ ფაილებს არ შეეხება არც ერთი გზით.

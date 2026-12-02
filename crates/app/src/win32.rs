@@ -1,4 +1,4 @@
-//! The only Windows FFI in Dannex Download Manager (D-008): IDM's dialog frame for our dialog windows, and the
+//! The only Windows FFI in DDownloader (D-008): IDM's dialog frame for our dialog windows, and the
 //! shell's own small file-type icons (the ones Explorer and IDM show — Windows' artwork, not IDM's),
 //! and the drop target's OLE `IDropTarget` (`ole`).
 //!

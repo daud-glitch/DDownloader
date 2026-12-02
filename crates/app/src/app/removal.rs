@@ -565,7 +565,7 @@ pub(super) fn files_of(dest: &std::path::Path, complete: bool) -> Vec<PathBuf> {
     if complete {
         files.insert(0, dest.to_owned());
     }
-    // Under their former names too (`.mdm.part`, Dannex up to 0.6.5).
+    // Under their former names too (`.mdm.part`, DDownloader up to 0.6.5).
     files.extend(mdm_engine::state::legacy_files(dest));
     files
 }
@@ -627,7 +627,7 @@ pub(super) fn replacement(items: &[Item], id: u64, yt_dlp: bool) -> Option<Remov
     }
     files.push(state_path(dest));
     files.extend(mdm_engine::naming::part_paths(dest));
-    // Under their former names too (`.mdm.part`, Dannex up to 0.6.5).
+    // Under their former names too (`.mdm.part`, DDownloader up to 0.6.5).
     files.extend(mdm_engine::state::legacy_files(dest));
     let yt_dlp = match (dest.parent(), dest.file_stem()) {
         (Some(dir), Some(stem)) if yt_dlp && item.video.is_some() => {

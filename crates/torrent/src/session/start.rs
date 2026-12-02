@@ -21,7 +21,7 @@ pub(crate) const PEER_LIMIT: usize = 200;
 
 /// The session's blocking permits (librqbit's default is 8): every piece written takes one for
 /// as long as it writes, and every file stream holds one for as long as it lives (librqbit's
-/// `FileStream`). With eight, the Dannex Player's streams (a seek opens another, subtitles one
+/// `FileStream`). With eight, the DDownloader Player's streams (a seek opens another, subtitles one
 /// each, two players at once) could hold them all, and no piece that came could be written, so
 /// nothing more ever came. The player keeps at most half of these (crates/app player/server.rs
 /// `STREAMS`); the rest are for the writes, more than all eight were.
@@ -304,7 +304,7 @@ impl Torrents {
             }),
             // Major and minor only: the exact build would help someone aiming at one (#40).
             client_name_and_version: Some(format!(
-                "DannexDownloadManager/{}.{}",
+                "DDownloader/{}.{}",
                 env!("CARGO_PKG_VERSION_MAJOR"),
                 env!("CARGO_PKG_VERSION_MINOR")
             )),

@@ -159,7 +159,7 @@ impl OptionsDialog {
                 94.0,
                 &mut s.launch_on_startup,
                 // i18n: Options → General: checkbox; DDM starts when the computer starts (the user signs in)
-                crate::i18n::mark("Start Dannex Download Manager with the computer"),
+                crate::i18n::mark("Start DDownloader with the computer"),
             ),
             (
                 113.0,
@@ -205,7 +205,7 @@ impl OptionsDialog {
             // Where a start with the session leaves the window (#226).
             if i == 0 && enabled && check.hovered() {
                 check.on_hover_text(if crate::can_start_in_tray() {
-                    // i18n: tooltip of "Start Dannex Download Manager with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
+                    // i18n: tooltip of "Start DDownloader with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
                     crate::i18n::t("Started with the computer, it waits in the notification area")
                 } else {
                     // i18n: the same tooltip where no notification area (system tray) shows DDM's icon (some Linux desktops): its window starts minimized instead
@@ -695,7 +695,7 @@ pub(super) fn keys_dialog(ui: &mut Ui, o: Pos2, e: &mut KeysEdit) -> Outcome<()>
         o.y + y,
         // i18n: Options → General → Keys...: over the list of keys (Alt by default) that leave a clicked link to the browser
         crate::i18n::t(
-            "Hold these keys while clicking a link to let the browser download it instead of Dannex Download Manager:",
+            "Hold these keys while clicking a link to let the browser download it instead of DDownloader:",
         ),
         LIGHT_TEXT(),
         o.x + 426.0,
@@ -719,7 +719,7 @@ pub(super) fn keys_dialog(ui: &mut Ui, o: Pos2, e: &mut KeysEdit) -> Outcome<()>
         o.y + y,
         // i18n: Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDM download a clicked link whatever its type, as the browser's right-click command "Download with DDM" does
         crate::i18n::t(
-            "Hold these keys while clicking a link to have Dannex Download Manager download it, whatever its type:",
+            "Hold these keys while clicking a link to have DDownloader download it, whatever its type:",
         ),
         LIGHT_TEXT(),
         o.x + 426.0,

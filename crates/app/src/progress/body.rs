@@ -66,7 +66,7 @@ impl Progress {
         // window's edge. A download the site's bot check refused (#376) has "Download with the
         // browser" between the details and Resume.
         let with_browser = crate::handback::offered(item);
-        // A running torrent with a video or sound file: the Dannex Player, as the list's
+        // A running torrent with a video or sound file: the DDownloader Player, as the list's
         // right-click menu has it, in the same place. One watched without saving (Watch now)
         // plays already: Keep it there instead.
         let keep = !with_browser
@@ -135,7 +135,7 @@ impl Progress {
             && winui::button(
                 ui,
                 r(lower, at.0, 206.0, at.1, 22.0),
-                // i18n: button of a running torrent's progress window: plays its video or sound in the Dannex Player while the pieces arrive (the same words as the right-click item)
+                // i18n: button of a running torrent's progress window: plays its video or sound in the DDownloader Player while the pieces arrive (the same words as the right-click item)
                 "Play while downloading",
                 ButtonKind::Normal,
                 false,

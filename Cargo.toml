@@ -7,7 +7,7 @@ version = "2.1.0"
 edition = "2024"
 rust-version = "1.98"
 license = "GPL-3.0-or-later"
-authors = ["Dannex Download Manager contributors", "Ahmed Nefzaoui (Mister Download Manager)"]
+authors = ["Muhammad Daud", "DDownloader contributors", "Ahmed Nefzaoui (Mister Download Manager)"]
 publish = false
 
 [workspace.dependencies]

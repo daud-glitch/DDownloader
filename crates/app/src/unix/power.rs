@@ -150,10 +150,7 @@ pub fn keep_awake(reason: Option<&str>) -> bool {
             "/org/freedesktop/login1",
             "org.freedesktop.login1.Manager",
         )?;
-        logind.call(
-            "Inhibit",
-            &("sleep:idle", "Dannex Download Manager", reason, "block"),
-        )
+        logind.call("Inhibit", &("sleep:idle", "DDownloader", reason, "block"))
     };
     match take() {
         Ok(fd) => {

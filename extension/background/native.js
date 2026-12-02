@@ -3,7 +3,7 @@
 
 // ---- the native host ---------------------------------------------------------------------
 
-// How long an answer may take: the host starts Dannex Download Manager when it isn't running
+// How long an answer may take: the host starts DDownloader when it isn't running
 // and waits for it (crates/nmhost START_WAIT); the browser's download waits meanwhile.
 const HOST_WAIT = 30000;
 

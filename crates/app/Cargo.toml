@@ -1,6 +1,6 @@
 [package]
 name = "mdm-app"
-description = "Dannex Download Manager, desktop app (egui)"
+description = "DDownloader, desktop app (egui)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,7 +9,7 @@ authors.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "dannexdownloadmanager"
+name = "ddownloader"
 path = "src/main.rs"
 
 [features]
@@ -36,7 +36,7 @@ egui-winit.workspace = true
 egui_extras.workspace = true
 image.workspace = true
 craft-i18n.workspace = true
-# dannexdownloadmanager-cli's commands: its launcher runs this program for them (main.rs).
+# ddownloader-cli's commands: its launcher runs this program for them (main.rs).
 mdm-cli.workspace = true
 mdm-engine.workspace = true
 mdm-extract.workspace = true

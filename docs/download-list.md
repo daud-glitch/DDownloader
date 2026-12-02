@@ -125,11 +125,11 @@ A finished download whose file was deleted or moved by another program says **Fi
 
 ## Find subtitles
 
-Right-click a video (a finished one, or a torrent with one, while it downloads too) and choose **Find subtitles...**, or press **D** while it plays in Dannex Player (it is in the player's right-click menu too). DDM asks the subtitle sites at once and takes the best one in your language: the interface's first, then the languages you picked before, then English.
+Right-click a video (a finished one, or a torrent with one, while it downloads too) and choose **Find subtitles...**, or press **D** while it plays in DDownloader Player (it is in the player's right-click menu too). DDM asks the subtitle sites at once and takes the best one in your language: the interface's first, then the languages you picked before, then English.
 
 - **Synced to this file** comes first: OpenSubtitles knows the video by its fingerprint (its size and its first and last 64 KB, so a torrent has one as soon as those pieces are in). Then the right episode of the right series, and subtitles made for the same release (its group and its source: WEB-DL, BluRay...).
 - When one is clearly right, DDM just takes it: **Subtitles: English ✓**. Otherwise it lists a few, with their language, release, downloads and site: double-click one, or select it and click **Use**. **Language** looks again in another language, and DDM remembers it.
-- The subtitle is saved beside the video as `<video name>.<language>.srt` (`Movie.2010.1080p.en.srt`), where every player finds it, and Dannex Player shows it at once. A subtitle file of yours is never replaced: the new one takes the next name (`Movie.en.2.srt`).
+- The subtitle is saved beside the video as `<video name>.<language>.srt` (`Movie.2010.1080p.en.srt`), where every player finds it, and DDownloader Player shows it at once. A subtitle file of yours is never replaced: the new one takes the next name (`Movie.en.2.srt`).
 - What a site sends is unpacked from its zip, converted to UTF-8 (many subtitles are in an older Arabic, Chinese, Cyrillic or Western encoding) and kept only as SRT, ASS or VTT text.
 
 DDM asks two sites:

@@ -198,7 +198,7 @@ impl Programs {
                 ),
                 (None, Some(i)) => crate::i18n::fmt(
                     // i18n: Video helpers: {version} = the version of DDM's own copy
-                    crate::i18n::t("Dannex Download Manager's own copy, version {version}"),
+                    crate::i18n::t("DDownloader's own copy, version {version}"),
                     &[("version", &i.version)],
                 ),
                 // i18n: Video helpers: no copy of this helper yet

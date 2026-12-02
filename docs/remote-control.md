@@ -64,7 +64,7 @@ Download video window opens there). Tick **Always use this for videos** to stop 
 Send a link from any app on the phone (YouTube, the browser, WhatsApp) straight to DDM: **⋮ →
 Share from other apps** shows the steps for your phone.
 
-- **Android**: DDM installs as an app and appears in the share menu (**Share → Dannex**). Chrome
+- **Android**: DDM installs as an app and appears in the share menu (**Share → DDownloader**). Chrome
   installs only a page it trusts, so the first time, let the phone trust your DDM: **Get DDM's
   certificate**, then **Settings → Security → Encryption & credentials → Install a certificate →
   CA certificate**, and choose the file. Open the page again and tap **Install**.
@@ -72,7 +72,7 @@ Share from other apps** shows the steps for your phone.
   Trust your DDM once (**Get DDM's certificate**, then **Settings → Profile Downloaded →
   Install**, then **General → About → Certificate Trust Settings**). In **Shortcuts**, make a
   shortcut with **Open URLs** set to the address the page shows followed by **Shortcut Input**,
-  turn on **Show in Share Sheet** and name it Dannex. Or simply copy a link and tap **Paste** on
+  turn on **Show in Share Sheet** and name it DDownloader. Or simply copy a link and tap **Paste** on
   the page.
 
 The certificate is DDM's own, made on your computer the first time the remote control starts. It

@@ -66,7 +66,7 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on a phone): menu command: unpair this phone or computer from DDM
     crate::i18n::mark("Forget this device"),
     // i18n: remote control page (on a phone): title of the pairing screen
-    crate::i18n::mark("Pair with Dannex Download Manager"),
+    crate::i18n::mark("Pair with DDownloader"),
     // i18n: remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDM's dialog, tab and button
     crate::i18n::mark(
         "On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.",
@@ -162,15 +162,17 @@ const PAGE: &[&str] = &[
     crate::i18n::mark("Download this video as"),
     // i18n: remote control page (on a phone): checkbox: the quality chosen is used for every video from now on, without asking
     crate::i18n::mark("Always use this for videos"),
-    // i18n: remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "Dannex" as the phone shows them
-    crate::i18n::mark("DDM is in this phone's share menu: in any app, tap Share, then Dannex."),
-    // i18n: remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "Dannex" as the phone shows them
-    crate::i18n::mark("Install DDM on this phone. Then, in any app, tap Share, then Dannex."),
+    // i18n: remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
+    crate::i18n::mark(
+        "DDM is in this phone's share menu: in any app, tap Share, then DDownloader.",
+    ),
+    // i18n: remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
+    crate::i18n::mark("Install DDM on this phone. Then, in any app, tap Share, then DDownloader."),
     // i18n: remote control page (on a phone): button: install DDM's page as an app on the phone
     crate::i18n::mark("Install"),
-    // i18n: remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "Dannex" as the phone shows them
+    // i18n: remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
     crate::i18n::mark(
-        "In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then Dannex.",
+        "In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.",
     ),
     // i18n: remote control page (on an Android phone): before the steps installing DDM's certificate
     crate::i18n::mark("First, let this phone trust your DDM (once):"),
@@ -190,7 +192,7 @@ const PAGE: &[&str] = &[
     crate::i18n::mark("Let this iPhone trust your DDM (once):"),
     // i18n: remote control page (on an iPhone): where iOS installs and trusts a certificate; use the names iOS shows in the language
     crate::i18n::mark(
-        "then Settings, Profile Downloaded, Install; then General, About, Certificate Trust Settings, and turn on Dannex Download Manager.",
+        "then Settings, Profile Downloaded, Install; then General, About, Certificate Trust Settings, and turn on DDownloader.",
     ),
     // i18n: remote control page (on an iPhone): making a Shortcut that sends links to DDM; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
     crate::i18n::mark(
@@ -199,7 +201,7 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on a phone): button: copy the address shown
     crate::i18n::mark("Copy"),
     // i18n: remote control page (on an iPhone): the shortcut's last step; "Show in Share Sheet" as iOS names it
-    crate::i18n::mark("In its details, turn on Show in Share Sheet, and name it Dannex."),
+    crate::i18n::mark("In its details, turn on Show in Share Sheet, and name it DDownloader."),
     // i18n: remote control page (on an iPhone): the other way to send a link; "Paste" is the page's button
     crate::i18n::mark("Or copy a link in any app, open this page and tap Paste."),
     // i18n: remote control page (opened on a computer): what sends links there

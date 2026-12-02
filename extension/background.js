@@ -1,8 +1,8 @@
-// Dannex Download Manager's browser extension: the background part (Chrome, Edge, Brave, Opera
+// DDownloader's browser extension: the background part (Chrome, Edge, Brave, Opera
 // and Vivaldi run it as a service worker, Firefox and Safari as background scripts; see
 // manifest.json, manifest.firefox.json and manifest.safari.json).
 //
-// Downloads of the file types Dannex Download Manager takes are handed to it: the browser's own
+// Downloads of the file types DDownloader takes are handed to it: the browser's own
 // download is cancelled, and the address, referrer, cookies, User-Agent, file name, size, type
 // and (for a form) the posted body go to the app through the native messaging host
 // (crates/nmhost). When it can't be reached the download stays with the browser, so nothing is

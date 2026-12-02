@@ -145,9 +145,9 @@ def build_themes() -> None:
         <li id="try-it"><h3>Try it, without building DDM</h3>
           <p>Put the file in DDM's themes folder. <b>View → Theme → Open themes folder</b> opens it, and makes it the first time. It is in DDM's data folder:</p>
           <dl class="fields os-paths">
-            <div><dt>Windows</dt><dd><code translate="no">%APPDATA%\\dannexdownloadmanager\\themes</code></dd></div>
-            <div><dt>Linux</dt><dd><code translate="no">~/.local/share/dannexdownloadmanager/themes</code></dd></div>
-            <div><dt>macOS</dt><dd><code translate="no">~/Library/Application Support/dannexdownloadmanager/themes</code></dd></div>
+            <div><dt>Windows</dt><dd><code translate="no">%APPDATA%\\ddownloader\\themes</code></dd></div>
+            <div><dt>Linux</dt><dd><code translate="no">~/.local/share/ddownloader/themes</code></dd></div>
+            <div><dt>macOS</dt><dd><code translate="no">~/Library/Application Support/ddownloader/themes</code></dd></div>
             <div><dt>Portable copy</dt><dd><code translate="no">data\\themes</code> beside the program</dd></div>
           </dl>
           <p>Within two seconds it shows in <b>View → Theme</b>, under the built-in themes, by the <code>name</code> it gives itself. Pick it and the whole window changes at once. After you edit the file, pick it again in <b>View → Theme</b> to see the change. <b>View → Dark Mode support</b> and <b>Always dark</b> switch between its light and dark side.</p>

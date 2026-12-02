@@ -1,4 +1,4 @@
-# Builds dannex.kavangi.co.ke (tools/website/build.py: website/, docs/, CHANGELOG.md and the
+# Builds www.ddownloader.tech (tools/website/build.py: website/, docs/, CHANGELOG.md and the
 # language list, then every page again in each language of i18n/site/, tools/website/sitei18n.py)
 # and publishes it with GitHub Pages, on every push to main that touches them, and
 # once a day so the repository's star, fork and issue counts and its contributors (the home page,
@@ -64,7 +64,7 @@ jobs:
           # The site owner's own Statcounter project (repository variables); none set: no counter.
           MDM_STATCOUNTER_PROJECT: ${{ vars.STATCOUNTER_PROJECT }}
           MDM_STATCOUNTER_SECURITY: ${{ vars.STATCOUNTER_SECURITY }}
-          # Dannex's own donation page (a repository variable); none set: no Sponsor links.
+          # DDownloader's own donation page (a repository variable); none set: no Sponsor links.
           MDM_SPONSORS_URL: ${{ vars.SPONSORS_URL }}
         run: |
           pip install markdown==3.10

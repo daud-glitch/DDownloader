@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Amharic: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Amharic: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 እየተራገፈ ነው።
 TaskBrowser=&የአሳሽ ውህደትን ያዋቅሩ (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=.&torrent ፋይሎችን እና መግነጢሳዊ አገናኞችን በDDM ይክፈቱ
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=ቪዲዮዎችን በማውረድ ላይ እያሉ ለመመልከት Dannex &Playerን ይጫኑ
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=ቪዲዮዎችን በማውረድ ላይ እያሉ ለመመልከት DDownloader &Playerን ይጫኑ
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=&Windows ሲጀምር DDMን ያስጀምሩ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ጥቂት ምርጫዎች
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager እነዚህን ሊያዘጋጅልዎ ይችላል።
+ChoicesDesc=DDownloader Download Manager እነዚህን ሊያዘጋጅልዎ ይችላል።
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=አንዳንድ ክፍሎች በሚቀጥለው ጊዜ በመስመር ላይ ሲሆኑ ማዋቀራቸውን ያጠናቅቃሉ።
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Managerን ያስጀምሩ
+Launch=DDownloader Download Managerን ያስጀምሩ
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dannex Download Managerን ወደ &አሳሼ ያክሉ
+AddExtension=DDownloader Download Managerን ወደ &አሳሼ ያክሉ
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=የእርስዎን የማውረድ ዝርዝር እና ቅንብሮችም መሰረዝ ይፈልጋሉ?%n%nየወረዱ ፋይሎችዎ በማንኛውም መንገድ አይነኩም።

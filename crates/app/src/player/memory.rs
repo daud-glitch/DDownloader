@@ -1,4 +1,4 @@
-//! What the Dannex Player remembers between plays, in DDM's data folder (`player/`): where each
+//! What the DDownloader Player remembers between plays, in DDM's data folder (`player/`): where each
 //! file was left (a torrent's file by its hash and index, so a torrent that finished and plays
 //! from the disk goes on from the same place; any other file by its path), which files were
 //! played to their end (the Library's watched mark), and the volume. And the player's own
@@ -220,7 +220,7 @@ fn trim<V>(map: &mut BTreeMap<String, V>, kept: usize, at: impl Fn(&V) -> i64) {
 /// next and the previous file, K keeps a torrent watched without saving and D finds subtitles
 /// (MPC-HC's key; DDM hears both).
 const INPUT_CONF: &str = "\
-# Dannex Player's keys (written by Dannex Download Manager; changes are replaced).
+# DDownloader Player's keys (written by DDownloader; changes are replaced).
 WHEEL_UP add volume 5
 WHEEL_DOWN add volume -5
 UP add volume 5
@@ -244,44 +244,44 @@ fn menu_conf() -> String {
     let label = |s: &str| s.replace('&', "&&").replace(['\t', '\n'], " ");
     let rows = [
         (
-            // i18n: the Dannex Player's right-click menu: plays the paused video
+            // i18n: the DDownloader Player's right-click menu: plays the paused video
             label(crate::i18n::t("Play")),
             "cycle pause\t\thidden=not pause and not idle_active",
         ),
         (
-            // i18n: the Dannex Player's right-click menu: pauses the video playing
+            // i18n: the DDownloader Player's right-click menu: pauses the video playing
             label(crate::i18n::t("Pause")),
             "cycle pause\t\thidden=idle_active or pause",
         ),
         (String::new(), ""),
         (
-            // i18n: the Dannex Player's right-click menu: the submenu of the video's subtitle tracks
+            // i18n: the DDownloader Player's right-click menu: the submenu of the video's subtitle tracks
             label(crate::i18n::t("Subtitles")),
             "$sub-tracks",
         ),
         (
-            // i18n: the Dannex Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
+            // i18n: the DDownloader Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
             label(crate::i18n::t("Find subtitles...")),
             "script-message ddm-find-subs",
         ),
         (
-            // i18n: the Dannex Player's right-click menu: the submenu of the video's sound tracks
+            // i18n: the DDownloader Player's right-click menu: the submenu of the video's sound tracks
             label(crate::i18n::t("Audio")),
             "$audio-tracks",
         ),
         (
-            // i18n: the Dannex Player's right-click menu: the submenu of the video's chapters
+            // i18n: the DDownloader Player's right-click menu: the submenu of the video's chapters
             label(crate::i18n::t("Chapters")),
             "$chapters",
         ),
         (
-            // i18n: the Dannex Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
+            // i18n: the DDownloader Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
             label(crate::i18n::t("Playlist")),
             "$playlist",
         ),
         (String::new(), ""),
         (
-            // i18n: the Dannex Player's right-click menu: the video fills the screen (ticked while it does)
+            // i18n: the DDownloader Player's right-click menu: the video fills the screen (ticked while it does)
             label(crate::i18n::t("Full screen")),
             "cycle fullscreen\t\tchecked=fullscreen",
         ),
@@ -318,7 +318,7 @@ pub fn config_dir(dir: &Path) -> std::io::Result<PathBuf> {
     if !conf.exists() {
         std::fs::write(
             &conf,
-            b"# Dannex Player: its settings are on its command line.\n",
+            b"# DDownloader Player: its settings are on its command line.\n",
         )?;
     }
     Ok(config)

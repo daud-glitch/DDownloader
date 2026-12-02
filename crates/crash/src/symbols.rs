@@ -5,7 +5,7 @@
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use crate::github::REPO;
+use crate::link::DOWNLOADS;
 
 /// This build's system in the zip's name.
 pub fn platform() -> &'static str {
@@ -25,14 +25,11 @@ pub fn platform() -> &'static str {
 
 /// The release asset holding `version`'s symbols for this system.
 pub fn asset_name(version: &str) -> String {
-    format!("DannexDownloadManager-{version}-symbols-{}.zip", platform())
+    format!("DDownloader-{version}-symbols-{}.zip", platform())
 }
 
 pub fn asset_url(version: &str) -> String {
-    format!(
-        "https://github.com/{REPO}/releases/download/v{version}/{}",
-        asset_name(version)
-    )
+    format!("{DOWNLOADS}/v{version}/{}", asset_name(version))
 }
 
 /// Where `version`'s symbols are kept once fetched (a Breakpad symbol store:
@@ -117,8 +114,8 @@ mod tests {
 
     #[test]
     fn names_follow_the_release() {
-        assert!(asset_name("0.2.3").starts_with("DannexDownloadManager-0.2.3-symbols-"));
-        assert!(asset_url("0.2.3").contains("/releases/download/v0.2.3/"));
+        assert!(asset_name("0.2.3").starts_with("DDownloader-0.2.3-symbols-"));
+        assert!(asset_url("0.2.3").contains("/files/v0.2.3/"));
     }
 
     #[test]

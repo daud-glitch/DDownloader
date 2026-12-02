@@ -1,7 +1,7 @@
 {
- "_about": "How each language writes Dannex Download Manager: sent with every translation request in that language (tools/i18n/lingo.py style). \"note\" says where its rules came from; a person checks every rule.",
+ "_about": "How each language writes DDownloader: sent with every translation request in that language (tools/i18n/lingo.py style). \"note\" says where its rules came from; a person checks every rule.",
  "af": {
-  "note": "How Afrikaans writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Afrikaans writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Phrase commands as direct imperatives. Use the verb first; keep button text short. (Begin aflaai; Voeg skakel by)",
    "- Use the same imperative form for menu commands. Use a noun phrase only when the menu item names a view or category. (Lêer > Aflaai byvoeg; Gereedskap > Instellings)",
@@ -24,7 +24,7 @@
   ]
  },
  "am": {
-  "note": "How Amharic writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Amharic writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Phrase commands as concise, respectful imperatives. Use the same form across the interface. (ያውርዱ; ያቁሙ)",
    "- Use a short imperative on action buttons. Keep menu items as concise nouns or imperatives, depending on whether they name a section or perform an action. (ያስቀምጡ; ቅንብሮች)",
@@ -41,11 +41,11 @@
    "- Ensure verbs agree with an explicitly stated subject. Omit the subject only when it is obvious from the screen context or the text is intentionally a compact status fragment. (ፋይሉ ወርዷል።; በማውረድ ላይ…)",
    "- Use natural Amharic word order, generally placing the verb at the end. Reorder English source text rather than following it word for word. (ፋይሉን መክፈት አልተቻለም።)",
    "- Prefer established Amharic computing terms. Use familiar loanwords where they are standard, and do not transliterate English unnecessarily when a clear Amharic term exists. (ፋይል; ቅንብሮች)",
-   "- Keep numbers, variables, format specifiers, and product names intact. Place them where they read naturally in Amharic, without changing their spelling or order when the software requires an exact token. ({n} ፋይል; Dannex Download Manager)"
+   "- Keep numbers, variables, format specifiers, and product names intact. Place them where they read naturally in Amharic, without changing their spelling or order when the software requires an exact token. ({n} ፋይል; DDownloader)"
   ]
  },
  "ar": {
-  "note": "How Arabic writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in 5d7fcd9e; a person checks every rule.",
+  "note": "How Arabic writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in 5d7fcd9e; a person checks every rule.",
   "rules": [
    "- Arabic plurals have six forms in this order: zero, one, two, dual, 3–10, 11–99, 100+ (other). Inflect each correctly: singular noun for zero/one/other (e.g. ملف), dual noun for two (ملفان / ملفين, depending on case), broken or sound plural for 3–10 (ملفات), accusative singular with tanween alif for 11–99 (ملفا). Make adjectives, pronouns and verbs agree with each form. ({n} تنزيل|…|{n} تنزيل -> {n} تنزيل|{n} تنزيل|{n} تنزيلان|{n} تنزيلات|{n} تنزيلا|{n} تنزيل; و{n} ملفات أخرى (two) -> و{n} ملفان آخران)",
    "- In plural strings, place the number before the counted noun and never invert the order. In dual forms, also make the related words dual (adjectives, pronouns, verbs). (ملف {n} -> {n} ملف; تم اختيارها (two) -> تم اختيارهما)",
@@ -71,7 +71,7 @@
   ]
  },
  "as": {
-  "note": "How Assamese writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Assamese writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- আদেশ, বুটাম আৰু কাৰ্যকৰী মেনু-আইটেমত চুটি, স্পষ্ট আদেশবাচক ৰূপ ব্যৱহাৰ কৰক; সাধাৰণতে ক্ৰিয়াটো বাক্যৰ শেষত থাকে। (ডাউনলোড আৰম্ভ কৰক; ফাইল মচি পেলাওক)",
    "- চেক বাকচৰ পাঠটো চুটি আৰু স্বতন্ত্ৰ ৰাখক। বিকল্প বা চৰ্তটো স্পষ্ট কৰক; শেষত পূৰ্ণচ্ছেদ নিদিব। (ডাউনলোড সম্পূৰ্ণ হ’লে জাননী দেখুৱাওক)",
@@ -81,7 +81,7 @@
    "- চলমান অৱস্থা আৰু অগ্ৰগতিৰ পাঠ সংক্ষিপ্ত ৰাখক। চলি থকা কামত প্ৰয়োজন অনুসৰি ‘…’ ব্যৱহাৰ কৰক; সংখ্যাৰ placeholder অক্ষুণ্ণ ৰাখক। (পৰীক্ষা কৰি আছে…; {n}টা ডাউনলোড চলি আছে)",
    "- ত্ৰুটিৰ fragment-ত মূল তথ্যটো আগতে দিয়ক আৰু variable-ৰ ঠাই অক্ষুণ্ণ ৰাখক। (খুলিব পৰা নগ’ল: {error})",
    "- ইভেণ্ট লগত ঘটা কামটো নিৰপেক্ষ, চুটি অতীত বা সম্পন্ন ৰূপত লিখক; সাধাৰণতে বাক্যৰ শেষত পূৰ্ণচ্ছেদ নালাগে। (ডাউনলোড আৰম্ভ হ’ল; ফাইল সংৰক্ষণ কৰা হ’ল)",
-   "- অসমীয়া লিপিত ডাঙৰ-সৰু আখৰৰ ভেদ নাই। শিৰোনামত প্ৰতিটো শব্দ ইংৰাজীৰ Title Case-ৰ দৰে বিশেষকৈ চিহ্নিত নকৰিব; ব্ৰেণ্ডৰ নামৰ মূল বানান ৰাখক। (ডাউনলোডৰ ছেটিংছ; Dannex Download Manager)",
+   "- অসমীয়া লিপিত ডাঙৰ-সৰু আখৰৰ ভেদ নাই। শিৰোনামত প্ৰতিটো শব্দ ইংৰাজীৰ Title Case-ৰ দৰে বিশেষকৈ চিহ্নিত নকৰিব; ব্ৰেণ্ডৰ নামৰ মূল বানান ৰাখক। (ডাউনলোডৰ ছেটিংছ; DDownloader)",
    "- মাহ আৰু সপ্তাহৰ দিনৰ নাম অসমীয়াত লিখক; সেই নামত বিশেষ ডাঙৰ আখৰৰ নিয়ম প্ৰয়োগ নকৰিব। (জানুৱাৰী; সোমবাৰ)",
    "- বাক্যৰ মাজত কমা বা ক’লনৰ আগত খালী ঠাই নিদিব আৰু তাৰ পিছত এটা খালী ঠাই দিয়ক। বাক্য শেষত প্ৰয়োজন অনুসৰি ‘।’ বা প্ৰশ্নবোধক চিহ্ন ব্যৱহাৰ কৰক। (ডাউনলোড সম্পূৰ্ণ হ’ল।; আপুনি আগবাঢ়িব বিচাৰেনে?)",
    "- শব্দ আৰু punctuation-ৰ মাজত এটা খালী ঠাই ৰাখক; ক’লনৰ পিছতো এটা খালী ঠাই দিয়ক। উদ্ধৃতিৰ বাবে অসমীয়া পাঠত “…” ব্যৱহাৰ কৰক। (ত্ৰুটি: ফাইল পোৱা নগ’ল; “ডাউনলোড আৰম্ভ কৰক” বুটাম)",
@@ -93,7 +93,7 @@
   ]
  },
  "az": {
-  "note": "How Azerbaijani writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Azerbaijani writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Əmrlərdə, düymələrdə və menyu əməliyyatlarında qısa əmr formasından istifadə edin. Eyni əməliyyat üçün hər yerdə eyni ifadəni işlədin. (Yenidən yoxla; Faylı aç)",
    "- İstifadəçiyə müraciətdə nəzakətli «siz» formasını seçin; mümkün olduqda birbaşa müraciətdən qaçın. Düymələrdəki qısa əmr forması interfeys üslubudur, qeyri-rəsmi müraciət deyil. (Bu əməliyyatı davam etdirmək istəyirsiniz?; Parametrlər)",
@@ -105,7 +105,7 @@
    "- Hadisə jurnalında baş vermiş əməliyyatı keçmiş zamanda, neytral və qısa yazın. (Endirmə başladı.; Fayl endirildi.)",
    "- Fel formasını cümlənin həqiqi və ya nəzərdə tutulan mübtədasına uyğunlaşdırın. Mübtəda göstərilmirsə, məchul və ya şəxssiz quruluşdan istifadə edin. (Endirmə tamamlandı.; Yoxlanılır…)",
    "- Təbii Azərbaycan söz sırasına riayət edin: təyin olunan sözdən əvvəl təyin, xəbər isə adətən cümlənin sonunda gəlir. Yer tutucuları da cümlədə düzgün yerə qoyun. (Faylı endirmək mümkün olmadı.; Yeni versiya tapıldı.)",
-   "- Başlıqlarda cümlə üslubunda böyük hərf işlədin; bütün sözləri böyük hərflə yazmayın. Xüsusi adlar istisnadır. (Endirmə parametrləri; Dannex Download Manager)",
+   "- Başlıqlarda cümlə üslubunda böyük hərf işlədin; bütün sözləri böyük hərflə yazmayın. Xüsusi adlar istisnadır. (Endirmə parametrləri; DDownloader)",
    "- Ay və həftə günlərinin adlarını cümlə əvvəlində olmadıqda kiçik hərflə yazın. (12 mart; bazar ertəsi)",
    "- Durğu işarələrini Azərbaycan yazı qaydalarına uyğun işlədin: vergül, nöqtə, iki nöqtə və sual işarəsindən əvvəl boşluq qoymayın; onlardan sonra bir boşluq qoyun. (Xəta: fayl tapılmadı.; Davam etmək istəyirsiniz?)",
    "- Üç nöqtə əvəzinə vahid «…» işarəsindən istifadə edin və ondan əvvəl boşluq qoymayın. Əlavə seçim və ya məlumat tələb edən əmrlərdə çoxnöqtəni ardıcıl işlədin. (Bağlantı yoxlanılır…; Fayl seç…)",
@@ -117,7 +117,7 @@
   ]
  },
  "be": {
-  "note": "How Belarusian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Belarusian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Перадавайце каманды і пункты меню інфінітывам. На кнопках выкарыстоўвайце тую самую форму, калі кнопка запускае дзеянне. (Спампаваць файл; Адкрыць папку)",
    "- Пункты меню, якія адкрываюць раздзел або спіс, называйце назоўнікам; не дадавайце кропку. (Налады; Гісторыя спамповак)",
@@ -142,7 +142,7 @@
   ]
  },
  "bg": {
-  "note": "How Bulgarian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Bulgarian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- В команди и текстове, които се обръщат към потребителя, използвайте учтивата форма за множествено число. Формулирайте действията с повелителен глагол; стандартните бутони може да са кратки установени названия. (Изберете папка; Отворете)",
    "- На бутоните използвайте кратък глагол в повелително наклонение или установено кратко название. Не добавяйте точка. (Изтеглете; Пауза)",
@@ -166,7 +166,7 @@
   ]
  },
  "bn": {
-  "note": "How Bangla writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Bangla writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Commands, action buttons, and menu items use concise, polite imperatives. Use established short labels such as “ঠিক আছে” or “বাতিল” where appropriate. (কমান্ড: ডাউনলোড শুরু করুন; বোতাম: বিরতি দিন)",
    "- Checkbox text describes the option or action it controls; keep it brief and make the checked state clear. (ডাউনলোড সম্পূর্ণ হলে শব্দ চালান; উইন্ডোজ চালু হলে শুরু করুন)",
@@ -177,7 +177,7 @@
    "- Use concise progressive phrasing for ongoing work and preserve placeholders exactly. Use an ellipsis only when the operation is still in progress. (যাচাই করা হচ্ছে…; {n}টি ফাইল ডাউনলোড হচ্ছে)",
    "- Keep error text direct and factual. When the source is a fragment, do not add a subject that the surrounding UI may already provide. (খোলা যায়নি: {error}; সংযোগ করা যায়নি)",
    "- Write event log entries as neutral statements, usually naming the event and using a natural completed-action form. Do not address the user. (ডাউনলোড শুরু হয়েছে; ফাইলটি সংরক্ষণ করা হয়েছে)",
-   "- Bangla script has no upper- or lowercase. Do not imitate English title case; retain the official capitalization of Latin-script product names and acronyms. (ডাউনলোড সেটিংস; Dannex Download Manager)",
+   "- Bangla script has no upper- or lowercase. Do not imitate English title case; retain the official capitalization of Latin-script product names and acronyms. (ডাউনলোড সেটিংস; DDownloader)",
    "- Write month and weekday names in Bangla script without capitalization or unnecessary abbreviations. (জানুয়ারি; সোমবার)",
    "- Use Bangla punctuation consistently: use “।” to end a full statement, “?” for a question, and an ellipsis (…) only for an ongoing or deliberately unfinished message. Do not add sentence punctuation to short labels. (ডাউনলোড সম্পূর্ণ হয়েছে।; ডাউনলোড বাতিল করবেন?)",
    "- Do not put a space before punctuation; use one space after it when another phrase follows. Use curly double quotation marks for quoted UI text. (ত্রুটি: ফাইলটি খোলা যায়নি।; “ডাউনলোড” নির্বাচন করুন।)",
@@ -190,7 +190,7 @@
   ]
  },
  "bs": {
-  "note": "How Bosnian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Bosnian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Koristite bosanski standardni jezik i latinicu, uključujući slova č, ć, đ, š i ž. Pišite prirodno i jasno, bez doslovnog prevođenja engleskih konstrukcija. (Preuzimanje je završeno.; Odaberite mapu za preuzimanje.)",
    "- Korisniku se obraćajte formalno sa „vi“. U uputama koristite drugo lice množine; zamjenicu pišite malim slovom, osim na početku rečenice. (Odaberite mapu u koju želite sačuvati datoteke.; Možete promijeniti postavke.)",
@@ -200,7 +200,7 @@
    "- Tekst uz potvrdni okvir napišite kao kratku opisnu tvrdnju ili imensku frazu, a ne kao naredbu. Tačka nije potrebna. (Pokretanje pri prijavi u Windows; Automatski provjeravaj ažuriranja)",
    "- Pitanja za potvrdu napišite kao potpuna, direktna pitanja i obratite se korisniku sa „vi“. Kad je moguće, dugmad označite konkretnom radnjom umjesto neodređenim odgovorom. (Želite li zaustaviti preuzimanje?; Zaustavite preuzimanje)",
    "- Oznake i naslove kolona držite kratkim i tele grafskim: koristite imenice ili ustaljene kratke izraze, bez članova i suvišnih prijedloga. Prijedlog zadržite kada je potreban za jasnoću. (Brzina; Veličina datoteke)",
-   "- Naslove pišite rečeničnim stilom: veliko početno slovo ima samo prva riječ, osim vlastitih imena i akronima. (Postavke preuzimanja; Dannex Download Manager)",
+   "- Naslove pišite rečeničnim stilom: veliko početno slovo ima samo prva riječ, osim vlastitih imena i akronima. (Postavke preuzimanja; DDownloader)",
    "- Nazive mjeseci i dana u sedmici pišite malim početnim slovom, osim ako su na početku rečenice. (Preuzimanje zakazano za ponedjeljak; ažurirano 12. maja)",
    "- Tekst napretka oblikujte kao kratku, prirodnu poruku. Za radnju koja traje koristite bezlični oblik sa „se“; tri tačke koristite samo ako poruka zaista označava nedovršen korak. (Provjerava se veza…; Preuzimanje je u toku)",
    "- Brojčane statusne poruke oblikujte tako da ne zavise od gramatičkog roda ili broja promjenjivog broja. Koristite imenicu koja označava broj stavki. ({n} preuzimanja u toku; {n} datoteka čeka u redu)",
@@ -216,7 +216,7 @@
   ]
  },
  "ca": {
-  "note": "How Catalan writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Catalan writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Adreça’t a l’usuari de tu, amb un registre neutre i directe. Omet el pronom «tu» si no cal per aclarir o emfatitzar qui fa l’acció. (Baixa el fitxer.; Pots canviar aquesta opció més endavant.)",
    "- Formula les ordres en imperatiu de segona persona del singular. Fes servir la mateixa forma als botons quan indiquin una acció. (Baixa; Desa)",
@@ -230,7 +230,7 @@
    "- Escriu les línies del registre d’esdeveniments com a frases completes, normalment en passat, amb punt final. (S’ha iniciat la baixada de {file}.; S’ha completat la comprovació.)",
    "- Fes concordar els verbs i els adjectius amb el subjecte o el nom implícit. Si el context no deixa clar a què es refereix un participi, explicita el nom. (Baixada completada; Fitxer baixat)",
    "- Segueix l’ordre natural de les paraules en català. Reorganitza la frase si cal; no copiïs l’ordre anglès ni separis elements que van junts. (S’ha baixat {file}; La baixada s’ha completat)",
-   "- Fes servir la majúscula inicial només a la primera paraula dels títols i dels noms d’opcions, llevat dels noms propis. (Configuració de la baixada; Dannex Download Manager)",
+   "- Fes servir la majúscula inicial només a la primera paraula dels títols i dels noms d’opcions, llevat dels noms propis. (Configuració de la baixada; DDownloader)",
    "- Escriu els dies de la setmana i els mesos amb minúscula, també en dates. (dilluns; 14 de gener)",
    "- No posis espai abans de la coma, el punt, els dos punts o el signe d’interrogació; posa’n un després quan la frase continuï. (Estat: en pausa; Vols continuar?)",
    "- Fes servir les cometes angulars (« ») per a citacions i textos literals. Reserva les cometes interiors (“ ”) per a una citació dins d’una altra. (Es mostra «Baixada completada».; El missatge diu «selecciona “Desa”».)",
@@ -241,7 +241,7 @@
   ]
  },
  "ca-es-valencia": {
-  "note": "How Valencian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Valencian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Adreça’t a la persona de tu, amb un to clar, cordial i directe. Evita «vosté» i les fórmules excessivament formals. (Vols cancel·lar la baixada?; Pots canviar esta opció més avant.)",
    "- Redacta les ordres amb l’imperatiu de tu. Mantín la mateixa forma en botons que executen una acció. (Afig; Desa)",
@@ -265,13 +265,13 @@
   ]
  },
  "chr": {
-  "note": "How Cherokee writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Cherokee writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Microsoft does not publish a Cherokee (chr) Windows 11 localization style guide or a Cherokee Windows terminology glossary. Cherokee is not a Windows 11 display-language localization, so there are no Microsoft-approved Cherokee examples or established rules to cite for commands, buttons, menus, check boxes, address and register, confirmations, labels, progress and status text, errors, logs, capitalization, punctuation, spacing, agreement, word order, or loanwords. Inventing forms would not meet the requirement for a native-review-approved Microsoft style guide. (No published Microsoft Cherokee form is available to verify for “Checking...” or “{n} downloading”.; No published Microsoft Cherokee rule is available to verify whether a command, menu item, or check-box label should use an imperative or another form.)"
   ]
  },
  "cs": {
-  "note": "How Czech writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Czech writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Příkazy na tlačítkách formulujte infinitivem. Zachovejte běžné systémové popisky, například OK a Zrušit. (Otevřít; Pozastavit)",
    "- Položky nabídek pište jako stručný příkaz v infinitivu; nepřidávejte tečku. (Přidat stahování; Otevřít složku)",
@@ -295,7 +295,7 @@
   ]
  },
  "cy": {
-  "note": "How Welsh writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Welsh writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use Welsh verb-nouns for short commands, buttons and menu items. Use the same form for equivalent actions throughout the app. (Agor; Oedi)",
    "- In instructions addressed to the user, use the polite plural form with chi; do not switch between formal and informal address. (Dewiswch ffolder ar gyfer y ffeil.)",
@@ -312,7 +312,7 @@
    "- Use standard Welsh punctuation and spacing: no space before punctuation and one space after it. Use an ellipsis only when text is genuinely incomplete or an action opens another view. (Dewiswch ffeil…; Wedi'i gwblhau.)",
    "- Use Welsh quotation marks for quoted text, and avoid quotation marks around ordinary interface labels. (Dewiswch “Agor”.)",
    "- Retain placeholders exactly, including their braces and spelling. Place Welsh punctuation and surrounding words naturally around them. (Methu cysylltu â {server}.)",
-   "- Use established Welsh technical vocabulary in preference to English borrowing. Keep product names and untranslatable identifiers unchanged. (lawrlwytho; Dannex Download Manager)",
+   "- Use established Welsh technical vocabulary in preference to English borrowing. Keep product names and untranslatable identifiers unchanged. (lawrlwytho; DDownloader)",
    "- Use Welsh mutations and contractions correctly; do not remove them just to match the English string structure. (yn y ffolder; Wrthi'n lawrlwytho)",
    "- Use complete, natural Welsh syntax when a status or message is a sentence; avoid translating each English word in place. (Mae'r lawrlwythiad wedi'i oedi.)",
    "- Keep terminology consistent across buttons, menus, status messages and help text. Distinguish pausing temporarily from stopping an operation. (Oedi; Atal)",
@@ -320,7 +320,7 @@
   ]
  },
  "da": {
-  "note": "How Danish writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Danish writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Brug en direkte, venlig og professionel tone. Tiltal brugeren med “du”, ikke “De”. (Vil du slette denne download?; Dine indstillinger er gemt.)",
    "- Formulér kommandoer og knapper som korte bydeformer. Brug samme form i menupunkter, og afslut dem ikke med punktum. (Gem; Annuller)",
@@ -333,7 +333,7 @@
    "- Skriv hændelsesloglinjer kort og faktuelt. Brug en hel sætning, hvis det gør hændelsen tydeligere. (Download startet; Forbindelsen blev afbrudt.)",
    "- Sørg for, at verber passer til det underforståede subjekt. Bevar en tydelig entals- eller flertalsform, når subjektet er angivet. (Filen kunne ikke åbnes.; Filerne kunne ikke åbnes.)",
    "- Brug naturlig dansk ordstilling, også når teksten indeholder pladsholdere. Undgå at kopiere engelsk ordstilling direkte. (Henter {n} filer; Filen blev gemt i mappen)",
-   "- Brug sætningsstil i titler: stort begyndelsesbogstav i det første ord og i egennavne, men ikke i hvert ord. (Downloadindstillinger; Forbind til Dannex Download Manager)",
+   "- Brug sætningsstil i titler: stort begyndelsesbogstav i det første ord og i egennavne, men ikke i hvert ord. (Downloadindstillinger; Forbind til DDownloader)",
    "- Skriv ugedage og måneder med lille begyndelsesbogstav. (mandag; januar)",
    "- Brug dansk tegnsætning. Sæt ikke mellemrum før komma, punktum, kolon eller spørgsmålstegn; sæt ét mellemrum efter kolon. (Fejl: {error}; Vil du fortsætte?)",
    "- Brug tre punktummer (...) til udeladelse eller når en kommando åbner en dialogboks. Sæt ikke mellemrum før dem. (Gem som...; Kontrollerer...)",
@@ -344,7 +344,7 @@
   ]
  },
  "de": {
-  "note": "How German writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How German writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Formulieren Sie Befehle und Menüeinträge als kurze Aktionsbezeichnungen im Infinitiv. Verwenden Sie keine englischen Imperativformen. (Download starten; Herunterladen)",
    "- Beschriften Sie Schaltflächen ebenfalls knapp mit der Aktion. Behalten Sie etablierte Schaltflächen wie „OK“ und „Abbrechen“ bei. (Fortsetzen; Abbrechen)",
@@ -367,7 +367,7 @@
   ]
  },
  "el": {
-  "note": "How Greek writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Greek writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use concise action nouns for standalone commands and button labels, as in Windows UI; use the polite plural imperative when instructing the user in text. (Κουμπί: «Έναρξη λήψης»; Οδηγία: «Επιλέξτε έναν φάκελο.»)",
    "- Phrase menu items as concise action nouns or established command names; do not add a full stop. («Αρχείο» > «Προσθήκη συνδέσμου»)",
@@ -391,7 +391,7 @@
   ]
  },
  "es": {
-  "note": "How Spanish (Spain) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Spanish (Spain) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Usa el infinitivo para comandos, opciones de menú y etiquetas de casilla. En botones, usa la forma breve habitual; no conviertas las acciones en instrucciones con imperativo. (Menú: «Iniciar descarga»; Botón: «Aceptar»)",
    "- Dirígete al usuario de tú cuando sea necesario, pero omite el pronombre si queda claro. Mantén un tono directo, cordial y neutro; evita usted. (¿Quieres eliminar esta descarga?; Selecciona una carpeta.)",
@@ -410,7 +410,7 @@
   ]
  },
  "es-mx": {
-  "note": "How Spanish (Mexico) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Spanish (Mexico) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the infinitive for standalone actions in buttons and menu items. Keep the label concise and start it with a capital letter. (Descargar; Reanudar)",
    "- Phrase check box labels as concise options, usually with an infinitive. Do not add a period. (Iniciar con Windows; Mostrar notificaciones)",
@@ -421,7 +421,7 @@
    "- For counts, use a natural Spanish construction rather than attaching a gerund directly to a number. (3 descargas en curso; Descargando 3 archivos)",
    "- Keep error messages clear and direct. A fragment may omit the subject; preserve the placeholder and introduce its detail with a colon. (No se pudo abrir: {error}; No se encontró el archivo)",
    "- Write event-log entries as concise, complete past-tense statements. Use sentence case and a period. (Se inició la descarga de {file}.; Se completó la descarga.)",
-   "- Use sentence case for interface text: capitalize the first word and proper names, not every word in a title or label. (Configuración de descargas; Dannex Download Manager)",
+   "- Use sentence case for interface text: capitalize the first word and proper names, not every word in a title or label. (Configuración de descargas; DDownloader)",
    "- Write months and weekdays in lowercase, except at the beginning of a sentence. (martes, 14 de mayo; La descarga terminó el viernes.)",
    "- Use standard Spanish punctuation. Do not put a space before a comma, period, colon, semicolon, or closing question mark; put one space after punctuation when the text continues. (Estado: En pausa; ¿Quieres continuar?)",
    "- Use an ellipsis character for unfinished progress text, with no space before it. Do not add an extra period. (Conectando…; Buscando actualizaciones…)",
@@ -433,7 +433,7 @@
   ]
  },
  "et": {
-  "note": "How Estonian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Estonian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Sõnasta käsud, nupud ja käskivad menüüüksused lühikese ainsuse teise isiku käskiva kõneviisiga. Ära lisa asesõna „sina”. (Ava; Alusta allalaadimist)",
    "- Sõnasta märkeruudu tekst lühikese tegevusjuhisena. Kui valik kirjeldab olekut, kasuta lühikest nimisõna- või omadussõnafraasi. (Käivita Windowsi sisselogimisel; Näita teatisi)",
@@ -450,11 +450,11 @@
    "- Kontrolli tegusõna ühildumist lause mõttelise alusega ka siis, kui alus on eestipäraselt välja jäetud. Kasuta ainsust umbmäärase arvu järel impersonaalses konstruktsioonis. (Allalaadimine on lõpetatud.; {n} faili laaditakse alla.)",
    "- Kasuta loomulikku eestikeelset sõnajärge ja väldi inglise keele sõnajärje jäljendamist. Tõsta oluline tegevus või olek arusaadavalt esile. (Fail laaditakse kausta alla.; Allalaadimine on peatatud.)",
    "- Eelista väljakujunenud eestikeelseid termineid. Kasuta laen- või võõrsõna siis, kui see on tavakasutuses või Microsofti terminoloogias kinnistunud; ära jäta ingliskeelset sõna tõlkimata pelgalt lühiduse pärast. (link; kaust)",
-   "- Kasuta tootenime „Dannex Download Manager” muutmata kujul. Ära tõlgi ega käänamisel muuda nime ennast. (Dannex Download Manageri sätted)"
+   "- Kasuta tootenime „DDownloader” muutmata kujul. Ära tõlgi ega käänamisel muuda nime ennast. (DDownloaderi sätted)"
   ]
  },
  "eu": {
-  "note": "How Basque writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Basque writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Erabili aginduetan aditzaren agintera, zu-ri dagokion forma neutroan. Saihestu aginduak infinitiboan ematea. (Hautatu fitxategia.; Gorde deskarga.)",
    "- Botoien etiketak laburrak izan daitezela; erabili agintera, eta ez gehitu puntu amaieran. (Hasi; Pausatu)",
@@ -469,18 +469,18 @@
    "- Gertaeren erregistroko lerroak esaldi osoak izan daitezke: adierazi gertatutakoa iraganeko aditzarekin eta jarri puntua amaieran. (Deskarga hasi da.; Fitxategia karpetan gorde da.)",
    "- Aditzaren komunztadura egin ezazu subjektu inplizituarekin. Mezu inpertsonaletan erabili hirugarren pertsona; egoera-etiketetan, baztertu subjektua. (Ezin izan da karpeta ireki.; Deskarga amaitu da.)",
    "- Erabili euskararen hitz-ordena naturala: osagarriak aditzaren aurretik jarri, eta ez kopiatu ingelesaren egitura hitzez hitz. (Hautatu deskargak gordetzeko karpeta.; Ezin izan da fitxategia ireki.)",
-   "- Erabili esaldi-estiloko maiuskulak: lehen hitza eta izen bereziak soilik maiuskulaz, baita leiho- eta menu-izenetan ere. (Deskarga-ezarpenak; Dannex Download Manager)",
+   "- Erabili esaldi-estiloko maiuskulak: lehen hitza eta izen bereziak soilik maiuskulaz, baita leiho- eta menu-izenetan ere. (Deskarga-ezarpenak; DDownloader)",
    "- Hilabeteen eta asteko egunen izenak letra xehez idatzi, esaldiaren hasieran ez badaude. (urtarrila; astelehena)",
    "- Erabili euskarazko puntuazioa: koma eta puntua ondoko hitzari lotu, eta ondoren utzi zuriunea. Ez jarri zuriunerik bi puntuen aurretik. (Ezin izan da ireki: errorea.; Hasi deskarga, edo utzi ilaran.)",
    "- Erabili euskarazko komatxo tipografikoak aipamenetarako; ez jarri zuriunerik komatxoen barruan. («Deskarga amaitu da»; Mezuak «errore» dio.)",
    "- Erabili hiru puntuen ikurra etendura adierazteko, eta ez gehitu puntu gehigarririk ondoren. (Egiaztatzen…; Deskargatzen…)",
    "- Lehenetsi euskarazko hitz arrunt eta finkatuak. Mailegu edo izen tekniko bat beharrezkoa bada, erabili forma bera interfazearen toki guztietan. (esteka, ez link; karpeta, ez folder)",
-   "- Ez itzuli markak, produktu-izenak edo ordezkatzaileak. Mantendu {n} eta {error} bere horretan. (Dannex Download Manager; Ezin izan da ireki: {error})",
+   "- Ez itzuli markak, produktu-izenak edo ordezkatzaileak. Mantendu {n} eta {error} bere horretan. (DDownloader; Ezin izan da ireki: {error})",
    "- Erabili eginbide izena aukera edo gaitasun baterako, eta aukeratu ekintzaren aditza esanahiaren arabera. (Probatu eginbide berria.; Egiaztatu fitxategia.)"
   ]
  },
  "fa": {
-  "note": "How Persian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Persian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- برای فرمان‌ها و دکمه‌های عملیاتی، صورت کوتاه و یکدستِ فعل را به کار ببرید؛ معمولاً مصدر بدون «کردن» مناسب است. از ترکیب چند صورت فعلی برای یک عمل پرهیز کنید. (Save → ذخیره; Open → باز کردن)",
    "- عنوان منوها را کوتاه و اسمی بنویسید؛ گزینه‌های اجرایی منو نیز مانند دکمه‌ها صورت کوتاه و همسان داشته باشند. (File → فایل; Add link → افزودن پیوند)",
@@ -504,7 +504,7 @@
   ]
  },
  "fi": {
-  "note": "How Finnish writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Finnish writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Muotoile toimintokomennot ja painikkeet suoraan puhutteluna, yleensä verbin imperatiivin toisessa persoonassa. Käytä samaa muotoa myös toimintoa käynnistävissä valikkokohdissa. (Avaa; Tallenna)",
    "- Käytä valikkokohdissa toimintojen nimien sijasta imperatiivia; käytä nimitystä, kun kohta avaa näkymän tai asetussivun. (Tarkista päivitykset; Asetukset)",
@@ -524,14 +524,14 @@
    "- Käytä kysymyksissä kysymysmerkkiä. Käytä kolmea pistettä tai typografista ellipsiä johdonmukaisesti vain keskeneräisen toiminnon tai jatkoa ilmaisevan tekstin yhteydessä. (Haluatko jatkaa?; Tarkistetaan…)",
    "- Älä lisää välilyöntiä välimerkin eteen. Käytä kaksoispisteen jälkeen yhtä välilyöntiä ja suomen käytännön mukaista välilyöntiä luvun ja prosenttimerkin välissä. (Virhe: yhteys katkesi; Ladattu 75 %)",
    "- Käytä lainauksissa suomen typografisia lainausmerkkejä. Säilytä käyttöliittymässä näytettävät tunnisteet täsmälleen, jos käyttäjän on löydettävä ne muualta. (Valitse ”Lataukset”-kansio.; Tiedoston nimi on ”paketti.zip”.)",
-   "- Suosi vakiintunutta suomenkielistä termiä englanninkielisen lainasanan sijasta. Säilytä tuotenimet, tiedostopäätteet ja tekniset tunnisteet alkuperäisinä; taivuta vieraskielistä nimeä tarvittaessa yhdysmerkillä. (latausjono; Dannex Download Managerissa)",
+   "- Suosi vakiintunutta suomenkielistä termiä englanninkielisen lainasanan sijasta. Säilytä tuotenimet, tiedostopäätteet ja tekniset tunnisteet alkuperäisinä; taivuta vieraskielistä nimeä tarvittaessa yhdysmerkillä. (latausjono; DDownloaderissa)",
    "- Käytä yhdysmerkkiä selkeyttämään lyhenteen tai erisnimen ja suomenkielisen osan yhdistelmää. Muodosta tavalliset suomen yhdyssanat yhteen. (URL-osoite; latauksenhallinta)",
    "- Erota samankaltaiset toiminnot toisistaan: keskeytä tarkoittaa väliaikaista taukoa, pysäytä lopettamista ja jatka keskeytetyn toiminnon uudelleen käynnistämistä. (Keskeytä lataus; Pysäytä lataus)",
    "- Käytä lukuarvojen ja yksiköiden yhteydessä välilyöntiä. Älä muuta muuttujien, paikkamerkkien tai ohjelman edellyttämien merkkijonojen kirjoitusasua. (10 Mt; {n} %)"
   ]
  },
  "fil": {
-  "note": "How Filipino writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Filipino writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Gawing malinaw na pautos ang mga command at button na nagsasagawa ng aksiyon. Gamitin ang pandiwang may unlaping I- kung natural ito sa Filipino. (I-download ang file; I-pause)",
    "- Gumamit ng pangngalan para sa menu item na nagbubukas ng lugar o seksiyon; gumamit ng pautos para sa aksiyon. (Mga Download; I-clear ang pila)",
@@ -542,7 +542,7 @@
    "- Gumamit ng pandiwang Filipino at tatlong tuldok na ellipsis para sa kasalukuyang ginagawa. Ilarawan ang dami nang natural sa Filipino. (Sinusuri…; Nagda-download ng {n} file)",
    "- Panatilihing madaling dugtungan ang mga fragment ng error. Unahin ang malinaw na pahayag at sundan ito ng tutuldok kung may detalye o error na ipapakita. (Hindi mabuksan: {error})",
    "- Isulat ang mga entry sa event log bilang maiikling, kumpletong pahayag. Gamitin ang anyong angkop sa oras ng pangyayari. (Sinimulan ang pag-download ng {filename}.; Nakumpleto ang pag-download.)",
-   "- Gamitin ang sentence case sa mga pamagat at label; malaking titik lamang sa unang salita at sa mga pangalang pantangi. (Mga setting ng pag-download; Dannex Download Manager)",
+   "- Gamitin ang sentence case sa mga pamagat at label; malaking titik lamang sa unang salita at sa mga pangalang pantangi. (Mga setting ng pag-download; DDownloader)",
    "- Lagyan ng malaking titik ang mga pangalan ng araw at buwan sa Filipino. (Lunes; Enero)",
    "- Gumamit ng karaniwang bantas sa Filipino. Huwag maglagay ng espasyo bago ang kuwit, tuldok, tutuldok o tandang pananong; maglagay ng isa pagkatapos kapag nagpapatuloy ang pangungusap. (Error: hindi mabuksan ang file.; Subukan muli?)",
    "- Gumamit ng panipi lamang kapag talagang kailangan, gaya ng pagsipi sa eksaktong text sa interface. Gumamit ng “ ” at panatilihin ang espasyo sa labas ng panipi. (Piliin ang “I-download” para magpatuloy.)",
@@ -553,7 +553,7 @@
   ]
  },
  "fr": {
-  "note": "How French (France) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How French (France) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Rédigez les commandes sous forme d’infinitif, y compris sur les boutons. Gardez le libellé bref. (Télécharger; Ajouter un lien)",
    "- Utilisez également l’infinitif pour les actions des menus. (Fichier > Ouvrir; Téléchargement > Mettre en pause)",
@@ -574,11 +574,11 @@
    "- Dans les messages de progression, distinguez clairement l’action en cours du résultat final. (Téléchargement en cours…; Téléchargement terminé.)",
    "- Évitez les abréviations dans les libellés, sauf si elles sont usuelles et immédiatement compréhensibles. (Vitesse de téléchargement; Mo/s)",
    "- Dans les titres de fenêtre et les onglets, gardez une formulation descriptive et concise, sans point final. (Ajouter un téléchargement)",
-   "- Ne traduisez pas les noms de marque ni les chaînes de protocole ou de format reconnues. (Dannex Download Manager; HTTPS)"
+   "- Ne traduisez pas les noms de marque ni les chaînes de protocole ou de format reconnues. (DDownloader; HTTPS)"
   ]
  },
  "fr-ca": {
-  "note": "How French (Canada) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How French (Canada) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Formulez les commandes et les libellés de bouton à l’infinitif. N’ajoutez pas de point final. (Télécharger; Mettre en pause)",
    "- Dans les menus, utilisez un nom pour une rubrique et l’infinitif pour une action. (Fichier; Ouvrir le dossier)",
@@ -596,12 +596,12 @@
    "- Respectez les espaces typographiques françaises : aucune espace avant la virgule ou le point; une espace insécable avant les deux-points, le point-virgule, le point d’interrogation et le point d’exclamation. (Erreur : fichier introuvable; Continuer?)",
    "- Utilisez les guillemets français et une espace insécable à l’intérieur; préférez les apostrophes typographiques. (Le fichier « rapport » est prêt.; d’utilisateur)",
    "- Employez les points de suspension typographiques (…) pour indiquer une opération en cours ou un texte tronqué; ne les ajoutez pas automatiquement aux commandes. (Recherche en cours…; Télécharger)",
-   "- Privilégiez les termes français établis plutôt que les emprunts à l’anglais. Conservez les noms de produits, les marques et les extensions de fichiers tels quels. (télécharger un fichier; Dannex Download Manager)",
+   "- Privilégiez les termes français établis plutôt que les emprunts à l’anglais. Conservez les noms de produits, les marques et les extensions de fichiers tels quels. (télécharger un fichier; DDownloader)",
    "- Choisissez des formulations cohérentes pour les états et les actions apparentés; ne confondez pas une action avec son résultat. (Mettre en pause; En pause)"
   ]
  },
  "ga": {
-  "note": "How Irish writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Irish writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the singular imperative for commands and action buttons. Keep button text concise and omit terminal punctuation. (Íoslódáil; Sábháil)",
    "- Phrase menu items as actions, usually with the same imperative form as buttons. (Oscail fillteán; Seiceáil le haghaidh nuashonruithe)",
@@ -612,7 +612,7 @@
    "- Use a concise verbal phrase for progress and status. Use an ellipsis for an operation that is still in progress; do not make a status sound like a command. (Ag seiceáil…; Tá {n} comhad á n-íoslódáil)",
    "- Write errors in complete, natural Irish where possible. Keep the explanation or error detail after a colon. (Níorbh fhéidir an comhad a oscailt: {error})",
    "- Write event-log entries as clear statements, normally in the past tense. Include the affected item when it helps identify the event. (Cuireadh an comhad leis an scuaine.)",
-   "- Use sentence case for interface text and headings, not English title case. Preserve the capitalization of product and proper names. (Socruithe íoslódála; Dannex Download Manager)",
+   "- Use sentence case for interface text and headings, not English title case. Preserve the capitalization of product and proper names. (Socruithe íoslódála; DDownloader)",
    "- Capitalize names of weekdays and months; retain the capital in the name of a weekday after Dé. (Dé Luain; Eanáir)",
    "- Use Irish punctuation conventions consistently: no space before punctuation and one space after it. Use a single ellipsis character for an unfinished status. (Íoslódáil críochnaithe.; Ag nascadh…)",
    "- Use typographic double quotation marks for quoted interface text. Do not add spaces inside quotation marks. (Roghnaigh “Íoslódáil”.)",
@@ -623,7 +623,7 @@
   ]
  },
  "gd": {
-  "note": "How Scottish Gaelic writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Scottish Gaelic writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Cleachd an riochd àithneach airson gnìomhan a tha an neach-cleachdaidh a’ cur an gnìomh. Cùm na h-òrdughan goirid agus dìreach. (Fosgail am faidhle; Thoir air falbh)",
    "- Cleachd an aon riochd àithneach air putanan agus ann an clàran-bìdh nuair a nì an nì an aon rud. (Cuir stad air; Sguab às)",
@@ -646,7 +646,7 @@
   ]
  },
  "gl": {
-  "note": "How Galician writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Galician writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Usa o infinitivo para comandos, botóns e elementos de menú. Reserva o imperativo para instrucións dirixidas á persoa usuaria. (Descargar; Pausar)",
    "- Diríxete á persoa usuaria de ti, cun ton claro e cordial. Omite o pronome cando se entenda. (Selecciona unha carpeta.; Podes cambiar esta opción.)",
@@ -670,7 +670,7 @@
   ]
  },
  "gu": {
-  "note": "How Gujarati writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Gujarati writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Commands should use a clear, polite imperative. Keep button labels short; use the same verb form in menus when they perform the same action. (ડાઉનલોડ કરો; ફાઇલ ખોલો)",
    "- Phrase check box labels as concise statements or noun phrases, not commands. Use the same wording for the label and its associated setting. (ડાઉનલોડ પૂર્ણ થયા પછી કમ્પ્યુટર બંધ કરો)",
@@ -680,7 +680,7 @@
    "- Use a natural Gujarati construction for progress and status text. Avoid copying English participles literally; make the implied subject and verb agree. (તપાસ ચાલી રહી છે…; {n} ફાઇલો ડાઉનલોડ થઈ રહી છે)",
    "- Prefer a complete Gujarati sentence for errors rather than an English-style fragment. Keep placeholders intact and place them where Gujarati word order requires. ({error} ખોલી શકાયું નથી.)",
    "- Write event log entries as brief, factual statements, using the appropriate completed-action form. (ડાઉનલોડ પૂર્ણ થયું.)",
-   "- Gujarati has no uppercase or lowercase. Use Gujarati script for ordinary text; preserve the official spelling and capitalization of product names and Latin-script identifiers. (Dannex Download Manager; Windows 11)",
+   "- Gujarati has no uppercase or lowercase. Use Gujarati script for ordinary text; preserve the official spelling and capitalization of product names and Latin-script identifiers. (DDownloader; Windows 11)",
    "- Use Gujarati names for months and weekdays. Do not capitalize them; format dates consistently with the app’s date convention. (સોમવાર, ૫ જાન્યુઆરી)",
    "- Use Gujarati sentence structure, generally placing the verb at the end. Put descriptive words before the noun they describe. (ઝડપી ડાઉનલોડ શરૂ કરો)",
    "- Use Gujarati postpositions rather than copying English preposition order. Keep relationships clear and avoid unnecessary linking words. (ફોલ્ડરમાં સાચવો)",
@@ -694,7 +694,7 @@
   ]
  },
  "he": {
-  "note": "How Hebrew writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Hebrew writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Commands, buttons, and action menu items use a concise masculine singular imperative. Use the same verb for the same action throughout the app. (Download — הורד; Pause — השהה)",
    "- Checkbox labels describe a setting or outcome; do not phrase them as commands. Use a short noun phrase. (Start downloads automatically — הפעלה אוטומטית של הורדות; Show notifications — הצגת הודעות)",
@@ -718,7 +718,7 @@
   ]
  },
  "hi": {
-  "note": "How Hindi writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Hindi writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Commands and action buttons use a respectful imperative; do not add “कृपया” unless the source explicitly expresses politeness. Menu commands use the same form, usually with the object first. (डाउनलोड करें; फ़ाइल खोलें)",
    "- Checkbox labels describe an option or state rather than addressing the user. Use a concise noun phrase or infinitive. (डाउनलोड पूरा होने पर सूचना दिखाना; Windows के साथ प्रारंभ करें)",
@@ -742,7 +742,7 @@
   ]
  },
  "hr": {
-  "note": "How Croatian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Croatian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Za naredbe, gumbe i stavke izbornika upotrijebite kratki imperativ jednine. Natpisi na gumbima i stavkama izbornika ne završavaju točkom. (Preuzmi; Dodaj vezu)",
    "- Potvrdne okvire oblikujte kao kratke oznake koje jasno opisuju uključeno ponašanje; mogu biti imperativne, ali ne završavaju točkom. (Pokreni pri pokretanju sustava; Automatski provjeri ažuriranja)",
@@ -753,21 +753,21 @@
    "- Tekstove pogrešaka oblikujte jasno i neutralno. Ako sučelje koristi fragment, sačuvajte fragment i dvotočku prije opisa pogreške. (Nije moguće otvoriti: {error}; Preuzimanje nije uspjelo.)",
    "- Zapise u zapisniku događaja pišite kao kratke, samostalne rečenice; upotrijebite prošlo vrijeme i završnu točku. (Preuzimanje je pokrenuto.; Veza je prekinuta.)",
    "- U hrvatskom nema članova. Ne dodajte riječi koje bi odgovarale engleskim članovima a, an ili the. (Odaberite mapu.; Otvori vezu.)",
-   "- U naslovima i natpisima primijenite rečenično pisanje velikih slova: velikim slovom pišite prvu riječ i vlastita imena, a ne svaku riječ. (Postavke preuzimanja; Dannex Download Manager)",
+   "- U naslovima i natpisima primijenite rečenično pisanje velikih slova: velikim slovom pišite prvu riječ i vlastita imena, a ne svaku riječ. (Postavke preuzimanja; DDownloader)",
    "- Nazive mjeseci i dana u tjednu pišite malim početnim slovom, osim na početku rečenice. (ponedjeljak, 12. svibnja; Preuzimanje počinje u petak.)",
    "- Poštujte hrvatsku interpunkciju: iza zareza, dvotočke i točke ide razmak; prije njih ga nema. Upitnik i uskličnik pišu se bez razmaka ispred. (Pogreška: veza nije dostupna.; Želite li nastaviti?)",
    "- Za navodnike upotrijebite hrvatski tipografski oblik „…”. Oko oznaka mjesta i koda ne dodajte navodnike ako nisu dio izvornog teksta. (Datoteka „Instalacija.exe”; Preuzeto: {n} %)",
    "- Kad je subjekt podrazumijevan, uskladite glagol i pridjev s njim u rodu i broju. Nemojte izostavljati nužnu форму glagola samo radi kraćeg prijevoda. (Preuzimanje je dovršeno.; Datoteke su preuzete.)",
    "- U hrvatskom je uobičajen red riječi fleksibilan, ali neka izraz zvuči prirodno i jasno; ne preslikavajte engleski red riječi. (Brzina preuzimanja; Mapa za privremene datoteke)",
    "- Za promjenjive brojeve birajte konstrukcije koje ostaju gramatički ispravne za sve vrijednosti. Ne oslanjajte se na jedan oblik imenice uz {n}. ({n} preuzimanja u tijeku; Preuzeto: {n} datoteka)",
-   "- Upotrebljavajte ustaljene hrvatske nazive umjesto nepotrebnih engleskih posuđenica. Zadržite engleski naziv samo kada je riječ o neprevedenom nazivu proizvoda ili protokola. (veza, a ne link; Dannex Download Manager)",
+   "- Upotrebljavajte ustaljene hrvatske nazive umjesto nepotrebnih engleskih posuđenica. Zadržite engleski naziv samo kada je riječ o neprevedenom nazivu proizvoda ili protokola. (veza, a ne link; DDownloader)",
    "- Čuvajte oznake mjesta, varijable i kod točno kako su zadani; prevedite okolni tekst i nemojte mijenjati veliko slovo, naziv ili redoslijed oznaka. (Nije moguće otvoriti: {error}; Preuzeto {n} od {total})",
    "- Za radnje preuzimanja, prijenosa i provjere budite dosljedni: „preuzeti” je primanje datoteke, „prenijeti” je slanje, a „provjeriti” znači utvrditi ispravnost ili dostupnost. (Preuzmi datoteku; Prenesi datoteku)",
    "- Za trotočje upotrijebite znak … bez razmaka ispred. Njime označite radnju ili postupak koji traje, a ne završene statuse. (Povezivanje…; Traženje ažuriranja…)"
   ]
  },
  "hu": {
-  "note": "How Hungarian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Hungarian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use formal address. Prefer wording that does not address the user directly; where an instruction is needed, use the formal imperative. Avoid tegező forms and unnecessary Ön. (Adja meg a letöltési helyet.; Válassza ki a mappát.)",
    "- Phrase commands as clear actions, usually with a formal imperative. Keep button labels short; use an established concise action label where one exists. (Válassza a Mentés lehetőséget.; Mégse)",
@@ -783,12 +783,12 @@
    "- Use sentence case for UI text: capitalize the first word and proper names, not every word in a title. Hungarian month and weekday names are lowercase. (Letöltési beállítások; március 15., hétfő)",
    "- Follow Hungarian punctuation conventions: no space before punctuation and one space after it. Use Hungarian quotation marks when quotation marks are needed. (Hiba történt: {error}; „Letöltés kész”)",
    "- Use Hungarian characters and accents correctly. Do not omit accents in capitals or UI labels. (Értesítési terület; Függőben)",
-   "- Prefer established Hungarian terms to unnecessary loanwords. Keep product names and unavoidable technical names unchanged, and use a term consistently throughout the app. (hivatkozás, not link; Dannex Download Manager)",
+   "- Prefer established Hungarian terms to unnecessary loanwords. Keep product names and unavoidable technical names unchanged, and use a term consistently throughout the app. (hivatkozás, not link; DDownloader)",
    "- Keep terminology and grammatical form consistent for the same action across buttons, menus, statuses, and logs. (Szüneteltetés → Letöltés szüneteltetése → A letöltés szünetel.)"
   ]
  },
  "hy": {
-  "note": "How Armenian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Armenian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the Armenian infinitive for commands in buttons and menu items. Keep the form consistent across the interface. (Բացել; Պահպանել)",
    "- Write check box labels as short noun phrases or clear actions; omit final punctuation. (Ավտոմատ ներբեռնում; Սկսել ներբեռնումը Windows-ը գործարկելիս)",
@@ -804,12 +804,12 @@
    "- When the subject is understood from context, make the status phrase agree naturally with it. Armenian has no grammatical gender; observe number agreement where the wording requires it. (Ներբեռնումը դադարեցված է։; Ֆայլերը պատրաստ են։)",
    "- Prefer natural Armenian word order. Keep the action and its object close together, and place variable values where they are easy to scan. (Ընտրեք ներբեռնման պանակը; Չափը՝ {size})",
    "- Use established Armenian technical terms and translate ordinary interface concepts. Retain familiar loanwords where they are standard, and do not introduce English unnecessarily. (ֆայլ; հղում)",
-   "- Keep product and organization names unchanged. Do not translate or transliterate a brand name unless an approved Armenian form exists. (Dannex Download Manager)",
+   "- Keep product and organization names unchanged. Do not translate or transliterate a brand name unless an approved Armenian form exists. (DDownloader)",
    "- Use the same Armenian term for the same concept throughout the interface, including menus, tooltips, statuses, and logs. (Ներբեռնել; Ներբեռնում)"
   ]
  },
  "id": {
-  "note": "How Indonesian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Indonesian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Gunakan kata kerja imperatif yang ringkas untuk perintah, tombol, dan item menu. Hindari akhiran perintah yang tidak perlu seperti “-lah”. (Unduh; Jeda)",
    "- Tulis label kotak centang sebagai kondisi atau tindakan yang jelas, bukan sebagai perintah kepada pengguna. Jangan akhiri label dengan tanda titik. (Mulai saat Windows dimulai)",
@@ -829,7 +829,7 @@
   ]
  },
  "is": {
-  "note": "How Icelandic writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Icelandic writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the bare infinitive for commands and action buttons; keep menu commands in the same form. Avoid adding a subject or an exclamation mark. (Sækja; Opna)",
    "- Phrase check boxes as short statements describing the setting. Do not add a full stop. (Sækja sjálfkrafa; Sýna lokið niðurhal)",
@@ -849,7 +849,7 @@
   ]
  },
  "it": {
-  "note": "How Italian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in 071cdd90, 78422c2a, f4b4cdc4; a person checks every rule.",
+  "note": "How Italian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in 071cdd90, 78422c2a, f4b4cdc4; a person checks every rule.",
   "rules": [
    "- Write instructions, buttons, checkboxes, tooltips and error hints in the informal second-person imperative (tu). Never use the infinitive or the formal imperative. (Digitare il nome della categoria -> Digita il nome della categoria; il server è occupato ({status}); riprovare più tardi -> il server è occupato ({status}); riprova più tardi)",
    "- Address the user as 'tu'. Render 'Are you sure you want to…?' as 'Vuoi davvero …?', not a bare infinitive question. Short confirmation questions without 'Are you sure' may stay as an infinitive question. (Eliminare \"{name}\" dall'elenco… -> Vuoi davvero eliminare \"{name}\" dall'elenco…; Ripristinare {names} come in origine…? (kept infinitive))",
@@ -879,7 +879,7 @@
   ]
  },
  "ja": {
-  "note": "How Japanese writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Japanese writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- ボタンは短い動作名で表します。動詞の「〜する」形より、名詞形や動作名を優先します。 (［ダウンロード］; ［一時停止］)",
    "- メニュー項目も簡潔な動作名にします。ボタンと同じ機能には同じ表現を使います。 (［ファイル］>［開く］; ［ダウンロードを再開］)",
@@ -904,7 +904,7 @@
   ]
  },
  "ka": {
-  "note": "How Georgian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Georgian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the action noun (verbal noun) for buttons and menu commands; keep the wording short and consistent. (შენახვა; ჩამოტვირთვის შეჩერება)",
    "- Use a polite plural imperative for instructions that address the user directly. Avoid direct address when the action noun works. (აირჩიეთ საქაღალდე; შეიყვანეთ მისამართი)",
@@ -926,7 +926,7 @@
   ]
  },
  "kk": {
-  "note": "How Kazakh writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Kazakh writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Пәрмендерді, түймелер мен мәзір элементтерін қысқа тұйық етістікпен беріңіз; сөйлем соңына нүкте қоймаңыз. (Жүктеп алу; Файлды ашу)",
    "- Құсбелгі ұяшығының мәтіні пәрмен емес, қосулы не таңдалған күйді білдірсін. (Жүктеп алу аяқталғанда дыбыс ойнату; Әрқашан жоғарғы жағында)",
@@ -936,7 +936,7 @@
    "- Күй жүріп жатқан әрекетті білдірсе, -ылуда/-ілуде тұлғасын қолданыңыз. Саннан кейін зат есім жекеше тұрады. (Тексерілуде…; {n} файл жүктеп алынуда)",
    "- Қате хабарын қысқа әрі нақты құрастырыңыз; себепке арналған толтырғышты өзгертпей сақтаңыз. (Ашу мүмкін болмады: {error})",
    "- Оқиғалар журналында пайдаланушыға тіл қатпай, болған әрекетті өткен шақта жазыңыз. (Жүктеп алу басталды.; Файл сақталды.)",
-   "- Тақырыптарда сөйлем регистрін қолданыңыз: бірінші сөз бен жалқы есімдер ғана бас әріптен басталады. Түймелер мен мәзір атауларын да бас әріппен түгел жазбаңыз. (Жүктеп алулар; Dannex Download Manager)",
+   "- Тақырыптарда сөйлем регистрін қолданыңыз: бірінші сөз бен жалқы есімдер ғана бас әріптен басталады. Түймелер мен мәзір атауларын да бас әріппен түгел жазбаңыз. (Жүктеп алулар; DDownloader)",
    "- Ай мен апта күндерінің атауларын кіші әріппен жазыңыз. (қаңтар; дүйсенбі)",
    "- Қазақша тыныс белгілерін қолданыңыз: қос нүктеден кейін бос орын қойыңыз, тыныс белгісінің алдына бос орын қоймаңыз. Көп нүктенің орнына … таңбасын пайдаланыңыз. (Қате: файл табылмады; Тексерілуде…)",
    "- Дәйексөз үшін «…» тырнақшаларын пайдаланыңыз. Сан мен өлшем бірлігінің арасына бос орын қойыңыз. («Жүктеп алу» түймесін басыңыз.; 25 МБ)",
@@ -948,7 +948,7 @@
   ]
  },
  "km": {
-  "note": "How Khmer writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Khmer writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- សរសេរពាក្យបញ្ជាជាកិរិយាសព្ទខ្លីៗ។ ប៊ូតុងគួរប្រាប់ថាចុចហើយនឹងធ្វើអ្វី។ (ទាញយក; បើក)",
    "- ធាតុម៉ឺនុយប្រើពាក្យបញ្ជា ឬនាមឃ្លាខ្លីៗ តាមមុខងារ។ (បញ្ឈប់ការទាញយក; ការកំណត់)",
@@ -960,7 +960,7 @@
    "- ស្ថានភាពដែលចប់ហើយ សរសេរឱ្យបញ្ជាក់លទ្ធផល។ កុំបន្ថែមពាក្យដែលមិនផ្តល់ព័ត៌មាន។ (ការទាញយកបានបញ្ចប់)",
    "- សម្រាប់សារកំហុស ប្រើទម្រង់ មិនអាច...បានទេ ហើយដាក់ព័ត៌មានកំហុសបន្ទាប់ពីសញ្ញា។ (មិនអាចបើកបានទេ៖ {error})",
    "- កំណត់ហេតុព្រឹត្តិការណ៍គួរប្រាប់អំពីអ្វីដែលបានកើតឡើង។ អាចលុបប្រធានចេញបាន នៅពេលបរិបទច្បាស់។ (ការទាញយកបានចាប់ផ្តើម; បានភ្ជាប់ទៅម៉ាស៊ីនមេ)",
-   "- ភាសាខ្មែរមិនប្រើអក្សរធំ ឬអក្សរតូចទេ។ រក្សាទម្រង់អក្សរដើមនៃឈ្មោះផលិតផល និងអក្សរកាត់ឡាតាំង។ (Dannex Download Manager; URL)",
+   "- ភាសាខ្មែរមិនប្រើអក្សរធំ ឬអក្សរតូចទេ។ រក្សាទម្រង់អក្សរដើមនៃឈ្មោះផលិតផល និងអក្សរកាត់ឡាតាំង។ (DDownloader; URL)",
    "- ឈ្មោះខែ និងថ្ងៃក្នុងសប្តាហ៍ប្រើជាភាសាខ្មែរ ហើយមិនត្រូវការអក្សរធំទេ។ (ថ្ងៃចន្ទ; ខែមករា)",
    "- ប្រើសញ្ញាវណ្ណយុត្តិខ្មែរឱ្យស្របគ្នា។ កុំដាក់ចន្លោះមុនសញ្ញា ហើយដាក់ចន្លោះមួយក្រោយសញ្ញាបញ្ចប់ប្រយោគ នៅពេលមានប្រយោគបន្ទាប់។ (ការទាញយកបានបញ្ចប់។ បើកឯកសារ។)",
    "- កុំដាក់ចន្លោះរវាងពាក្យខ្មែរនីមួយៗ។ ប្រើចន្លោះដើម្បីបំបែកឃ្លា និងរវាងអត្ថបទខ្មែរនិងអថេរ នៅពេលចាំបាច់។ (ទំហំឯកសារ {size}; បានបញ្ចប់ការទាញយក)",
@@ -971,7 +971,7 @@
   ]
  },
  "kn": {
-  "note": "How Kannada writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Kannada writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- ಓದುಗರನ್ನು ಗೌರವಪೂರ್ಣ, ಔಪಚಾರಿಕ «ನೀವು» ರೂಪದಲ್ಲಿ ಸಂಬೋಧಿಸಿ. ಸಾಮಾನ್ಯ ಸೂಚನೆಗಳಲ್ಲಿ «ನೀವು» ಎಂದು ನೇರವಾಗಿ ಬರೆಯುವುದಕ್ಕಿಂತ ಕ್ರಿಯೆಯನ್ನು ನೇರವಾಗಿ ಹೇಳಿ. (ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.; ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.)",
    "- ಆಜ್ಞೆಗಳು ಮತ್ತು ದೀರ್ಘ ಸೂಚನೆಗಳಿಗೆ ಗೌರವಸೂಚಕ ಕ್ರಿಯಾಪದ ರೂಪ ಬಳಸಿ; ಸ್ಪಷ್ಟವಾಗಿ ಅರ್ಥವಾಗುವಂತೆ ಚಿಕ್ಕದಾಗಿರಲಿ. (ಡೌನ್‌ಲೋಡ್ ಪ್ರಾರಂಭಿಸಿ.; ಫೋಲ್ಡರ್ ತೆರೆಯಿರಿ.)",
@@ -996,7 +996,7 @@
   ]
  },
  "ko": {
-  "note": "How Korean writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Korean writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- 명령과 버튼에는 짧은 동작명이나 동작 구를 사용하고, 문장형 종결어미와 마침표는 쓰지 않습니다. (다운로드; 모두 취소)",
    "- 메뉴 항목은 기능이나 동작을 간결하게 나타냅니다. 하위 메뉴는 >로 구분합니다. (파일 > 다운로드 추가)",
@@ -1018,7 +1018,7 @@
   ]
  },
  "kok": {
-  "note": "How Konkani writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Konkani writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- वापरकर्त्याकडेन आदरार्थी, सभ्य भाषा वापरात. शक्य जाल्यार ‘तुमी’ म्हणचें टाळात; ‘तूं’ वापरू नाकात. (तुमची फायल निवडात.)",
    "- कमांड, बटण आनी मेनू आयटमां खातीर थेट, सभ्य आज्ञार्थी रूप वापरात; वाक्य ल्हान दवरात. (फायल उगडात; डाउनलोड थांबयात)",
@@ -1034,13 +1034,13 @@
    "- अव्यक्त कर्ता आसल्यार क्रियापदाचें लिंग आनी वचन संदर्भांतल्या वस्तूक जुळोवात. (फायल डाउनलोड जाली.; डाउनलोड पुराय जालें.)",
    "- वाक्यरचना कोंकणीप्रमाणें कर्ता–कर्म–क्रियापद दवरात; इंग्लीश शब्दक्रमाचो तसोच अनुवाद करू नाकात. (फायल फोल्डरांत दवरात.)",
    "- तंत्रज्ञानांत रूढ जाल्ले कर्जशब्द देवनागरींत एकाच रूपांत बरयात; गरज पडल्यास पहिल्या उल्लेखांत अर्थ स्पष्ट करात. (लिंक कॉपी करात.)",
-   "- उत्पादनाचें नांव आनी फाइल-नांवांसारकीं बदलपी मूल्यां जशीं आसा तशींच दवरात; प्लेसहोल्डरांचें भाषांतर करू नाकात. (Dannex Download Manager — {filename})",
+   "- उत्पादनाचें नांव आनी फाइल-नांवांसारकीं बदलपी मूल्यां जशीं आसा तशींच दवरात; प्लेसहोल्डरांचें भाषांतर करू नाकात. (DDownloader — {filename})",
    "- बटणांत कृती, तर शीर्षकांत विभाग वा घटकाचें नांव दाखोवात; दोन्हींत अनावश्यक शब्द घालू नाकात. (बटण: ‘थांबयात’; शीर्षक: ‘डाउनलोड’)",
    "- ‘थांबयात’ आनी ‘बंद करात’ हांचो अर्थ वेगळो राखात: पळोवणी तात्पुरती थांबोवप आनी कृती पुराय बंद करप. (तात्पुरतें थांबयात; डाउनलोड बंद करात)"
   ]
  },
  "lb": {
-  "note": "How Luxembourgish writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Luxembourgish writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the verb in the infinitive for commands, button labels and menu actions. Keep labels short and omit terminal punctuation. (Eroflueden; Späicheren)",
    "- Phrase check box labels as short actions or conditions, not as questions. Omit the full stop. (Beim Start automatesch eroflueden)",
@@ -1064,7 +1064,7 @@
   ]
  },
  "lo": {
-  "note": "How Lao writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Lao writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Write commands as short verb-led phrases. Use the same concise form on buttons and menu items; do not add politeness words. (Download → ດາວໂຫຼດ; Pause → ຢຸດຊົ່ວຄາວ)",
    "- Phrase check box captions as brief actions or conditions, not as instructions to the user. Keep the caption meaningful when the box is selected. (Start with Windows → ເລີ່ມພ້ອມ Windows)",
@@ -1087,7 +1087,7 @@
   ]
  },
  "lt": {
-  "note": "How Lithuanian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Lithuanian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Commands, menu actions, and command buttons usually use the Lithuanian infinitive. Use the formal plural imperative in instructions addressed to the user. (Atsisiųsti; Pristabdyti)",
    "- Phrase check boxes as concise options, usually with an infinitive action or a short noun phrase. Keep the label clear about what enabling the box does. (Paleisti atsisiuntimą automatiškai; Rodyti pranešimus)",
@@ -1111,7 +1111,7 @@
   ]
  },
  "lv": {
-  "note": "How Latvian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Latvian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the infinitive for commands on buttons and in menus. Keep button text short and action-focused. (Lejupielādēt; Apturēt)",
    "- Phrase check box labels as concise affirmative options, not as questions or commands. Put the option itself in the label. (Sākt lejupielādi automātiski)",
@@ -1128,12 +1128,12 @@
    "- When a subject is implied, make the verb or participle agree with the understood subject. Prefer wording that makes the subject clear when agreement could be ambiguous. (Lejupielāde apturēta.; Fails lejupielādēts.)",
    "- Use natural Latvian word order and inflection. Do not reproduce English noun stacks; express relationships with Latvian cases or a prepositional phrase. (Lejupielādes ātruma ierobežojums; Fails no servera)",
    "- Prefer established Latvian terms to English loanwords. Use a loanword only when it is established or needed for a technical term, and inflect it according to Latvian grammar. (saite; serveris)",
-   "- Keep product names, file names, URLs, and placeholders unchanged unless the product’s approved terminology specifies otherwise. (Dannex Download Manager; {fileName})",
+   "- Keep product names, file names, URLs, and placeholders unchanged unless the product’s approved terminology specifies otherwise. (DDownloader; {fileName})",
    "- Use Latvian date and time conventions. In a full date, use the genitive form of the month after the day; retain the period after an ordinal day number. (2025. gada 14. maijā; 14. maijs)"
   ]
  },
  "mi": {
-  "note": "How Maori writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Maori writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Whakamahia te kupu mahi hei whakahau. Whakamahia te whakahau hāngū ina whakaingoatia te mea ka pāngia. (Tikiake; Tikiakehia te kōnae.)",
    "- Kia poto ngā pātene, kia mārama hoki te mahi ka mahia. (Okioki; Whakatū anō)",
@@ -1152,13 +1152,13 @@
    "- Whakamahia ngā tohu kōrero āhua kōpiko mō ngā kupu e kōrerotia ana; kaua e tāpiri tohu kōrero ki ngā kupu UI noa. (Kōwhiria “Tikiake”.)",
    "- Kāore ngā tūmahi Māori e panoni i runga i te tangata, i te maha rānei o te kaupapa. Whakaaturia te kaupapa ina kore e mārama ko wai, ko ēhea rānei e pāngia ana. (Kua oti ngā tikiake.; Kua mukua te kōnae.)",
    "- Whakaritea te raupapa kupu Māori mā te tohu wā, te kupu mahi, kātahi ko te mea e pāngia ana, ina hāngai. (Kua tikiakehia te kōnae.; Kei te tirotiro te taupānga i te hononga.)",
-   "- Whakamahia ngā kupu Māori kua taunga kē. Puritia ngā ingoa waitohu me ngā ingoa hangarau e kore e tika kia whakamāoritia; kaua e tāpiri “s” hei tohu maha. (ngā kōnae; Dannex Download Manager)",
+   "- Whakamahia ngā kupu Māori kua taunga kē. Puritia ngā ingoa waitohu me ngā ingoa hangarau e kore e tika kia whakamāoritia; kaua e tāpiri “s” hei tohu maha. (ngā kōnae; DDownloader)",
    "- Whakamahia te papakupu Microsoft mēnā he tāurunga tika mō te horopaki. Kaua e kī he kupu mana nā Microsoft tētahi kupu kāore anō kia manatoko. (Manatokohia te kupu i te papakupu i mua i te tuku.)",
    "- He tūtohutanga ētita ēnei, ehara i te kerēme he aratohu Māori mana nā Microsoft. Me manatoko ngā kupu me ngā rerenga ki te rauemi Microsoft e hāngai ana, me tētahi kaitātari reo Māori. (Whakatūturua te kupu me te kaitātari reo Māori.)"
   ]
  },
  "mk": {
-  "note": "How Macedonian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Macedonian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Обраќајте му се на корисникот учтиво, во второ лице множина. Обично изоставете ја заменката „Вие“; кога е потребна, напишете ја со голема почетна буква. (Изберете папка.; Внесете ја адресата.)",
    "- Командите формулирајте ги како јасни глаголски наредби во второ лице множина. (Преземете ја датотеката.; Изберете „Пауза“.)",
@@ -1183,7 +1183,7 @@
   ]
  },
  "ml": {
-  "note": "How Malayalam writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Malayalam writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- For commands, use a clear verb phrase ending in -ക്കുക; buttons use the same action form, shortened where the meaning stays clear. (ഫയൽ ഡൗൺലോഡ് ചെയ്യുക; സംരക്ഷിക്കുക)",
    "- Phrase menu items as actions or concise noun phrases, consistently with the item’s function. (ഫയൽ തുറക്കുക; ക്രമീകരണങ്ങൾ)",
@@ -1209,7 +1209,7 @@
   ]
  },
  "mr": {
-  "note": "How Marathi writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Marathi writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- आदेशांसाठी आदरार्थी, अनेकवचनी आज्ञार्थी रूप वापरा. (फाइल निवडा; दुवा कॉपी करा)",
    "- बटणावरील मजकूर कृती स्पष्ट करणारा आणि शक्यतो क्रियापदाने संपणारा ठेवा; शेवटी पूर्णविराम देऊ नका. (डाउनलोड सुरू करा; जतन करा)",
@@ -1234,7 +1234,7 @@
   ]
  },
  "ms": {
-  "note": "How Malay writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Malay writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Tulis arahan sebagai kata kerja perintah, biasanya tanpa subjek atau kata sopan tambahan. (Pilih folder destinasi; Masukkan URL)",
    "- Mulakan label butang dengan kata kerja yang menyatakan tindakan; jangan letakkan tanda noktah. (Tambah muat turun; Jeda)",
@@ -1257,7 +1257,7 @@
   ]
  },
  "mt": {
-  "note": "How Maltese writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Maltese writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the direct, concise style of Windows interface text. Address the user as singular ‘you’; normally omit the pronoun and use a direct imperative for an action. (Agħżel folder.; Daħħal l-indirizz.)",
    "- Phrase action commands as imperatives. Keep the verb first where natural; use the same wording for the same action throughout the app. (Ibda t-tniżżil.; Iftaħ il-ħolqa.)",
@@ -1282,7 +1282,7 @@
   ]
  },
  "nb": {
-  "note": "How Norwegian Bokmål writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Norwegian Bokmål writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Bruk infinitiv eller den vanlige kommandoformen for kommandoer, knapper og menyvalg. Velg en kort, tydelig handling. (Lagre; Legg til nedlasting)",
    "- Skriv avmerkingsboksens tekst som en kort påstand eller handling, ikke som en kommando til brukeren. La avmerkingsboksen stå for valget. (Start nedlastingen automatisk; Vis varsler)",
@@ -1292,19 +1292,19 @@
    "- Bruk presens for pågående aktivitet og en kort, naturlig statusform. Sørg for at plassholdere passer grammatisk inn i teksten. (Kontrollerer …; Laster ned {n} filer)",
    "- Skriv feilmeldinger klart og konkret. Ta med hva som ikke kunne gjøres, og behold eventuell feilinformasjon i en tydelig avgrenset del. (Kan ikke åpne filen: {error}.)",
    "- Skriv hendelsesloggoppføringer som korte, informative setninger. Bruk fortid eller en fullført-status som passer hendelsen. (Nedlastingen er fullført.; Tilkoblingen ble avbrutt.)",
-   "- Bruk setningskasus i titler og overskrifter: stor forbokstav i første ord og i egennavn, ellers små bokstaver. (Legg til nedlasting; Innstillinger for Dannex Download Manager)",
+   "- Bruk setningskasus i titler og overskrifter: stor forbokstav i første ord og i egennavn, ellers små bokstaver. (Legg til nedlasting; Innstillinger for DDownloader)",
    "- Skriv ukedager og månedsnavn med liten forbokstav. (mandag; oktober)",
    "- Bruk norsk tegnsetting. Sett ikke mellomrom før komma, punktum eller kolon; bruk mellomrom etter dem. Bruk punktum i fullstendige setninger, men vanligvis ikke i knappeetiketter og korte statuser. (Nedlastingen er fullført.; Klar)",
    "- Bruk norske anførselstegn («…») når ord eller tekst omtales som tekst. Ikke bruk anførselstegn bare for å fremheve et grensesnittelement. (Skriv «nedlasting» i søkefeltet.)",
    "- Bruk ett tegn for ellipsen («…») i tekst som fortsetter eller venter. Ikke legg til ellipser som ren pynt. (Kobler til …; Kontrollerer …)",
    "- La statusord samsvare grammatisk med et underforstått substantiv, eller skriv om statusen så den ikke krever synlig samsvar. (Nedlastingen er satt på pause.; Pauset)",
    "- Følg norsk ordstilling, særlig verbet på andre plass i hovedsetninger. Unngå engelsk ordstilling og lange, tunge nominalfraser. (Nedlastingen starter automatisk.; Velg hvor filen skal lagres.)",
-   "- Bruk etablerte norske ord framfor engelske lånord når de er naturlige. Behold produktnavn og nødvendige forkortelser uendret. (mappe, ikke «folder»; Dannex Download Manager)",
+   "- Bruk etablerte norske ord framfor engelske lånord når de er naturlige. Behold produktnavn og nødvendige forkortelser uendret. (mappe, ikke «folder»; DDownloader)",
    "- Bruk samme term for samme funksjon gjennom hele grensesnittet, og følg termlisten nedenfor. (Bruk «kobling» konsekvent for en lenke i grensesnittet.)"
   ]
  },
  "ne": {
-  "note": "How Nepali writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Nepali writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use polite, direct instructions. Address the user as तपाईं when needed; usually omit the pronoun and use the respectful imperative ending गर्नुहोस्. (डाउनलोड सुरु गर्न डाउनलोड गर्नुहोस्।; फाइल चयन गर्नुहोस्।)",
    "- Phrase action buttons as short, polite imperative verbs. Keep the action first and omit explanatory wording that is not needed to identify it. (पज गर्नुहोस्; फेरि प्रयास गर्नुहोस्)",
@@ -1327,7 +1327,7 @@
   ]
  },
  "nl": {
-  "note": "How Dutch writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Dutch writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Gebruik een neutrale, zakelijke en toegankelijke toon. Spreek de gebruiker aan met u; laat de aanspreekvorm weg als dat natuurlijk kan. (Wilt u deze download verwijderen?; Download voltooid.)",
    "- Formuleer opdrachten in menu's en als knopteksten doorgaans met een infinitief, niet als bevel. (Downloaden; Pauzeren)",
@@ -1352,7 +1352,7 @@
   ]
  },
  "nn": {
-  "note": "How Norwegian Nynorsk writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Norwegian Nynorsk writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the imperative for commands and action buttons. Menu items that perform an action use the same form; do not use infinitives as labels. (Opne; Lagre)",
    "- Phrase check boxes as concise statements describing what the setting does. Use sentence case and omit a final full stop. (Start nedlastingar automatisk)",
@@ -1373,7 +1373,7 @@
   ]
  },
  "or": {
-  "note": "How Odia writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Odia writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- କମାଣ୍ଡକୁ ସମ୍ମାନସୂଚକ ଆଜ୍ଞାର୍ଥକ ରୂପରେ ଲେଖନ୍ତୁ; ସମ୍ଭବ ହେଲେ କର୍ତ୍ତା ସର୍ବନାମ ଛାଡ଼ନ୍ତୁ। (ଫାଇଲ୍ ଖୋଲନ୍ତୁ)",
    "- ବଟନ୍‌ରେ ସଂକ୍ଷିପ୍ତ କାର୍ଯ୍ୟବାଚକ ଶବ୍ଦ ବା ପ୍ରଚଳିତ ଛୋଟ ଲେବଲ୍ ବ୍ୟବହାର କରନ୍ତୁ। (ଡାଉନଲୋଡ୍ ଆରମ୍ଭ କରନ୍ତୁ; ବାତିଲ୍)",
@@ -1385,7 +1385,7 @@
    "- ପ୍ରଗତି ଓ ସ୍ଥିତିରେ ଚାଲୁଥିବା କାମକୁ ସ୍ପଷ୍ଟ କରନ୍ତୁ; ଆପ୍‌କୁ ନିହିତ କର୍ତ୍ତା ଭାବେ ଧରିପାରିବେ। (ଯାଞ୍ଚ କରୁଛି...; {n}ଟି ଡାଉନଲୋଡ୍ ଚାଲିଛି)",
    "- ତ୍ରୁଟିର ଖଣ୍ଡବାକ୍ୟକୁ ସଂକ୍ଷିପ୍ତ ରଖି କାରଣ ବା ବିବରଣୀର କ୍ରମ ସ୍ୱାଭାବିକ ଓଡ଼ିଆ ଅନୁଯାୟୀ ରଖନ୍ତୁ। ({error} କାରଣରୁ ଖୋଲିହେଲା ନାହିଁ)",
    "- ଇଭେଣ୍ଟ୍ ଲଗ୍‌ରେ ଘଟଣାକୁ ନିରପେକ୍ଷ, ସଂକ୍ଷିପ୍ତ ବାକ୍ୟରେ ଲେଖନ୍ତୁ; ଅନାବଶ୍ୟକ ସମ୍ବୋଧନ ଯୋଡ଼ନ୍ତୁ ନାହିଁ। (ଡାଉନଲୋଡ୍ ଆରମ୍ଭ ହେଲା)",
-   "- ଓଡ଼ିଆ ଲିପିରେ ବଡ଼ ଓ ଛୋଟ ଅକ୍ଷରର ଭେଦ ନାହିଁ। ଶୀର୍ଷକରେ ପ୍ରତ୍ୟେକ ଶବ୍ଦକୁ ବଡ଼ ଅକ୍ଷର କରିବା ପରି ଇଂରାଜୀ ଶୈଳୀ ଅନୁସରଣ କରନ୍ତୁ ନାହିଁ; ଉତ୍ପାଦ ନାମକୁ ମୂଳ ରୂପରେ ରଖନ୍ତୁ। (ଡାଉନଲୋଡ୍ ସେଟିଂସ୍; Dannex Download Manager)",
+   "- ଓଡ଼ିଆ ଲିପିରେ ବଡ଼ ଓ ଛୋଟ ଅକ୍ଷରର ଭେଦ ନାହିଁ। ଶୀର୍ଷକରେ ପ୍ରତ୍ୟେକ ଶବ୍ଦକୁ ବଡ଼ ଅକ୍ଷର କରିବା ପରି ଇଂରାଜୀ ଶୈଳୀ ଅନୁସରଣ କରନ୍ତୁ ନାହିଁ; ଉତ୍ପାଦ ନାମକୁ ମୂଳ ରୂପରେ ରଖନ୍ତୁ। (ଡାଉନଲୋଡ୍ ସେଟିଂସ୍; DDownloader)",
    "- ମାସ ଓ ସପ୍ତାହର ଦିନର ନାମ ଓଡ଼ିଆରେ ଲେଖନ୍ତୁ; ଏଗୁଡ଼ିକୁ ବିଶେଷ ଶୀର୍ଷକ ଶୈଳୀ ଦିଅନ୍ତୁ ନାହିଁ। (ଜାନୁଆରୀ; ସୋମବାର)",
    "- ଓଡ଼ିଆ ବାକ୍ୟର ଶେଷରେ ଦଣ୍ଡ (।) ବ୍ୟବହାର କରନ୍ତୁ; ପ୍ରଶ୍ନରେ ପ୍ରଶ୍ନଚିହ୍ନ ଓ ଅଧୂରା ପ୍ରଗତି ସୂଚନାରେ ତିନି ବିନ୍ଦୁ ବ୍ୟବହାର କରନ୍ତୁ। (ଡାଉନଲୋଡ୍ ସମାପ୍ତ ହେଲା।; ଅପେକ୍ଷା କରୁଛି...)",
    "- ବିରାମଚିହ୍ନ ପୂର୍ବରୁ ଖାଲି ସ୍ଥାନ ଦିଅନ୍ତୁ ନାହିଁ; କୋଲନ୍ ପରେ ଗୋଟିଏ ଖାଲି ସ୍ଥାନ ରଖନ୍ତୁ। ଅନାବଶ୍ୟକ ଉଦ୍ଧୃତିଚିହ୍ନ ଏଡ଼ାନ୍ତୁ। (ତ୍ରୁଟି: ଫାଇଲ୍ ମିଳିଲା ନାହିଁ; ‘ସେଟିଂସ୍’ ଖୋଲନ୍ତୁ)",
@@ -1395,7 +1395,7 @@
   ]
  },
  "pa": {
-  "note": "How Punjabi writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Punjabi writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- ਕਮਾਂਡਾਂ ਵਿੱਚ ਸਿੱਧਾ, ਆਦਰ-ਸੂਚਕ ਹੁਕਮੀ ਰੂਪ ਵਰਤੋ। (ਲਿੰਕ ਕਾਪੀ ਕਰੋ; ਫ਼ਾਈਲ ਚੁਣੋ)",
    "- ਬਟਨਾਂ ਉੱਤੇ ਕਾਰਵਾਈ ਨੂੰ ਛੋਟੇ ਕਿਰਿਆ-ਵਾਕ ਨਾਲ ਦਰਸਾਓ। (ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ਕਰੋ; ਰੱਦ ਕਰੋ)",
@@ -1409,7 +1409,7 @@
    "- ਇਵੈਂਟ ਲੌਗ ਦੀਆਂ ਲਾਈਨਾਂ ਸੰਖੇਪ ਅਤੇ ਘਟਨਾ-ਕੇਂਦਰਿਤ ਹੋਣ; ਪੂਰਾ ਵਾਕ ਲੋੜੀਂਦਾ ਨਾ ਹੋਵੇ ਤਾਂ ਕਰਤਾ ਨਾ ਜੋੜੋ। (ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ਹੋਇਆ; ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕੀਤੀ ਗਈ)",
    "- ਜਿੱਥੇ ਕਰਤਾ ਸਪਸ਼ਟ ਨਾ ਹੋਵੇ, ਕਿਰਿਆ ਦਾ ਲਿੰਗ ਅਤੇ ਵਚਨ ਉਸ ਲੁਕੇ ਹੋਏ ਨਾਂਵ ਨਾਲ ਮਿਲਾਓ ਜਿਸ ਵੱਲ ਭਾਵ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ। (ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਹੋ ਗਈ; ਡਾਊਨਲੋਡ ਪੂਰਾ ਹੋਇਆ)",
    "- ਪੰਜਾਬੀ ਦਾ ਆਮ ਕਰਤਾ–ਕਰਮ–ਕਿਰਿਆ ਸ਼ਬਦ-ਕ੍ਰਮ ਰੱਖੋ। ਪਲੇਸਹੋਲਡਰ ਨੂੰ ਉਸੇ ਥਾਂ ਰੱਖੋ ਜਿੱਥੇ ਉਸ ਦੀ ਕਿਸਮ ਸਪਸ਼ਟ ਰਹੇ। (ਫ਼ਾਈਲ ਨੂੰ {folder} ਵਿੱਚ ਸੇਵ ਕੀਤਾ ਗਿਆ; ਡਾਊਨਲੋਡ ਦੀ ਗਤੀ)",
-   "- ਗੁਰਮੁਖੀ ਵਿੱਚ ਵੱਡੇ ਅਤੇ ਛੋਟੇ ਅੱਖਰਾਂ ਦਾ ਫ਼ਰਕ ਨਹੀਂ ਹੁੰਦਾ। ਅੰਗਰੇਜ਼ੀ ਬ੍ਰਾਂਡ ਜਾਂ ਉਤਪਾਦ-ਨਾਂ ਲਿਖਣ ਵੇਲੇ ਉਨ੍ਹਾਂ ਦੀ ਮੂਲ ਲਿਖਤ ਕਾਇਮ ਰੱਖੋ। (Dannex Download Manager; Windows)",
+   "- ਗੁਰਮੁਖੀ ਵਿੱਚ ਵੱਡੇ ਅਤੇ ਛੋਟੇ ਅੱਖਰਾਂ ਦਾ ਫ਼ਰਕ ਨਹੀਂ ਹੁੰਦਾ। ਅੰਗਰੇਜ਼ੀ ਬ੍ਰਾਂਡ ਜਾਂ ਉਤਪਾਦ-ਨਾਂ ਲਿਖਣ ਵੇਲੇ ਉਨ੍ਹਾਂ ਦੀ ਮੂਲ ਲਿਖਤ ਕਾਇਮ ਰੱਖੋ। (DDownloader; Windows)",
    "- ਹਫ਼ਤੇ ਦੇ ਦਿਨਾਂ ਅਤੇ ਮਹੀਨਿਆਂ ਦੇ ਨਾਂ ਆਮ ਨਾਂਵਾਂ ਵਾਂਗ ਲਿਖੋ; ਉਨ੍ਹਾਂ ਨੂੰ ਖ਼ਾਸ ਵੱਡੇ ਅੱਖਰਾਂ ਨਾਲ ਦਰਸਾਉਣ ਦੀ ਲੋੜ ਨਹੀਂ। (ਸੋਮਵਾਰ; ਜਨਵਰੀ)",
    "- ਪੂਰੇ ਵਾਕ ਦੇ ਅੰਤ 'ਤੇ ਪੰਜਾਬੀ ਦਾ ਦੰਡ ‘।’ ਵਰਤੋ। ਬਟਨ, ਲੇਬਲ ਅਤੇ ਛੋਟੇ ਸਥਿਤੀ-ਵਾਕਾਂਸ਼ਾਂ ਦੇ ਅੰਤ 'ਤੇ ਬੇਲੋੜਾ ਵਿਰਾਮ-ਚਿੰਨ੍ਹ ਨਾ ਲਗਾਓ। (ਡਾਊਨਲੋਡ ਪੂਰਾ ਹੋ ਗਿਆ।; ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ਕਰੋ)",
    "- ਵਾਕ ਦੇ ਅੰਦਰ ਕਾਮੇ ਜਾਂ ਕੌਲਨ ਤੋਂ ਪਹਿਲਾਂ ਖਾਲੀ ਥਾਂ ਨਾ ਦਿਓ ਅਤੇ ਉਨ੍ਹਾਂ ਤੋਂ ਬਾਅਦ ਇੱਕ ਖਾਲੀ ਥਾਂ ਦਿਓ। ਜਾਰੀ ਰਹਿਣ ਵਾਲੀ ਕਾਰਵਾਈ ਲਈ ਇਕਸਾਰ ਤਿੰਨ-ਬਿੰਦੀਆਂ ਵਾਲਾ ਚਿੰਨ੍ਹ ਵਰਤੋ। (ਸਥਿਤੀ: ਡਾਊਨਲੋਡ ਜਾਰੀ ਹੈ; ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…)",
@@ -1418,7 +1418,7 @@
   ]
  },
  "pl": {
-  "note": "How Polish writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Polish writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Formułuj polecenia i przyciski jako krótkie czasowniki w trybie rozkazującym, w 2. osobie liczby pojedynczej. Nie dodawaj kropki. (Pobierz; Wstrzymaj)",
    "- Nazwy poleceń w menu zapisuj tak samo jak polecenia na przyciskach. Nazwy kategorii menu mogą być rzeczownikami. (Plik; Otwórz folder)",
@@ -1429,7 +1429,7 @@
    "- W tekstach postępu stosuj zwięzłe rzeczowniki odczasownikowe lub stabilne konstrukcje, które nie wymagają odmiany placeholdera. (Sprawdzanie…; {n} pobrań w toku)",
    "- Fragmenty błędów tłumacz jako naturalne, bezosobowe zdania. Jeśli tekst jest tylko fragmentem komunikatu, nie dodawaj na końcu kropki. (Nie można otworzyć: {error})",
    "- W dzienniku zdarzeń używaj krótkich, jednoznacznych wpisów; bezosobowe formy czasu przeszłego pomagają uniknąć problemów ze zgodnością rodzaju. (Pobieranie wstrzymano; Plik pobrano)",
-   "- W tytułach i nazwach elementów interfejsu stosuj zapis zdaniowy: wielką literą zapisuj pierwszy wyraz oraz nazwy własne, nie każdy wyraz. (Ustawienia pobierania; Menedżer pobierania Dannex Download Manager)",
+   "- W tytułach i nazwach elementów interfejsu stosuj zapis zdaniowy: wielką literą zapisuj pierwszy wyraz oraz nazwy własne, nie każdy wyraz. (Ustawienia pobierania; Menedżer pobierania DDownloader)",
    "- Nazwy miesięcy i dni tygodnia zapisuj małą literą, także w harmonogramach i datach. (poniedziałek, 12 marca; Pobierz w każdy piątek)",
    "- Stosuj polską interpunkcję: bez spacji przed przecinkiem, kropką, dwukropkiem, średnikiem, znakiem zapytania i wykrzyknikiem; po nich wstawiaj jedną spację. (Błąd: nie można pobrać pliku.; Czy chcesz kontynuować?)",
    "- W tekstach interfejsu nie stawiaj kropki po krótkich etykietach, poleceniach ani nagłówkach. Pełne zdania i komunikaty zapisuj z kropką. (Folder docelowy; Nie można zapisać pliku.)",
@@ -1441,7 +1441,7 @@
   ]
  },
  "pt": {
-  "note": "How Portuguese (Portugal) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Portuguese (Portugal) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use português europeu e a terminologia corrente do Windows: «ficheiro», «ecrã» e «transferir». Evite variantes do português do Brasil. (Transferir ficheiros; Guardar na pasta)",
    "- Formule comandos autónomos com o infinitivo. Mantenha a formulação concisa e use a mesma forma em ações equivalentes. (Abrir; Copiar)",
@@ -1465,7 +1465,7 @@
   ]
  },
  "pt-br": {
-  "note": "How Portuguese (Brazil) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Portuguese (Brazil) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use português do Brasil natural, claro e neutro. Prefira construções diretas e evite regionalismos e jargão desnecessário. (Baixar arquivo; O download foi concluído.)",
    "- Dirija-se à pessoa usuária de forma respeitosa e informal, sem usar tu. Evite você quando a frase funcionar sem pronome. (Selecione uma pasta.; Você pode alterar essa opção em Configurações.)",
@@ -1487,7 +1487,7 @@
   ]
  },
  "quz": {
-  "note": "How Quechua writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Quechua writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Write commands and action buttons as direct, singular imperatives, usually ending in -y or -chiy. Omit the subject and any polite pronoun. (Uraykachiy; Sayachiy)",
    "- Phrase menu items as concise actions when they trigger an action; keep the same imperative form used on buttons. (Khiputa uraykachiy)",
@@ -1513,7 +1513,7 @@
   ]
  },
  "ro": {
-  "note": "How Romanian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Romanian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the polite second-person plural imperative for instructions addressed to the user. Avoid informal singular forms. (Selectați fișierul.; Introduceți adresa URL.)",
    "- Keep button labels short. Prefer established action nouns or infinitive forms for common actions; use a clear imperative when the button is phrased as an instruction. (Salvare; Anulare)",
@@ -1537,7 +1537,7 @@
   ]
  },
  "ru": {
-  "note": "How Russian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Russian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the infinitive for commands, menu items, and action buttons. In instructions to the user, use the polite plural imperative. (Открыть; Приостановить)",
    "- Phrase check box labels as concise actions or conditions, usually with an infinitive; make clear what enabling the box does. (Запускать при входе в Windows; Показывать уведомления)",
@@ -1562,7 +1562,7 @@
   ]
  },
  "sk": {
-  "note": "How Slovak writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Slovak writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- For commands, buttons, and menu actions, use the Slovak infinitive. Keep the action concise; do not switch to an imperative just because the control is a button. (Stiahnuť; Pozastaviť sťahovanie)",
    "- Phrase check box labels as short statements or infinitive phrases that clearly describe the enabled behavior. Make the checked and unchecked meaning unambiguous. (Spúšťať aplikáciu pri prihlasovaní; Po dokončení sťahovania vypnúť počítač)",
@@ -1587,7 +1587,7 @@
   ]
  },
  "sl": {
-  "note": "How Slovenian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Slovenian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Za ukaze v gumbih in menijih uporabite kratko velelno obliko; ustaljeni ukazi so lahko v ednini. Menijske skupine so lahko poimenovane z samostalnikom. (Odpri; Prekliči)",
    "- Besedilo potrditvenega polja naj bo kratka oznaka ali ukaz, ki jasno pove, kaj možnost naredi. Piko izpustite. (Samodejno nadaljuj prenose; Zaženi ob zagonu sistema)",
@@ -1608,7 +1608,7 @@
   ]
  },
  "sq": {
-  "note": "How Albanian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Albanian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Përdor trajtën joformale të vetës së dytë njëjës për t’iu drejtuar përdoruesit. Mbaje të njëjtën trajtë në udhëzime dhe pyetje. (Zgjidh dosjen ku do t’i ruash skedarët.; A dëshiron ta ndalosh shkarkimin?)",
    "- Formulo komandat me folje në urdhërore, njëjës. Mbaji të shkurtra dhe nisji me veprimin kryesor. (Shkarko; Rifillo shkarkimin)",
@@ -1632,7 +1632,7 @@
   ]
  },
  "sr": {
-  "note": "How Serbian (Cyrillic) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Serbian (Cyrillic) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Формулишите команде у облику заповести. У упутствима се кориснику обраћајте учтивим обликом множине; не користите неформално „ти“. (Изаберите фасциклу.; Унесите адресу везе.)",
    "- Натписи на дугмадима нека буду кратке команде или устаљени називи радњи. Користите устаљене облике, а не реченице. (Преузми; Настави)",
@@ -1655,7 +1655,7 @@
   ]
  },
  "sr-latn": {
-  "note": "How Serbian (Latin) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Serbian (Latin) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the formal second-person plural when addressing the user; omit the pronoun unless it is needed for clarity. Phrase instructions as polite imperatives. (Izaberite fasciklu za preuzimanje.; Unesite adresu veze.)",
    "- Use the formal imperative for action buttons and menu commands. Keep labels concise and omit terminal punctuation. (Preuzmite; Pauzirajte)",
@@ -1676,7 +1676,7 @@
   ]
  },
  "sv": {
-  "note": "How Swedish writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Swedish writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the informal second person, du, when addressing the user. Avoid Ni and unnecessary pronouns; use a natural imperative for instructions. (Välj en mapp.; Du kan ändra inställningen senare.)",
    "- Phrase commands and action buttons as concise imperatives. Keep the same verb for the same action throughout the app. (Spara; Pausa)",
@@ -1699,7 +1699,7 @@
   ]
  },
  "ta": {
-  "note": "How Tamil writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Tamil writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Commands, buttons, and action menu items use a concise, polite imperative ending in “-வும்”. Use the same wording for the same action wherever it appears. (பதிவிறக்கத்தைத் தொடங்கவும்; கோப்பை நீக்கவும்)",
    "- Checkbox labels name an option or state; do not phrase them as commands or questions. (பதிவிறக்கம் முடிந்ததும் கணினியை அணைக்கவும்; தானாகத் தொடங்கு)",
@@ -1721,7 +1721,7 @@
   ]
  },
  "te": {
-  "note": "How Telugu writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Telugu writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Commands use a concise, respectful imperative. Do not add a word for “please.” (డౌన్‌లోడ్‌ను ప్రారంభించండి; లింక్‌ను కాపీ చేయండి)",
    "- Button labels use the same imperative for actions; retain established short labels where appropriate. (సేవ్ చేయండి; సరే)",
@@ -1746,7 +1746,7 @@
   ]
  },
  "th": {
-  "note": "How Thai writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Thai writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- เขียนคำสั่งเป็นคำกริยาสั้น ๆ โดยละประธานและคำลงท้ายสุภาพ (ดาวน์โหลด; เพิ่มลิงก์)",
    "- ใช้คำกริยาแสดงการกระทำบนปุ่มให้กระชับ ไม่เติมเครื่องหมายวรรคตอน (เริ่ม; ยกเลิก)",
@@ -1758,7 +1758,7 @@
    "- เขียนสถานะหรือความคืบหน้าด้วย กำลัง ตามด้วยคำกริยา; ใช้จุดไข่ปลาเมื่อกระบวนการยังดำเนินอยู่ (กำลังตรวจสอบ...; กำลังดาวน์โหลด {n} รายการ)",
    "- เขียนข้อความผิดพลาดให้เป็นธรรมชาติและคงความหมายของส่วนแปรผันไว้ โดยไม่เติมประธานที่ไม่จำเป็น (ไม่สามารถเปิดได้: {error})",
    "- บันทึกเหตุการณ์ใช้ถ้อยคำสั้น ชัด และบอกผลหรือการกระทำโดยตรง (ดาวน์โหลดไฟล์เสร็จแล้ว; หยุดดาวน์โหลดชั่วคราว)",
-   "- ภาษาไทยไม่มีตัวพิมพ์ใหญ่หรือตัวพิมพ์เล็ก จึงไม่ต้องปรับรูปคำตามตัวพิมพ์; คงรูปชื่อผลิตภัณฑ์ภาษาอังกฤษตามชื่อทางการ (Dannex Download Manager; Windows 11)",
+   "- ภาษาไทยไม่มีตัวพิมพ์ใหญ่หรือตัวพิมพ์เล็ก จึงไม่ต้องปรับรูปคำตามตัวพิมพ์; คงรูปชื่อผลิตภัณฑ์ภาษาอังกฤษตามชื่อทางการ (DDownloader; Windows 11)",
    "- ใช้ชื่อเดือนและวันในสัปดาห์ภาษาไทยตามปกติ ไม่ใช้รูปแบบตัวพิมพ์ใหญ่หรือตัวพิมพ์เล็ก (วันจันทร์; มกราคม)",
    "- ใช้เครื่องหมายวรรคตอนเท่าที่จำเป็น; ไม่ใส่จุดท้ายปุ่ม ป้ายกำกับ หรือรายการเมนู (ดาวน์โหลดเสร็จแล้ว; ไม่สามารถเชื่อมต่อได้: {error})",
    "- ไม่เว้นวรรคภายในคำหรือระหว่างคำไทยที่เป็นวลีเดียวกัน; เว้นวรรคคั่นวลีหรือประโยค และคั่นข้อความไทยกับตัวแปรเมื่อช่วยให้อ่านง่าย (กำลังดาวน์โหลด {n} รายการ; บันทึกแล้ว เปิดโฟลเดอร์)",
@@ -1770,7 +1770,7 @@
   ]
  },
  "tr": {
-  "note": "How Turkish writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Turkish writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Komutlarda arayüz boyunca tutarlı, kısa emir biçimi kullanın; zamir eklemeyin. (İndirmeyi başlat; Bağlantıyı kopyala)",
    "- Düğme metinlerinde eylemi doğrudan ifade edin. Kısa ve yerleşik eylem adları kullanın. (Kaydet; Duraklat)",
@@ -1787,16 +1787,16 @@
    "- Ay ve gün adlarını cümle başında olmadıkça küçük harfle yazın. (12 mayıs; pazartesi günü)",
    "- Noktalama işaretlerini Türkçe yazım kurallarına göre kullanın: işaretten önce boşluk bırakmayın, sonrasında bir boşluk bırakın. Tam cümleleri noktayla bitirin; kısa arayüz etiketlerine nokta eklemeyin. (İndirme tamamlandı.; İndirme konumu)",
    "- Üç nokta yerine tek karakterli üç nokta (…) kullanın. Tırnak gereken yerlerde Türkçe tipografik çift tırnakları tercih edin. (Bağlantı denetleniyor…; “İndirmeyi başlat” seçeneği)",
-   "- Özel ada gelen çekim ekini kesme işaretiyle ayırın; ürün adlarını değiştirmeyin. (Windows'ta; Dannex Download Manager'ı)",
+   "- Özel ada gelen çekim ekini kesme işaretiyle ayırın; ürün adlarını değiştirmeyin. (Windows'ta; DDownloader'ı)",
    "- Özne bağlamdan belliyse Türkçede özneyi düşürebilirsiniz; yüklemi özneyle uyumlu kurun. Sayı bildiren çoğul öznelerle genellikle tekil yüklem kullanın. (İndirme duraklatıldı.; 3 dosya indiriliyor.)",
    "- Türkçenin doğal özne-nesne-yüklem sırasını izleyin; İngilizce sözcük dizilişini korumayın. (Dosya indiriliyor.; Bağlantıyı şimdi denetle.)",
-   "- Yerleşik Türkçe karşılığı bulunan İngilizce sözcükleri kullanmayın. Kaçınılmaz teknik terimleri tutarlı kullanın; ürün ve dosya adlarını çevirmeyin. (klasör (folder değil); Dannex Download Manager)",
+   "- Yerleşik Türkçe karşılığı bulunan İngilizce sözcükleri kullanmayın. Kaçınılmaz teknik terimleri tutarlı kullanın; ürün ve dosya adlarını çevirmeyin. (klasör (folder değil); DDownloader)",
    "- Sayı ve ölçü birimi arasında boşluk bırakın; Türkçe sayı ve yüzde yazımını kullanın. (10 MB; %50)",
    "- Eylem türlerini birbirinden ayırın: bir ayarı gözden geçirmek için denetlemek, doğruluğunu teyit etmek için doğrulamak, işlevi denemek için test etmek uygundur. (Güncelleştirmeleri denetle; Dosya bütünlüğünü doğrula)"
   ]
  },
  "tt": {
-  "note": "How Tatar writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Tatar writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Командаларны, төймәләрне һәм меню пунктларын кыска фигыль исемнәре белән бирегез. Бер үк гамәл өчен бер үк форманы кулланыгыз; боерык фигыль һәм «зинһар» сүзен кулланмагыз. (Йөкләүне башлау; Туктату)",
    "- Тикшерү тартмаларында эшне яки шартны белдергән кыска сүзтезмә кулланыгыз. (Йөкләү тәмамлангач, компьютерны сүндерү)",
@@ -1808,7 +1808,7 @@
    "- Вакыйгалар журналында гамәлнең нәтиҗәсен өнгөрсөн цагта, товч һәм ойлгомжтой итеп бичнэ үү. Кирәк булса, һәр юлны нокта белән тәмамлагыз. (Йөкләү башланды.)",
    "- Сүзтезмәдә хәбәрне татарча килешү тәртибенә туры китерегез. Җансыз күплек исемнәр белән хәбәрне берлектә кулланырга мөмкин. (Йөкләү тәмамланды.; Файллар йөкләнә.)",
    "- Татар теленең гадәти сүз тәртибен саклагыз: ачыклаучы сүзләр исемнән, ә тәмамлык һәм хәл хәбәрдән алда килә. (Файлны хәзер йөкләү; Яңа сылтама өстәү)",
-   "- Баш хәрефне җөмлә башында, ялгызлык исемнәрдә һәм сакланырга тиешле бренд исемнәрендә генә кулланыгыз. Башлыкларны һәм меню атамаларын һәр сүзне баш хәрефтән башлап язмагыз. (Йөкләүләр; Dannex Download Manager)",
+   "- Баш хәрефне җөмлә башында, ялгызлык исемнәрдә һәм сакланырга тиешле бренд исемнәрендә генә кулланыгыз. Башлыкларны һәм меню атамаларын һәр сүзне баш хәрефтән башлап язмагыз. (Йөкләүләр; DDownloader)",
    "- Ай һәм атна көннәре исемнәре гади текстта баш хәрефтән язылмый. (12 март, дүшәмбе)",
    "- Татар орфографиясен һәм тыныш билгеләренең гадәти кагыйдәләрен саклагыз: тыныш билгесе алдыннан буш урын куймагыз, аннан соң бер буш урын калдырыгыз. Язулар һәм төймә исемнәре ахырында нокта куймагыз. (Файлны сайлагыз; Хата: файл табылмады.)",
    "- Киселгән хәбәр өчен бер символлы күпнокта урынына «…» кулланыгыз. Керү кырындагы үрнәкне яки алмаштыргычны үзгәртмәгез. (Йөкләнә…; {error})",
@@ -1817,7 +1817,7 @@
   ]
  },
  "ug": {
-  "note": "How Uyghur writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Uyghur writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use Uyghur Arabic script and natural Uyghur phrasing. Follow right-to-left layout; keep numbers, file paths, URLs, and placeholders intact and ensure mixed-direction text displays correctly. (چۈشۈرۈش تاماملاندى; {n} دانە ھۆججەت)",
    "- Phrase commands as concise, polite instructions, using the second-person imperative ending ـڭ. Do not add a subject unless needed. (ھۆججەتنى تاللاڭ; چۈشۈرۈش ئورنىنى ئۆزگەرتىڭ)",
@@ -1830,7 +1830,7 @@
    "- Use a concise ongoing-action form for progress and status text. Retain the ellipsis when the source indicates that an operation is continuing. (تەكشۈرۈۋاتىدۇ…; {n} دانە ھۆججەت چۈشۈرۈلۈۋاتىدۇ)",
    "- Write error messages as clear statements. For reusable error fragments, put the cause or detail after a colon and preserve the placeholder. (ئېچىش مۇمكىن بولمىدى: {error}; ئۇلىنىش مەغلۇپ بولدى.)",
    "- Write event log entries as brief, completed events, usually in the past tense. Include a final full stop for a complete sentence. (چۈشۈرۈش باشلاندى.; ھۆججەت ساقلاندى.)",
-   "- Uyghur Arabic script has no uppercase or lowercase. Use the same spelling for a term throughout; preserve the official spelling of product and brand names. (Windows; Dannex Download Manager)",
+   "- Uyghur Arabic script has no uppercase or lowercase. Use the same spelling for a term throughout; preserve the official spelling of product and brand names. (Windows; DDownloader)",
    "- Do not capitalize titles, months, or weekdays; capitalization does not apply in Uyghur script. Use ordinary Uyghur wording for their names. (يەكشەنبە; يانۋار)",
    "- Use Uyghur punctuation: ، for a comma, ؛ for a semicolon, and ؟ for a question mark. Do not put a space before punctuation; put one space after it when more text follows. (ئىسمى، چوڭلۇقى ۋە ھالىتى; داۋاملاشتۇرامسىز؟)",
    "- Use «…» for quotations, with no spaces just inside the quotation marks. Use an ellipsis (…) for a continuing operation and avoid repeated dots. («چۈشۈرۈش»; ئۇلىنىۋاتىدۇ…)",
@@ -1842,7 +1842,7 @@
   ]
  },
  "uk": {
-  "note": "How Ukrainian writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Ukrainian writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use the Ukrainian infinitive for buttons and menu commands. Use short noun phrases or statements for check boxes; do not phrase them as commands. (Зберегти; Файл > Відкрити)",
    "- Address the user directly and politely as «ви», lowercase. Prefer clear, concise instructions over impersonal or overly formal wording. (Виберіть папку для завантажень.; Введіть адресу посилання.)",
@@ -1867,7 +1867,7 @@
   ]
  },
  "ur": {
-  "note": "How Urdu writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Urdu writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- احکامات اور بٹنوں کے لیے مختصر، مؤدبانہ جمع کا صیغہ استعمال کریں۔ فعل عموماً جملے کے آخر میں آئے۔ (ڈاؤن لوڈ شروع کریں; فائل محفوظ کریں)",
    "- مینو کے عملی آئٹم بھی فعلِ امر میں لکھیں؛ نیویگیشن یا زمرے کے نام اسم کے طور پر رکھیں۔ (تمام ڈاؤن لوڈ روکیں; ڈاؤن لوڈز)",
@@ -1892,7 +1892,7 @@
   ]
  },
  "uz": {
-  "note": "How Uzbek writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Uzbek writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Use standard Uzbek in Latin script. Address the user politely with the second-person plural; do not switch to informal forms. (Faylni tanlang.; Davom etish uchun havolani kiriting.)",
    "- Phrase direct commands with the polite imperative. Use concise action phrases for menu commands; keep the form consistent within a menu. (Button: Yuklab oling; Menu item: Yuklab olish)",
@@ -1903,7 +1903,7 @@
    "- Use concise status phrases rather than full sentences. For ongoing actions, use the -ilmoqda form; retain placeholders and include the counted item when needed. (Tekshirilmoqda…; {n} ta fayl yuklab olinmoqda)",
    "- Make error text natural and direct. In a fragment, put the failed action first and separate a supplied detail with a colon. (Ochib bo‘lmadi: {error})",
    "- Write event log entries as short, complete statements. Use a period for a complete sentence, but not for a label or fragment. (Yuklab olish boshlandi.)",
-   "- Use sentence case for headings, buttons, menu items, and labels. Capitalize proper names, not every word in a title. (Yuklab olish sozlamalari; Dannex Download Manager)",
+   "- Use sentence case for headings, buttons, menu items, and labels. Capitalize proper names, not every word in a title. (Yuklab olish sozlamalari; DDownloader)",
    "- Write month and weekday names in lowercase, except at the beginning of a sentence. (12-mart, dushanba)",
    "- Use Uzbek punctuation conventions. Put no space before punctuation and one space after it; use an ellipsis for an ongoing action or an action that opens another interface. (Tekshirilmoqda…; Qo‘shimcha parametrlar…)",
    "- Use Uzbek typographic quotation marks for quoted text. Keep placeholders exactly as supplied and do not insert spaces inside them. (“Yuklab olish” tugmasini bosing.; {file_name})",
@@ -1915,7 +1915,7 @@
   ]
  },
  "vi": {
-  "note": "How Vietnamese writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Vietnamese writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- Dùng động từ ngắn ở dạng mệnh lệnh cho lệnh và nút; không thêm “Hãy” hoặc lời lịch sự nếu không cần thiết. (Tải xuống; Tạm dừng)",
    "- Mục menu thường dùng cùng dạng động từ với lệnh hoặc nút tương ứng; không đặt dấu chấm cuối. (Tệp > Thêm liên kết; Tải xuống > Dừng)",
@@ -1934,11 +1934,11 @@
    "- Dùng dấu ngoặc kép tiếng Việt “…” khi cần trích dẫn tên hoặc nội dung; không chèn khoảng trắng bên trong dấu ngoặc. (Không tìm thấy “Tệp của tôi”.; Tìm kiếm “bản cập nhật”)",
    "- Giữ nguyên biến số, mã định dạng và ký hiệu kỹ thuật; chỉ đổi vị trí khi cần để câu tiếng Việt tự nhiên. (Đã tải xuống {n} tệp; Không thể mở {filename}: {error})",
    "- Ưu tiên từ tiếng Việt rõ nghĩa và thuật ngữ Windows nhất quán; chỉ giữ từ vay mượn hoặc chữ viết tắt đã quen dùng, chẳng hạn URL và Wi-Fi. (liên kết; tệp)",
-   "- Không dịch tên sản phẩm, tên thương hiệu hoặc tên riêng; giữ nguyên cách viết chính thức. (Dannex Download Manager; Microsoft Windows)"
+   "- Không dịch tên sản phẩm, tên thương hiệu hoặc tên riêng; giữ nguyên cách viết chính thức. (DDownloader; Microsoft Windows)"
   ]
  },
  "zh-hans": {
-  "note": "How Chinese (Simplified) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Chinese (Simplified) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- 命令用简短的动宾结构，不加“请”或“您”；中文动词本身即可表达指令。 (添加下载; 选择保存位置)",
    "- 按钮文字描述点击后执行的操作，通常用动宾结构；避免句号。 (开始下载; 取消)",
@@ -1962,7 +1962,7 @@
   ]
  },
  "zh-hant": {
-  "note": "How Chinese (Traditional) writes Dannex Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
+  "note": "How Chinese (Traditional) writes DDownloader: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule.",
   "rules": [
    "- 命令、按鈕與功能表項目使用精簡的動作詞或動詞片語；同一動作在各處用詞一致，不加句號。 (Download → 下載; Pause → 暫停)",
    "- 核取方塊標籤描述啟用後的選項或狀態，簡潔明確；不要寫成對使用者的指令。 (Start automatically → 自動啟動; Play a sound when complete → 完成時播放音效)",

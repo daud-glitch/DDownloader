@@ -54,8 +54,8 @@ context	source	translation
 
 To send your changes:
 
-- Open a pull request on [GitHub](https://github.com/Riskraptor/dannexdownloadmanager) with the edited catalog, or
-- [open an issue](https://github.com/Riskraptor/dannexdownloadmanager/issues) describing what should change, if you'd rather not edit the file.
+- Open a pull request on [GitHub](https://www.ddownloader.tech) with the edited catalog, or
+- [open an issue](https://www.ddownloader.tech/issues) describing what should change, if you'd rather not edit the file.
 
 ## Next steps
 

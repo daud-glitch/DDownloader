@@ -1,4 +1,4 @@
-// Dannex Download Manager's remote page as an installed app: its files kept on the phone, so
+// DDownloader's remote page as an installed app: its files kept on the phone, so
 // the app (and a link shared to it) opens while the computer can't be reached; the page then
 // keeps the link and sends it once DDM answers (js/share.js). Nothing else is kept: the list,
 // the API and the files DDM sends always come from DDM.

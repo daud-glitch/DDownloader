@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Croatian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Croatian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Deinstaliranje programa %1.
 TaskBrowser=Postavi integraciju &preglednika (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Otvori .&torrent datoteke i magnetne veze pomoću programa DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Instaliraj Dannex &Player za gledanje videozapisa tijekom preuzimanja
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Instaliraj DDownloader &Player za gledanje videozapisa tijekom preuzimanja
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Pokreni DDM pri pokretanju sustava &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Nekoliko mogućnosti
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager može to postaviti umjesto vas.
+ChoicesDesc=DDownloader Download Manager može to postaviti umjesto vas.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Postavljanje nekih dijelova završit će se sljedeći put kad se povežete s internetom.
 ;en Launch=Start {#AppName}
-Launch=Pokreni Dannex Download Manager
+Launch=Pokreni DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dodaj Dannex Download Manager u moj &preglednik
+AddExtension=Dodaj DDownloader Download Manager u moj &preglednik
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Želite li izbrisati i popis preuzimanja i postavke?%n%nPreuzete datoteke neće biti dirane u svakom slučaju.

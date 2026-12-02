@@ -95,7 +95,7 @@ impl App {
         }
     }
 
-    /// Play media `at` of `snap` in the Dannex Player from where it was left (`fresh`: from its
+    /// Play media `at` of `snap` in the DDownloader Player from where it was left (`fresh`: from its
     /// start, its place forgotten first), with what follows it. Its file is looked at beside the
     /// window first: one gone is said, and the Library looks at its files again.
     pub(super) fn library_play(&mut self, snap: &crate::library::Snapshot, at: usize, fresh: bool) {

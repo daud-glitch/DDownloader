@@ -1,6 +1,6 @@
-//! Dannex Download Manager's command channel (shared by the app, its command line and the browser host).
+//! DDownloader's command channel (shared by the app, its command line and the browser host).
 //! Single-instance command channel. The running app listens on a localhost port and writes
-//! `{port, token}` to `%APPDATA%\dannexdownloadmanager\ipc.json`; a second launch (IDM-style command line)
+//! `{port, token}` to `%APPDATA%\ddownloader\ipc.json`; a second launch (IDM-style command line)
 //! or the browser's native messaging host sends one JSON line per command, carrying the token.
 //! Only connections from 127.0.0.1 with the right token are accepted.
 
@@ -102,7 +102,7 @@ pub struct Command {
     /// The remote control: an uploaded .torrent file's bytes (never read from a request line).
     #[serde(skip)]
     pub torrent_file: Option<Vec<u8>>,
-    /// The remote control (#157, `dannexdownloadmanager-cli pair`): show a new pairing code;
+    /// The remote control (#157, `ddownloader-cli pair`): show a new pairing code;
     /// answered with it, the page's addresses and a QR code to scan ([`api::PairAnswer`]).
     pub pair: bool,
     /// `/exit` (beyond IDM): the running app saves and quits (the installer, before an upgrade
@@ -325,7 +325,7 @@ struct Envelope {
     cmd: Command,
 }
 
-/// The environment variable `DDM_<name>`, else `MDM_<name>`, its name in Dannex up to 0.6.5
+/// The environment variable `DDM_<name>`, else `MDM_<name>`, its name in DDownloader up to 0.6.5
 /// (and in the scripts, services and containers set up then): the settings a person gives DDM
 /// by its environment, `DATA_DIR` and a server's (`DOWNLOADS`, `REMOTE…`, docs/server.md), the
 /// log's detail (`LOG`), native Wayland (`WAYLAND`). Developers' and tests' switches keep their
@@ -347,8 +347,9 @@ pub fn set_data_dir(dir: PathBuf) {
     let _ = DATA_DIR.set(dir);
 }
 
-/// The app's data folder, `%APPDATA%\dannexdownloadmanager` (list, settings, channel, crash
-/// log). The folder of the app's former codename, `idmnext`, is moved here once.
+/// The app's data folder, `%APPDATA%\ddownloader` (list, settings, channel, crash
+/// log). The folders of the names before it (`dannexdownloadmanager`, the program's until it was
+/// renamed, then the codename `idmnext`) are moved here once.
 ///
 /// `DDM_DATA_DIR` (or `MDM_DATA_DIR`, [`env_var_os`]) overrides it (a separate instance with its
 /// own list and channel: a server, tests, screenshots). Portable mode: a writable `data` folder
@@ -370,10 +371,20 @@ pub fn data_dir() -> Option<PathBuf> {
             return Some(dir);
         }
         let base = dirs::data_dir()?;
-        let dir = base.join("dannexdownloadmanager");
-        let legacy = base.join("idmnext");
-        if !dir.exists() && legacy.is_dir() {
-            let _ = std::fs::rename(&legacy, &dir);
+        let dir = base.join("ddownloader");
+        // An earlier name's folder is taken over: today's name first, then the codename before
+        // it. A running copy of that version may hold a file in it (Windows refuses the
+        // rename then): it is used where it is, and the next start moves it.
+        if !dir.exists() {
+            for former in ["dannexdownloadmanager", "idmnext"] {
+                let old = base.join(former);
+                if old.is_dir() {
+                    if std::fs::rename(&old, &dir).is_err() {
+                        return Some(old);
+                    }
+                    break;
+                }
+            }
         }
         Some(dir)
     })
@@ -494,7 +505,7 @@ impl std::fmt::Display for SendError {
     }
 }
 
-/// Send `cmd` to a running Dannex Download Manager.
+/// Send `cmd` to a running DDownloader.
 pub fn send(cmd: &Command) -> Result<(), SendError> {
     let ack = exchange(cmd, ANSWER_WAIT)?;
     if ack.trim() == "ok" {

@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "ส่งไฟล์ ลิงก์ และวิดีโอที่คุณดาวน์โหลดในเบราว์เซอร์ไปยังแอป Dannex Download Manager บนคอมพิวเตอร์ของคุณ"
+    "message": "ส่งไฟล์ ลิงก์ และวิดีโอที่คุณดาวน์โหลดในเบราว์เซอร์ไปยังแอป DDownloader บนคอมพิวเตอร์ของคุณ"
   },
   "menu": {
     "message": "ดาวน์โหลดด้วย DDM"
@@ -36,7 +36,7 @@
     "message": "ส่งไปยัง DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager ไม่ได้ติดตั้งหรือไม่ได้เริ่มทำงาน"
+    "message": "DDownloader ไม่ได้ติดตั้งหรือไม่ได้เริ่มทำงาน"
   },
   "video_drag": {
     "message": "ลากเพื่อย้ายไปตามขอบวิดีโอ"
@@ -54,28 +54,28 @@
     "message": "ดาวน์โหลดวิดีโอและเสียงทั้งหมดด้วย DDM"
   },
   "status_not_installed": {
-    "message": "ไม่ได้ติดตั้ง Dannex Download Manager"
+    "message": "ไม่ได้ติดตั้ง DDownloader"
   },
   "status_installed": {
-    "message": "ติดตั้ง Dannex Download Manager แล้ว"
+    "message": "ติดตั้ง DDownloader แล้ว"
   },
   "status_forbidden": {
-    "message": "อัปเดต Dannex Download Manager"
+    "message": "อัปเดต DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager ไม่เริ่มทำงาน"
+    "message": "DDownloader ไม่เริ่มทำงาน"
   },
   "status_host_failed": {
-    "message": "มีบางอย่างบล็อก Dannex Download Manager อยู่"
+    "message": "มีบางอย่างบล็อก DDownloader อยู่"
   },
   "status_too_large": {
-    "message": "ส่งการดาวน์โหลดล่าสุดไปที่ Dannex Download Manager ไม่ได้"
+    "message": "ส่งการดาวน์โหลดล่าสุดไปที่ DDownloader ไม่ได้"
   },
   "status_update_app": {
-    "message": "อัปเดต Dannex Download Manager เพื่อใช้ความสามารถทั้งหมดของส่วนขยายนี้"
+    "message": "อัปเดต DDownloader เพื่อใช้ความสามารถทั้งหมดของส่วนขยายนี้"
   },
   "popup_take": {
-    "message": "ส่งการดาวน์โหลดไปที่ Dannex Download Manager"
+    "message": "ส่งการดาวน์โหลดไปที่ DDownloader"
   },
   "popup_proxy": {
     "message": "ดาวน์โหลดผ่าน VPN หรือพร็อกซีของเบราว์เซอร์นี้"
@@ -105,28 +105,28 @@
     "message": "การดาวน์โหลดล่าสุดอยู่ในเบราว์เซอร์"
   },
   "declined_file_type": {
-    "message": "ชนิดไฟล์นี้ไม่อยู่ในรายการของ Dannex Download Manager (ตัวเลือก → ชนิดไฟล์)"
+    "message": "ชนิดไฟล์นี้ไม่อยู่ในรายการของ DDownloader (ตัวเลือก → ชนิดไฟล์)"
   },
   "declined_site": {
-    "message": "ไซต์นี้อยู่ในรายการไซต์ที่ Dannex Download Manager ไม่รับการดาวน์โหลด (ตัวเลือก → ชนิดไฟล์)"
+    "message": "ไซต์นี้อยู่ในรายการไซต์ที่ DDownloader ไม่รับการดาวน์โหลด (ตัวเลือก → ชนิดไฟล์)"
   },
   "declined_address": {
-    "message": "ที่อยู่นี้อยู่ในรายการที่อยู่ที่ Dannex Download Manager ไม่รับ (ตัวเลือก → ชนิดไฟล์)"
+    "message": "ที่อยู่นี้อยู่ในรายการที่อยู่ที่ DDownloader ไม่รับ (ตัวเลือก → ชนิดไฟล์)"
   },
   "declined_small": {
-    "message": "ไฟล์เล็กกว่าขนาดไฟล์ที่เล็กที่สุดที่ Dannex Download Manager รับ (ตัวเลือก → ชนิดไฟล์)"
+    "message": "ไฟล์เล็กกว่าขนาดไฟล์ที่เล็กที่สุดที่ DDownloader รับ (ตัวเลือก → ชนิดไฟล์)"
   },
   "declined_browser": {
-    "message": "ไม่ได้เลือกเบราว์เซอร์นี้ในตัวเลือก → ทั่วไป ของ Dannex Download Manager"
+    "message": "ไม่ได้เลือกเบราว์เซอร์นี้ในตัวเลือก → ทั่วไป ของ DDownloader"
   },
   "declined_integration_off": {
-    "message": "การรวมเบราว์เซอร์ปิดอยู่ในตัวเลือก → ทั่วไป ของ Dannex Download Manager"
+    "message": "การรวมเบราว์เซอร์ปิดอยู่ในตัวเลือก → ทั่วไป ของ DDownloader"
   },
   "declined_site_access": {
     "message": "ส่วนขยายนี้ไม่ได้รับอนุญาตในไซต์นั้น"
   },
   "declined_handed_back": {
-    "message": "คุณเลือก ดาวน์โหลดด้วยเบราว์เซอร์ สำหรับรายการนี้ใน Dannex Download Manager"
+    "message": "คุณเลือก ดาวน์โหลดด้วยเบราว์เซอร์ สำหรับรายการนี้ใน DDownloader"
   },
   "video_off": {
     "message": "ปุ่มดาวน์โหลดปิดอยู่บนไซต์นี้"
@@ -159,7 +159,7 @@
     "message": "ไม่มีวิดีโอให้ดาวน์โหลดที่นี่"
   },
   "video_playlist": {
-    "message": "รายการวิดีโอ: เลือกใน Dannex Download Manager"
+    "message": "รายการวิดีโอ: เลือกใน DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM กำลังเตรียมพร้อมสำหรับวิดีโอ ลองอีกครั้งในอีกสักครู่"
@@ -168,7 +168,7 @@
     "message": "การค้นหาใช้เวลานานเกินไป"
   },
   "video_busy": {
-    "message": "Dannex Download Manager กำลังยุ่งกับวิดีโออื่น"
+    "message": "DDownloader กำลังยุ่งกับวิดีโออื่น"
   },
   "video_queued": {
     "message": "เพิ่มลงในคิวแล้ว"
@@ -225,7 +225,7 @@
     "message": "คอมพิวเตอร์เครื่องนี้"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager บนคอมพิวเตอร์เครื่องอื่น"
+    "message": "DDownloader บนคอมพิวเตอร์เครื่องอื่น"
   },
   "popup_remote_code": {
     "message": "รหัสจับคู่"
@@ -273,13 +273,13 @@
     "message": "ปิด"
   },
   "tip_on": {
-    "message": "Dannex Download Manager เปิดอยู่"
+    "message": "DDownloader เปิดอยู่"
   },
   "tip_off": {
-    "message": "Dannex Download Manager ปิดอยู่"
+    "message": "DDownloader ปิดอยู่"
   },
   "tip_remote": {
-    "message": "การดาวน์โหลดจะส่งไปยัง Dannex Download Manager ที่ $address$",
+    "message": "การดาวน์โหลดจะส่งไปยัง DDownloader ที่ $address$",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "ปิดใน Dannex Download Manager"
+    "message": "ปิดใน DDownloader"
   },
   "status_duplicate": {
     "message": "มีสำเนาอื่นของส่วนขยายนี้ติดตั้งอยู่"
@@ -318,19 +318,19 @@
     "message": "เพิ่มเติม"
   },
   "page_checking": {
-    "message": "กำลังค้นหา Dannex Download Manager…"
+    "message": "กำลังค้นหา DDownloader…"
   },
   "page_on_lead": {
-    "message": "การดาวน์โหลดที่เริ่มในเบราว์เซอร์นี้จะไปที่ Dannex Download Manager"
+    "message": "การดาวน์โหลดที่เริ่มในเบราว์เซอร์นี้จะไปที่ DDownloader"
   },
   "page_off_lead": {
     "message": "ปิดอยู่ การดาวน์โหลดจึงอยู่ในเบราว์เซอร์นี้"
   },
   "page_remote_title": {
-    "message": "การดาวน์โหลดไปที่ Dannex Download Manager เครื่องอื่น"
+    "message": "การดาวน์โหลดไปที่ DDownloader เครื่องอื่น"
   },
   "page_remote_lead": {
-    "message": "การดาวน์โหลดที่เริ่มในเบราว์เซอร์นี้จะไปที่ Dannex Download Manager ที่ $address$",
+    "message": "การดาวน์โหลดที่เริ่มในเบราว์เซอร์นี้จะไปที่ DDownloader ที่ $address$",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "ส่วนขยายนี้ต้องใช้แอป Dannex Download Manager ที่ให้ใช้ฟรี ติดตั้งแอปนั้น แล้วหน้านี้จะอัปเดตเอง"
+    "message": "ส่วนขยายนี้ต้องใช้แอป DDownloader ที่ให้ใช้ฟรี ติดตั้งแอปนั้น แล้วหน้านี้จะอัปเดตเอง"
   },
   "page_lead_not_running": {
-    "message": "เบราว์เซอร์พยายามเริ่มแล้ว แต่ใช้เวลานานเกินไป ให้เริ่ม Dannex Download Manager เอง แล้วลองอีกครั้ง"
+    "message": "เบราว์เซอร์พยายามเริ่มแล้ว แต่ใช้เวลานานเกินไป ให้เริ่ม DDownloader เอง แล้วลองอีกครั้ง"
   },
   "page_lead_host_failed": {
-    "message": "สาเหตุที่พบบ่อยคือซอฟต์แวร์รักษาความปลอดภัย อนุญาต Dannex Download Manager ในโปรแกรมป้องกันไวรัส หรือติดตั้งใหม่"
+    "message": "สาเหตุที่พบบ่อยคือซอฟต์แวร์รักษาความปลอดภัย อนุญาต DDownloader ในโปรแกรมป้องกันไวรัส หรือติดตั้งใหม่"
   },
   "page_lead_forbidden": {
-    "message": "Dannex Download Manager เวอร์ชันนี้เก่าเกินไปสำหรับส่วนขยายนี้ ติดตั้งเวอร์ชันล่าสุด"
+    "message": "DDownloader เวอร์ชันนี้เก่าเกินไปสำหรับส่วนขยายนี้ ติดตั้งเวอร์ชันล่าสุด"
   },
   "page_lead_too_large": {
     "message": "ไซต์ส่งข้อมูลการลงชื่อเข้าใช้มากเกินไป ลงชื่อออกจากไซต์แล้วลงชื่อเข้าใช้อีกครั้ง จากนั้นลองอีกครั้ง"
   },
   "page_download": {
-    "message": "ดาวน์โหลด Dannex Download Manager"
+    "message": "ดาวน์โหลด DDownloader"
   },
   "page_files_windows": {
     "message": "สำหรับ Windows 10 และ 11"
@@ -375,28 +375,28 @@
     "message": "เรียกใช้โปรแกรมติดตั้งที่ดาวน์โหลด"
   },
   "page_step_macos": {
-    "message": "เปิดไฟล์ .dmg ลาก Dannex Download Manager ไปที่ Applications แล้วเริ่มหนึ่งครั้ง"
+    "message": "เปิดไฟล์ .dmg ลาก DDownloader ไปที่ Applications แล้วเริ่มหนึ่งครั้ง"
   },
   "page_step_linux": {
-    "message": "ติดตั้ง .deb หรือ .rpm (หรือเรียกใช้ AppImage) แล้วเริ่ม Dannex Download Manager หนึ่งครั้ง"
+    "message": "ติดตั้ง .deb หรือ .rpm (หรือเรียกใช้ AppImage) แล้วเริ่ม DDownloader หนึ่งครั้ง"
   },
   "page_step_other": {
-    "message": "Dannex Download Manager ทำงานบนคอมพิวเตอร์ Windows, Mac และ Linux ติดตั้งบนเครื่องใดเครื่องหนึ่ง แล้วเพิ่มส่วนขยายนี้ในเบราว์เซอร์ของเครื่องนั้น"
+    "message": "DDownloader ทำงานบนคอมพิวเตอร์ Windows, Mac และ Linux ติดตั้งบนเครื่องใดเครื่องหนึ่ง แล้วเพิ่มส่วนขยายนี้ในเบราว์เซอร์ของเครื่องนั้น"
   },
   "page_step_wait": {
-    "message": "เปิดหน้านี้ค้างไว้ หน้าจะเปลี่ยนเองเมื่อ Dannex Download Manager พร้อม"
+    "message": "เปิดหน้านี้ค้างไว้ หน้าจะเปลี่ยนเองเมื่อ DDownloader พร้อม"
   },
   "page_step_restart": {
     "message": "ไม่มีอะไรเกิดขึ้นหลังผ่านไปหนึ่งนาที ให้รีสตาร์ตเบราว์เซอร์"
   },
   "page_step_installed": {
-    "message": "ติดตั้งแล้วหรือยัง ใน Dannex Download Manager ให้เปิด ตัวเลือก → ทั่วไป → ทดสอบการรวมเบราว์เซอร์"
+    "message": "ติดตั้งแล้วหรือยัง ใน DDownloader ให้เปิด ตัวเลือก → ทั่วไป → ทดสอบการรวมเบราว์เซอร์"
   },
   "page_try_again": {
     "message": "ลองอีกครั้ง"
   },
   "page_app_options": {
-    "message": "เปิดตัวเลือกของ Dannex Download Manager"
+    "message": "เปิดตัวเลือกของ DDownloader"
   },
   "page_duplicate_title": {
     "message": "ลบสำเนานี้"
@@ -411,10 +411,10 @@
     "message": "เปิดหน้าส่วนขยาย"
   },
   "page_update_app_how": {
-    "message": "ใน Dannex Download Manager เลือก วิธีใช้ → ตรวจหาการอัปเดต..."
+    "message": "ใน DDownloader เลือก วิธีใช้ → ตรวจหาการอัปเดต..."
   },
   "page_behind": {
-    "message": "ส่วนขยายนี้มีเวอร์ชันใหม่กว่ามาพร้อมกับ Dannex Download Manager $version$",
+    "message": "ส่วนขยายนี้มีเวอร์ชันใหม่กว่ามาพร้อมกับ DDownloader $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "โหลดส่วนขยายใหม่เพื่อใช้งาน"
   },
   "page_behind_other": {
-    "message": "เพิ่มเวอร์ชันใหม่จากโฟลเดอร์ของ Dannex Download Manager เหมือนที่เพิ่มเวอร์ชันนี้"
+    "message": "เพิ่มเวอร์ชันใหม่จากโฟลเดอร์ของ DDownloader เหมือนที่เพิ่มเวอร์ชันนี้"
   },
   "page_check_updates": {
     "message": "ตรวจหาการอัปเดต"

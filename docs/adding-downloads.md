@@ -49,7 +49,7 @@ for FTP** switches it off for servers that only take active connections. FTP con
 server directly, not through the HTTP proxy.
 
 Browsers no longer download `ftp://` links themselves. Right-click one and choose **Download with
-Dannex Download Manager**, or copy it and use **Add URL**.
+DDownloader**, or copy it and use **Add URL**.
 
 ## Google Drive links
 

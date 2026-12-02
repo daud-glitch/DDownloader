@@ -6,8 +6,8 @@ use super::*;
 /// Ask the running app (automation API) and print its answer, which is JSON already; an
 /// `{"error"}` answer fails the command.
 pub(super) fn ask(cmd: mdm_ipc::Command) -> anyhow::Result<()> {
-    let answer = mdm_ipc::request(&cmd)
-        .map_err(|e| anyhow::anyhow!("Dannex Download Manager isn't running ({e})"))?;
+    let answer =
+        mdm_ipc::request(&cmd).map_err(|e| anyhow::anyhow!("DDownloader isn't running ({e})"))?;
     println!("{answer}");
     if serde_json::from_str::<mdm_ipc::api::ErrorAnswer>(&answer).is_ok() {
         return Err(Reported.into());
@@ -21,7 +21,7 @@ pub(super) fn pair() -> anyhow::Result<()> {
         pair: true,
         ..Default::default()
     })
-    .map_err(|e| anyhow::anyhow!("Dannex Download Manager isn't running ({e})"))?;
+    .map_err(|e| anyhow::anyhow!("DDownloader isn't running ({e})"))?;
     match mdm_ipc::api::parse::<mdm_ipc::api::PairAnswer>(&answer).map_err(anyhow::Error::msg)? {
         Ok(a) => {
             println!("{}", a.qr);

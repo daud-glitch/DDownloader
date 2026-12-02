@@ -17,7 +17,7 @@ does the same from a shelf's heading.
 
 ## Playing
 
-One click plays in the Dannex Player from where you left it. An episode plays with the rest of
+One click plays in the DDownloader Player from where you left it. An episode plays with the rest of
 its show after it, a song with the rest of its album. A show's or album's tile opens its page:
 seasons and episodes, or tracks, with a **Resume** or **Play** button. **Esc**, **Backspace** or
 the mouse's back button go back.

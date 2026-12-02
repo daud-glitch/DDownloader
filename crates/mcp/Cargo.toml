@@ -9,7 +9,7 @@ authors.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "dannexdownloadmanager-mcp"
+name = "ddownloader-mcp"
 path = "src/main.rs"
 
 [dependencies]

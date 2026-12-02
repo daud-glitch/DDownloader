@@ -1,4 +1,4 @@
-//! Find subtitles… (the list's right-click for a video, D in the Dannex Player): subtitles for a
+//! Find subtitles… (the list's right-click for a video, D in the DDownloader Player): subtitles for a
 //! finished video, a torrent's (while it downloads too), or the one playing, in the person's
 //! language (the interface's, then the languages picked before, then English), saved beside
 //! the video as `<video name>.<lang>.srt` so it is found next time, and shown in the playing

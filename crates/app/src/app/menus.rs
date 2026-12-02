@@ -265,7 +265,7 @@ impl App {
                 Sep,
                 I("&About DDM", Cmd::About, true, false),
                 I("Tell a &friend", Cmd::TellFriend, true, false),
-                // i18n: Help menu: opens Dannex's donation page (GitHub Sponsors) in the browser; keep the short name DDM as it is
+                // i18n: Help menu: opens DDownloader's website in the browser; keep the short name DDM as it is
                 I("Su&pport DDM", Cmd::Sponsor, true, false),
             ],
         };
@@ -573,15 +573,15 @@ impl App {
             );
         }
         // A video or a sound (a torrent with one, while it downloads too, or a finished file): the
-        // Dannex Player first in the menu, where it is seen; a torrent watched without saving
+        // DDownloader Player first in the menu, where it is seen; a torrent watched without saving
         // (Watch now) offers Keep it beside it.
         if let Some(i) = it.filter(|i| player::item_playable(&self.torrent_host, i)) {
             let downloading = i.torrent.is_some() && i.status != Status::Complete;
             let mut first = vec![if downloading {
-                // i18n: right-click menu, first item for a torrent with a video or sound file still downloading: plays it in the Dannex Player while its pieces arrive
+                // i18n: right-click menu, first item for a torrent with a video or sound file still downloading: plays it in the DDownloader Player while its pieces arrive
                 I("Play while downloading", Cmd::Play, true, false)
             } else {
-                // i18n: right-click menu, first item for a finished video or sound file: plays it in the Dannex Player
+                // i18n: right-click menu, first item for a finished video or sound file: plays it in the DDownloader Player
                 I("Play", Cmd::Play, true, false)
             }];
             if i.torrent
@@ -592,7 +592,7 @@ impl App {
                 first.push(I("Keep it", Cmd::KeepWatched, true, false));
             }
             if crate::subfind::offered(&self.torrent_host, i) {
-                // i18n: right-click menu of a video (or a torrent with one): finds subtitles for it on subtitle sites, saves them beside it and shows them in the Dannex Player
+                // i18n: right-click menu of a video (or a torrent with one): finds subtitles for it on subtitle sites, saves them beside it and shows them in the DDownloader Player
                 first.push(I("Find subtitles...", Cmd::FindSubtitles, true, false));
             }
             first.push(Sep);

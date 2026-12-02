@@ -1,6 +1,6 @@
 //! The native host as the browser runs it: the real program, its standard streams framed as
 //! native messages, its own data folder (DDM_DATA_DIR, which wins over its former name,
-//! MDM_DATA_DIR, given another scratch folder) with a fake Dannex Download Manager
+//! MDM_DATA_DIR, given another scratch folder) with a fake DDownloader
 //! listening where `ipc.json` says, answering as the test wants.
 
 use std::io::{BufRead, BufReader, Read, Write};
@@ -10,7 +10,7 @@ use std::process::{Command, Stdio};
 use std::sync::mpsc;
 use std::time::Duration;
 
-const HOST: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager-nmhost");
+const HOST: &str = env!("CARGO_BIN_EXE_ddownloader-nmhost");
 const CALLER: &str = "chrome-extension://nphkobgebehllokfnmfdchmcbolllkif/";
 const UA: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/141.0.0.0 Safari/537.36";
 
@@ -295,7 +295,7 @@ fn options_and_a_refusing_app_start_nothing() {
 /// #208: every download left to the browser is in DDM's log with why, whether the host refused
 /// it or the extension left it alone by the same rules (and only told the host); none reaches
 /// the app. A private window's is logged without its site or name. The log under its former
-/// name (`mdm.log`, Dannex up to 0.6.5) goes on as `ddm.log`, its lines kept.
+/// name (`mdm.log`, DDownloader up to 0.6.5) goes on as `ddm.log`, its lines kept.
 #[test]
 fn what_is_left_to_the_browser_is_logged() {
     let dir = data_dir("logged", serde_json::json!({ "auto_types": "ZIP" }));
@@ -442,7 +442,7 @@ fn zen_and_helium_alone_are_registered() {
     };
     host("--register");
     let manifest = |dir: &std::path::Path| -> serde_json::Value {
-        let file = dir.join("com.dannexdownloadmanager.host.json");
+        let file = dir.join("tech.ddownloader.host.json");
         serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap()
     };
     assert!(manifest(&mozilla_hosts)["allowed_extensions"].is_array());
@@ -471,7 +471,7 @@ fn zen_and_helium_alone_are_registered() {
     }
     host("--unregister");
     for dir in [&mozilla_hosts, &helium_hosts] {
-        assert!(!dir.join("com.dannexdownloadmanager.host.json").exists());
+        assert!(!dir.join("tech.ddownloader.host.json").exists());
     }
     assert!(!offer.exists());
     let _ = std::fs::remove_dir_all(&home);
@@ -506,7 +506,7 @@ fn brave_origin_alone_is_registered() {
         .output()
         .unwrap();
     assert!(out.status.success(), "{out:?}");
-    let file = hosts.join("com.dannexdownloadmanager.host.json");
+    let file = hosts.join("tech.ddownloader.host.json");
     let manifest: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
     assert_eq!(
@@ -536,7 +536,7 @@ fn a_host_inside_an_appimage_mount_is_not_registered() {
     assert!(String::from_utf8_lossy(&out.stderr).contains("AppImage"));
     assert!(
         !home
-            .join(".config/google-chrome/NativeMessagingHosts/com.dannexdownloadmanager.host.json")
+            .join(".config/google-chrome/NativeMessagingHosts/tech.ddownloader.host.json")
             .exists()
     );
     let _ = std::fs::remove_dir_all(&home);

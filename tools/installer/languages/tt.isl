@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Tatar: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Tatar: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 бетерелә.
 TaskBrowser=&Браузер интеграциясен көйләү (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=.&torrent файлларын һәм магнит сылтамаларын DDM белән ачу
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Видеоларны йөкләгәндә карау өчен Dannex &Player урнаштыру
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Видеоларны йөкләгәндә карау өчен DDownloader &Player урнаштыру
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=&Windows эшләтеп җибәрелгәндә DDM-ны эшләтеп җибәрү
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Берничә сайлау
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager боларны сезнең өчен көйли ала.
+ChoicesDesc=DDownloader Download Manager боларны сезнең өчен көйли ала.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Кайбер өлешләрне көйләү киләсе тапкыр Интернетка тоташкач тәмамланачак.
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Managerны эшләтеп җибәрү
+Launch=DDownloader Download Managerны эшләтеп җибәрү
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dannex Download Managerны &браузерыма өстәү
+AddExtension=DDownloader Download Managerны &браузерыма өстәү
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Йөкләү исемлеген һәм көйләүләрне дә бетерергәме?%n%nЙөкләнгән файлларыгызга берни дә булмаячак.

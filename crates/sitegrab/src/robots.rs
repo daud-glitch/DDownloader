@@ -3,8 +3,8 @@
 
 use std::time::Duration;
 
-/// The name DDM's grabber goes by in robots.txt groups (`User-agent: DannexDownloadManager`).
-pub const PRODUCT: &str = "DannexDownloadManager";
+/// The name DDM's grabber goes by in robots.txt groups (`User-agent: DDownloader`).
+pub const PRODUCT: &str = "DDownloader";
 
 /// The most of a robots.txt read (RFC 9309 asks for at least 500 KiB).
 pub const MAX_SIZE: usize = 512 * 1024;
@@ -206,7 +206,7 @@ Disallow: /*.pdf$
 Crawl-delay: 2
 
 User-agent: OtherBot
-User-agent: dannexdownloadmanager
+User-agent: ddownloader
 Disallow: /only-us/
 Disallow:
 

@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Envia os ficheiros, ligações e vídeos que transfere no navegador para a aplicação Dannex Download Manager no seu computador."
+    "message": "Envia os ficheiros, ligações e vídeos que transfere no navegador para a aplicação DDownloader no seu computador."
   },
   "menu": {
     "message": "Transferir com o DDM"
@@ -36,7 +36,7 @@
     "message": "Enviado para DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager não está instalado ou não iniciou"
+    "message": "DDownloader não está instalado ou não iniciou"
   },
   "video_drag": {
     "message": "Arraste para o mover ao longo do limite do vídeo"
@@ -54,28 +54,28 @@
     "message": "Transferir todos os vídeos e áudio com o DDM"
   },
   "status_not_installed": {
-    "message": "O Dannex Download Manager não está instalado"
+    "message": "O DDownloader não está instalado"
   },
   "status_installed": {
-    "message": "O Dannex Download Manager está instalado"
+    "message": "O DDownloader está instalado"
   },
   "status_forbidden": {
-    "message": "Atualizar o Dannex Download Manager"
+    "message": "Atualizar o DDownloader"
   },
   "status_not_running": {
-    "message": "O Dannex Download Manager não iniciou"
+    "message": "O DDownloader não iniciou"
   },
   "status_host_failed": {
-    "message": "Algo está a bloquear o Dannex Download Manager"
+    "message": "Algo está a bloquear o DDownloader"
   },
   "status_too_large": {
-    "message": "A última transferência não pôde ir para o Dannex Download Manager"
+    "message": "A última transferência não pôde ir para o DDownloader"
   },
   "status_update_app": {
-    "message": "Atualize o Dannex Download Manager para aproveitar tudo o que esta extensão pode fazer."
+    "message": "Atualize o DDownloader para aproveitar tudo o que esta extensão pode fazer."
   },
   "popup_take": {
-    "message": "Enviar transferências para o Dannex Download Manager"
+    "message": "Enviar transferências para o DDownloader"
   },
   "popup_proxy": {
     "message": "Transferir através da VPN ou do proxy deste navegador"
@@ -105,28 +105,28 @@
     "message": "A última transferência ficou no navegador."
   },
   "declined_file_type": {
-    "message": "O tipo de ficheiro não está na lista do Dannex Download Manager (Opções → Tipos de ficheiro)."
+    "message": "O tipo de ficheiro não está na lista do DDownloader (Opções → Tipos de ficheiro)."
   },
   "declined_site": {
-    "message": "O site está na lista de sites cujas transferências o Dannex Download Manager deixa ao navegador (Opções → Tipos de ficheiro)."
+    "message": "O site está na lista de sites cujas transferências o DDownloader deixa ao navegador (Opções → Tipos de ficheiro)."
   },
   "declined_address": {
-    "message": "O endereço está na lista de endereços que o Dannex Download Manager deixa ao navegador (Opções → Tipos de ficheiro)."
+    "message": "O endereço está na lista de endereços que o DDownloader deixa ao navegador (Opções → Tipos de ficheiro)."
   },
   "declined_small": {
-    "message": "É mais pequeno do que o menor ficheiro que o Dannex Download Manager assume (Opções → Tipos de ficheiro)."
+    "message": "É mais pequeno do que o menor ficheiro que o DDownloader assume (Opções → Tipos de ficheiro)."
   },
   "declined_browser": {
-    "message": "Este navegador não está selecionado em Opções → Geral do Dannex Download Manager."
+    "message": "Este navegador não está selecionado em Opções → Geral do DDownloader."
   },
   "declined_integration_off": {
-    "message": "A integração do navegador está desativada em Opções → Geral do Dannex Download Manager."
+    "message": "A integração do navegador está desativada em Opções → Geral do DDownloader."
   },
   "declined_site_access": {
     "message": "Esta extensão não é permitida nesse site."
   },
   "declined_handed_back": {
-    "message": "Escolheu «Transferir com o navegador» para esta transferência no Dannex Download Manager."
+    "message": "Escolheu «Transferir com o navegador» para esta transferência no DDownloader."
   },
   "video_off": {
     "message": "O botão de download está desativado neste site"
@@ -159,7 +159,7 @@
     "message": "Não há nenhum vídeo para transferir aqui"
   },
   "video_playlist": {
-    "message": "Uma lista de vídeos: escolha-os no Dannex Download Manager"
+    "message": "Uma lista de vídeos: escolha-os no DDownloader"
   },
   "video_no_ytdlp": {
     "message": "O DDM está a preparar-se para vídeos. Tente novamente dentro de instantes."
@@ -168,7 +168,7 @@
     "message": "A pesquisa demorou demasiado"
   },
   "video_busy": {
-    "message": "O Dannex Download Manager está ocupado com outros vídeos"
+    "message": "O DDownloader está ocupado com outros vídeos"
   },
   "video_queued": {
     "message": "Adicionado à fila"
@@ -225,7 +225,7 @@
     "message": "Este computador"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager noutro computador"
+    "message": "DDownloader noutro computador"
   },
   "popup_remote_code": {
     "message": "Código de emparelhamento"
@@ -273,13 +273,13 @@
     "message": "OFF"
   },
   "tip_on": {
-    "message": "O Dannex Download Manager está ativado."
+    "message": "O DDownloader está ativado."
   },
   "tip_off": {
-    "message": "O Dannex Download Manager está desativado."
+    "message": "O DDownloader está desativado."
   },
   "tip_remote": {
-    "message": "As transferências vão para o Dannex Download Manager em $address$.",
+    "message": "As transferências vão para o DDownloader em $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Desativado no Dannex Download Manager"
+    "message": "Desativado no DDownloader"
   },
   "status_duplicate": {
     "message": "Está instalada outra cópia desta extensão"
@@ -318,19 +318,19 @@
     "message": "Mais"
   },
   "page_checking": {
-    "message": "A procurar o Dannex Download Manager…"
+    "message": "A procurar o DDownloader…"
   },
   "page_on_lead": {
-    "message": "As transferências que inicia neste navegador vão para o Dannex Download Manager."
+    "message": "As transferências que inicia neste navegador vão para o DDownloader."
   },
   "page_off_lead": {
     "message": "Está desativada, pelo que as transferências ficam neste navegador."
   },
   "page_remote_title": {
-    "message": "As transferências vão para outro Dannex Download Manager"
+    "message": "As transferências vão para outro DDownloader"
   },
   "page_remote_lead": {
-    "message": "As transferências que inicia neste navegador vão para o Dannex Download Manager em $address$.",
+    "message": "As transferências que inicia neste navegador vão para o DDownloader em $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Esta extensão precisa da aplicação gratuita Dannex Download Manager. Instale-a e esta página atualiza-se sozinha."
+    "message": "Esta extensão precisa da aplicação gratuita DDownloader. Instale-a e esta página atualiza-se sozinha."
   },
   "page_lead_not_running": {
-    "message": "O navegador tentou iniciá-lo, mas demorou demasiado. Inicie o Dannex Download Manager manualmente e tente novamente."
+    "message": "O navegador tentou iniciá-lo, mas demorou demasiado. Inicie o DDownloader manualmente e tente novamente."
   },
   "page_lead_host_failed": {
-    "message": "O software de segurança é a causa habitual. Permita o Dannex Download Manager no seu programa antivírus ou instale-o novamente."
+    "message": "O software de segurança é a causa habitual. Permita o DDownloader no seu programa antivírus ou instale-o novamente."
   },
   "page_lead_forbidden": {
-    "message": "Esta versão do Dannex Download Manager é demasiado antiga para esta extensão. Instale a mais recente."
+    "message": "Esta versão do DDownloader é demasiado antiga para esta extensão. Instale a mais recente."
   },
   "page_lead_too_large": {
     "message": "O site enviou demasiados dados de início de sessão. Termine sessão no site, inicie sessão novamente e tente outra vez."
   },
   "page_download": {
-    "message": "Transferir o Dannex Download Manager"
+    "message": "Transferir o DDownloader"
   },
   "page_files_windows": {
     "message": "Para Windows 10 e 11."
@@ -375,28 +375,28 @@
     "message": "Execute o instalador que transferiu."
   },
   "page_step_macos": {
-    "message": "Abra o .dmg, arraste o Dannex Download Manager para Aplicações e inicie-o uma vez."
+    "message": "Abra o .dmg, arraste o DDownloader para Aplicações e inicie-o uma vez."
   },
   "page_step_linux": {
-    "message": "Instale o .deb ou .rpm (ou execute o AppImage) e inicie o Dannex Download Manager uma vez."
+    "message": "Instale o .deb ou .rpm (ou execute o AppImage) e inicie o DDownloader uma vez."
   },
   "page_step_other": {
-    "message": "O Dannex Download Manager funciona em computadores com Windows, Mac e Linux. Instale-o num deles e adicione esta extensão a um navegador aí."
+    "message": "O DDownloader funciona em computadores com Windows, Mac e Linux. Instale-o num deles e adicione esta extensão a um navegador aí."
   },
   "page_step_wait": {
-    "message": "Mantenha esta página aberta. Muda sozinha quando o Dannex Download Manager estiver pronto."
+    "message": "Mantenha esta página aberta. Muda sozinha quando o DDownloader estiver pronto."
   },
   "page_step_restart": {
     "message": "Nada após um minuto? Reinicie o navegador."
   },
   "page_step_installed": {
-    "message": "Já está instalado? No Dannex Download Manager, abra Opções → Geral → Testar integração do navegador."
+    "message": "Já está instalado? No DDownloader, abra Opções → Geral → Testar integração do navegador."
   },
   "page_try_again": {
     "message": "Tentar novamente"
   },
   "page_app_options": {
-    "message": "Abrir as Opções do Dannex Download Manager"
+    "message": "Abrir as Opções do DDownloader"
   },
   "page_duplicate_title": {
     "message": "Remover esta cópia"
@@ -411,10 +411,10 @@
     "message": "Abrir a página de extensões"
   },
   "page_update_app_how": {
-    "message": "No Dannex Download Manager, escolha Ajuda → Procurar atualizações..."
+    "message": "No DDownloader, escolha Ajuda → Procurar atualizações..."
   },
   "page_behind": {
-    "message": "Chegou uma versão mais recente desta extensão com o Dannex Download Manager $version$.",
+    "message": "Chegou uma versão mais recente desta extensão com o DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Recarregue a extensão para a utilizar."
   },
   "page_behind_other": {
-    "message": "Adicione a nova a partir da pasta do Dannex Download Manager, tal como adicionou esta."
+    "message": "Adicione a nova a partir da pasta do DDownloader, tal como adicionou esta."
   },
   "page_check_updates": {
     "message": "Procurar atualizações"

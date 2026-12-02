@@ -6,7 +6,7 @@
     python tools/bench/others.py report DIR
 
 Each client is driven the way a person would script it, never from inside:
-  ddm      DDM's command line: `dannexdownloadmanager --cli --json get URL -o FILE -c 8` (its own
+  ddm      DDM's command line: `ddownloader --cli --json get URL -o FILE -c 8` (its own
            data folder, MDM_DATA_DIR, so the user's copy is untouched); `ddm-16`: 16 connections;
            `ddm-before`: another build of DDM (--ddm-before), to time a change against the build
            before it on the same runs.
@@ -158,7 +158,7 @@ def target_dir():
 
 
 def find_ddm(given):
-    for p in [given, os.environ.get("DDM_EXE"), target_dir() / "release" / f"dannexdownloadmanager{EXE}"]:
+    for p in [given, os.environ.get("DDM_EXE"), target_dir() / "release" / f"ddownloader{EXE}"]:
         if p and Path(p).is_file():
             return Path(p)
     return None

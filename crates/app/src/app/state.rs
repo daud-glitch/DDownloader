@@ -292,7 +292,7 @@ pub struct App {
     /// Torrents' folders looked at beside the window (#743): a paired device's before it is
     /// added, one through the debrid account for files already there (`poll_torrent_checks`).
     pub(super) torrent_checks: Vec<std::sync::mpsc::Receiver<TorrentChecked>>,
-    /// The Dannex Player's side here: torrents waiting to play, Watch now's endings (player).
+    /// The DDownloader Player's side here: torrents waiting to play, Watch now's endings (player).
     pub(super) players: super::player_cmds::player_side::Players,
     /// The Library (crate::library, app/library_cmds.rs).
     pub(super) library: crate::library::Library,

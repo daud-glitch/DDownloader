@@ -3,11 +3,11 @@
 Each question becomes its own page (faq/<id>.html) and an entry of faq/index.html; groups are the
 level-two headings. Answers link to the full help page. Built by tools/website/build.py.
 
-## About Dannex Download Manager
+## About DDownloader
 
-### Is Dannex Download Manager really free? {#is-it-free}
+### Is DDownloader really free? {#is-it-free}
 
-Yes, completely. Dannex Download Manager (DDM) is free and open-source software under the GNU General Public License, version 3. There is no trial period, no paid edition, no registration key, no nag screen and no ads, and there never will be. You may use it at home or at work, copy it and give it to others.
+Yes, completely. DDownloader (DDM) is free and open-source software under the GNU General Public License, version 3. There is no trial period, no paid edition, no registration key, no nag screen and no ads, and there never will be. You may use it at home or at work, copy it and give it to others.
 
 ### Is it a copy or a crack of Internet Download Manager? {#is-it-idm}
 
@@ -19,15 +19,15 @@ The layout is familiar on purpose: the toolbar, the categories, the download lis
 
 ### Is it safe? Does it contain adware or spyware? {#is-it-safe}
 
-DDM contains no adware, spyware, bundled offers or tracking. Its whole source code is public, so anyone can check what it does, and every release is built from that code by GitHub's servers, where the build can be inspected. The helper programs it can fetch for videos are verified before they run: yt-dlp against its developers' signing key, ffmpeg against its published checksums. Download DDM only from [this site](/download.html) or the project's GitHub releases.
+DDM contains no adware, spyware, bundled offers or tracking. Its whole source code is public, so anyone can check what it does. The helper programs it can fetch for videos are verified before they run: yt-dlp against its developers' signing key, ffmpeg against its published checksums. Download DDM only from [this site](/download.html).
 
 ### Does DDM collect my data? {#privacy}
 
-No. DDM has no accounts, no analytics and no telemetry. It connects to the servers you download from and, each time it starts and once a day while it runs, asks GitHub whether a newer version exists (you can turn that off in Help → Check for updates). The browser extension talks only to DDM on your own computer. The details are in the [privacy policy](/privacy.html).
+No. DDM has no accounts, no analytics and no telemetry. It connects to the servers you download from and, each time it starts and once a day while it runs, asks www.ddownloader.tech whether a newer version exists (you can turn that off in Help → Check for updates). The browser extension talks only to DDM on your own computer. The details are in the [privacy policy](/privacy.html).
 
-### Who makes Dannex Download Manager? {#who-makes-it}
+### Who makes DDownloader? {#who-makes-it}
 
-DDM is made by its contributors on [GitHub]({{REPO}}). It is free software under the GNU GPL, version 3, and open to contributions from anyone. Bug reports, translations and code are all welcome.
+DDM is made by Muhammad Daud and its contributors. It is free software under the GNU GPL, version 3, and open to contributions from anyone. Bug reports, translations and code are all welcome.
 
 ## Installing
 
@@ -49,7 +49,7 @@ Yes. In IDM, export your list as an `.ef2` file (its **Tasks → Export** menu).
 
 ### How do I uninstall it? {#uninstall}
 
-Open Windows **Settings → Apps**, find Dannex Download Manager and choose Uninstall. The uninstaller asks whether to delete your download list and settings as well. Files you downloaded are never touched. For the portable copy, delete its folder. On Linux, remove the package with your package manager, or delete the AppImage; [Uninstall on Linux](/help/getting-started.html#uninstall-linux) says what stays in your home folder and how to remove it.
+Open Windows **Settings → Apps**, find DDownloader and choose Uninstall. The uninstaller asks whether to delete your download list and settings as well. Files you downloaded are never touched. For the portable copy, delete its folder. On Linux, remove the package with your package manager, or delete the AppImage; [Uninstall on Linux](/help/getting-started.html#uninstall-linux) says what stays in your home folder and how to remove it.
 
 ## Browsers
 
@@ -59,7 +59,7 @@ Firefox, Google Chrome, Microsoft Edge, Brave, Opera and Vivaldi, through the DD
 
 ### How do I install the browser extension? {#install-extension}
 
-Install DDM with the setup and keep **Set up browser integration** ticked. In Chrome, Edge, Brave, Opera and Vivaldi, add the extension from the Chrome Web Store: DDM's **Add Dannex Download Manager to your browser** window opens its page, where **Add to Chrome** installs it, and the browser keeps it up to date. Firefox installs only add-ons Mozilla has signed, so until Dannex's is on addons.mozilla.org it takes the file `extension\ddm-firefox.xpi` in Firefox Developer Edition, Nightly or ESR, or until Firefox closes in any Firefox. The [tutorial](/help/guide-catch-browser-downloads.html) walks through each.
+Install DDM with the setup and keep **Set up browser integration** ticked. In Chrome, Edge, Brave, Opera and Vivaldi, add the extension from the Chrome Web Store: DDM's **Add DDownloader to your browser** window opens its page, where **Add to Chrome** installs it, and the browser keeps it up to date. Firefox installs only add-ons Mozilla has signed, so until DDownloader's is on addons.mozilla.org it takes the file `extension\ddm-firefox.xpi` in Firefox Developer Edition, Nightly or ESR, or until Firefox closes in any Firefox. The [tutorial](/help/guide-catch-browser-downloads.html) walks through each.
 
 ### Why doesn't DDM take over my download? {#not-catching}
 
@@ -129,12 +129,12 @@ Very likely: DDM speaks 86 languages, every display language Windows 11 offers, 
 
 ### Can other programs or scripts control DDM? {#automation}
 
-Yes. DDM accepts IDM's familiar command-line switches, comes with `dannexdownloadmanager-cli` for downloads from a terminal, and has a local, token-protected automation API that can list, pause, start and remove downloads. The API is off until you turn it on. See [Command line and automation](/help/command-line.html).
+Yes. DDM accepts IDM's familiar command-line switches, comes with `ddownloader-cli` for downloads from a terminal, and has a local, token-protected automation API that can list, pause, start and remove downloads. The API is off until you turn it on. See [Command line and automation](/help/command-line.html).
 
 ### Can my AI assistant use DDM? {#ai}
 
-Yes. DDM comes with an MCP server, `dannexdownloadmanager-mcp`: add it to Claude Desktop, Claude Code, Cursor, VS Code or another assistant that supports MCP, and you can ask it in your own words to list, add, pause, resume or remove downloads. It works with the DDM on your computer only, and needs the automation API on. See [AI assistants](/help/ai-assistants.html).
+Yes. DDM comes with an MCP server, `ddownloader-mcp`: add it to Claude Desktop, Claude Code, Cursor, VS Code or another assistant that supports MCP, and you can ask it in your own words to list, add, pause, resume or remove downloads. It works with the DDM on your computer only, and needs the automation API on. See [AI assistants](/help/ai-assistants.html).
 
 ### How do I report a bug or ask for a feature? {#report-bug}
 
-Use **Help → Report a problem** in DDM: it opens the bug report form on GitHub with your version, system and language filled in. Or [open the form]({{REPO}}/issues/new?template=bug.yml) yourself. Security problems go privately through the [security page](/security.html).
+Use **Help → Report a problem** in DDM: it opens the user guide at www.ddownloader.tech, which says what to send and where. Security problems go privately through the [security page](/security.html).

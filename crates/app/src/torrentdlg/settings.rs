@@ -194,7 +194,7 @@ impl TorrentSettings {
                     ui,
                     pos2(o.x + 14.0, o.y + 108.0),
                     &mut self.assoc,
-                    "Open magnet links and .torrent files with Dannex Download Manager",
+                    "Open magnet links and .torrent files with DDownloader",
                     true,
                 );
                 winui::fit(

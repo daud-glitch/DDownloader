@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Luxembourgish: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Luxembourgish: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Deinstalléieren %1.
 TaskBrowser=&Browser-Integratioun ariichten (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=.&torrent-Dateien a Magnet-Linke mat DDM opmaachen
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Dannex &Player installéieren, fir Videoen beim Eroflueden ze kucken
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=DDownloader &Player installéieren, fir Videoen beim Eroflueden ze kucken
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=DDM mat &Windows starten
 ;en ChoicesTitle=A few choices
 ChoicesTitle=E puer Optiounen
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager kann dës Astellunge fir Iech ariichten.
+ChoicesDesc=DDownloader Download Manager kann dës Astellunge fir Iech ariichten.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=E puer Deeler ginn déi nächste Kéier fäerdeg ageriicht, wann Dir online sidd.
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Manager starten
+Launch=DDownloader Download Manager starten
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dannex Download Manager a mäi &Browser derbäisetzen
+AddExtension=DDownloader Download Manager a mäi &Browser derbäisetzen
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Och Är Downloadlëscht an Astellunge läschen?%n%nÄr erofgeluede Fichiere ginn souwisou net beréiert.

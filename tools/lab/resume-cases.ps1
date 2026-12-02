@@ -1,8 +1,8 @@
-# Resume, made robust (#4), in the real app: one Dannex Download Manager instance of its own per
+# Resume, made robust (#4), in the real app: one DDownloader instance of its own per
 # case (its own data folder, MDM_DATA_DIR; off the screens, MDM_OFFSCREEN) downloads one file from
 # its own lab server while the case breaks something part-way, then the file is checked against
 # a clean download of the same address. Nothing is clicked: the automation API starts the
-# download (`dannexdownloadmanager-cli api on`, `start 1`) and `status` follows it. The user's own
+# download (`ddownloader-cli api on`, `start 1`) and `status` follows it. The user's own
 # DDM, its data and the computer's network are never touched: "the network" is the lab server
 # itself (stopped: connections broken and refused; started again on the same port).
 #
@@ -22,8 +22,8 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$exe = Join-Path $Bin "dannexdownloadmanager.exe"
-$cli = Join-Path $Bin "dannexdownloadmanager-cli.exe"
+$exe = Join-Path $Bin "ddownloader.exe"
+$cli = Join-Path $Bin "ddownloader-cli.exe"
 $lab = Join-Path $Bin "labserver.exe"
 $work = if ($Work) { $Work } else { Join-Path $root "target\resume-cases" }
 Add-Type @"

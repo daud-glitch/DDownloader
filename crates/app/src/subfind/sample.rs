@@ -99,7 +99,7 @@ pub fn show_named(state: &str, _rt: &tokio::runtime::Handle, ctx: &egui::Context
         done_at: None,
         account: state == "account",
         account_user: if state == "account" {
-            "dannex".into()
+            "ddownloader".into()
         } else {
             String::new()
         },

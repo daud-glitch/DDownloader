@@ -187,7 +187,7 @@ import { fakeApi, load, settle, natives, notices, ok } from "./harness.mjs";
   ok("download all links: each link's text goes with it, the page they came from as their referrer");
 }
 
-// Right-click → Download with Dannex Download Manager: handed over as an explicit request, so
+// Right-click → Download with DDownloader: handed over as an explicit request, so
 // the host takes any link (an .html page here); DDM not reached opens the status page (live),
 // anything else the help page's section.
 {

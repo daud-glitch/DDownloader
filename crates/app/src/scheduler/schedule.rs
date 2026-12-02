@@ -20,7 +20,7 @@ impl Scheduler {
             ui,
             at(228.0, 79.0),
             &mut f.start_on_startup,
-            "Start when Dannex Download Manager starts",
+            "Start when DDownloader starts",
             true,
         );
         winui::etched_h(&p, o.x + 228.0, o.y + 99.0, 399.0);
@@ -305,7 +305,7 @@ impl Scheduler {
         if enabled {
             resp.on_hover_text(crate::i18n::t(
                 // i18n: tooltip on the Scheduler's "Wake the computer to run this queue"
-                "The computer is woken a minute before the start time and kept awake while the queue runs. Dannex Download Manager has to be running (it can wait in the notification area).",
+                "The computer is woken a minute before the start time and kept awake while the queue runs. DDownloader has to be running (it can wait in the notification area).",
             ));
         }
         // The line under it: a problem (in the error colour when it stops the wake), else when

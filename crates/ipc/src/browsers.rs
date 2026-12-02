@@ -126,7 +126,7 @@ const MOZILLA: [&str; 2] = [
 ];
 
 /// Linux: every folder for everyone a browser reads host manifests from, with the family whose
-/// manifest goes there: where the .deb and .rpm put theirs (`dannexdownloadmanager-nmhost
+/// manifest goes there: where the .deb and .rpm put theirs (`ddownloader-nmhost
 /// --package-manifests`), and `--register --all-users` too.
 pub const LINUX_SYSTEM_HOST_DIRS: &[(&str, Family)] = &[
     (ETC_CHROME, Family::Chromium),
@@ -415,7 +415,7 @@ pub fn windows_can_run_extension(program: &str) -> bool {
 }
 
 /// The host manifest's file name, in every folder.
-pub const HOST_MANIFEST: &str = "com.dannexdownloadmanager.host.json";
+pub const HOST_MANIFEST: &str = "tech.ddownloader.host.json";
 
 /// Linux and macOS (`mac`): the folders to write the host manifest into, each with the family
 /// whose manifest goes there, for this user (`home`, `config` = $XDG_CONFIG_HOME) or for

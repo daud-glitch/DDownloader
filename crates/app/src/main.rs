@@ -108,9 +108,9 @@ mod winui;
 mod xdgicons;
 
 /// The main window's title (dialogs find their owner by it).
-pub const MAIN_TITLE: &str = concat!("Dannex Download Manager ", env!("CARGO_PKG_VERSION"));
+pub const MAIN_TITLE: &str = concat!("DDownloader ", env!("CARGO_PKG_VERSION"));
 
-/// The app icon (art/, drawn by tools/icon/comet_logo.py; sizes by build_icon.py), for windows that
+/// The app icon (art/, drawn by tools/icon/ddownloader_logo.py), for windows that
 /// show one as IDM's do: the 256 px size, which the system scales down for the title bar, the
 /// taskbar and Alt+Tab. On Windows each window is then given the sizes drawn for its title bar
 /// and taskbar at its display's scaling instead (`win32::crisp_icons`, `logo`), which stay sharp
@@ -292,7 +292,7 @@ fn main() -> std::process::ExitCode {
     // PAC's myIpAddress from the routing table, not a UDP socket (a firewall prompt, #35).
     #[cfg(windows)]
     mdm_engine::net::set_source_lookup(win32::source_address);
-    // dannexdownloadmanager-cli's commands (crates/cli): its launcher starts this program for
+    // ddownloader-cli's commands (crates/cli): its launcher starts this program for
     // them. Nothing of the app's runs: no window, instance, crash monitor or crash log.
     if let Some(cli) = mdm_cli::launched(std::env::args_os().collect()) {
         // The default browser's User-Agent (#668): a command's download starts at once, so it
@@ -354,7 +354,7 @@ const EXIT_WAIT: std::time::Duration = std::time::Duration::from_secs(45);
 /// Told by its exit event first (Windows, win32.rs): that needs no file, so it reaches the copy
 /// when this process can't read the ipc.json the copy wrote (started from a packaged app, whose
 /// files Windows keeps apart; an administrator's uninstaller). Else by the command channel (a
-/// copy of Dannex 2.0.1 or earlier, Linux, macOS).
+/// copy of DDownloader 2.0.1 or earlier, Linux, macOS).
 fn exit_running(cmd: &mdm_ipc::Command, wait: std::time::Duration) {
     let until = std::time::Instant::now() + wait;
     let pause = || std::thread::sleep(std::time::Duration::from_millis(100));
@@ -383,7 +383,7 @@ fn app() -> eframe::Result {
         return crashui::monitor_main(m);
     }
 
-    // A windowed app has no console: record panics in %APPDATA%\dannexdownloadmanager\crash.log.
+    // A windowed app has no console: record panics in %APPDATA%\ddownloader\crash.log.
     let default_hook = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
         if let Some(dir) = mdm_ipc::data_dir() {
@@ -483,11 +483,7 @@ fn app() -> eframe::Result {
     // The log (release builds too) and the crash monitor.
     if let Some(data) = mdm_ipc::data_dir() {
         mdm_crash::logs::init(&data, mdm_crash::logs::APP);
-        tracing::info!(
-            "Dannex Download Manager {} ({}) starting",
-            help::VERSION,
-            help::COMMIT
-        );
+        tracing::info!("DDownloader {} ({}) starting", help::VERSION, help::COMMIT);
     }
     // The default browser, looked for once on a thread of its own (logged): its User-Agent is
     // the one links added by hand go with (#668).
@@ -564,7 +560,7 @@ fn app() -> eframe::Result {
         event_loop_builder: unix::event_loop_hook(),
         ..Default::default()
     };
-    let result = renderer::run("dannexdownloadmanager", &plan, options, move |cc| {
+    let result = renderer::run("ddownloader", &plan, options, move |cc| {
         #[cfg(windows)]
         win32::set_main_window(cc);
         scale::start(&cc.egui_ctx, z);
@@ -692,7 +688,7 @@ mod tests {
     /// #629 on the real clipboard: several threads read it at once for a few seconds, and the
     /// process lives. Ignored by default (it reads the clipboard of the person at the computer;
     /// it never writes it, and what it reads is dropped unseen):
-    /// `cargo test -p mdm-app --bin dannexdownloadmanager -- --ignored real_clipboard`.
+    /// `cargo test -p mdm-app --bin ddownloader -- --ignored real_clipboard`.
     #[test]
     #[ignore = "reads the real clipboard"]
     fn real_clipboard_reads_from_many_threads_live() {

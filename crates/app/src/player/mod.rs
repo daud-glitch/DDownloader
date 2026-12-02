@@ -1,5 +1,5 @@
-//! The Dannex Player: DDM's own player window for videos and sounds, powered by mpv (installed with
-//! DDM's video tools, `mdm_tools::mpv`; the person only ever reads "Dannex Player"). It plays
+//! The DDownloader Player: DDM's own player window for videos and sounds, powered by mpv (installed with
+//! DDM's video tools, `mdm_tools::mpv`; the person only ever reads "DDownloader Player"). It plays
 //! everything mpv plays (MKV, HEVC, AV1, AVI, every sound format, embedded and external subtitles,
 //! several sound tracks):
 //!
@@ -13,7 +13,7 @@
 //!   in their order with their subtitles.
 //!
 //! mpv runs with DDM's own settings folder (`player/config`, [`memory::config_dir`]: the person's
-//! own mpv settings never apply), a branded title ("Dannex Player — Sintel.mp4") and DDM's icon,
+//! own mpv settings never apply), a branded title ("DDownloader Player — Sintel.mp4") and DDM's icon,
 //! one control bar, keys most players use, and a cache that reads ahead of a torrent. DDM hears it
 //! over its JSON IPC ([`ipc`]): which file plays, where it is (remembered for next time, with the
 //! volume: [`memory`]), its K key (Watch now's "keep it", [`watch`]).
@@ -255,7 +255,7 @@ pub fn shutdown() {
 /// Where Add torrent's Watch now button leaves its choice for the app (it closes the window as
 /// Download Now does).
 fn watch_now_id() -> egui::Id {
-    egui::Id::unique("dannex-player-watch-now")
+    egui::Id::unique("ddownloader-player-watch-now")
 }
 
 /// Add torrent's Watch now was pressed (it then closes as Download Now does).

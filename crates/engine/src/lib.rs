@@ -1,4 +1,4 @@
-//! Dannex Download Manager download engine. See notes/ENGINE.md.
+//! DDownloader download engine. See notes/ENGINE.md.
 
 pub mod agent;
 mod browserlike;

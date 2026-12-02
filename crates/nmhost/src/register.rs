@@ -29,7 +29,7 @@ pub(super) const CHROME_EXTERNAL_KEY: &str = r"Software\Google\Chrome\Extensions
 
 /// Linux: where the .deb and .rpm install this program, which their manifests name.
 #[cfg(target_os = "linux")]
-pub(super) const PACKAGED_HOST: &str = "/usr/bin/dannexdownloadmanager-nmhost";
+pub(super) const PACKAGED_HOST: &str = "/usr/bin/ddownloader-nmhost";
 
 /// This program, which the manifests name.
 pub(super) fn this_program() -> Result<PathBuf, String> {
@@ -38,25 +38,38 @@ pub(super) fn this_program() -> Result<PathBuf, String> {
 
 /// The manifest Chromium browsers read: the host (`program`) may serve our extension's origin
 /// only.
-pub(super) fn chromium_manifest(program: &std::path::Path) -> serde_json::Value {
+pub(super) fn chromium_manifest(program: &std::path::Path, name: &str) -> serde_json::Value {
     serde_json::json!({
-        "name": host_name(),
-        "description": "Dannex Download Manager",
+        "name": name,
+        "description": "DDownloader",
         "path": program,
         "type": "stdio",
         "allowed_origins": chromium_ids().into_iter().map(origin).collect::<Vec<_>>(),
     })
 }
 
-/// Firefox's manifest: the same host, allowed for our add-on ID instead of an origin.
-pub(super) fn firefox_manifest(program: &std::path::Path) -> serde_json::Value {
+/// Firefox's manifest: the same host, allowed for our add-on IDs instead of an origin (today's,
+/// and the one from before the program was renamed: that add-on's copies still name it).
+pub(super) fn firefox_manifest(program: &std::path::Path, name: &str) -> serde_json::Value {
     serde_json::json!({
-        "name": host_name(),
-        "description": "Dannex Download Manager",
+        "name": name,
+        "description": "DDownloader",
         "path": program,
         "type": "stdio",
-        "allowed_extensions": [FIREFOX_ID],
+        "allowed_extensions": [FIREFOX_ID, FIREFOX_LEGACY_ID],
     })
+}
+
+/// The manifests' names: today's ([`HOST_NAME`], or a test's), then the name from before the
+/// program was renamed ([`LEGACY_HOST_NAME`]; never in a test's run, which writes none of the
+/// user's).
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(super) fn host_names(host: &str) -> Vec<String> {
+    if host == HOST_NAME {
+        vec![host.to_owned(), LEGACY_HOST_NAME.to_owned()]
+    } else {
+        vec![host.to_owned()]
+    }
 }
 
 pub(super) fn write_json(path: &std::path::Path, value: &serde_json::Value) -> Result<(), String> {
@@ -71,7 +84,7 @@ pub(super) fn portable_refused() -> Result<(), String> {
     if mdm_ipc::portable_dir().is_some() {
         return Err(
             "portable mode: browser integration is not registered (nothing is written outside \
-             its folder); install Dannex Download Manager to use it"
+             its folder); install DDownloader to use it"
                 .into(),
         );
     }
@@ -85,32 +98,35 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
     portable_refused()?;
     let root = if all_users { "HKLM" } else { "HKCU" };
     let host = host_name();
-    let path = exe_dir()?.join(format!("{host}.json"));
-    write_json(&path, &chromium_manifest(&this_program()?))?;
-    for key in REGISTRY_KEYS {
+    let program = this_program()?;
+    for name in host_names(&host) {
+        let path = exe_dir()?.join(format!("{name}.json"));
+        write_json(&path, &chromium_manifest(&program, &name))?;
+        for key in REGISTRY_KEYS {
+            reg(&[
+                "add",
+                &format!(r"{root}\{key}\{name}"),
+                "/ve",
+                "/t",
+                "REG_SZ",
+                "/d",
+                &path.display().to_string(),
+                "/f",
+            ])?;
+        }
+        let ff_path = exe_dir()?.join(format!("{name}.firefox.json"));
+        write_json(&ff_path, &firefox_manifest(&program, &name))?;
         reg(&[
             "add",
-            &format!(r"{root}\{key}\{host}"),
+            &format!(r"{root}\{FIREFOX_KEY}\{name}"),
             "/ve",
             "/t",
             "REG_SZ",
             "/d",
-            &path.display().to_string(),
+            &ff_path.display().to_string(),
             "/f",
         ])?;
     }
-    let ff_path = exe_dir()?.join(format!("{host}.firefox.json"));
-    write_json(&ff_path, &firefox_manifest(&this_program()?))?;
-    reg(&[
-        "add",
-        &format!(r"{root}\{FIREFOX_KEY}\{host}"),
-        "/ve",
-        "/t",
-        "REG_SZ",
-        "/d",
-        &ff_path.display().to_string(),
-        "/f",
-    ])?;
     // Chrome offers the store's extension once its listing is public (never before: Chrome
     // would ask the store for one it doesn't show yet). Not for a test's host: the offer is
     // the user's.
@@ -129,10 +145,9 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
         ])?;
     }
     println!(
-        "registered {host} for Chrome, Edge, Brave, Helium and the other Chromium browsers \
-         ({}), and for Firefox, Zen and its other forks ({})",
-        path.display(),
-        ff_path.display()
+        "registered {host} for Chrome, Edge, Brave, Helium and the other Chromium browsers ({}), \
+         and for Firefox, Zen and its other forks",
+        exe_dir()?.display()
     );
     Ok(())
 }
@@ -141,8 +156,12 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
 pub(super) fn unregister(all_users: bool) -> Result<(), String> {
     let root = if all_users { "HKLM" } else { "HKCU" };
     let host = host_name();
-    for key in REGISTRY_KEYS.into_iter().chain([FIREFOX_KEY]) {
-        let _ = reg(&["delete", &format!(r"{root}\{key}\{host}"), "/f"]);
+    for name in host_names(&host) {
+        for key in REGISTRY_KEYS.into_iter().chain([FIREFOX_KEY]) {
+            let _ = reg(&["delete", &format!(r"{root}\{key}\{name}"), "/f"]);
+        }
+        let _ = std::fs::remove_file(exe_dir()?.join(format!("{name}.json")));
+        let _ = std::fs::remove_file(exe_dir()?.join(format!("{name}.firefox.json")));
     }
     if host == HOST_NAME {
         let _ = reg(&[
@@ -152,8 +171,6 @@ pub(super) fn unregister(all_users: bool) -> Result<(), String> {
             "/reg:32",
         ]);
     }
-    let _ = std::fs::remove_file(exe_dir()?.join(format!("{host}.json")));
-    let _ = std::fs::remove_file(exe_dir()?.join(format!("{host}.firefox.json")));
     println!("unregistered {host}");
     Ok(())
 }
@@ -225,7 +242,6 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
     portable_refused()?;
     mount_refused()?;
     let program = this_program()?;
-    let (chromium, firefox) = (chromium_manifest(&program), firefox_manifest(&program));
     let dirs = host_dirs(all_users, Some(&program));
     // A browser that reads the package's manifest for everyone, naming this program, needs none
     // in the home folder: one written there before is taken away, so uninstalling the package
@@ -239,12 +255,14 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
                 continue;
             }
             covered += 1;
-            let manifest = dir.join(format!("{HOST_NAME}.json"));
-            if std::fs::remove_file(&manifest).is_ok() {
-                println!(
-                    "removed {} (the browser reads the one for everyone)",
-                    manifest.display()
-                );
+            for name in [HOST_NAME, LEGACY_HOST_NAME] {
+                let manifest = dir.join(format!("{name}.json"));
+                if std::fs::remove_file(&manifest).is_ok() {
+                    println!(
+                        "removed {} (the browser reads the one for everyone)",
+                        manifest.display()
+                    );
+                }
             }
         }
     }
@@ -257,10 +275,19 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
     // One browser's folder that can't be written doesn't keep the others from theirs.
     let mut failed = Vec::new();
     for (dir, is_firefox) in &dirs {
-        let manifest = if *is_firefox { &firefox } else { &chromium };
         let written = std::fs::create_dir_all(dir)
             .map_err(|e| format!("{}: {e}", dir.display()))
-            .and_then(|()| write_json(&dir.join(format!("{HOST_NAME}.json")), manifest));
+            .and_then(|()| {
+                for name in [HOST_NAME, LEGACY_HOST_NAME] {
+                    let manifest = if *is_firefox {
+                        firefox_manifest(&program, name)
+                    } else {
+                        chromium_manifest(&program, name)
+                    };
+                    write_json(&dir.join(format!("{name}.json")), &manifest)?;
+                }
+                Ok(())
+            });
         match written {
             Ok(()) => println!("registered {HOST_NAME} in {}", dir.display()),
             Err(e) => failed.push(e),
@@ -294,7 +321,9 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
 #[cfg(not(windows))]
 pub(super) fn unregister(all_users: bool) -> Result<(), String> {
     for (dir, _) in host_dirs(all_users, None) {
-        let _ = std::fs::remove_file(dir.join(format!("{HOST_NAME}.json")));
+        for name in [HOST_NAME, LEGACY_HOST_NAME] {
+            let _ = std::fs::remove_file(dir.join(format!("{name}.json")));
+        }
     }
     for (dir, _) in external_dirs(all_users) {
         let _ = std::fs::remove_file(dir.join(format!("{STORE_ID}.json")));
@@ -314,13 +343,15 @@ pub(super) fn package_manifests(root: Option<&str>) -> Result<(), String> {
     for (dir, family) in mdm_ipc::browsers::LINUX_SYSTEM_HOST_DIRS {
         let dir = root.join(dir.trim_start_matches('/'));
         std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
-        let manifest = match family {
-            mdm_ipc::browsers::Family::Chromium => chromium_manifest(program),
-            mdm_ipc::browsers::Family::Gecko => firefox_manifest(program),
-        };
-        let path = dir.join(format!("{HOST_NAME}.json"));
-        write_json(&path, &manifest)?;
-        println!("{}", path.display());
+        for name in [HOST_NAME, LEGACY_HOST_NAME] {
+            let manifest = match family {
+                mdm_ipc::browsers::Family::Chromium => chromium_manifest(program, name),
+                mdm_ipc::browsers::Family::Gecko => firefox_manifest(program, name),
+            };
+            let path = dir.join(format!("{name}.json"));
+            write_json(&path, &manifest)?;
+            println!("{}", path.display());
+        }
     }
     Ok(())
 }

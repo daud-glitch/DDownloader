@@ -4,17 +4,17 @@ title: Run DDM on a home server, NAS, Docker or Unraid
 headline: Let the home server do the downloading.
 line: DDM without a window on a NAS, in Docker or on Unraid, fed from your phone or browser.
 lede: Run DDM without a window on a home server or a NAS, and send it downloads from your phone or your browser. The files land in the server's own folders, such as a network share.
-description: Run Dannex Download Manager without a window on a home server, NAS, Docker or Unraid, and send it downloads from your phone or your browser.
+description: Run DDownloader without a window on a home server, NAS, Docker or Unraid, and send it downloads from your phone or your browser.
 group: network
 order: 240
 since: 0.5
-where: The command line: `dannexdownloadmanager --headless`
+where: The command line: `ddownloader --headless`
 help: server.md
 ---
 
 ## The same DDM, without a window
 
-`dannexdownloadmanager --headless` runs DDM with its list, categories, queues, Scheduler, speed
+`ddownloader --headless` runs DDM with its list, categories, queues, Scheduler, speed
 limits and torrents, but no window. Its folders and port come from flags or the environment. It
 stops cleanly, saving its list, when the system stops it. It runs on any Linux machine with DDM
 installed, and on Windows and macOS the same way.
@@ -33,10 +33,10 @@ maps the folders and runs DDM as `nobody:users`, as Unraid's shares expect.
 
 The remote control is on in this mode. The log prints the address to open and a pairing code
 with a QR code: pair your phone as with the [remote control](/features/remote.html), and
-`dannexdownloadmanager-cli pair` makes a new code at any time.
+`ddownloader-cli pair` makes a new code at any time.
 
-In the browser extension, **Send downloads to → Another Dannex Download Manager (a server)** sends the downloads it catches, and
-**Download with Dannex Download Manager** on a link, to the server instead of your computer. The
+In the browser extension, **Send downloads to → Another DDownloader (a server)** sends the downloads it catches, and
+**Download with DDownloader** on a link, to the server instead of your computer. The
 browser's cookies stay behind, so a download that needs you signed in to a site stays with your
 computer.
 
@@ -47,4 +47,4 @@ window, so a download that would ask a question, such as a duplicate, takes the 
 settings, or isn't added. Don't publish the port on the internet: reach your home network through
 a VPN instead.
 
-Server mode is new, so please [tell us how it goes](https://github.com/Riskraptor/dannexdownloadmanager/issues).
+Server mode is new, so please [tell us how it goes](https://www.ddownloader.tech/issues).

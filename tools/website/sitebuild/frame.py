@@ -158,7 +158,7 @@ def gh_pill(cls: str = "gh-pill") -> str:
     """The GitHub link with its star count (when known): header, hero, open-source card."""
     stars = STATS.get("stars")
     count = f'<span class="gh-count">{stars}</span>' if stars else ""
-    return (f'<a class="{cls}" href="{REPO}" aria-label="Dannex Download Manager on GitHub'
+    return (f'<a class="{cls}" href="{REPO}" aria-label="DDownloader on GitHub'
             f'{f", {stars} stars" if stars else ""}">'
             f'<svg aria-hidden="true"><use href="#i-github"/></svg><span class="gh-label">GitHub</span>{count}</a>')
 
@@ -247,7 +247,7 @@ def header(section: str = "") -> str:
     goes into the menu."""
     section = NAV_SECTION.get(section, section)
     sponsor_icon = (f'<a class="icon-btn top-sponsor" href="{SPONSORS}" aria-label="Sponsor '
-                    f'Dannex Download Manager" title="Sponsor"><svg aria-hidden="true"><use '
+                    f'DDownloader" title="Sponsor"><svg aria-hidden="true"><use '
                     f'href="#i-heart"/></svg></a>') if SPONSORS else ""
     sponsor_link = f'<a href="{SPONSORS}">Sponsor</a>' if SPONSORS else ""
     links = "\n          ".join(
@@ -272,7 +272,7 @@ def header(section: str = "") -> str:
         <button class="icon-btn theme" type="button" aria-label="Switch between light and dark" title="Light / dark">
           <svg class="for-light-i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="for-dark-i" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
-        <a class="icon-btn top-gh" href="{REPO}" aria-label="Dannex Download Manager on GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a class="icon-btn top-gh" href="{REPO}" aria-label="DDownloader on GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
         {sponsor_icon}
         <a class="btn btn-go top-dl" href="/download.html">Download</a>
         <details class="menu">
@@ -369,7 +369,7 @@ def footer() -> str:
       <div class="roll">
         {rows}
       </div>
-      <p class="foot-small">© {year} Riskraptor · free software under the GPL-3.0 · <a href="{REPO}">made in the open on GitHub</a></p>
+      <p class="foot-small">© {year} Muhammad Daud · free software under the GPL-3.0 · <a href="{REPO}">made in the open on GitHub</a></p>
       <p class="legal">Not affiliated with Tonec Inc.; Internet Download Manager and IDM are trademarks of their owner, named here only to compare.</p>
     </div>
   </footer>
@@ -549,7 +549,7 @@ def new_mark(ver: str) -> str:
 
 
 # Who makes DDM, for the structured data: its owner.
-AUTHOR_LD = {"@type": "Person", "name": "Riskraptor", "url": "https://github.com/Riskraptor"}
+AUTHOR_LD = {"@type": "Person", "name": "Muhammad Daud", "url": "https://github.com/Muhammad Daud"}
 SOFTWARE_LD = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",

@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Передає файли, посилання й відео, які ви завантажуєте в браузері, до програми Dannex Download Manager на вашому комп’ютері."
+    "message": "Передає файли, посилання й відео, які ви завантажуєте в браузері, до програми DDownloader на вашому комп’ютері."
   },
   "menu": {
     "message": "Завантажити за допомогою DDM"
@@ -36,7 +36,7 @@
     "message": "Надіслано до DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager не встановлено або не запущено"
+    "message": "DDownloader не встановлено або не запущено"
   },
   "video_drag": {
     "message": "Перетягніть, щоб перемістити вздовж краю відео"
@@ -54,28 +54,28 @@
     "message": "Завантажити всі відео та аудіо за допомогою DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager не встановлено"
+    "message": "DDownloader не встановлено"
   },
   "status_installed": {
-    "message": "Dannex Download Manager установлено"
+    "message": "DDownloader установлено"
   },
   "status_forbidden": {
-    "message": "Оновіть Dannex Download Manager"
+    "message": "Оновіть DDownloader"
   },
   "status_not_running": {
-    "message": "Не вдалося запустити Dannex Download Manager"
+    "message": "Не вдалося запустити DDownloader"
   },
   "status_host_failed": {
-    "message": "Щось блокує Dannex Download Manager"
+    "message": "Щось блокує DDownloader"
   },
   "status_too_large": {
-    "message": "Останнє завантаження не вдалося передати до Dannex Download Manager"
+    "message": "Останнє завантаження не вдалося передати до DDownloader"
   },
   "status_update_app": {
-    "message": "Оновіть Dannex Download Manager, щоб отримати всі можливості цього розширення."
+    "message": "Оновіть DDownloader, щоб отримати всі можливості цього розширення."
   },
   "popup_take": {
-    "message": "Передавати завантаження до Dannex Download Manager"
+    "message": "Передавати завантаження до DDownloader"
   },
   "popup_proxy": {
     "message": "Завантажувати через VPN або проксі цього браузера"
@@ -105,28 +105,28 @@
     "message": "Ваше останнє завантаження залишилося в браузері."
   },
   "declined_file_type": {
-    "message": "Його типу файлу немає в списку Dannex Download Manager (Параметри → Типи файлів)."
+    "message": "Його типу файлу немає в списку DDownloader (Параметри → Типи файлів)."
   },
   "declined_site": {
-    "message": "Його сайт є в списку сайтів, які Dannex Download Manager не перехоплює (Параметри → Типи файлів)."
+    "message": "Його сайт є в списку сайтів, які DDownloader не перехоплює (Параметри → Типи файлів)."
   },
   "declined_address": {
-    "message": "Його адреса є в списку адрес, які Dannex Download Manager не перехоплює (Параметри → Типи файлів)."
+    "message": "Його адреса є в списку адрес, які DDownloader не перехоплює (Параметри → Типи файлів)."
   },
   "declined_small": {
-    "message": "Він менший за мінімальний розмір файлу, який перехоплює Dannex Download Manager (Параметри → Типи файлів)."
+    "message": "Він менший за мінімальний розмір файлу, який перехоплює DDownloader (Параметри → Типи файлів)."
   },
   "declined_browser": {
-    "message": "Цей браузер не позначено в розділі Параметри → Загальні в Dannex Download Manager."
+    "message": "Цей браузер не позначено в розділі Параметри → Загальні в DDownloader."
   },
   "declined_integration_off": {
-    "message": "Інтеграцію з браузером вимкнено в розділі Параметри → Загальні в Dannex Download Manager."
+    "message": "Інтеграцію з браузером вимкнено в розділі Параметри → Загальні в DDownloader."
   },
   "declined_site_access": {
     "message": "Розширенню не дозволено доступ до цього сайту."
   },
   "declined_handed_back": {
-    "message": "Для цього завантаження ви вибрали команду Завантажити через браузер у Dannex Download Manager."
+    "message": "Для цього завантаження ви вибрали команду Завантажити через браузер у DDownloader."
   },
   "video_off": {
     "message": "Кнопка завантаження вимкнена на цьому сайті"
@@ -159,7 +159,7 @@
     "message": "Тут немає відео для завантаження"
   },
   "video_playlist": {
-    "message": "Список відео: виберіть їх у Dannex Download Manager"
+    "message": "Список відео: виберіть їх у DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM готується до відео. Спробуйте за мить."
@@ -168,7 +168,7 @@
     "message": "Пошук тривав надто довго"
   },
   "video_busy": {
-    "message": "Dannex Download Manager зайнятий іншими відео"
+    "message": "DDownloader зайнятий іншими відео"
   },
   "video_queued": {
     "message": "Додано до черги"
@@ -225,7 +225,7 @@
     "message": "Цей комп’ютер"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager на іншому комп’ютері"
+    "message": "DDownloader на іншому комп’ютері"
   },
   "popup_remote_code": {
     "message": "Код з’єднання"
@@ -273,13 +273,13 @@
     "message": "ВИМК"
   },
   "tip_on": {
-    "message": "Dannex Download Manager увімкнено."
+    "message": "DDownloader увімкнено."
   },
   "tip_off": {
-    "message": "Dannex Download Manager вимкнено."
+    "message": "DDownloader вимкнено."
   },
   "tip_remote": {
-    "message": "Завантаження надходять до Dannex Download Manager за адресою $address$.",
+    "message": "Завантаження надходять до DDownloader за адресою $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Вимкнено в Dannex Download Manager"
+    "message": "Вимкнено в DDownloader"
   },
   "status_duplicate": {
     "message": "Установлено ще одну копію цього розширення"
@@ -318,19 +318,19 @@
     "message": "Додатково"
   },
   "page_checking": {
-    "message": "Пошук Dannex Download Manager…"
+    "message": "Пошук DDownloader…"
   },
   "page_on_lead": {
-    "message": "Завантаження, розпочаті в цьому браузері, передаються до Dannex Download Manager."
+    "message": "Завантаження, розпочаті в цьому браузері, передаються до DDownloader."
   },
   "page_off_lead": {
     "message": "Розширення вимкнено, тому завантаження залишаються в цьому браузері."
   },
   "page_remote_title": {
-    "message": "Завантаження надходять до іншого Dannex Download Manager"
+    "message": "Завантаження надходять до іншого DDownloader"
   },
   "page_remote_lead": {
-    "message": "Завантаження, розпочаті в цьому браузері, передаються до Dannex Download Manager за адресою $address$.",
+    "message": "Завантаження, розпочаті в цьому браузері, передаються до DDownloader за адресою $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Для цього розширення потрібна безкоштовна програма Dannex Download Manager. Установіть її, і ця сторінка оновиться сама."
+    "message": "Для цього розширення потрібна безкоштовна програма DDownloader. Установіть її, і ця сторінка оновиться сама."
   },
   "page_lead_not_running": {
-    "message": "Браузер спробував запустити його, але це забрало надто багато часу. Запустіть Dannex Download Manager самостійно й повторіть спробу."
+    "message": "Браузер спробував запустити його, але це забрало надто багато часу. Запустіть DDownloader самостійно й повторіть спробу."
   },
   "page_lead_host_failed": {
-    "message": "Зазвичай причина в захисному програмному забезпеченні. Дозвольте Dannex Download Manager в антивірусі або встановіть його заново."
+    "message": "Зазвичай причина в захисному програмному забезпеченні. Дозвольте DDownloader в антивірусі або встановіть його заново."
   },
   "page_lead_forbidden": {
-    "message": "Ця версія Dannex Download Manager надто стара для цього розширення. Установіть найновішу версію."
+    "message": "Ця версія DDownloader надто стара для цього розширення. Установіть найновішу версію."
   },
   "page_lead_too_large": {
     "message": "Сайт надіслав забагато даних для входу. Вийдіть із сайту, увійдіть знову й повторіть спробу."
   },
   "page_download": {
-    "message": "Завантажити Dannex Download Manager"
+    "message": "Завантажити DDownloader"
   },
   "page_files_windows": {
     "message": "Для Windows 10 і 11."
@@ -375,28 +375,28 @@
     "message": "Запустіть завантажену програму встановлення."
   },
   "page_step_macos": {
-    "message": "Відкрийте .dmg, перетягніть Dannex Download Manager до папки «Програми» та один раз запустіть його."
+    "message": "Відкрийте .dmg, перетягніть DDownloader до папки «Програми» та один раз запустіть його."
   },
   "page_step_linux": {
-    "message": "Установіть .deb або .rpm (або запустіть AppImage), потім один раз запустіть Dannex Download Manager."
+    "message": "Установіть .deb або .rpm (або запустіть AppImage), потім один раз запустіть DDownloader."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager працює на комп’ютерах із Windows, Mac і Linux. Установіть його на одному з них і додайте це розширення до браузера там."
+    "message": "DDownloader працює на комп’ютерах із Windows, Mac і Linux. Установіть його на одному з них і додайте це розширення до браузера там."
   },
   "page_step_wait": {
-    "message": "Не закривайте цю сторінку. Вона оновиться сама, коли Dannex Download Manager буде готовий."
+    "message": "Не закривайте цю сторінку. Вона оновиться сама, коли DDownloader буде готовий."
   },
   "page_step_restart": {
     "message": "Нічого не відбувається за хвилину? Перезапустіть браузер."
   },
   "page_step_installed": {
-    "message": "Уже встановлено? У Dannex Download Manager відкрийте Параметри → Загальні → Перевірка інтеграції з браузером."
+    "message": "Уже встановлено? У DDownloader відкрийте Параметри → Загальні → Перевірка інтеграції з браузером."
   },
   "page_try_again": {
     "message": "Повторити"
   },
   "page_app_options": {
-    "message": "Відкрити параметри Dannex Download Manager"
+    "message": "Відкрити параметри DDownloader"
   },
   "page_duplicate_title": {
     "message": "Видаліть цю копію"
@@ -411,10 +411,10 @@
     "message": "Відкрити сторінку розширень"
   },
   "page_update_app_how": {
-    "message": "У Dannex Download Manager виберіть Довідка → Перевірити наявність оновлень..."
+    "message": "У DDownloader виберіть Довідка → Перевірити наявність оновлень..."
   },
   "page_behind": {
-    "message": "Новіша версія цього розширення постачається з Dannex Download Manager $version$.",
+    "message": "Новіша версія цього розширення постачається з DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Перезавантажте розширення, щоб користуватися ним."
   },
   "page_behind_other": {
-    "message": "Додайте нову версію з папки Dannex Download Manager, як ви додали цю."
+    "message": "Додайте нову версію з папки DDownloader, як ви додали цю."
   },
   "page_check_updates": {
     "message": "Перевірити наявність оновлень"

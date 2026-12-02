@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Filipino: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Filipino: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Ina-uninstall ang %1.
 TaskBrowser=I-set up ang integrasyon ng &browser (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Buksan ang mga .&torrent file at magnet link gamit ang DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=I-install ang Dannex &Player para manood ng mga video habang nagda-download ang mga ito
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=I-install ang DDownloader &Player para manood ng mga video habang nagda-download ang mga ito
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Simulan ang DDM kapag nagsimula ang &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Ilang pagpipilian
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Maaaring i-set up ng Dannex Download Manager ang mga ito para sa iyo.
+ChoicesDesc=Maaaring i-set up ng DDownloader Download Manager ang mga ito para sa iyo.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Matatapos ang pag-set up ng ilang bahagi sa susunod na mag-online ka.
 ;en Launch=Start {#AppName}
-Launch=Simulan ang Dannex Download Manager
+Launch=Simulan ang DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Idagdag ang Dannex Download Manager sa aking &browser
+AddExtension=Idagdag ang DDownloader Download Manager sa aking &browser
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Burahin din ang iyong listahan ng download at mga setting?%n%nAng iyong mga na-download na file ay hindi maaapektuhan.

@@ -39,7 +39,7 @@ pub use self::vault::*;
 
 /// The keychain's name for DDM's entries (Credential Manager's targets start with it; Secret
 /// Service's `service` attribute; the macOS keychain's service).
-pub const SERVICE: &str = "Dannex Download Manager";
+pub const SERVICE: &str = "DDownloader";
 /// What the settings hold in a secret's place.
 pub const REF: &str = "keychain:";
 

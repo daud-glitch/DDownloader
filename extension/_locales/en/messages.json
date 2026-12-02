@@ -1,15 +1,15 @@
 {
   "name": {
-    "message": "Dannex Download Manager",
-    "description": "the extension's name in the browser's list of extensions and on its toolbar button; keep Dannex Download Manager as it is (the extension has the app's name)"
+    "message": "DDownloader",
+    "description": "the extension's name in the browser's list of extensions and on its toolbar button; keep DDownloader as it is (the extension has the app's name)"
   },
   "description": {
-    "message": "Sends the files, links and videos you download in your browser to the Dannex Download Manager app on your computer.",
-    "description": "the extension's description in the browser's list of extensions; keep the name Dannex Download Manager as it is"
+    "message": "Sends the files, links and videos you download in your browser to the DDownloader app on your computer.",
+    "description": "the extension's description in the browser's list of extensions; keep the name DDownloader as it is"
   },
   "menu": {
     "message": "Download with DDM",
-    "description": "command in the browser's right-click menu on a link, picture, video or sound; keep the name Dannex Download Manager as it is"
+    "description": "command in the browser's right-click menu on a link, picture, video or sound; keep the name DDownloader as it is"
   },
   "video_download": {
     "message": "Download video",
@@ -39,15 +39,15 @@
   },
   "video_settings": {
     "message": "Button settings...",
-    "description": "menu command of the download button over a video: opens its settings in Dannex Download Manager"
+    "description": "menu command of the download button over a video: opens its settings in DDownloader"
   },
   "video_sent": {
     "message": "Sent to DDM",
-    "description": "shown briefly on the download button after it was clicked; keep the name Dannex Download Manager as it is"
+    "description": "shown briefly on the download button after it was clicked; keep the name DDownloader as it is"
   },
   "video_failed": {
-    "message": "Dannex Download Manager isn't installed or didn't start",
-    "description": "shown briefly on the download button when the app could not be reached; keep the name Dannex Download Manager as it is"
+    "message": "DDownloader isn't installed or didn't start",
+    "description": "shown briefly on the download button when the app could not be reached; keep the name DDownloader as it is"
   },
   "video_drag": {
     "message": "Drag to move it along the video's edge",
@@ -55,51 +55,51 @@
   },
   "menu_selected": {
     "message": "Download selected links with DDM",
-    "description": "command in the browser's right-click menu on selected text: download the links in the selection; keep the name Dannex Download Manager as it is"
+    "description": "command in the browser's right-click menu on selected text: download the links in the selection; keep the name DDownloader as it is"
   },
   "menu_all": {
     "message": "Download all links with DDM",
-    "description": "command in the browser's right-click menu on a page: download the links of the whole page; keep the name Dannex Download Manager as it is"
+    "description": "command in the browser's right-click menu on a page: download the links of the whole page; keep the name DDownloader as it is"
   },
   "menu_images": {
     "message": "Download all images with DDM",
-    "description": "command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name Dannex Download Manager as it is"
+    "description": "command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name DDownloader as it is"
   },
   "menu_media": {
     "message": "Download all videos and audio with DDM",
-    "description": "command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name Dannex Download Manager as it is"
+    "description": "command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name DDownloader as it is"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager isn't installed",
-    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser can't find the app on this computer; keep the name Dannex Download Manager as it is"
+    "message": "DDownloader isn't installed",
+    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser can't find the app on this computer; keep the name DDownloader as it is"
   },
   "status_installed": {
-    "message": "Dannex Download Manager is installed",
-    "description": "headline of the extension's status page when everything works; keep the name Dannex Download Manager as it is"
+    "message": "DDownloader is installed",
+    "description": "headline of the extension's status page when everything works; keep the name DDownloader as it is"
   },
   "status_forbidden": {
-    "message": "Update Dannex Download Manager",
-    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: the app on this computer is too old for this extension; keep the name Dannex Download Manager as it is"
+    "message": "Update DDownloader",
+    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: the app on this computer is too old for this extension; keep the name DDownloader as it is"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager didn't start",
-    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser tried to start the app for a download and gave up waiting; keep the name Dannex Download Manager as it is"
+    "message": "DDownloader didn't start",
+    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser tried to start the app for a download and gave up waiting; keep the name DDownloader as it is"
   },
   "status_host_failed": {
-    "message": "Something is blocking Dannex Download Manager",
-    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name Dannex Download Manager as it is"
+    "message": "Something is blocking DDownloader",
+    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name DDownloader as it is"
   },
   "status_too_large": {
-    "message": "The last download couldn't go to Dannex Download Manager",
-    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: a download carried too much sign-in data (cookies) to hand over, so the browser kept it; keep the name Dannex Download Manager as it is"
+    "message": "The last download couldn't go to DDownloader",
+    "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: a download carried too much sign-in data (cookies) to hand over, so the browser kept it; keep the name DDownloader as it is"
   },
   "status_update_app": {
-    "message": "Update Dannex Download Manager to get everything this extension can do.",
-    "description": "on the extension's status and options pages and in its toolbar button's tooltip: the app is older than the extension; downloads still work; keep the name Dannex Download Manager as it is"
+    "message": "Update DDownloader to get everything this extension can do.",
+    "description": "on the extension's status and options pages and in its toolbar button's tooltip: the app is older than the extension; downloads still work; keep the name DDownloader as it is"
   },
   "popup_take": {
-    "message": "Send downloads to Dannex Download Manager",
-    "description": "label of the on/off switch on the extension's status and options pages and in the panel its toolbar button opens: when on, downloads started in this browser go to the app; keep the name Dannex Download Manager as it is"
+    "message": "Send downloads to DDownloader",
+    "description": "label of the on/off switch on the extension's status and options pages and in the panel its toolbar button opens: when on, downloads started in this browser go to the app; keep the name DDownloader as it is"
   },
   "popup_proxy": {
     "message": "Download through this browser's VPN or proxy",
@@ -119,11 +119,11 @@
   },
   "page_support": {
     "message": "Support DDM",
-    "description": "link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of Dannex Download Manager)"
+    "description": "link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of DDownloader)"
   },
   "popup_declined": {
     "message": "Your last download stayed in the browser: $name$",
-    "description": "on the extension's status page: the last download the browser kept instead of handing it to Dannex Download Manager, with its file name; a sentence saying why follows",
+    "description": "on the extension's status page: the last download the browser kept instead of handing it to DDownloader, with its file name; a sentence saying why follows",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -136,27 +136,27 @@
     "description": "on the extension's status page: the last download the browser kept (its name isn't known, e.g. from a private window); a sentence saying why follows"
   },
   "declined_file_type": {
-    "message": "Its file type isn't on Dannex Download Manager's list (Options → File types).",
+    "message": "Its file type isn't on DDownloader's list (Options → File types).",
     "description": "why a download stayed with the browser: its file type isn't on the app's list; Options and File types are the app's window and its page, as the app names them"
   },
   "declined_site": {
-    "message": "Its site is on Dannex Download Manager's list of sites to leave alone (Options → File types).",
+    "message": "Its site is on DDownloader's list of sites to leave alone (Options → File types).",
     "description": "why a download stayed with the browser: its web site is on the app's list of sites not to take downloads from"
   },
   "declined_address": {
-    "message": "Its address is on Dannex Download Manager's list of addresses to leave alone (Options → File types).",
+    "message": "Its address is on DDownloader's list of addresses to leave alone (Options → File types).",
     "description": "why a download stayed with the browser: its address matches the app's list of addresses not to take"
   },
   "declined_small": {
-    "message": "It's smaller than the smallest file Dannex Download Manager takes (Options → File types).",
+    "message": "It's smaller than the smallest file DDownloader takes (Options → File types).",
     "description": "why a download stayed with the browser: the file is smaller than the app's minimum size setting"
   },
   "declined_browser": {
-    "message": "This browser isn't ticked in Dannex Download Manager's Options → General.",
+    "message": "This browser isn't ticked in DDownloader's Options → General.",
     "description": "why a download stayed with the browser: the app's Options don't capture downloads from this browser (its box is unticked in the list of browsers)"
   },
   "declined_integration_off": {
-    "message": "Browser integration is turned off in Dannex Download Manager's Options → General.",
+    "message": "Browser integration is turned off in DDownloader's Options → General.",
     "description": "why a download stayed with the browser: the app's setting 'Use advanced browser integration' is off; keep the setting's name as the app shows it"
   },
   "declined_site_access": {
@@ -164,8 +164,8 @@
     "description": "why a download stayed with the browser: the user limited the extension's access to web sites in the browser, so it can't pass the sign-in on"
   },
   "declined_handed_back": {
-    "message": "You chose Download with the browser for it in Dannex Download Manager.",
-    "description": "why a download stayed with the browser: in the app, the user chose 'Download with the browser' for this download a moment ago, because the site's bot check lets only browsers through; translate 'Download with the browser' as the app's button and right-click item of that name; keep the name Dannex Download Manager as it is"
+    "message": "You chose Download with the browser for it in DDownloader.",
+    "description": "why a download stayed with the browser: in the app, the user chose 'Download with the browser' for this download a moment ago, because the site's bot check lets only browsers through; translate 'Download with the browser' as the app's button and right-click item of that name; keep the name DDownloader as it is"
   },
   "video_off": {
     "message": "The download button is off on this site",
@@ -197,7 +197,7 @@
   },
   "video_open_mdm": {
     "message": "Open in DDM…",
-    "description": "last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name Dannex Download Manager as it is"
+    "description": "last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name DDownloader as it is"
   },
   "video_whole_list": {
     "message": "Whole playlist…",
@@ -208,8 +208,8 @@
     "description": "in the menu under the download button over a video: the app found no quality of the video it could download"
   },
   "video_playlist": {
-    "message": "A list of videos: choose them in Dannex Download Manager",
-    "description": "in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Dannex Download Manager as it is"
+    "message": "A list of videos: choose them in DDownloader",
+    "description": "in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name DDownloader as it is"
   },
   "video_no_ytdlp": {
     "message": "DDM is getting ready for videos. Try again in a moment.",
@@ -220,8 +220,8 @@
     "description": "in the menu under the download button over a video: the app took more than a minute to find the video's qualities, so the menu stopped waiting"
   },
   "video_busy": {
-    "message": "Dannex Download Manager is busy with other videos",
-    "description": "in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Dannex Download Manager as it is"
+    "message": "DDownloader is busy with other videos",
+    "description": "in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name DDownloader as it is"
   },
   "video_queued": {
     "message": "Added to the queue",
@@ -283,15 +283,15 @@
   },
   "popup_send_to": {
     "message": "Send downloads to",
-    "description": "heading on the extension's options page, under More: where downloads go (this computer, or another computer's Dannex Download Manager)"
+    "description": "heading on the extension's options page, under More: where downloads go (this computer, or another computer's DDownloader)"
   },
   "popup_send_here": {
     "message": "This computer",
-    "description": "choice on the extension's options page, under Send downloads to: this computer's Dannex Download Manager"
+    "description": "choice on the extension's options page, under Send downloads to: this computer's DDownloader"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager on another computer",
-    "description": "choice on the extension's options page, under Send downloads to: a Dannex Download Manager on another computer (a home server); keep the name Dannex Download Manager as it is"
+    "message": "DDownloader on another computer",
+    "description": "choice on the extension's options page, under Send downloads to: a DDownloader on another computer (a home server); keep the name DDownloader as it is"
   },
   "popup_remote_code": {
     "message": "Pairing code",
@@ -307,7 +307,7 @@
   },
   "popup_remote_help": {
     "message": "Open its address here first, then enter the code from its Options → Remote → Pair a device.",
-    "description": "note on the extension's options page, for sending downloads to another computer's Dannex Download Manager: the browser warns about its own certificate once; Options, Remote and Pair a device are names in that app"
+    "description": "note on the extension's options page, for sending downloads to another computer's DDownloader: the browser warns about its own certificate once; Options, Remote and Pair a device are names in that app"
   },
   "status_remote": {
     "message": "Downloads go to $address$",
@@ -352,16 +352,16 @@
     "description": "the badge on the extension's toolbar button while it takes no downloads (turned off); at most 4 characters, capitals if the language has them"
   },
   "tip_on": {
-    "message": "Dannex Download Manager is on.",
-    "description": "tooltip of the extension's toolbar button while it sends downloads to the app; keep the name Dannex Download Manager as it is"
+    "message": "DDownloader is on.",
+    "description": "tooltip of the extension's toolbar button while it sends downloads to the app; keep the name DDownloader as it is"
   },
   "tip_off": {
-    "message": "Dannex Download Manager is off.",
-    "description": "tooltip of the extension's toolbar button while it is turned off (downloads stay in the browser); keep the name Dannex Download Manager as it is"
+    "message": "DDownloader is off.",
+    "description": "tooltip of the extension's toolbar button while it is turned off (downloads stay in the browser); keep the name DDownloader as it is"
   },
   "tip_remote": {
-    "message": "Downloads go to the Dannex Download Manager at $address$.",
-    "description": "tooltip of the extension's toolbar button while downloads go to another computer's Dannex Download Manager; $address$ is its web address; keep the name Dannex Download Manager as it is",
+    "message": "Downloads go to the DDownloader at $address$.",
+    "description": "tooltip of the extension's toolbar button while downloads go to another computer's DDownloader; $address$ is its web address; keep the name DDownloader as it is",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -370,8 +370,8 @@
     }
   },
   "status_off_in_app": {
-    "message": "Turned off in Dannex Download Manager",
-    "description": "headline of the extension's status page, and a line of its toolbar button's tooltip: the app's own Options take no downloads from this browser; keep the name Dannex Download Manager as it is"
+    "message": "Turned off in DDownloader",
+    "description": "headline of the extension's status page, and a line of its toolbar button's tooltip: the app's own Options take no downloads from this browser; keep the name DDownloader as it is"
   },
   "status_duplicate": {
     "message": "Another copy of this extension is installed",
@@ -410,24 +410,24 @@
     "description": "the extension's options page: a section that opens on a click, holding the less used settings"
   },
   "page_checking": {
-    "message": "Looking for Dannex Download Manager…",
-    "description": "title of the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) while it asks for the first time; keep the name Dannex Download Manager as it is"
+    "message": "Looking for DDownloader…",
+    "description": "title of the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) while it asks for the first time; keep the name DDownloader as it is"
   },
   "page_on_lead": {
-    "message": "Downloads you start in this browser go to Dannex Download Manager.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): connected and on; keep the name Dannex Download Manager as it is"
+    "message": "Downloads you start in this browser go to DDownloader.",
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): connected and on; keep the name DDownloader as it is"
   },
   "page_off_lead": {
     "message": "It's turned off, so downloads stay in this browser.",
     "description": "on the extension's status page while its switch is off: every download stays with the browser"
   },
   "page_remote_title": {
-    "message": "Downloads go to another Dannex Download Manager",
-    "description": "headline of the extension's status page while downloads go to a Dannex Download Manager on another computer (a home server); keep the name Dannex Download Manager as it is"
+    "message": "Downloads go to another DDownloader",
+    "description": "headline of the extension's status page while downloads go to a DDownloader on another computer (a home server); keep the name DDownloader as it is"
   },
   "page_remote_lead": {
-    "message": "Downloads you start in this browser go to the Dannex Download Manager at $address$.",
-    "description": "on the extension's status page under its headline: $address$ is the other computer's web address; keep the name Dannex Download Manager as it is",
+    "message": "Downloads you start in this browser go to the DDownloader at $address$.",
+    "description": "on the extension's status page under its headline: $address$ is the other computer's web address; keep the name DDownloader as it is",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -436,44 +436,44 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "This extension needs the free Dannex Download Manager app. Install it, and this page updates by itself.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the app isn't installed or its browser integration isn't set up; keep the name Dannex Download Manager as it is"
+    "message": "This extension needs the free DDownloader app. Install it, and this page updates by itself.",
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the app isn't installed or its browser integration isn't set up; keep the name DDownloader as it is"
   },
   "page_lead_not_running": {
-    "message": "The browser tried to start it, but it took too long. Start Dannex Download Manager yourself, then try again.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the app didn't start in time; keep the name Dannex Download Manager as it is"
+    "message": "The browser tried to start it, but it took too long. Start DDownloader yourself, then try again.",
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the app didn't start in time; keep the name DDownloader as it is"
   },
   "page_lead_host_failed": {
-    "message": "Security software is the usual cause. Allow Dannex Download Manager in your antivirus program, or install it again.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the connection to the app failed; keep the name Dannex Download Manager as it is"
+    "message": "Security software is the usual cause. Allow DDownloader in your antivirus program, or install it again.",
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the connection to the app failed; keep the name DDownloader as it is"
   },
   "page_lead_forbidden": {
-    "message": "This version of Dannex Download Manager is too old for this extension. Install the latest one.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the app refuses this copy of the extension; keep the name Dannex Download Manager as it is"
+    "message": "This version of DDownloader is too old for this extension. Install the latest one.",
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the app refuses this copy of the extension; keep the name DDownloader as it is"
   },
   "page_lead_too_large": {
     "message": "The site sent too much sign-in data. Sign out of the site and back in, then try again.",
-    "description": "on the extension's status page under its headline: a download carried too many cookies to hand over; keep the name Dannex Download Manager as it is"
+    "description": "on the extension's status page under its headline: a download carried too many cookies to hand over; keep the name DDownloader as it is"
   },
   "page_download": {
-    "message": "Download Dannex Download Manager",
-    "description": "button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): opens the app's download page for this computer's system; keep the name Dannex Download Manager as it is"
+    "message": "Download DDownloader",
+    "description": "button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): opens the app's download page for this computer's system; keep the name DDownloader as it is"
   },
   "page_files_windows": {
     "message": "For Windows 10 and 11.",
-    "description": "beside the download button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on Windows"
+    "description": "beside the download button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on Windows"
   },
   "page_files_macos": {
     "message": "For Mac (a .dmg disk image).",
-    "description": "beside the download button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on a Mac"
+    "description": "beside the download button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on a Mac"
   },
   "page_files_linux": {
     "message": "For Linux (AppImage, .deb or .rpm).",
-    "description": "beside the download button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on Linux"
+    "description": "beside the download button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on Linux"
   },
   "page_files_other": {
     "message": "For Windows, Mac and Linux computers.",
-    "description": "beside the download button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on a system the app doesn't run on (a phone, a Chromebook)"
+    "description": "beside the download button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on a system the app doesn't run on (a phone, a Chromebook)"
   },
   "page_all_downloads": {
     "message": "All downloads",
@@ -481,47 +481,47 @@
   },
   "page_step_windows": {
     "message": "Run the setup you downloaded.",
-    "description": "a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on Windows; Set up browser integration is the setup's own option"
+    "description": "a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on Windows; Set up browser integration is the setup's own option"
   },
   "page_step_macos": {
-    "message": "Open the .dmg, drag Dannex Download Manager to Applications, and start it once.",
-    "description": "a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on a Mac; keep the name Dannex Download Manager as it is"
+    "message": "Open the .dmg, drag DDownloader to Applications, and start it once.",
+    "description": "a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on a Mac; keep the name DDownloader as it is"
   },
   "page_step_linux": {
-    "message": "Install the .deb or .rpm (or run the AppImage), then start Dannex Download Manager once.",
-    "description": "a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on Linux; keep the name Dannex Download Manager as it is"
+    "message": "Install the .deb or .rpm (or run the AppImage), then start DDownloader once.",
+    "description": "a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on Linux; keep the name DDownloader as it is"
   },
   "page_step_other": {
-    "message": "Dannex Download Manager runs on Windows, Mac and Linux computers. Install it on one, and add this extension to a browser there.",
-    "description": "a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) on a system the app doesn't run on; keep the name Dannex Download Manager as it is"
+    "message": "DDownloader runs on Windows, Mac and Linux computers. Install it on one, and add this extension to a browser there.",
+    "description": "a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) on a system the app doesn't run on; keep the name DDownloader as it is"
   },
   "page_step_wait": {
-    "message": "Keep this page open. It changes by itself when Dannex Download Manager is ready.",
-    "description": "a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it); keep the name Dannex Download Manager as it is"
+    "message": "Keep this page open. It changes by itself when DDownloader is ready.",
+    "description": "a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it); keep the name DDownloader as it is"
   },
   "page_step_restart": {
     "message": "Nothing after a minute? Restart the browser.",
-    "description": "a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it)"
+    "description": "a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it)"
   },
   "page_step_installed": {
-    "message": "Already installed? In Dannex Download Manager, open Options → General → Test browser integration.",
+    "message": "Already installed? In DDownloader, open Options → General → Test browser integration.",
     "description": "a small line under the steps on the extension's status page; Options, General and Test browser integration are names in the app"
   },
   "page_try_again": {
     "message": "Try again",
-    "description": "button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): asks the app again now"
+    "description": "button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): asks the app again now"
   },
   "page_app_options": {
-    "message": "Open Dannex Download Manager's Options",
-    "description": "button on the extension's status page when the app's own Options take no downloads from this browser: opens them in the app; keep the name Dannex Download Manager as it is"
+    "message": "Open DDownloader's Options",
+    "description": "button on the extension's status page when the app's own Options take no downloads from this browser: opens them in the app; keep the name DDownloader as it is"
   },
   "page_duplicate_title": {
     "message": "Remove this copy",
-    "description": "title of the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) when the extension is installed twice in one browser and this copy stands aside"
+    "description": "title of the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) when the extension is installed twice in one browser and this copy stands aside"
   },
   "page_duplicate_lead": {
     "message": "The Chrome Web Store copy is installed too and updates itself. You can remove this one.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): two copies of the extension in one browser; keep Dannex Download Manager as it is"
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): two copies of the extension in one browser; keep DDownloader as it is"
   },
   "page_remove": {
     "message": "Remove this copy",
@@ -532,12 +532,12 @@
     "description": "button: opens the browser's own page for this extension (its details: site access, private windows, Remove)"
   },
   "page_update_app_how": {
-    "message": "In Dannex Download Manager, choose Help → Check for updates...",
-    "description": "on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) after: Update Dannex Download Manager to use everything this extension offers; keep the name Dannex Download Manager as it is"
+    "message": "In DDownloader, choose Help → Check for updates...",
+    "description": "on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) after: Update DDownloader to use everything this extension offers; keep the name DDownloader as it is"
   },
   "page_behind": {
-    "message": "A newer version of this extension came with Dannex Download Manager $version$.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the app is newer than this extension; keep the name Dannex Download Manager as it is",
+    "message": "A newer version of this extension came with DDownloader $version$.",
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the app is newer than this extension; keep the name DDownloader as it is",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -547,31 +547,31 @@
   },
   "page_behind_store": {
     "message": "The browser updates it by itself within a few hours, or now with Check for updates.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): after the app is newer than this extension, for the copy from the Chrome Web Store; Check for updates is the button's name"
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): after the app is newer than this extension, for the copy from the Chrome Web Store; Check for updates is the button's name"
   },
   "page_behind_unpacked": {
     "message": "Reload the extension to use it.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): after the app is newer than this extension, for the copy loaded by hand; keep the name Dannex Download Manager as it is"
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): after the app is newer than this extension, for the copy loaded by hand; keep the name DDownloader as it is"
   },
   "page_behind_other": {
-    "message": "Add the new one from Dannex Download Manager's folder, as you added this one.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): after the app is newer than this extension, in Firefox; keep the name Dannex Download Manager as it is"
+    "message": "Add the new one from DDownloader's folder, as you added this one.",
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): after the app is newer than this extension, in Firefox; keep the name DDownloader as it is"
   },
   "page_check_updates": {
     "message": "Check for updates",
-    "description": "button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): asks the store for a newer version of the extension now"
+    "description": "button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): asks the store for a newer version of the extension now"
   },
   "page_up_to_date": {
     "message": "No newer version yet. The browser checks again by itself.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): after Check for updates found nothing new"
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): after Check for updates found nothing new"
   },
   "page_reload": {
     "message": "Reload the extension",
-    "description": "button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): loads the extension again from its folder"
+    "description": "button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): loads the extension again from its folder"
   },
   "page_store": {
     "message": "Get automatic updates: add this extension from the Chrome Web Store, then remove this copy.",
-    "description": "shown once on the status and options pages of the copy loaded by hand from the app's folder, when the extension is in the Chrome Web Store; keep Dannex Download Manager as it is"
+    "description": "shown once on the status and options pages of the copy loaded by hand from the app's folder, when the extension is in the Chrome Web Store; keep DDownloader as it is"
   },
   "page_open_store": {
     "message": "Open the Chrome Web Store",
@@ -579,27 +579,27 @@
   },
   "page_temporary": {
     "message": "Firefox will remove this add-on when it closes, because it was added as a temporary add-on.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) in Firefox, for an add-on loaded with Load Temporary Add-on"
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) in Firefox, for an add-on loaded with Load Temporary Add-on"
   },
   "page_site_access": {
     "message": "This extension is allowed on some sites only, so downloads from other sites stay in the browser.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the user limited the extension's site access in the browser"
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the user limited the extension's site access in the browser"
   },
   "page_allow_sites": {
     "message": "Allow on all sites",
-    "description": "button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): asks the browser to let the extension read every site again"
+    "description": "button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): asks the browser to let the extension read every site again"
   },
   "page_private": {
     "message": "Downloads from private windows stay in the browser, because this extension isn't allowed there.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the browser doesn't run the extension in private (incognito) windows"
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the browser doesn't run the extension in private (incognito) windows"
   },
   "page_private_chromium": {
     "message": "To change that, turn on Allow in Incognito on its details page.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), in Chrome, Edge and the like, after the text on private windows; Allow in Incognito is Chrome's own switch: use the name Chrome shows in this language"
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), in Chrome, Edge and the like, after the text on private windows; Allow in Incognito is Chrome's own switch: use the name Chrome shows in this language"
   },
   "page_private_firefox": {
     "message": "To change that, choose Allow beside Run in Private Windows on its page in Add-ons and themes.",
-    "description": "the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), in Firefox, after the text on private windows; Allow, Run in Private Windows and Add-ons and themes are Firefox's own names: use those Firefox shows in this language"
+    "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), in Firefox, after the text on private windows; Allow, Run in Private Windows and Add-ons and themes are Firefox's own names: use those Firefox shows in this language"
   },
   "page_learn_more": {
     "message": "Learn more",
@@ -607,11 +607,11 @@
   },
   "popup_video": {
     "message": "Download video from this page",
-    "description": "a button in the panel the extension's toolbar button opens: sends the video the current tab plays to Dannex Download Manager's Download video window"
+    "description": "a button in the panel the extension's toolbar button opens: sends the video the current tab plays to DDownloader's Download video window"
   },
   "popup_all": {
     "message": "Download all links from this page",
-    "description": "a button in the extension's toolbar panel: sends every link in the current tab to Dannex Download Manager's link grabber"
+    "description": "a button in the extension's toolbar panel: sends every link in the current tab to DDownloader's link grabber"
   },
   "popup_no_links": {
     "message": "This page has no links to download.",
@@ -631,6 +631,6 @@
   },
   "popup_fix": {
     "message": "See what to do",
-    "description": "a button in the extension's toolbar panel while Dannex Download Manager can't be reached: opens the status page that explains what to do"
+    "description": "a button in the extension's toolbar panel while DDownloader can't be reached: opens the status page that explains what to do"
   }
 }

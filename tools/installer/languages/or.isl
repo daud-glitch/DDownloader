@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Odia: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Odia: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 ଅନଇନଷ୍ଟଲ୍ କରାଯ�
 TaskBrowser=&ବ୍ରାଉଜର୍ ଇଣ୍ଟିଗ୍ରେସନ୍ ସେଟ୍ ଅପ୍ କରନ୍ତୁ (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=DDM ସହିତ .&torrent ଫାଇଲ୍ ଏବଂ ମ୍ୟାଗ୍ନେଟ୍ ଲିଙ୍କ୍ ଖୋଲନ୍ତୁ
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=ଡାଉନଲୋଡ୍ ହେଉଥିବା ବେଳେ ଭିଡିଓ ଦେଖିବା ପାଇଁ Dannex &Player ଇନଷ୍ଟଲ୍ କରନ୍ତୁ
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=ଡାଉନଲୋଡ୍ ହେଉଥିବା ବେଳେ ଭିଡିଓ ଦେଖିବା ପାଇଁ DDownloader &Player ଇନଷ୍ଟଲ୍ କରନ୍ତୁ
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=&Windows ଆରମ୍ଭ ହେଲେ DDM ଆରମ୍ଭ କରନ୍ତୁ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=କିଛି ବିକଳ୍ପ
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager ଆପଣଙ୍କ ପାଇଁ ଏଗୁଡ଼ିକୁ ସେଟ୍ ଅପ୍ କରିପାରିବ।
+ChoicesDesc=DDownloader Download Manager ଆପଣଙ୍କ ପାଇଁ ଏଗୁଡ଼ିକୁ ସେଟ୍ ଅପ୍ କରିପାରିବ।
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=ପରବର୍ତ୍ତୀ ଥର ଆପଣ ଅନଲାଇନ୍ ହେଲେ କିଛି ଅଂଶର ସେଟଅପ୍ ସମ୍ପୂର୍ଣ୍ଣ ହେବ।
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Manager ଆରମ୍ଭ କରନ୍ତୁ
+Launch=DDownloader Download Manager ଆରମ୍ଭ କରନ୍ତୁ
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=ମୋର &ବ୍ରାଉଜରରେ Dannex Download Manager ଯୋଡ଼ନ୍ତୁ
+AddExtension=ମୋର &ବ୍ରାଉଜରରେ DDownloader Download Manager ଯୋଡ଼ନ୍ତୁ
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=ଆପଣଙ୍କ ଡାଉନଲୋଡ୍ ତାଲିକା ଏବଂ ସେଟିଙ୍ଗ୍ସ ମଧ୍ୟ ଡିଲିଟ୍ କରିବେ କି?%n%nଆପଣଙ୍କ ଡାଉନଲୋଡ୍ ହୋଇଥିବା ଫାଇଲଗୁଡ଼ିକ କୌଣସି ପ୍ରକାରେ ସ୍ପର୍ଶ ହେବ ନାହିଁ।

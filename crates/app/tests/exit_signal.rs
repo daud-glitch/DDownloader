@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_ddownloader");
 
 /// The app, ended and reaped however the test leaves it (a failed assert too).
 struct Process(Child);
@@ -108,7 +108,7 @@ fn monitors_of(data: &Path) -> usize {
             "-NoProfile",
             "-NonInteractive",
             "-Command",
-            "Get-CimInstance Win32_Process -Filter \"Name='dannexdownloadmanager.exe'\" | ForEach-Object CommandLine",
+            "Get-CimInstance Win32_Process -Filter \"Name='ddownloader.exe'\" | ForEach-Object CommandLine",
         ])
         .output()
         .unwrap();

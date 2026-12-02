@@ -13,7 +13,7 @@ use std::path::Path;
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_ddownloader");
 
 /// As IDM writes it: CRLF lines, one block per download.
 const LIST: &str = "<\r\nhttps://files.example/reports/annual-report-2026.pdf\r\nreferer: https://files.example/reports/\r\ncookie: session=4f2a; theme=dark\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n>\r\n<\r\nhttps://mirror.example/iso/install-disk.iso\r\nreferer: https://mirror.example/\r\ncookie: token=abc123\r\n>\r\n<\r\nhttps://cdn.example/music/track-07.mp3\r\n>\r\n<\r\nftp://ftp.example/pub/tools-2.4.zip\r\nreferer: https://ftp.example/pub/\r\n>\r\n";

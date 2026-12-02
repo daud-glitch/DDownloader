@@ -1,7 +1,7 @@
-# Dannex Download Manager
+# DDownloader
 
 <p align="center">
-  <img src="docs/images/logo.png" alt="Dannex Download Manager's logo" width="160">
+  <img src="docs/images/logo.png" alt="DDownloader's logo" width="160">
 </p>
 
 <h3 align="center">Downloads faster than IDM. Free, forever.</h3>
@@ -11,22 +11,17 @@
   your other computers working for you. Windows, Linux and macOS. Open source.
 </p>
 
-<p align="center">⬇️ <a href="https://github.com/Riskraptor/dannexdownloadmanager/releases/latest"><b>Download the latest release</b></a> · 📖 <a href="https://dannex.kavangi.co.ke/help/"><b>User guide</b></a> · 🌐 <a href="https://dannex.kavangi.co.ke/"><b>Website</b></a> · 📰 <a href="CHANGELOG.md"><b>What's new</b></a></p>
+<p align="center">⬇️ <a href="https://www.ddownloader.tech/download.html"><b>Download the latest release</b></a> · 📖 <a href="https://www.ddownloader.tech/help/"><b>User guide</b></a> · 🌐 <a href="https://www.ddownloader.tech/"><b>Website</b></a> · 📰 <a href="CHANGELOG.md"><b>What's new</b></a></p>
 
 <p align="center">
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Windows-2a78d6?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNWw4LjUtMS4ydjguMkgyek0xMS41IDIuMkwyMiAuOHY5LjdIMTEuNXpNMiAxMS41aDguNXY4LjJMMiAxOC41ek0xMS41IDExLjVIMjJ2OS43bC0xMC41LTEuNHoiLz48L3N2Zz4%3D" alt="Download for Windows" height="34"></a>
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/releases/latest"><img src="https://img.shields.io/badge/Download%20for-macOS-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for macOS" height="34"></a>
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Linux-2a78d6?style=flat-square&logo=linux&logoColor=white" alt="Download for Linux" height="34"></a>
+  <a href="https://www.ddownloader.tech/download.html"><img src="https://img.shields.io/badge/Download%20for-Windows-2a78d6?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNWw4LjUtMS4ydjguMkgyek0xMS41IDIuMkwyMiAuOHY5LjdIMTEuNXpNMiAxMS41aDguNXY4LjJMMiAxOC41ek0xMS41IDExLjVIMjJ2OS43bC0xMC41LTEuNHoiLz48L3N2Zz4%3D" alt="Download for Windows" height="34"></a>
+  <a href="https://www.ddownloader.tech/download.html"><img src="https://img.shields.io/badge/Download%20for-macOS-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for macOS" height="34"></a>
+  <a href="https://www.ddownloader.tech/download.html"><img src="https://img.shields.io/badge/Download%20for-Linux-2a78d6?style=flat-square&logo=linux&logoColor=white" alt="Download for Linux" height="34"></a>
 </p>
 
 <p align="center">
-  🧩 <b>Browser extension:</b> in the <a href="https://chromewebstore.google.com/detail/dannex-download-manager/plmckdlgphkcfkifahbkonbibfedckih">Chrome Web Store</a> for Chrome, Edge, Brave, Opera, Vivaldi and Helium,
-  and with Dannex for Firefox (<a href="docs/guide-catch-browser-downloads.md">how to add it</a>).
-</p>
-
-<p align="center">
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/stargazers"><img src="https://img.shields.io/github/stars/Riskraptor/dannexdownloadmanager?style=social&label=Star%20DDM" alt="Star Dannex Download Manager on GitHub" height="28"></a><br>
-  <sub>⭐ <b>Like it? Give it a star.</b> DDM has no ads and no marketing budget: stars are how people find it.</sub>
+  🧩 <b>Browser extension:</b> in the <a href="https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih">Chrome Web Store</a> for Chrome, Edge, Brave, Opera, Vivaldi and Helium,
+  and with DDownloader for Firefox (<a href="docs/guide-catch-browser-downloads.md">how to add it</a>).
 </p>
 
 <p align="center">
@@ -46,16 +41,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-dark.webp">
-    <img src="docs/images/main-light.webp" alt="Dannex Download Manager's main window: categories, toolbar and a list of downloads" width="920">
+    <img src="docs/images/main-light.webp" alt="DDownloader's main window: categories, toolbar and a list of downloads" width="920">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/releases/latest"><img src="https://img.shields.io/github/v/release/Riskraptor/dannexdownloadmanager?logo=github" alt="Latest release"></a>
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/releases"><img src="https://img.shields.io/github/downloads/Riskraptor/dannexdownloadmanager/total?logo=github" alt="Downloads"></a>
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Riskraptor/dannexdownloadmanager/ci.yml?logo=github&label=ci" alt="CI"></a>
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/stargazers"><img src="https://img.shields.io/github/stars/Riskraptor/dannexdownloadmanager?logo=github" alt="GitHub stars"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Riskraptor/dannexdownloadmanager" alt="GPL-3.0 license"></a>
+  <a href="https://www.ddownloader.tech/download.html"><img src="https://img.shields.io/badge/download-windows%20%C2%B7%20macos%20%C2%B7%20linux-2a78d6?style=flat-square" alt="Download"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-2a78d6?style=flat-square" alt="GPL-3.0 license"></a>
 </p>
 
 | 🚀 [Download](#download) | ✨ [New in 2.1](#new-in-21) | ⚡ [Why switch](#why-switch-from-idm) | 🧰 [Everything it does](#everything-it-does) | 🖼️ [Screenshots](#screenshots) | 📜 [Help](docs/README.md) |
@@ -68,7 +60,7 @@ gets your other computers and your phone to help.
 
 <table>
   <tr>
-    <td width="50%" valign="top">🎬 <b>Dannex Player</b><br>Watch a torrent while it downloads, or without keeping it at all (<b>Watch now</b>). Subtitles in your language, the next episode at once, every file where you left it.</td>
+    <td width="50%" valign="top">🎬 <b>DDownloader Player</b><br>Watch a torrent while it downloads, or without keeping it at all (<b>Watch now</b>). Subtitles in your language, the next episode at once, every file where you left it.</td>
     <td width="50%" valign="top">📚 <b>Library</b><br><b>Continue watching</b>, your series by season with the next episode ready, movies and music, with thumbnails. One click plays.</td>
   </tr>
   <tr>
@@ -80,7 +72,7 @@ gets your other computers and your phone to help.
     <td valign="top">🔔 <b>Subscriptions</b><br>Channels, playlists and podcasts whose new episodes download by themselves, never twice.</td>
   </tr>
   <tr>
-    <td valign="top">📱 <b>Share from your phone</b><br><b>Share → Dannex</b> in any app sends the link home, and finished files go back to the phone.</td>
+    <td valign="top">📱 <b>Share from your phone</b><br><b>Share → DDownloader</b> in any app sends the link home, and finished files go back to the phone.</td>
     <td valign="top">🎵 <b>Convert and send</b><br>MP3, M4A, an MP4 for phones or a smaller video, then to OneDrive, Google Drive, Dropbox or iCloud Drive: by itself, per category.</td>
   </tr>
   <tr>
@@ -95,7 +87,7 @@ gets your other computers and your phone to help.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/player.webp" alt="The Dannex Player playing Sintel, with its control bar and subtitle tracks"><br><sub><b>Dannex Player</b>: a torrent playing while it downloads, with nine subtitle languages.</sub></td>
+    <td width="50%"><img src="docs/images/player.webp" alt="The DDownloader Player playing Sintel, with its control bar and subtitle tracks"><br><sub><b>DDownloader Player</b>: a torrent playing while it downloads, with nine subtitle languages.</sub></td>
     <td width="50%"><img src="docs/images/link-grabber.webp" alt="The Link grabber: a page's links in one list with real names, sizes and a split archive grouped"><br><sub><b>Link grabber</b>: a page's files in one list, each under its real name and size.</sub></td>
   </tr>
 </table>
@@ -109,12 +101,12 @@ Every change, with the details: [CHANGELOG.md](CHANGELOG.md).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/races-dark.svg">
-    <img src="docs/images/races-light.svg" alt="Three races. A big 1 GB file: Dannex Download Manager 1 second, IDM 5.5 seconds, 5 times faster. A small file: instantly versus 3.1 seconds, over 100 times faster. A shaky connection: 1.6 seconds versus 5.4 seconds, 3 times faster." width="880">
+    <img src="docs/images/races-light.svg" alt="Three races. A big 1 GB file: DDownloader 1 second, IDM 5.5 seconds, 5 times faster. A small file: instantly versus 3.1 seconds, over 100 times faster. A shaky connection: 1.6 seconds versus 5.4 seconds, 3 times faster." width="880">
   </picture>
 </p>
 
 <!-- compare:start -->
-| | Dannex Download Manager | IDM 6.42 |
+| | DDownloader | IDM 6.42 |
 | --- | --- | --- |
 | Download a big file (1 GB) | **1 second** | 5.5 seconds |
 | Download a small file | **instantly** | 3.1 seconds |
@@ -125,10 +117,10 @@ Every change, with the details: [CHANGELOG.md](CHANGELOG.md).
 | Open source | **Yes** (GPL) | No |
 <!-- compare:end -->
 
-| | Dannex Download Manager | IDM 6.42 |
+| | DDownloader | IDM 6.42 |
 | --- | --- | --- |
 | Torrents and magnet links | **Yes**, with streaming | No |
-| A player: watch while it downloads | **Yes** (Dannex Player) | No |
+| A player: watch while it downloads | **Yes** (DDownloader Player) | No |
 | Windows, Linux and macOS | **All three** | Windows only |
 | Languages | **86** | about 40 |
 
@@ -139,12 +131,12 @@ programs at their default settings ([how we measured](#the-benchmark-in-detail))
 ## Download
 
 <p align="center">
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Windows-2a78d6?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNWw4LjUtMS4ydjguMkgyek0xMS41IDIuMkwyMiAuOHY5LjdIMTEuNXpNMiAxMS41aDguNXY4LjJMMiAxOC41ek0xMS41IDExLjVIMjJ2OS43bC0xMC41LTEuNHoiLz48L3N2Zz4%3D" alt="Download for Windows" height="34"></a>
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/releases/latest"><img src="https://img.shields.io/badge/Download%20for-macOS-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for macOS" height="34"></a>
-  <a href="https://github.com/Riskraptor/dannexdownloadmanager/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Linux-2a78d6?style=flat-square&logo=linux&logoColor=white" alt="Download for Linux" height="34"></a>
+  <a href="https://www.ddownloader.tech/download.html"><img src="https://img.shields.io/badge/Download%20for-Windows-2a78d6?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNWw4LjUtMS4ydjguMkgyek0xMS41IDIuMkwyMiAuOHY5LjdIMTEuNXpNMiAxMS41aDguNXY4LjJMMiAxOC41ek0xMS41IDExLjVIMjJ2OS43bC0xMC41LTEuNHoiLz48L3N2Zz4%3D" alt="Download for Windows" height="34"></a>
+  <a href="https://www.ddownloader.tech/download.html"><img src="https://img.shields.io/badge/Download%20for-macOS-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for macOS" height="34"></a>
+  <a href="https://www.ddownloader.tech/download.html"><img src="https://img.shields.io/badge/Download%20for-Linux-2a78d6?style=flat-square&logo=linux&logoColor=white" alt="Download for Linux" height="34"></a>
 </p>
 
-On the [download page](https://github.com/Riskraptor/dannexdownloadmanager/releases/latest), pick
+On the [download page](https://www.ddownloader.tech/download.html), pick
 one:
 
 | File | Choose it when |
@@ -176,7 +168,7 @@ read its windows, and Flatpak browsers can't reach it ([more](docs/getting-start
 
 Fresh builds for **macOS** (Apple Silicon and Intel) are on the same download page, marked
 `-experimental`: we haven't tried them on a Mac ourselves yet. Give them a go and
-[tell us how it went](https://github.com/Riskraptor/dannexdownloadmanager/issues/new/choose); you'll
+[tell us how it went](https://www.ddownloader.tech/issues/new/choose); you'll
 help make them as solid as the Windows and Linux versions.
 
 | File | For |
@@ -297,7 +289,7 @@ right-to-left window.
 
 - **A Download video button** over videos on any page, YouTube included: every quality with its
   size, the sound alone, MP3, playlists and subtitles.
-- **The Dannex Player** plays any download, and a torrent while it downloads; **Watch now** plays
+- **The DDownloader Player** plays any download, and a torrent while it downloads; **Watch now** plays
   without keeping the file. **Library** keeps your place in every film and series.
 - **Subscriptions** bring new episodes of channels, playlists and podcasts by themselves.
 - **Find subtitles** for any video, and **image galleries** with gallery-dl.
@@ -387,7 +379,7 @@ statistically significant (Mann-Whitney p < 0.001), and DDM used less CPU in eve
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/bench-time-dark.svg">
-    <img src="docs/images/bench-time-light.svg" alt="Time to finish a download in seconds, Dannex Download Manager versus IDM, in seven scenarios" width="880">
+    <img src="docs/images/bench-time-light.svg" alt="Time to finish a download in seconds, DDownloader versus IDM, in seven scenarios" width="880">
   </picture>
 </p>
 
@@ -401,8 +393,8 @@ DDM is an independent, clean-room program. It is a new implementation of a famil
 working, not a copy of anyone's software.
 
 - **No one else's code or assets.** It contains no code, binaries, artwork, icons, sounds or
-  text from Internet Download Manager. Its code is Dannex's own, and code under the GPL
-  credited in [ATTRIBUTION.md](ATTRIBUTION.md). The app icon is Dannex's own, drawn by
+  text from Internet Download Manager. Its code is DDownloader's own, and code under the GPL
+  credited in [ATTRIBUTION.md](ATTRIBUTION.md). The app icon is DDownloader's own, drawn by
   `tools/icon/comet_logo.py`; the other icons come from openly licensed sets
   ([ATTRIBUTION.md](ATTRIBUTION.md)).
 - **Nothing taken apart.** No IDM file was ever disassembled, decompiled, debugged, patched or
@@ -436,21 +428,21 @@ cargo build --release
 cargo test
 ```
 
-This makes `dannexdownloadmanager.exe` (the app), `dannexdownloadmanager-cli.exe` (headless
-command line), `dannexdownloadmanager-mcp.exe` (the MCP server for AI assistants) and
-`dannexdownloadmanager-nmhost.exe` (the browser host) in `target\release\`.
+This makes `ddownloader.exe` (the app), `ddownloader-cli.exe` (headless
+command line), `ddownloader-mcp.exe` (the MCP server for AI assistants) and
+`ddownloader-nmhost.exe` (the browser host) in `target\release\`.
 `tools\installer\build.ps1` builds the installer and both zips into `target\dist\` (needs
-[Inno Setup 6](https://jrsoftware.org/isinfo.php)); a `vX.Y.Z` tag does the same on GitHub
-Actions and publishes the release.
+[Inno Setup 6](https://jrsoftware.org/isinfo.php)); a `vX.Y.Z` tag does the same in CI and
+publishes the release.
 
 Browser integration from a build: register the native messaging host with
-`target\release\dannexdownloadmanager-nmhost.exe --register` (undo with `--unregister`), then add
+`target\release\ddownloader-nmhost.exe --register` (undo with `--unregister`), then add
 the extension from the Chrome Web Store, or, to try your own changes to it, in
 `chrome://extensions` or `edge://extensions` turn on Developer mode, **Load unpacked** and pick
 the `extension/` folder (its ID is always `nphkobgebehllokfnmfdchmcbolllkif`).
 
 The video tools: a build gets yt-dlp and ffmpeg by itself at its first start (into its data
-folder's `tools`); `dannexdownloadmanager.exe --install-helpers` gets them at once, printing its
+folder's `tools`); `ddownloader.exe --install-helpers` gets them at once, printing its
 progress (the setup's step).
 
 </details>
@@ -474,7 +466,7 @@ pieces fit.
 | [`mdm-debrid`](crates/debrid) | Debrid accounts through the services' official APIs |
 | [`mdm-extract`](crates/extract) | Archive extraction (zip, tar, gz, xz; 7z and RAR through 7-Zip) |
 | [`mdm-geo`](crates/geo) | A server's country, from an IP table on this computer |
-| [`mdm-tools`](crates/tools) | yt-dlp and ffmpeg for video pages, gallery-dl for galleries, mpv for the Dannex Player, subtitle services, conversions |
+| [`mdm-tools`](crates/tools) | yt-dlp and ffmpeg for video pages, gallery-dl for galleries, mpv for the DDownloader Player, subtitle services, conversions |
 | [`mdm-torrent`](crates/torrent) | BitTorrent through librqbit: web seeds, streaming, a torrent's series, episodes and subtitles |
 | [`mdm-lan`](crates/lan) | LAN Boost: pairing, discovery and file sharing between DDMs on a home network |
 | [`mdm-labserver`](crates/labserver) | An HTTP test server with fault injection, for tests and benchmarks |
@@ -491,7 +483,7 @@ pieces fit.
 | `python tools/shots/make.py` | The help pages' pictures, from one list (`tools/shots/shots.toml`): shot, cropped, annotated, lossless WebP; `make.py check` keeps them in step |
 | `tools/lab/wsl/` | A WSL2 machine that builds DDM for Linux in minutes and shoots its windows on a virtual screen (how: [setup.sh](tools/lab/wsl/setup.sh)'s header) |
 | `tools\lab\progress-shots.ps1` | The progress window of a video (yt-dlp) and of a torrent, from a swarm on this computer (`cargo run -p mdm-torrent --example swarm`) |
-| `python tools/website/build.py --serve` | dannex.kavangi.co.ke into `target/site` (help pages from `docs/`, news from the CHANGELOG, FAQ and legal pages from `website/content/`), served on http://127.0.0.1:8765; GitHub Pages publishes it (`pages.yml`) |
+| `python tools/website/build.py --serve` | www.ddownloader.tech into `target/site` (help pages from `docs/`, news from the CHANGELOG, FAQ and legal pages from `website/content/`), served on http://127.0.0.1:8765; GitHub Pages publishes it (`pages.yml`) |
 | `python tools/readme/social.py` | The repository's social preview card (`docs/images/social-preview.png`) |
 | `MDM_FIT_AUDIT=<file>` | Lists every text that doesn't fit its window or runs over another, for checking a translation |
 | `MDM_OFFSCREEN=1` | Opens every window off the screen, without focus, tray icon or sound (screenshots and checks) |
@@ -513,7 +505,7 @@ are solid on Windows and Linux, and some corners are still "good enough for now"
 - What's coming: [ROADMAP.md](ROADMAP.md).
 
 Bug reports and ideas are welcome in
-[Issues](https://github.com/Riskraptor/dannexdownloadmanager/issues/new/choose): **Help → Report a problem**
+[Issues](https://www.ddownloader.tech/issues/new/choose): **Help → Report a problem**
 in the app fills in your version and system. Pull requests are accepted under the same licence: start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Made possible by these amazing humans
@@ -556,12 +548,12 @@ Everyone who sent a pull request, opened an issue or joined a conversation: than
 ## ⭐ Star history
 
 If DDM saves you time, a star is the quickest way to say so, and it helps the next person find
-a free download manager. [Star it on GitHub](https://github.com/Riskraptor/dannexdownloadmanager/stargazers).
+a free download manager. [Star it on GitHub](https://www.ddownloader.tech/stargazers).
 
-<a href="https://star-history.com/#Riskraptor/dannexdownloadmanager&Date">
+<a href="https://star-history.com/#Muhammad Daud/ddownloader&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Riskraptor/dannexdownloadmanager&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Riskraptor/dannexdownloadmanager&type=Date" alt="Dannex Download Manager's GitHub stars over time" width="600">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Muhammad Daud/ddownloader&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Muhammad Daud/ddownloader&type=Date" alt="DDownloader's GitHub stars over time" width="600">
   </picture>
 </a>
 
@@ -569,13 +561,13 @@ a free download manager. [Star it on GitHub](https://github.com/Riskraptor/danne
 
 DDM is free and always will be: nothing in the app changes or unlocks, and there is no paid
 edition. The quickest way to help is a star, a bug report or a fixed translation, and if DDM saves you
-time, you can [support its development on GitHub Sponsors](https://github.com/sponsors/Riskraptor)
+time, you can [support its development on GitHub Sponsors](https://www.ddownloader.tech)
 (also **Help → Support DDM** in the app).
 
 ## Licence and credits
 
-Copyright (c) 2026 Riskraptor and contributors. Portions copyright (c) 2026 Ahmed Nefzaoui,
-whose GPL code Dannex's started from (see [ATTRIBUTION.md](ATTRIBUTION.md)). Dannex Download
+Copyright (c) 2026 Muhammad Daud and contributors. Portions copyright (c) 2026 Ahmed Nefzaoui,
+whose GPL code DDownloader's started from (see [ATTRIBUTION.md](ATTRIBUTION.md)). DDownloader Download
 Manager is free software under the
 [GNU General Public License, version 3](LICENSE) or (at your option) any later version.
 
@@ -585,11 +577,11 @@ Made with [egui](https://github.com/emilk/egui) through
 [librqbit](https://github.com/ikatson/rqbit) (Apache-2.0),
 [zip](https://github.com/zip-rs/zip2) (MIT), and [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 (Unlicense, run as a separate program; as are 7-Zip for 7z and RAR archives, and
-[mpv](https://mpv.io/) for the Dannex Player, GPL-2.0-or-later, fetched from its own releases). Flags from
+[mpv](https://mpv.io/) for the DDownloader Player, GPL-2.0-or-later, fetched from its own releases). Flags from
 [flag-icons](https://github.com/lipis/flag-icons) (MIT); pictures drawn with
 [rough.js](https://roughjs.com/) (MIT) in [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand)
 (SIL OFL) and [Vega-Lite](https://vega.github.io/vega-lite/) (BSD-3). Bundled icons and artwork
 keep their own licences, listed in [ATTRIBUTION.md](ATTRIBUTION.md).
 
-The Dannex Player picture shows *Sintel* (c) copyright Blender Foundation |
+The DDownloader Player picture shows *Sintel* (c) copyright Blender Foundation |
 [durian.blender.org](https://durian.blender.org/) (CC BY 3.0).

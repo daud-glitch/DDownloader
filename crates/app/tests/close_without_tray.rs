@@ -13,9 +13,9 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitStatus};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_ddownloader");
 /// The main window's title (main.rs MAIN_TITLE).
-const MAIN: &str = concat!("Dannex Download Manager ", env!("CARGO_PKG_VERSION"));
+const MAIN: &str = concat!("DDownloader ", env!("CARGO_PKG_VERSION"));
 
 /// The app, ended and reaped however the test leaves it (a failed assert too).
 struct Process(Child);

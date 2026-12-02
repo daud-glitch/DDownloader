@@ -1,14 +1,14 @@
-# Problems with dannex.kavangi.co.ke. Each page's "Report a problem with this page" opens it
+# Problems with www.ddownloader.tech. Each page's "Report a problem with this page" opens it
 # with the page filled in (tools/website/build.py: the id `page` is the URL's parameter).
 name: Website problem
-description: A mistake, a broken link or something hard to read on dannex.kavangi.co.ke.
+description: A mistake, a broken link or something hard to read on www.ddownloader.tech.
 labels: [website]
 body:
   - type: input
     id: page
     attributes:
       label: Page
-      placeholder: https://dannex.kavangi.co.ke/download.html
+      placeholder: https://www.ddownloader.tech/download.html
     validations:
       required: true
   - type: textarea

@@ -1,4 +1,4 @@
-//! What the browser extension may hand to Dannex Download Manager: Options → General ("Use
+//! What the browser extension may hand to DDownloader: Options → General ("Use
 //! advanced browser integration", the browsers to capture from, the keys a click is held with,
 //! the right-click items and the button over videos) and Options → File types (the types to
 //! take, the sites and addresses to leave alone). One implementation for the app and

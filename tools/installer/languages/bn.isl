@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Bangla: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Bangla: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 আনইনস্টল করা হচ�
 TaskBrowser=&ব্রাউজার ইন্টিগ্রেশন সেট আপ করুন (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=DDM দিয়ে .&torrent ফাইল এবং ম্যাগনেট লিঙ্ক খুলুন
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=ডাউনলোড চলাকালীন ভিডিও দেখতে Dannex &Player ইনস্টল করুন
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=ডাউনলোড চলাকালীন ভিডিও দেখতে DDownloader &Player ইনস্টল করুন
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=&Windows চালু হলে DDM শুরু করুন
 ;en ChoicesTitle=A few choices
 ChoicesTitle=কয়েকটি বিকল্প
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager আপনার জন্য এগুলি সেট আপ করতে পারে।
+ChoicesDesc=DDownloader Download Manager আপনার জন্য এগুলি সেট আপ করতে পারে।
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=পরের বার আপনি অনলাইনে থাকলে কিছু অংশের সেটআপ সম্পন্ন হবে।
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Manager শুরু করুন
+Launch=DDownloader Download Manager শুরু করুন
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=আমার &ব্রাউজারে Dannex Download Manager যোগ করুন
+AddExtension=আমার &ব্রাউজারে DDownloader Download Manager যোগ করুন
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=আপনার ডাউনলোড তালিকা এবং সেটিংসও মুছে ফেলবেন?%n%nআপনার ডাউনলোড করা ফাইলগুলি কোনোভাবেই স্পর্শ করা হবে না।

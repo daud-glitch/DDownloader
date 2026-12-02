@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Irish: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Irish: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Ag díshuiteáil %1.
 TaskBrowser=Socraigh comhtháthú an &bhrabhsálaí (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Oscail comhaid .&torrent agus naisc mhaighnéadacha le DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Suiteáil Dannex &Player chun féachaint ar fhíseáin le linn a n-íoslódála
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Suiteáil DDownloader &Player chun féachaint ar fhíseáin le linn a n-íoslódála
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Tosaigh DDM nuair a thosaíonn &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Cúpla rogha
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Is féidir le Dannex Download Manager iad seo a shocrú duit.
+ChoicesDesc=Is féidir le DDownloader Download Manager iad seo a shocrú duit.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Críochnófar socrú roinnt codanna an chéad uair eile a bheidh tú ar líne.
 ;en Launch=Start {#AppName}
-Launch=Tosaigh Dannex Download Manager
+Launch=Tosaigh DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Cuir Dannex Download Manager le mo &bhrabhsálaí
+AddExtension=Cuir DDownloader Download Manager le mo &bhrabhsálaí
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Scrios do liosta íoslódálacha agus socruithe freisin?%n%nNí dhéantar teagmháil le do chuid comhad íoslódáilte ar aon nós.

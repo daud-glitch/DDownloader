@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_ddownloader");
 
 fn log(data: &Path) -> String {
     std::fs::read_to_string(data.join("logs").join("ddm.log")).unwrap_or_default()

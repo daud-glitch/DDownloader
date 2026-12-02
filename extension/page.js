@@ -1,4 +1,4 @@
-// Dannex Download Manager's link watcher (a content script, in every page and frame):
+// DDownloader's link watcher (a content script, in every page and frame):
 //  - a link clicked with Options' keys for it held (Options → General → Keys...; Alt unless changed)
 //    is the browser's to download: background.js leaves its download alone;
 //  - a link clicked with Options' keys to force it held (Ctrl+Alt unless changed; Command+Option on

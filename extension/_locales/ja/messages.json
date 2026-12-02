@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "ブラウザーでダウンロードするファイル、リンク、動画をコンピューター上の Dannex Download Manager アプリに送ります。"
+    "message": "ブラウザーでダウンロードするファイル、リンク、動画をコンピューター上の DDownloader アプリに送ります。"
   },
   "menu": {
     "message": "DDM でダウンロード"
@@ -36,7 +36,7 @@
     "message": "DDM に送信済み"
   },
   "video_failed": {
-    "message": "Dannex Download Manager がインストールされていないか、起動していません"
+    "message": "DDownloader がインストールされていないか、起動していません"
   },
   "video_drag": {
     "message": "ドラッグして動画の端に沿って移動"
@@ -54,28 +54,28 @@
     "message": "DDM ですべての動画とオーディオをダウンロード"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager がインストールされていません"
+    "message": "DDownloader がインストールされていません"
   },
   "status_installed": {
-    "message": "Dannex Download Manager はインストールされています"
+    "message": "DDownloader はインストールされています"
   },
   "status_forbidden": {
-    "message": "Dannex Download Manager の更新"
+    "message": "DDownloader の更新"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager が起動しませんでした"
+    "message": "DDownloader が起動しませんでした"
   },
   "status_host_failed": {
-    "message": "Dannex Download Manager がブロックされています"
+    "message": "DDownloader がブロックされています"
   },
   "status_too_large": {
-    "message": "直前のダウンロードを Dannex Download Manager に送れませんでした"
+    "message": "直前のダウンロードを DDownloader に送れませんでした"
   },
   "status_update_app": {
-    "message": "この拡張機能のすべての機能を使うには、Dannex Download Manager を更新してください。"
+    "message": "この拡張機能のすべての機能を使うには、DDownloader を更新してください。"
   },
   "popup_take": {
-    "message": "ダウンロードを Dannex Download Manager に送る"
+    "message": "ダウンロードを DDownloader に送る"
   },
   "popup_proxy": {
     "message": "このブラウザーの VPN またはプロキシを経由してダウンロードする"
@@ -105,28 +105,28 @@
     "message": "直前のダウンロードはブラウザーに残りました。"
   },
   "declined_file_type": {
-    "message": "そのファイルの種類は Dannex Download Manager のリストにありません (［オプション］>［ファイルの種類］)。"
+    "message": "そのファイルの種類は DDownloader のリストにありません (［オプション］>［ファイルの種類］)。"
   },
   "declined_site": {
-    "message": "そのサイトは Dannex Download Manager の除外サイトのリストにあります (［オプション］>［ファイルの種類］)。"
+    "message": "そのサイトは DDownloader の除外サイトのリストにあります (［オプション］>［ファイルの種類］)。"
   },
   "declined_address": {
-    "message": "そのアドレスは Dannex Download Manager の除外アドレスのリストにあります (［オプション］>［ファイルの種類］)。"
+    "message": "そのアドレスは DDownloader の除外アドレスのリストにあります (［オプション］>［ファイルの種類］)。"
   },
   "declined_small": {
-    "message": "Dannex Download Manager が引き継ぐ最小のファイル サイズより小さいため (［オプション］>［ファイルの種類］)。"
+    "message": "DDownloader が引き継ぐ最小のファイル サイズより小さいため (［オプション］>［ファイルの種類］)。"
   },
   "declined_browser": {
-    "message": "このブラウザーは Dannex Download Manager の［オプション］>［一般］でオンになっていません。"
+    "message": "このブラウザーは DDownloader の［オプション］>［一般］でオンになっていません。"
   },
   "declined_integration_off": {
-    "message": "ブラウザー統合は Dannex Download Manager の［オプション］>［一般］でオフになっています。"
+    "message": "ブラウザー統合は DDownloader の［オプション］>［一般］でオフになっています。"
   },
   "declined_site_access": {
     "message": "この拡張機能はそのサイトで許可されていません。"
   },
   "declined_handed_back": {
-    "message": "Dannex Download Manager で、このダウンロードに「ブラウザーでダウンロード」を選択しました。"
+    "message": "DDownloader で、このダウンロードに「ブラウザーでダウンロード」を選択しました。"
   },
   "video_off": {
     "message": "このサイトではダウンロード ボタンがオフになっています"
@@ -159,7 +159,7 @@
     "message": "ここにはダウンロードできる動画がありません"
   },
   "video_playlist": {
-    "message": "動画の一覧: Dannex Download Manager で選択してください"
+    "message": "動画の一覧: DDownloader で選択してください"
   },
   "video_no_ytdlp": {
     "message": "DDM は動画の準備をしています。しばらくしてからもう一度お試しください。"
@@ -168,7 +168,7 @@
     "message": "検索に時間がかかりすぎました"
   },
   "video_busy": {
-    "message": "Dannex Download Manager は他の動画の処理中です"
+    "message": "DDownloader は他の動画の処理中です"
   },
   "video_queued": {
     "message": "キューに追加しました"
@@ -225,7 +225,7 @@
     "message": "このコンピューター"
   },
   "popup_send_remote": {
-    "message": "別のコンピューターの Dannex Download Manager"
+    "message": "別のコンピューターの DDownloader"
   },
   "popup_remote_code": {
     "message": "ペアリング コード"
@@ -273,13 +273,13 @@
     "message": "オフ"
   },
   "tip_on": {
-    "message": "Dannex Download Manager はオンです。"
+    "message": "DDownloader はオンです。"
   },
   "tip_off": {
-    "message": "Dannex Download Manager はオフです。"
+    "message": "DDownloader はオフです。"
   },
   "tip_remote": {
-    "message": "ダウンロードは $address$ の Dannex Download Manager に送られます。",
+    "message": "ダウンロードは $address$ の DDownloader に送られます。",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Dannex Download Manager でオフになっています"
+    "message": "DDownloader でオフになっています"
   },
   "status_duplicate": {
     "message": "この拡張機能の別のコピーがインストールされています"
@@ -318,19 +318,19 @@
     "message": "その他"
   },
   "page_checking": {
-    "message": "Dannex Download Manager を検索しています…"
+    "message": "DDownloader を検索しています…"
   },
   "page_on_lead": {
-    "message": "このブラウザーで開始したダウンロードは Dannex Download Manager に送られます。"
+    "message": "このブラウザーで開始したダウンロードは DDownloader に送られます。"
   },
   "page_off_lead": {
     "message": "オフになっているため、ダウンロードはこのブラウザーに残ります。"
   },
   "page_remote_title": {
-    "message": "ダウンロードは別の Dannex Download Manager に送られます"
+    "message": "ダウンロードは別の DDownloader に送られます"
   },
   "page_remote_lead": {
-    "message": "このブラウザーで開始したダウンロードは、$address$ の Dannex Download Manager に送られます。",
+    "message": "このブラウザーで開始したダウンロードは、$address$ の DDownloader に送られます。",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "この拡張機能には無料の Dannex Download Manager アプリが必要です。インストールすると、このページは自動で更新されます。"
+    "message": "この拡張機能には無料の DDownloader アプリが必要です。インストールすると、このページは自動で更新されます。"
   },
   "page_lead_not_running": {
-    "message": "ブラウザーが起動を試みましたが、時間がかかりすぎました。Dannex Download Manager を自分で起動してから、もう一度お試しください。"
+    "message": "ブラウザーが起動を試みましたが、時間がかかりすぎました。DDownloader を自分で起動してから、もう一度お試しください。"
   },
   "page_lead_host_failed": {
-    "message": "多くの場合、原因はセキュリティ ソフトです。ウイルス対策プログラムで Dannex Download Manager を許可するか、もう一度インストールしてください。"
+    "message": "多くの場合、原因はセキュリティ ソフトです。ウイルス対策プログラムで DDownloader を許可するか、もう一度インストールしてください。"
   },
   "page_lead_forbidden": {
-    "message": "このバージョンの Dannex Download Manager は、この拡張機能には古すぎます。最新版をインストールしてください。"
+    "message": "このバージョンの DDownloader は、この拡張機能には古すぎます。最新版をインストールしてください。"
   },
   "page_lead_too_large": {
     "message": "サイトが送ったサインイン データが多すぎます。サイトからサインアウトして再度サインインし、もう一度お試しください。"
   },
   "page_download": {
-    "message": "Dannex Download Manager をダウンロード"
+    "message": "DDownloader をダウンロード"
   },
   "page_files_windows": {
     "message": "Windows 10 および 11 用。"
@@ -375,28 +375,28 @@
     "message": "ダウンロードしたセットアップを実行します。"
   },
   "page_step_macos": {
-    "message": ".dmg を開き、Dannex Download Manager を［アプリケーション］にドラッグして、一度起動します。"
+    "message": ".dmg を開き、DDownloader を［アプリケーション］にドラッグして、一度起動します。"
   },
   "page_step_linux": {
-    "message": ".deb または .rpm をインストールする (または AppImage を実行する) と、Dannex Download Manager を一度起動します。"
+    "message": ".deb または .rpm をインストールする (または AppImage を実行する) と、DDownloader を一度起動します。"
   },
   "page_step_other": {
-    "message": "Dannex Download Manager は Windows、Mac、Linux のコンピューターで動作します。いずれかにインストールし、そこのブラウザーにこの拡張機能を追加してください。"
+    "message": "DDownloader は Windows、Mac、Linux のコンピューターで動作します。いずれかにインストールし、そこのブラウザーにこの拡張機能を追加してください。"
   },
   "page_step_wait": {
-    "message": "このページを開いたままにしてください。Dannex Download Manager の準備ができると自動的に切り替わります。"
+    "message": "このページを開いたままにしてください。DDownloader の準備ができると自動的に切り替わります。"
   },
   "page_step_restart": {
     "message": "1 分たっても変化がない場合は、ブラウザーを再起動してください。"
   },
   "page_step_installed": {
-    "message": "インストール済みですか? Dannex Download Manager で［オプション］>［一般］>［ブラウザー統合のテスト］を開いてください。"
+    "message": "インストール済みですか? DDownloader で［オプション］>［一般］>［ブラウザー統合のテスト］を開いてください。"
   },
   "page_try_again": {
     "message": "再試行"
   },
   "page_app_options": {
-    "message": "Dannex Download Manager の［オプション］を開く"
+    "message": "DDownloader の［オプション］を開く"
   },
   "page_duplicate_title": {
     "message": "このコピーを削除"
@@ -411,10 +411,10 @@
     "message": "拡張機能のページを開く"
   },
   "page_update_app_how": {
-    "message": "Dannex Download Manager で［ヘルプ］>［更新プログラムの確認］を選びます..."
+    "message": "DDownloader で［ヘルプ］>［更新プログラムの確認］を選びます..."
   },
   "page_behind": {
-    "message": "この拡張機能の新しいバージョンが Dannex Download Manager $version$ に付属しています。",
+    "message": "この拡張機能の新しいバージョンが DDownloader $version$ に付属しています。",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "拡張機能を再読み込みして使用してください。"
   },
   "page_behind_other": {
-    "message": "この拡張機能を追加したときと同じように、Dannex Download Manager のフォルダーから新しいものを追加してください。"
+    "message": "この拡張機能を追加したときと同じように、DDownloader のフォルダーから新しいものを追加してください。"
   },
   "page_check_updates": {
     "message": "更新プログラムの確認"

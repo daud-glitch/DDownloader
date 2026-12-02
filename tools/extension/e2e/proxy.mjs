@@ -114,7 +114,7 @@ export function firefoxVpnExtension() {
       version: "1.0",
       permissions: ["proxy", "<all_urls>"],
       background: { scripts: ["background.js"] },
-      browser_specific_settings: { gecko: { id: "vpn-e2e@dannexdownloadmanager.com" } },
+      browser_specific_settings: { gecko: { id: "vpn-e2e@ddownloader.com" } },
     }),
   );
   fs.writeFileSync(

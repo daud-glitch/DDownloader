@@ -36,5 +36,5 @@ body:
     attributes:
       label: Before you send it
       options:
-        - label: I looked through the [open issues](https://github.com/Riskraptor/dannexdownloadmanager/issues) and this idea isn't there yet.
+        - label: I looked through the [open issues](https://www.ddownloader.tech/issues) and this idea isn't there yet.
           required: true

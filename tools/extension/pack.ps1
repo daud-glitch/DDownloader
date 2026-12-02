@@ -62,7 +62,7 @@ $manifest.PSObject.Properties.Remove("key")
 $json = $manifest | ConvertTo-Json -Depth 10
 [IO.File]::WriteAllText((Join-Path $store "manifest.json"), $json, (New-Object Text.UTF8Encoding $false))
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-# Their former names (Dannex up to 0.6.5: mdm-*.zip, mdm-firefox.xpi) go, so no script or package
+# Their former names (DDownloader up to 0.6.5: mdm-*.zip, mdm-firefox.xpi) go, so no script or package
 # picks up a stale one.
 foreach ($old in "mdm-chromium.zip", "mdm-firefox.xpi", "mdm-chrome-store.zip") {
   $stale = Join-Path $out $old

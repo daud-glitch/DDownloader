@@ -21,7 +21,7 @@ import { fakeApi, load, settle, natives, notices, steps, ok } from "./harness.mj
   const cookies = calls.find((c) => c[0] === "cookies");
   assert.deepEqual(cookies[1], { url: "https://x/a.zip", storeId: "firefox-container-2" });
   const native = calls.find((c) => c[0] === "native");
-  assert.equal(native[1], "com.dannexdownloadmanager.host");
+  assert.equal(native[1], "tech.ddownloader.host");
   const m = native[2];
   assert.deepEqual(
     [m.url, m.referrer, m.cookies, m.filename, m.size, m.mime, m.userAgent, m.v],
@@ -188,7 +188,7 @@ import { fakeApi, load, settle, natives, notices, steps, ok } from "./harness.mj
   ok("the app's file types decide, asked once");
 }
 
-// Dannex Download Manager not installed (no host): everything stays with the browser, and the
+// DDownloader not installed (no host): everything stays with the browser, and the
 // toolbar button says something is wrong.
 {
   const { api, calls, listeners, store } = fakeApi({ firefox: false, host: false });

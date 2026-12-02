@@ -271,7 +271,7 @@ fn a_manifest_for_everyone_covers_its_browsers() {
     ] {
         std::fs::create_dir_all(home.join(d)).unwrap();
     }
-    let helper = root.join("usr/bin/dannexdownloadmanager-nmhost");
+    let helper = root.join("usr/bin/ddownloader-nmhost");
     std::fs::create_dir_all(helper.parent().unwrap()).unwrap();
     std::fs::write(&helper, "#!/bin/sh\n").unwrap();
     std::fs::set_permissions(&helper, std::fs::Permissions::from_mode(0o755)).unwrap();
@@ -308,7 +308,7 @@ fn a_manifest_for_everyone_covers_its_browsers() {
     std::fs::remove_dir(home.join(".zen")).unwrap();
 
     // Another helper (an AppImage's copy) isn't covered by the package's.
-    let other = t.path().join("copy/dannexdownloadmanager-nmhost");
+    let other = t.path().join("copy/ddownloader-nmhost");
     std::fs::create_dir_all(other.parent().unwrap()).unwrap();
     std::fs::copy(&helper, &other).unwrap();
     assert_eq!(dirs(Some(&other)), all(&[chrome, brave, opera, mozilla]));
@@ -326,7 +326,7 @@ fn a_manifest_for_everyone_covers_helium() {
     let t = tempfile::tempdir().unwrap();
     let (root, home) = (t.path().join("root"), t.path().join("home"));
     std::fs::create_dir_all(home.join(".config/net.imput.helium")).unwrap();
-    let helper = root.join("usr/bin/dannexdownloadmanager-nmhost");
+    let helper = root.join("usr/bin/ddownloader-nmhost");
     std::fs::create_dir_all(helper.parent().unwrap()).unwrap();
     std::fs::write(&helper, "#!/bin/sh\n").unwrap();
     std::fs::set_permissions(&helper, std::fs::Permissions::from_mode(0o755)).unwrap();

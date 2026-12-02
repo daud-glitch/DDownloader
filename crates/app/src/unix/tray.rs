@@ -86,7 +86,7 @@ fn desktop_notify(title: &str, body: &str) -> Result<(), String> {
     hints.insert("urgency", Value::from(0u8));
     hints.insert("suppress-sound", Value::from(true));
     hints.insert("category", Value::from("transfer.complete"));
-    hints.insert("desktop-entry", Value::from("dannexdownloadmanager"));
+    hints.insert("desktop-entry", Value::from("ddownloader"));
     let actions: Vec<&str> = Vec::new();
     conn.call_method(
         Some("org.freedesktop.Notifications"),
@@ -96,7 +96,7 @@ fn desktop_notify(title: &str, body: &str) -> Result<(), String> {
         &(
             crate::MAIN_TITLE,
             0u32,
-            "dannexdownloadmanager",
+            "ddownloader",
             title,
             body,
             actions,

@@ -561,7 +561,7 @@ assert.equal(rowText({ label: "720p", size: 187500000, approx: "yes" }, "en").si
   load(api, false);
   await listeners.installed({ reason: "update" });
   const item = calls.find((c) => c[0] === "menu-item")[1];
-  assert.equal(item.title, "Mit Dannex Download Manager herunterladen");
+  assert.equal(item.title, "Mit DDownloader herunterladen");
   const dir = new URL("../../../extension/_locales/", import.meta.url);
   const english = JSON.parse(readFileSync(new URL("en/messages.json", dir), "utf8"));
   for (const locale of readdirSync(dir)) {

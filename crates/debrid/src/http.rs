@@ -170,4 +170,4 @@ impl Http {
     }
 }
 
-const USER_AGENT: &str = concat!("DannexDownloadManager/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("DDownloader/", env!("CARGO_PKG_VERSION"));

@@ -1,4 +1,4 @@
-//! The Dannex Player (crate::app::player): its JSON IPC socket, and on Linux the system's mpv
+//! The DDownloader Player (crate::app::player): its JSON IPC socket, and on Linux the system's mpv
 //! installed through the package manager.
 
 use std::path::PathBuf;

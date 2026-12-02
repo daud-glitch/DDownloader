@@ -53,7 +53,7 @@ mod speed;
 // Videos and galleries, torrents and their feeds.
 /// The Library's side of the main window (crate::library).
 mod library_cmds;
-/// The Dannex Player's side of the main window.
+/// The DDownloader Player's side of the main window.
 mod player_cmds;
 mod rss_feeds;
 /// Find subtitles: the list's right-click, D in the player.

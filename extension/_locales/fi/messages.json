@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Lähettää selaimessa lataamasi tiedostot, linkit ja videot tietokoneesi Dannex Download Manager-sovellukseen."
+    "message": "Lähettää selaimessa lataamasi tiedostot, linkit ja videot tietokoneesi DDownloader-sovellukseen."
   },
   "menu": {
     "message": "Lataa DDMilla"
@@ -36,7 +36,7 @@
     "message": "Lähetetty DDM:lle"
   },
   "video_failed": {
-    "message": "Dannex Download Manager ei ole asennettu tai sitä ei käynnistetty"
+    "message": "DDownloader ei ole asennettu tai sitä ei käynnistetty"
   },
   "video_drag": {
     "message": "Vedä siirtääksesi sitä videon reunaa pitkin"
@@ -54,28 +54,28 @@
     "message": "Lataa kaikki videot ja äänet sovelluksella DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager ei ole asennettu"
+    "message": "DDownloader ei ole asennettu"
   },
   "status_installed": {
-    "message": "Dannex Download Manager on asennettu"
+    "message": "DDownloader on asennettu"
   },
   "status_forbidden": {
-    "message": "Päivitä Dannex Download Manager"
+    "message": "Päivitä DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager ei käynnistynyt"
+    "message": "DDownloader ei käynnistynyt"
   },
   "status_host_failed": {
-    "message": "Jokin estää ohjelmaa Dannex Download Manager"
+    "message": "Jokin estää ohjelmaa DDownloader"
   },
   "status_too_large": {
-    "message": "Viimeistä latausta ei voitu lähettää ohjelmaan Dannex Download Manager"
+    "message": "Viimeistä latausta ei voitu lähettää ohjelmaan DDownloader"
   },
   "status_update_app": {
-    "message": "Päivitä Dannex Download Manager, niin saat kaiken, mitä tämä laajennus osaa."
+    "message": "Päivitä DDownloader, niin saat kaiken, mitä tämä laajennus osaa."
   },
   "popup_take": {
-    "message": "Lähetä lataukset ohjelmaan Dannex Download Manager"
+    "message": "Lähetä lataukset ohjelmaan DDownloader"
   },
   "popup_proxy": {
     "message": "Lataa tämän selaimen VPN:n tai välityspalvelimen kautta"
@@ -105,28 +105,28 @@
     "message": "Viimeisin latauksesi jäi selaimeen."
   },
   "declined_file_type": {
-    "message": "Sen tiedostotyyppi ei ole ohjelman Dannex Download Manager luettelossa (Asetukset → Tiedostotyypit)."
+    "message": "Sen tiedostotyyppi ei ole ohjelman DDownloader luettelossa (Asetukset → Tiedostotyypit)."
   },
   "declined_site": {
-    "message": "Sen sivusto on ohjelman Dannex Download Manager luettelossa sivustoista, jotka jätetään rauhaan (Asetukset → Tiedostotyypit)."
+    "message": "Sen sivusto on ohjelman DDownloader luettelossa sivustoista, jotka jätetään rauhaan (Asetukset → Tiedostotyypit)."
   },
   "declined_address": {
-    "message": "Sen osoite on ohjelman Dannex Download Manager luettelossa osoitteista, jotka jätetään rauhaan (Asetukset → Tiedostotyypit)."
+    "message": "Sen osoite on ohjelman DDownloader luettelossa osoitteista, jotka jätetään rauhaan (Asetukset → Tiedostotyypit)."
   },
   "declined_small": {
-    "message": "Se on pienempi kuin pienin tiedosto, jonka Dannex Download Manager ottaa (Asetukset → Tiedostotyypit)."
+    "message": "Se on pienempi kuin pienin tiedosto, jonka DDownloader ottaa (Asetukset → Tiedostotyypit)."
   },
   "declined_browser": {
-    "message": "Tätä selainta ei ole valittu ohjelman Dannex Download Manager kohdassa Asetukset → Yleiset."
+    "message": "Tätä selainta ei ole valittu ohjelman DDownloader kohdassa Asetukset → Yleiset."
   },
   "declined_integration_off": {
-    "message": "Selainintegrointi on pois päältä ohjelman Dannex Download Manager kohdassa Asetukset → Yleiset."
+    "message": "Selainintegrointi on pois päältä ohjelman DDownloader kohdassa Asetukset → Yleiset."
   },
   "declined_site_access": {
     "message": "Tämä laajennus ei ole sallittu kyseisellä sivustolla."
   },
   "declined_handed_back": {
-    "message": "Valitsit sovelluksessa Dannex Download Manager tälle lataukselle toiminnon Lataa selaimella."
+    "message": "Valitsit sovelluksessa DDownloader tälle lataukselle toiminnon Lataa selaimella."
   },
   "video_off": {
     "message": "Latauspainike ei ole käytössä tällä sivustolla"
@@ -159,7 +159,7 @@
     "message": "Täällä ei ole ladattavaa videota"
   },
   "video_playlist": {
-    "message": "Videoluettelo: valitse videot sovelluksessa Dannex Download Manager"
+    "message": "Videoluettelo: valitse videot sovelluksessa DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM valmistautuu videoita varten. Yritä hetken kuluttua uudelleen."
@@ -168,7 +168,7 @@
     "message": "Haku kesti liian kauan"
   },
   "video_busy": {
-    "message": "Dannex Download Manager on varattu muiden videoiden takia"
+    "message": "DDownloader on varattu muiden videoiden takia"
   },
   "video_queued": {
     "message": "Lisätty jonoon"
@@ -225,7 +225,7 @@
     "message": "Tämä tietokone"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager toisella tietokoneella"
+    "message": "DDownloader toisella tietokoneella"
   },
   "popup_remote_code": {
     "message": "Pariliitoskoodi"
@@ -273,13 +273,13 @@
     "message": "POIS"
   },
   "tip_on": {
-    "message": "Dannex Download Manager on käytössä."
+    "message": "DDownloader on käytössä."
   },
   "tip_off": {
-    "message": "Dannex Download Manager on pois käytöstä."
+    "message": "DDownloader on pois käytöstä."
   },
   "tip_remote": {
-    "message": "Lataukset menevät sovellukseen Dannex Download Manager osoitteessa $address$.",
+    "message": "Lataukset menevät sovellukseen DDownloader osoitteessa $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Pois päältä ohjelmassa Dannex Download Manager"
+    "message": "Pois päältä ohjelmassa DDownloader"
   },
   "status_duplicate": {
     "message": "Tämän laajennuksen toinen kopio on asennettu"
@@ -318,19 +318,19 @@
     "message": "Lisää"
   },
   "page_checking": {
-    "message": "Etsitään ohjelmaa Dannex Download Manager…"
+    "message": "Etsitään ohjelmaa DDownloader…"
   },
   "page_on_lead": {
-    "message": "Tässä selaimessa aloittamasi lataukset menevät ohjelmaan Dannex Download Manager."
+    "message": "Tässä selaimessa aloittamasi lataukset menevät ohjelmaan DDownloader."
   },
   "page_off_lead": {
     "message": "Se on pois päältä, joten lataukset jäävät tähän selaimeen."
   },
   "page_remote_title": {
-    "message": "Lataukset menevät toiseen ohjelmaan Dannex Download Manager"
+    "message": "Lataukset menevät toiseen ohjelmaan DDownloader"
   },
   "page_remote_lead": {
-    "message": "Tässä selaimessa aloittamasi lataukset menevät ohjelmaan Dannex Download Manager osoitteessa $address$.",
+    "message": "Tässä selaimessa aloittamasi lataukset menevät ohjelmaan DDownloader osoitteessa $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Tämä laajennus tarvitsee ilmaisen Dannex Download Manager-sovelluksen. Asenna se, niin tämä sivu päivittyy itsestään."
+    "message": "Tämä laajennus tarvitsee ilmaisen DDownloader-sovelluksen. Asenna se, niin tämä sivu päivittyy itsestään."
   },
   "page_lead_not_running": {
-    "message": "Selain yritti käynnistää sen, mutta se kesti liian kauan. Käynnistä Dannex Download Manager itse ja yritä uudelleen."
+    "message": "Selain yritti käynnistää sen, mutta se kesti liian kauan. Käynnistä DDownloader itse ja yritä uudelleen."
   },
   "page_lead_host_failed": {
-    "message": "Tavallisin syy on tietoturvaohjelmisto. Salli Dannex Download Manager virustentorjuntaohjelmassasi tai asenna se uudelleen."
+    "message": "Tavallisin syy on tietoturvaohjelmisto. Salli DDownloader virustentorjuntaohjelmassasi tai asenna se uudelleen."
   },
   "page_lead_forbidden": {
-    "message": "Tämä ohjelman Dannex Download Manager versio on liian vanha tälle laajennukselle. Asenna uusin."
+    "message": "Tämä ohjelman DDownloader versio on liian vanha tälle laajennukselle. Asenna uusin."
   },
   "page_lead_too_large": {
     "message": "Sivusto lähetti liikaa kirjautumistietoja. Kirjaudu ulos sivustolta ja takaisin sisään ja yritä sitten uudelleen."
   },
   "page_download": {
-    "message": "Lataa Dannex Download Manager"
+    "message": "Lataa DDownloader"
   },
   "page_files_windows": {
     "message": "Windows 10:lle ja 11:lle."
@@ -375,28 +375,28 @@
     "message": "Suorita lataamasi asennusohjelma."
   },
   "page_step_macos": {
-    "message": "Avaa .dmg-tiedosto, vedä Dannex Download Manager Ohjelmat-kansioon ja käynnistä se kerran."
+    "message": "Avaa .dmg-tiedosto, vedä DDownloader Ohjelmat-kansioon ja käynnistä se kerran."
   },
   "page_step_linux": {
-    "message": "Asenna .deb- tai .rpm-paketti (tai suorita AppImage) ja käynnistä sitten Dannex Download Manager kerran."
+    "message": "Asenna .deb- tai .rpm-paketti (tai suorita AppImage) ja käynnistä sitten DDownloader kerran."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager toimii Windows-, Mac- ja Linux-tietokoneissa. Asenna se yhteen niistä ja lisää tämä laajennus siellä selaimeen."
+    "message": "DDownloader toimii Windows-, Mac- ja Linux-tietokoneissa. Asenna se yhteen niistä ja lisää tämä laajennus siellä selaimeen."
   },
   "page_step_wait": {
-    "message": "Pidä tämä sivu auki. Se muuttuu itsestään, kun Dannex Download Manager on valmis."
+    "message": "Pidä tämä sivu auki. Se muuttuu itsestään, kun DDownloader on valmis."
   },
   "page_step_restart": {
     "message": "Eikö mitään tapahdu minuutin jälkeen? Käynnistä selain uudelleen."
   },
   "page_step_installed": {
-    "message": "Onko se jo asennettu? Avaa ohjelmassa Dannex Download Manager Asetukset → Yleiset → Testaa selainintegrointia."
+    "message": "Onko se jo asennettu? Avaa ohjelmassa DDownloader Asetukset → Yleiset → Testaa selainintegrointia."
   },
   "page_try_again": {
     "message": "Yritä uudelleen"
   },
   "page_app_options": {
-    "message": "Avaa ohjelman Dannex Download Manager asetukset"
+    "message": "Avaa ohjelman DDownloader asetukset"
   },
   "page_duplicate_title": {
     "message": "Poista tämä kopio"
@@ -411,10 +411,10 @@
     "message": "Avaa laajennussivu"
   },
   "page_update_app_how": {
-    "message": "Valitse ohjelmassa Dannex Download Manager Ohje → Tarkista päivitykset..."
+    "message": "Valitse ohjelmassa DDownloader Ohje → Tarkista päivitykset..."
   },
   "page_behind": {
-    "message": "Tämän laajennuksen uudempi versio tuli ohjelman Dannex Download Manager $version$ mukana.",
+    "message": "Tämän laajennuksen uudempi versio tuli ohjelman DDownloader $version$ mukana.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Lataa laajennus uudelleen, jotta voit käyttää sitä."
   },
   "page_behind_other": {
-    "message": "Lisää uusi ohjelman Dannex Download Manager kansiosta samalla tavalla kuin lisäsit tämän."
+    "message": "Lisää uusi ohjelman DDownloader kansiosta samalla tavalla kuin lisäsit tämän."
   },
   "page_check_updates": {
     "message": "Tarkista päivitykset"

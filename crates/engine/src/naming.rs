@@ -489,7 +489,7 @@ pub fn move_part(from: &Path, to: &Path) -> std::io::Result<()> {
     std::fs::remove_file(from)
 }
 
-/// The part file's former name, `<dest>.mdm.part` (Dannex up to 0.6.5, and Mister Download
+/// The part file's former name, `<dest>.mdm.part` (DDownloader up to 0.6.5, and Mister Download
 /// Manager, whose code DDM's is): still DDM's own. A name it holds is taken, Delete with its
 /// files removes it, and it takes today's name when its download goes on
 /// (`state::migrate_legacy`).
@@ -934,7 +934,7 @@ mod tests {
         assert_eq!(unique_path(d.path(), "a.zip"), d.path().join("a (1).zip"));
         std::fs::write(part_path(&d.path().join("a (1).zip")), b"").unwrap();
         assert_eq!(unique_path(d.path(), "a.zip"), d.path().join("a (2).zip"));
-        // A part file under its former name (`.mdm.part`, Dannex up to 0.6.5) holds its name too.
+        // A part file under its former name (`.mdm.part`, DDownloader up to 0.6.5) holds its name too.
         std::fs::write(d.path().join("a (2).zip.mdm.part"), b"").unwrap();
         assert_eq!(unique_path(d.path(), "a.zip"), d.path().join("a (3).zip"));
         std::fs::write(d.path().join("README"), b"").unwrap();

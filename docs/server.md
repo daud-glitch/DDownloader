@@ -1,6 +1,6 @@
 # Run DDM on a server
 
-Run Dannex Download Manager on a home server or a NAS (Docker, Unraid, any Linux machine) without
+Run DDownloader on a home server or a NAS (Docker, Unraid, any Linux machine) without
 a window, and send it downloads from your phone or your browser: the server downloads them into
 its own folders, such as a network share.
 
@@ -9,16 +9,16 @@ torrents. You control it with the [remote control's page](remote-control.md) (fr
 computer on your network), the browser extension pointed at it, or its command line.
 
 > **New:** the server mode is new in this version. Please
-> [tell us how it goes](https://github.com/Riskraptor/dannexdownloadmanager/issues).
+> [tell us how it goes](https://www.ddownloader.tech/issues).
 
 ## With Docker
 
 Build the image from DDM's source (a published image comes later):
 
 ```sh
-git clone https://github.com/Riskraptor/dannexdownloadmanager
-cd dannexdownloadmanager
-docker build -t dannexdownloadmanager .
+git clone https://www.ddownloader.tech
+cd ddownloader
+docker build -t ddownloader .
 ```
 
 The first build is long (up to an hour on a small server: the whole program is optimised as
@@ -36,7 +36,7 @@ docker run -d --name ddm --restart unless-stopped \
   -v /srv/ddm-config:/config \
   -v /srv/downloads:/downloads \
   --user "$(id -u):$(id -g)" \
-  dannexdownloadmanager
+  ddownloader
 ```
 
 - `/config` keeps the list, the settings, the certificate and the paired devices.
@@ -64,7 +64,7 @@ and the log and the QR code show that one. Then pair as
 time:
 
 ```sh
-docker exec ddm dannexdownloadmanager-cli pair
+docker exec ddm ddownloader-cli pair
 ```
 
 To open the page by the server's name (`https://nas.local:8463/`), give DDM that name:
@@ -75,18 +75,18 @@ no web page can reach DDM through a name of its own.
 
 [docker/unraid.xml](../docker/unraid.xml) is a template: copy it to
 `/boot/config/plugins/dockerMan/templates-user/` on the flash drive, then **Docker → Add
-Container** and pick **dannexdownloadmanager**. It maps `/config` to `appdata`, `/downloads` to a
+Container** and pick **ddownloader**. It maps `/config` to `appdata`, `/downloads` to a
 share, the port 8463, and runs as `nobody:users` (99:100), as Unraid's shares expect. The image
 must be built first (above), on the server or pushed to a registry you use. If the container's
 log says a folder belongs to another user, give it to `nobody:users` once:
-`chown -R 99:100 /mnt/user/appdata/dannexdownloadmanager`.
+`chown -R 99:100 /mnt/user/appdata/ddownloader`.
 
 ## Without Docker
 
 On any Linux machine with DDM installed (the `.deb`, `.rpm`, AppImage or `tar.gz`):
 
 ```sh
-dannexdownloadmanager --headless --data ~/ddm-server --downloads /srv/downloads
+ddownloader --headless --data ~/ddm-server --downloads /srv/downloads
 ```
 
 | Flag | Or the variable | What it sets |
@@ -103,12 +103,12 @@ its list, when the system stops it (`docker stop`, systemd, Ctrl+C). It works on
 macOS too, the same way.
 
 The command line talks to it as to a desktop DDM, with the same data folder:
-`DDM_DATA_DIR=~/ddm-server dannexdownloadmanager-cli status` (once `api on`), `pair`, and adding
-an address: `dannexdownloadmanager /d https://example.com/file.zip`.
+`DDM_DATA_DIR=~/ddm-server ddownloader-cli status` (once `api on`), `pair`, and adding
+an address: `ddownloader /d https://example.com/file.zip`.
 
 ## Send downloads from your browser
 
-In the browser extension's menu, **Send downloads to → Another Dannex Download Manager (a server)**: type the server's address,
+In the browser extension's menu, **Send downloads to → Another DDownloader (a server)**: type the server's address,
 open it once in that browser to accept its certificate, then enter a pairing code (`pair`
 above). Downloads the extension catches, and **Download with DDM** on a link,
 then go to the server instead of this computer. The browser's cookies are not sent to the server:

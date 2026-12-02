@@ -266,7 +266,7 @@ pub fn folder(path: &Path) -> PathBuf {
     PathBuf::from(s)
 }
 
-/// The pieces' folder under its former name, `<file>.mdm.pieces` (Dannex up to 0.6.5): it takes
+/// The pieces' folder under its former name, `<file>.mdm.pieces` (DDownloader up to 0.6.5): it takes
 /// today's name when the stream goes on, its whole pieces kept.
 fn legacy_folder(path: &Path) -> PathBuf {
     let mut s = path.as_os_str().to_owned();

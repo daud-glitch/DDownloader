@@ -1,5 +1,5 @@
 //! The Library organized the way people think (`Snapshot`, made off the window's thread from
-//! the files found and the Dannex Player's memory): Continue watching (started, not finished,
+//! the files found and the DDownloader Player's memory): Continue watching (started, not finished,
 //! the most recent first), Series (by show and season, the next episode offered), Movies,
 //! Music (by album), Recently added; and what plays after a file (its show's episodes in
 //! order, its album's tracks).

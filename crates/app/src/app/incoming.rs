@@ -277,7 +277,7 @@ impl App {
             return line(&ApiAnswer { api: on });
         } else if !self.settings.automation_api {
             return line(&ErrorAnswer {
-                error: "the automation API is off (dannexdownloadmanager-cli api on)".into(),
+                error: "the automation API is off (ddownloader-cli api on)".into(),
                 code: Some(ipc::api::API_OFF.into()),
             });
         }
@@ -383,7 +383,7 @@ impl App {
         }
     }
 
-    /// `{"pair": true}` (`dannexdownloadmanager-cli pair`, #157): a new pairing code, the
+    /// `{"pair": true}` (`ddownloader-cli pair`, #157): a new pairing code, the
     /// page's addresses and a QR code for a terminal; an error while the remote control is off
     /// or not listening.
     pub fn pair_answer(&mut self) -> String {

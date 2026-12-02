@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Posiela súbory, odkazy a videá, ktoré sťahujete v prehliadači, do aplikácie Dannex Download Manager vo vašom počítači."
+    "message": "Posiela súbory, odkazy a videá, ktoré sťahujete v prehliadači, do aplikácie DDownloader vo vašom počítači."
   },
   "menu": {
     "message": "Stiahnuť pomocou DDM"
@@ -36,7 +36,7 @@
     "message": "Odoslané do DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager nie je nainštalovaný alebo sa nespustil"
+    "message": "DDownloader nie je nainštalovaný alebo sa nespustil"
   },
   "video_drag": {
     "message": "Potiahnutím ho presuniete pozdĺž okraja videa"
@@ -54,28 +54,28 @@
     "message": "Stiahnuť všetky videá a zvuk pomocou DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager nie je nainštalovaný"
+    "message": "DDownloader nie je nainštalovaný"
   },
   "status_installed": {
-    "message": "Dannex Download Manager je nainštalovaný"
+    "message": "DDownloader je nainštalovaný"
   },
   "status_forbidden": {
-    "message": "Aktualizujte Dannex Download Manager"
+    "message": "Aktualizujte DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager sa nespustil"
+    "message": "DDownloader sa nespustil"
   },
   "status_host_failed": {
-    "message": "Niečo blokuje Dannex Download Manager"
+    "message": "Niečo blokuje DDownloader"
   },
   "status_too_large": {
-    "message": "Posledné sťahovanie sa nepodarilo odoslať do Dannex Download Manager"
+    "message": "Posledné sťahovanie sa nepodarilo odoslať do DDownloader"
   },
   "status_update_app": {
-    "message": "Aktualizujte Dannex Download Manager, aby ste získali všetko, čo toto rozšírenie dokáže."
+    "message": "Aktualizujte DDownloader, aby ste získali všetko, čo toto rozšírenie dokáže."
   },
   "popup_take": {
-    "message": "Odosielať sťahovania do Dannex Download Manager"
+    "message": "Odosielať sťahovania do DDownloader"
   },
   "popup_proxy": {
     "message": "Sťahovať cez VPN alebo proxy tohto prehliadača"
@@ -105,28 +105,28 @@
     "message": "Vaše posledné sťahovanie zostalo v prehliadači."
   },
   "declined_file_type": {
-    "message": "Jeho typ súboru nie je v zozname aplikácie Dannex Download Manager (Možnosti → Typy súborov)."
+    "message": "Jeho typ súboru nie je v zozname aplikácie DDownloader (Možnosti → Typy súborov)."
   },
   "declined_site": {
-    "message": "Jeho web je v zozname webov, ktoré Dannex Download Manager vynecháva (Možnosti → Typy súborov)."
+    "message": "Jeho web je v zozname webov, ktoré DDownloader vynecháva (Možnosti → Typy súborov)."
   },
   "declined_address": {
-    "message": "Jeho adresa je v zozname adries, ktoré Dannex Download Manager vynecháva (Možnosti → Typy súborov)."
+    "message": "Jeho adresa je v zozname adries, ktoré DDownloader vynecháva (Možnosti → Typy súborov)."
   },
   "declined_small": {
-    "message": "Je menší než najmenší súbor, ktorý Dannex Download Manager preberá (Možnosti → Typy súborov)."
+    "message": "Je menší než najmenší súbor, ktorý DDownloader preberá (Možnosti → Typy súborov)."
   },
   "declined_browser": {
-    "message": "Tento prehliadač nie je začiarknutý v Možnosti → Všeobecné aplikácie Dannex Download Manager."
+    "message": "Tento prehliadač nie je začiarknutý v Možnosti → Všeobecné aplikácie DDownloader."
   },
   "declined_integration_off": {
-    "message": "Integrácia prehliadača je vypnutá v Možnosti → Všeobecné aplikácie Dannex Download Manager."
+    "message": "Integrácia prehliadača je vypnutá v Možnosti → Všeobecné aplikácie DDownloader."
   },
   "declined_site_access": {
     "message": "Toto rozšírenie nie je na tom webe povolené."
   },
   "declined_handed_back": {
-    "message": "Pre toto sťahovanie ste v aplikácii Dannex Download Manager zvolili možnosť Stiahnuť v prehliadači."
+    "message": "Pre toto sťahovanie ste v aplikácii DDownloader zvolili možnosť Stiahnuť v prehliadači."
   },
   "video_off": {
     "message": "Tlačidlo sťahovania je na tejto stránke vypnuté"
@@ -159,7 +159,7 @@
     "message": "Tu nie je žiadne video na stiahnutie"
   },
   "video_playlist": {
-    "message": "Zoznam videí: vyberte ich v Dannex Download Manager"
+    "message": "Zoznam videí: vyberte ich v DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM sa pripravuje na videá. Skúste to o chvíľu znova."
@@ -168,7 +168,7 @@
     "message": "Vyhľadávanie trvalo príliš dlho"
   },
   "video_busy": {
-    "message": "Dannex Download Manager je zaneprázdnený inými videami"
+    "message": "DDownloader je zaneprázdnený inými videami"
   },
   "video_queued": {
     "message": "Pridané do radu"
@@ -225,7 +225,7 @@
     "message": "Tento počítač"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager v inom počítači"
+    "message": "DDownloader v inom počítači"
   },
   "popup_remote_code": {
     "message": "Párovací kód"
@@ -273,13 +273,13 @@
     "message": "VYP"
   },
   "tip_on": {
-    "message": "Dannex Download Manager je zapnutý."
+    "message": "DDownloader je zapnutý."
   },
   "tip_off": {
-    "message": "Dannex Download Manager je vypnutý."
+    "message": "DDownloader je vypnutý."
   },
   "tip_remote": {
-    "message": "Sťahovania idú do aplikácie Dannex Download Manager na adrese $address$.",
+    "message": "Sťahovania idú do aplikácie DDownloader na adrese $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Vypnuté v aplikácii Dannex Download Manager"
+    "message": "Vypnuté v aplikácii DDownloader"
   },
   "status_duplicate": {
     "message": "Je nainštalovaná ďalšia kópia tohto rozšírenia"
@@ -318,19 +318,19 @@
     "message": "Viac"
   },
   "page_checking": {
-    "message": "Hľadá sa Dannex Download Manager…"
+    "message": "Hľadá sa DDownloader…"
   },
   "page_on_lead": {
-    "message": "Sťahovania, ktoré spustíte v tomto prehliadači, idú do Dannex Download Manager."
+    "message": "Sťahovania, ktoré spustíte v tomto prehliadači, idú do DDownloader."
   },
   "page_off_lead": {
     "message": "Je vypnuté, preto sťahovania zostávajú v tomto prehliadači."
   },
   "page_remote_title": {
-    "message": "Sťahovania idú do iného Dannex Download Manager"
+    "message": "Sťahovania idú do iného DDownloader"
   },
   "page_remote_lead": {
-    "message": "Sťahovania, ktoré spustíte v tomto prehliadači, idú do Dannex Download Manager na adrese $address$.",
+    "message": "Sťahovania, ktoré spustíte v tomto prehliadači, idú do DDownloader na adrese $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Toto rozšírenie potrebuje bezplatnú aplikáciu Dannex Download Manager. Nainštalujte ju a táto stránka sa aktualizuje sama."
+    "message": "Toto rozšírenie potrebuje bezplatnú aplikáciu DDownloader. Nainštalujte ju a táto stránka sa aktualizuje sama."
   },
   "page_lead_not_running": {
-    "message": "Prehliadač sa ho pokúsil spustiť, ale trvalo to príliš dlho. Spustite Dannex Download Manager sami a skúste to znova."
+    "message": "Prehliadač sa ho pokúsil spustiť, ale trvalo to príliš dlho. Spustite DDownloader sami a skúste to znova."
   },
   "page_lead_host_failed": {
-    "message": "Bežnou príčinou je bezpečnostný softvér. Povoľte Dannex Download Manager vo svojom antivírusovom programe alebo ho nainštalujte znova."
+    "message": "Bežnou príčinou je bezpečnostný softvér. Povoľte DDownloader vo svojom antivírusovom programe alebo ho nainštalujte znova."
   },
   "page_lead_forbidden": {
-    "message": "Táto verzia aplikácie Dannex Download Manager je pre toto rozšírenie príliš stará. Nainštalujte najnovšiu."
+    "message": "Táto verzia aplikácie DDownloader je pre toto rozšírenie príliš stará. Nainštalujte najnovšiu."
   },
   "page_lead_too_large": {
     "message": "Lokalita poslala príliš veľa prihlasovacích údajov. Odhláste sa z lokality, znova sa prihláste a skúste to znova."
   },
   "page_download": {
-    "message": "Stiahnuť Dannex Download Manager"
+    "message": "Stiahnuť DDownloader"
   },
   "page_files_windows": {
     "message": "Pre Windows 10 a 11."
@@ -375,28 +375,28 @@
     "message": "Spustite stiahnutý inštalátor."
   },
   "page_step_macos": {
-    "message": "Otvorte súbor .dmg, presuňte Dannex Download Manager do priečinka Applications a raz ho spustite."
+    "message": "Otvorte súbor .dmg, presuňte DDownloader do priečinka Applications a raz ho spustite."
   },
   "page_step_linux": {
-    "message": "Nainštalujte súbor .deb alebo .rpm (alebo spustite AppImage) a potom raz spustite Dannex Download Manager."
+    "message": "Nainštalujte súbor .deb alebo .rpm (alebo spustite AppImage) a potom raz spustite DDownloader."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager funguje v počítačoch so systémom Windows, Mac a Linux. Nainštalujte ho do jedného z nich a tam pridajte toto rozšírenie do prehliadača."
+    "message": "DDownloader funguje v počítačoch so systémom Windows, Mac a Linux. Nainštalujte ho do jedného z nich a tam pridajte toto rozšírenie do prehliadača."
   },
   "page_step_wait": {
-    "message": "Nechajte túto stránku otvorenú. Zmení sa sama, keď bude Dannex Download Manager pripravený."
+    "message": "Nechajte túto stránku otvorenú. Zmení sa sama, keď bude DDownloader pripravený."
   },
   "page_step_restart": {
     "message": "Po minúte nič? Reštartujte prehliadač."
   },
   "page_step_installed": {
-    "message": "Už je nainštalované? V aplikácii Dannex Download Manager otvorte Možnosti → Všeobecné → Test integrácie prehliadača."
+    "message": "Už je nainštalované? V aplikácii DDownloader otvorte Možnosti → Všeobecné → Test integrácie prehliadača."
   },
   "page_try_again": {
     "message": "Skúsiť znova"
   },
   "page_app_options": {
-    "message": "Otvoriť Možnosti aplikácie Dannex Download Manager"
+    "message": "Otvoriť Možnosti aplikácie DDownloader"
   },
   "page_duplicate_title": {
     "message": "Odstrániť túto kópiu"
@@ -411,10 +411,10 @@
     "message": "Otvoriť stránku rozšírení"
   },
   "page_update_app_how": {
-    "message": "V aplikácii Dannex Download Manager vyberte Pomocník → Skontrolovať aktualizácie..."
+    "message": "V aplikácii DDownloader vyberte Pomocník → Skontrolovať aktualizácie..."
   },
   "page_behind": {
-    "message": "Novšia verzia tohto rozšírenia prišla s aplikáciou Dannex Download Manager $version$.",
+    "message": "Novšia verzia tohto rozšírenia prišla s aplikáciou DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Rozšírenie znova načítajte, aby ste ho mohli používať."
   },
   "page_behind_other": {
-    "message": "Pridajte nové z priečinka aplikácie Dannex Download Manager, tak ako ste pridali toto."
+    "message": "Pridajte nové z priečinka aplikácie DDownloader, tak ako ste pridali toto."
   },
   "page_check_updates": {
     "message": "Skontrolovať aktualizácie"

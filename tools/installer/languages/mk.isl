@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Macedonian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Macedonian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Деинсталирање на %1.
 TaskBrowser=Постави ја интеграцијата со &прелистувачот (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Отвори .&torrent датотеки и магнетни врски со DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Инсталирај го Dannex &Player за гледање видеа додека се преземаат
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Инсталирај го DDownloader &Player за гледање видеа додека се преземаат
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Стартувај го DDM кога ќе се стартува &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Неколку опции
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager може да ги постави овие опции за вас.
+ChoicesDesc=DDownloader Download Manager може да ги постави овие опции за вас.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Поставувањето на некои делови ќе заврши следниот пат кога ќе бидете поврзани на интернет.
 ;en Launch=Start {#AppName}
-Launch=Стартувај го Dannex Download Manager
+Launch=Стартувај го DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Додај го Dannex Download Manager во мојот &прелистувач
+AddExtension=Додај го DDownloader Download Manager во мојот &прелистувач
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Дали да се избришат и списокот за преземање и поставките?%n%nПреземените датотеки не се допираат во секој случај.

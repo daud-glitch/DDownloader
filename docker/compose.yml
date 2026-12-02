@@ -1,8 +1,8 @@
-# Dannex Download Manager on a server (#157): docs/server.md.
+# DDownloader on a server (#157): docs/server.md.
 #   mkdir -p docker/config /srv/downloads    # first, as the user below: Docker would make them root's
 #   docker compose -f docker/compose.yml up -d --build
 #   docker compose -f docker/compose.yml logs ddm         # the address and a pairing code
-#   docker compose -f docker/compose.yml exec ddm dannexdownloadmanager-cli pair
+#   docker compose -f docker/compose.yml exec ddm ddownloader-cli pair
 # A container made from this file before 0.6.6 had another name: the first `up` after it, add
 # `--remove-orphans` (the settings in ./config stay).
 services:

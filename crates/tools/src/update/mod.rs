@@ -1,4 +1,4 @@
-//! Dannex Download Manager updating itself: how this copy was installed (this module), the
+//! DDownloader updating itself: how this copy was installed (this module), the
 //! release file that replaces it fetched and checked against the release's SHA256SUMS.txt, whose
 //! signature by DDM's release key ([`crate::signed_by_mdm`]) is checked first ([`download`]), and
 //! the new files put in place all or nothing ([`place`]). Running it is the app's
@@ -133,10 +133,21 @@ impl Install {
             Install::TarGz => ("linux-x86_64", ".tar.gz"),
             Install::System | Install::Source => return Vec::new(),
         };
-        let name = |tail: &str| format!("DannexDownloadManager-{version}-{tail}{ext}");
+        // Today's names, then the copies a release keeps under the names before the rename
+        // (a copy from before it looks for those: build.ps1 and build-linux.sh write both for
+        // one release), then the names up to 0.2.x.
+        let name = |prefix: &str, tail: &str| format!("{prefix}-{version}-{tail}{ext}");
+        let legacy = |tail: &str| name("DannexDownloadManager", tail);
         match self {
-            Install::Installer | Install::PortableZip | Install::PlainZip => vec![name(tail)],
-            _ => vec![name(tail), name(&format!("{tail}-experimental"))],
+            Install::Installer | Install::PortableZip | Install::PlainZip => {
+                vec![name("DDownloader", tail), legacy(tail)]
+            }
+            _ => vec![
+                name("DDownloader", tail),
+                legacy(tail),
+                name("DDownloader", &format!("{tail}-experimental")),
+                legacy(&format!("{tail}-experimental")),
+            ],
         }
     }
 }
@@ -191,18 +202,20 @@ mod tests {
 
     #[test]
     fn every_kind_has_its_release_file() {
-        assert_eq!(
-            Install::Installer.assets("0.2.2"),
-            ["DannexDownloadManager-0.2.2-setup.exe"]
-        );
-        assert_eq!(
-            Install::PortableZip.assets("0.2.2"),
-            ["DannexDownloadManager-0.2.2-portable.zip"]
-        );
-        assert_eq!(
-            Install::PlainZip.assets("0.2.2"),
-            ["DannexDownloadManager-0.2.2-x64.zip"]
-        );
+        // Today's name first, then the release's copy under the name before the rename.
+        for (install, tail) in [
+            (Install::Installer, "setup.exe"),
+            (Install::PortableZip, "portable.zip"),
+            (Install::PlainZip, "x64.zip"),
+        ] {
+            assert_eq!(
+                install.assets("0.2.2"),
+                [
+                    format!("DDownloader-0.2.2-{tail}"),
+                    format!("DannexDownloadManager-0.2.2-{tail}"),
+                ]
+            );
+        }
         // Linux and macOS: the plain name first, then the one up to 0.2.x.
         for (install, ext) in [
             (Install::TarGz, ".tar.gz"),
@@ -213,7 +226,9 @@ mod tests {
             assert_eq!(
                 install.assets("1.0.0"),
                 [
+                    format!("DDownloader-1.0.0-linux-x86_64{ext}"),
                     format!("DannexDownloadManager-1.0.0-linux-x86_64{ext}"),
+                    format!("DDownloader-1.0.0-linux-x86_64-experimental{ext}"),
                     format!("DannexDownloadManager-1.0.0-linux-x86_64-experimental{ext}"),
                 ]
             );
@@ -227,7 +242,9 @@ mod tests {
         assert_eq!(
             Install::Dmg.assets("1.0.0"),
             [
+                format!("DDownloader-1.0.0-macos-{arch}.dmg"),
                 format!("DannexDownloadManager-1.0.0-macos-{arch}.dmg"),
+                format!("DDownloader-1.0.0-macos-{arch}-experimental.dmg"),
                 format!("DannexDownloadManager-1.0.0-macos-{arch}-experimental.dmg"),
             ]
         );
@@ -243,7 +260,7 @@ mod tests {
         let script =
             include_str!("../../../../tools/installer/build-linux.sh").replace("\r\n", "\n");
         assert!(
-            script.contains("\nname=\"DannexDownloadManager-$version-linux-x86_64\"\n"),
+            script.contains("\nname=\"DDownloader-$version-linux-x86_64\"\n"),
             "build-linux.sh names its files differently"
         );
         for (install, ext) in [
@@ -258,7 +275,7 @@ mod tests {
             );
             assert_eq!(
                 install.assets("1.0.0")[0],
-                format!("DannexDownloadManager-1.0.0-linux-x86_64{ext}")
+                format!("DDownloader-1.0.0-linux-x86_64{ext}")
             );
         }
     }
@@ -268,11 +285,11 @@ mod tests {
     fn a_linux_copy_knows_its_package_manager() {
         let owner = |who: &'static str| {
             move |tool: &str, args: &[&str]| {
-                assert_eq!(args.last(), Some(&"/usr/bin/dannexdownloadmanager"));
+                assert_eq!(args.last(), Some(&"/usr/bin/ddownloader"));
                 tool == who
             }
         };
-        let exe = Path::new("/usr/bin/dannexdownloadmanager");
+        let exe = Path::new("/usr/bin/ddownloader");
         assert_eq!(linux_package(exe, &owner("dpkg-query")), Install::Deb);
         assert_eq!(linux_package(exe, &owner("rpm")), Install::Rpm);
         // An Arch package (pacman), or in /usr/bin with no package manager DDM knows: the
@@ -284,14 +301,14 @@ mod tests {
         assert_eq!(linux_package(exe, &both), Install::Deb);
         // The .tar.gz unpacked in the home folder, /opt or /usr/local: DDM's own to replace.
         let nobody = |_: &str, _: &[&str]| false;
-        let home = Path::new("/home/me/DannexDownloadManager/dannexdownloadmanager");
+        let home = Path::new("/home/me/DDownloader/ddownloader");
         assert_eq!(linux_package(home, &nobody), Install::TarGz);
         assert_eq!(
-            linux_package(Path::new("/opt/mdm/dannexdownloadmanager"), &nobody),
+            linux_package(Path::new("/opt/mdm/ddownloader"), &nobody),
             Install::TarGz
         );
         assert_eq!(
-            linux_package(Path::new("/usr/local/bin/dannexdownloadmanager"), &nobody),
+            linux_package(Path::new("/usr/local/bin/ddownloader"), &nobody),
             Install::TarGz
         );
         // DDM updates neither another package manager's copy nor a build of its own.
@@ -300,16 +317,11 @@ mod tests {
 
     #[test]
     fn bundles_on_a_mac() {
-        let exe = Path::new(
-            "/Applications/Dannex Download Manager.app/Contents/MacOS/dannexdownloadmanager",
-        );
+        let exe = Path::new("/Applications/DDownloader.app/Contents/MacOS/ddownloader");
         assert_eq!(
             app_bundle(exe).as_deref(),
-            Some(Path::new("/Applications/Dannex Download Manager.app"))
+            Some(Path::new("/Applications/DDownloader.app"))
         );
-        assert_eq!(
-            app_bundle(Path::new("/usr/bin/dannexdownloadmanager")),
-            None
-        );
+        assert_eq!(app_bundle(Path::new("/usr/bin/ddownloader")), None);
     }
 }

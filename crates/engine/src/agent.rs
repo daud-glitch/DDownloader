@@ -20,7 +20,7 @@ pub const IE11_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 6.1; Trident/7.0; rv:
 /// a browser's User-Agent without answering (a check that a browser's name comes on a browser's
 /// TLS, as Hetzner's speed servers make: IE 11's is turned away the same way, a program's name
 /// is served).
-pub const OWN_USER_AGENT: &str = concat!("DannexDownloadManager/", env!("CARGO_PKG_VERSION"));
+pub const OWN_USER_AGENT: &str = concat!("DDownloader/", env!("CARGO_PKG_VERSION"));
 
 /// A browser whose User-Agent DDM knows how to write.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

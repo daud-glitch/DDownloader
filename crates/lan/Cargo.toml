@@ -1,6 +1,6 @@
 [package]
 name = "mdm-lan"
-description = "Dannex Download Manager's LAN Boost: paired DDMs on the home network give each other the files they have or are downloading, at local-network speed"
+description = "DDownloader's LAN Boost: paired DDMs on the home network give each other the files they have or are downloading, at local-network speed"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

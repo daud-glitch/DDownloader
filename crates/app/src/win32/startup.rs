@@ -11,9 +11,38 @@ pub(super) fn run_value() -> Option<String> {
     if crate::offscreen() {
         return std::env::var("MDM_TEST_RUN_VALUE")
             .ok()
-            .filter(|v| v.starts_with("DannexDownloadManagerTest"));
+            .filter(|v| v.starts_with("DDownloaderTest"));
     }
-    Some("DannexDownloadManager".to_owned())
+    Some("DDownloader".to_owned())
+}
+
+/// The Run value before the program was renamed: its entry starts a copy whose program this
+/// version doesn't run from, so it is taken away once (and, when it was on, today's entry is
+/// written for this program), so a start with Windows doesn't run two copies of DDM.
+const FORMER_RUN_VALUE: &str = "DannexDownloadManager";
+
+/// Take away [`FORMER_RUN_VALUE`]'s entry when it starts a copy from before the rename; if it
+/// was on, today's entry is written for this program instead.
+fn take_former_run_value() {
+    use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, RegDeleteKeyValueW};
+    // An off-screen copy is a test's: the user's startup entry is never its to change.
+    if crate::offscreen() {
+        return;
+    }
+    let Some(value) = reg_string_in(HKEY_CURRENT_USER, RUN_KEY, FORMER_RUN_VALUE) else {
+        return;
+    };
+    if !value.to_lowercase().contains("dannexdownloadmanager.exe") {
+        return;
+    }
+    let key: Vec<u16> = RUN_KEY.encode_utf16().chain(Some(0)).collect();
+    let name: Vec<u16> = FORMER_RUN_VALUE.encode_utf16().chain(Some(0)).collect();
+    // SAFETY: NUL-terminated key and value name.
+    unsafe {
+        RegDeleteKeyValueW(HKEY_CURRENT_USER, key.as_ptr(), name.as_ptr());
+    }
+    tracing::info!("startup entry of the name before the rename taken away; it is written again");
+    set_run_at_startup(true);
 }
 
 /// The startup entry's command for the program `exe`: started with the session, DDM waits in
@@ -50,7 +79,7 @@ pub(super) fn startup_outdated(value: &str, exe: &std::path::Path) -> bool {
         .any(|a| a.eq_ignore_ascii_case(mdm_ipc::STARTUP))
 }
 
-/// Is Dannex Download Manager in the user's Run key (set by Options or by the installer's
+/// Is DDownloader in the user's Run key (set by Options or by the installer's
 /// "Start when Windows starts")? The registry is the truth for Options → "Launch on startup".
 pub fn run_at_startup() -> bool {
     run_value().is_some_and(|name| {
@@ -66,6 +95,7 @@ pub fn run_at_startup() -> bool {
 /// The startup entry rewritten with its argument when it was written without (by versions
 /// before 0.5.0, or by their installer) for this very program (#226).
 pub fn update_run_at_startup() {
+    take_former_run_value();
     let (Some(name), Ok(exe)) = (run_value(), std::env::current_exe()) else {
         return;
     };
@@ -121,7 +151,7 @@ mod startup_tests {
     use super::{startup_command, startup_outdated};
     use std::path::Path;
 
-    const EXE: &str = r"C:\Program Files\Dannex Download Manager\dannexdownloadmanager.exe";
+    const EXE: &str = r"C:\Program Files\DDownloader\ddownloader.exe";
 
     /// The entry Options and the installer write (#226): the program, quoted, then `/startup`.
     #[test]
@@ -146,7 +176,7 @@ mod startup_tests {
         assert!(startup_outdated(&format!("\"{EXE}\""), exe));
         // Written by hand: unquoted, in another case, with other slashes.
         assert!(startup_outdated(
-            r"c:\program files\dannex download manager\DANNEXDOWNLOADMANAGER.EXE",
+            r"c:\program files\ddownloader\DANNEXDOWNLOADMANAGER.EXE",
             exe
         ));
         assert!(startup_outdated(
@@ -158,10 +188,7 @@ mod startup_tests {
         assert!(!startup_outdated(&format!("\"{EXE}\" /startup"), exe));
         assert!(!startup_outdated(&format!("\"{EXE}\" /STARTUP"), exe));
         // Another copy's (a portable one, a build elsewhere).
-        assert!(!startup_outdated(
-            r#""D:\mdm\dannexdownloadmanager.exe""#,
-            exe
-        ));
+        assert!(!startup_outdated(r#""D:\mdm\ddownloader.exe""#, exe));
         assert!(!startup_outdated("", exe));
     }
 
@@ -173,6 +200,6 @@ mod startup_tests {
         assert!(
             iss.contains(r#"ValueName: "{#RunValue}"; ValueData: """{app}\{#AppExe}"" /startup""#)
         );
-        assert!(iss.contains(r#"#define RunValue "DannexDownloadManager""#));
+        assert!(iss.contains(r#"#define RunValue "DDownloader""#));
     }
 }

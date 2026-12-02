@@ -152,7 +152,7 @@ async fn certificate(s: axum::extract::State<Arc<State>>) -> Response {
     );
     h.insert(
         header::CONTENT_DISPOSITION,
-        HeaderValue::from_static("attachment; filename=\"Dannex-Download-Manager.crt\""),
+        HeaderValue::from_static("attachment; filename=\"DDownloader-Download-Manager.crt\""),
     );
     res
 }

@@ -4,7 +4,7 @@
     "name": "__MSG_name__",
     "version": "0.1.0",
     "description": "__MSG_description__",
-    "homepage_url": "https://dannex.kavangi.co.ke/",
+    "homepage_url": "https://www.ddownloader.tech/",
     "minimum_chrome_version": "116",
     "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvm6tGoYoY5uijuhIDKrO4w/IrLzuOY9nh3tmlLrXNovECKXqeHzmGTwG0N6Af+gqy1yPQ0uCLnRyvRsX0m4pJ/MOndDv1aLGrnm7GW0YnfR7gR2ZXF8eiJyYJ1ZcVfBFhHsosnU2HLa8biYwSK7vdy2EiUN5MIsATaQKzwDzW+PaPy+/Gs6OYr3CNWkgccz3nMdIOvuUGCdSbC3Mh8OiUfJrQcDNx5+/QpHymoI9UN7Y9nU5Qrq2RnUhq5pPpYtz2gawcdhaSqMiAk0dFPuuSF/tEjwGQ7nxqTt/VYaAgJN1hhNOFBiEJJOYNoegiKnifnkABnCy2DrQcWcibvq/xQIDAQAB",
     "permissions": [

@@ -101,13 +101,13 @@ export const EXTENSION_CASES = {
     return `started by the host (pid ${pids[0]})${WIN ? ", off the screens" : ""}, stopped`;
   },
 
-  // #157: Send downloads to → Another Dannex Download Manager. The options page pairs with a
+  // #157: Send downloads to → Another DDownloader. The options page pairs with a
   // server (its address and a code); a link clicked then downloads there, into the server's
   // folders, the browser's cookies not sent: neither the browser nor this computer's DDM keeps it.
   // The options page goes back to This computer at the end.
   // The toolbar button: its panel (popup.html), whose switch turns taking downloads from this
   // browser off and on. The button can't be clicked from here: the panel opens as a page of its
-  // own, and the button's badge and title are read from the browser. The status page says "Dannex Download Manager is installed" first (no version in it);
+  // own, and the button's badge and title are read from the browser. The status page says "DDownloader is installed" first (no version in it);
   // off, a .zip link stays with the browser (DDM untouched); on again, DDM takes the next one.
   async toolbar(t) {
     const s = t.session;

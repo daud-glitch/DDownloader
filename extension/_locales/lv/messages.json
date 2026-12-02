@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Nosūta pārlūkā lejupielādētos failus, saites un videoklipus uz lietotni Dannex Download Manager jūsu datorā."
+    "message": "Nosūta pārlūkā lejupielādētos failus, saites un videoklipus uz lietotni DDownloader jūsu datorā."
   },
   "menu": {
     "message": "Lejupielādēt ar DDM"
@@ -36,7 +36,7 @@
     "message": "Nosūtīts uz DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager nav instalēts vai nav palaists"
+    "message": "DDownloader nav instalēts vai nav palaists"
   },
   "video_drag": {
     "message": "Velciet, lai pārvietotu to gar video malu"
@@ -54,28 +54,28 @@
     "message": "Lejupielādēt visus video un audio ar DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager nav instalēta"
+    "message": "DDownloader nav instalēta"
   },
   "status_installed": {
-    "message": "Dannex Download Manager ir instalēta"
+    "message": "DDownloader ir instalēta"
   },
   "status_forbidden": {
-    "message": "Atjaunināt Dannex Download Manager"
+    "message": "Atjaunināt DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager netika startēta"
+    "message": "DDownloader netika startēta"
   },
   "status_host_failed": {
-    "message": "Kaut kas bloķē Dannex Download Manager"
+    "message": "Kaut kas bloķē DDownloader"
   },
   "status_too_large": {
-    "message": "Pēdējo lejupielādi nevarēja nosūtīt uz Dannex Download Manager"
+    "message": "Pēdējo lejupielādi nevarēja nosūtīt uz DDownloader"
   },
   "status_update_app": {
-    "message": "Atjauniniet Dannex Download Manager, lai iegūtu visu, ko var šis paplašinājums."
+    "message": "Atjauniniet DDownloader, lai iegūtu visu, ko var šis paplašinājums."
   },
   "popup_take": {
-    "message": "Sūtīt lejupielādes uz Dannex Download Manager"
+    "message": "Sūtīt lejupielādes uz DDownloader"
   },
   "popup_proxy": {
     "message": "Lejupielādēt, izmantojot šīs pārlūkprogrammas VPN vai starpniekserveri"
@@ -105,28 +105,28 @@
     "message": "Jūsu pēdējā lejupielāde palika pārlūkprogrammā."
   },
   "declined_file_type": {
-    "message": "Tās faila tips nav Dannex Download Manager sarakstā (Opcijas → Failu tipi)."
+    "message": "Tās faila tips nav DDownloader sarakstā (Opcijas → Failu tipi)."
   },
   "declined_site": {
-    "message": "Tās vietne ir Dannex Download Manager sarakstā ar vietnēm, kuras jāatstāj mierā (Opcijas → Failu tipi)."
+    "message": "Tās vietne ir DDownloader sarakstā ar vietnēm, kuras jāatstāj mierā (Opcijas → Failu tipi)."
   },
   "declined_address": {
-    "message": "Tās adrese ir Dannex Download Manager sarakstā ar adresēm, kuras jāatstāj mierā (Opcijas → Failu tipi)."
+    "message": "Tās adrese ir DDownloader sarakstā ar adresēm, kuras jāatstāj mierā (Opcijas → Failu tipi)."
   },
   "declined_small": {
-    "message": "Tā ir mazāka par mazāko failu, ko Dannex Download Manager pārņem (Opcijas → Failu tipi)."
+    "message": "Tā ir mazāka par mazāko failu, ko DDownloader pārņem (Opcijas → Failu tipi)."
   },
   "declined_browser": {
-    "message": "Šī pārlūkprogramma nav atzīmēta programmas Dannex Download Manager sadaļā Opcijas → Vispārīgi."
+    "message": "Šī pārlūkprogramma nav atzīmēta programmas DDownloader sadaļā Opcijas → Vispārīgi."
   },
   "declined_integration_off": {
-    "message": "Pārlūkprogrammas integrācija ir izslēgta programmas Dannex Download Manager sadaļā Opcijas → Vispārīgi."
+    "message": "Pārlūkprogrammas integrācija ir izslēgta programmas DDownloader sadaļā Opcijas → Vispārīgi."
   },
   "declined_site_access": {
     "message": "Šis paplašinājums nav atļauts šajā vietnē."
   },
   "declined_handed_back": {
-    "message": "Programmā Dannex Download Manager šai lejupielādei izvēlējāties Lejupielādēt ar pārlūkprogrammu."
+    "message": "Programmā DDownloader šai lejupielādei izvēlējāties Lejupielādēt ar pārlūkprogrammu."
   },
   "video_off": {
     "message": "Lejupielādes poga šajā vietnē ir izslēgta"
@@ -159,7 +159,7 @@
     "message": "Šeit nav lejupielādējama video"
   },
   "video_playlist": {
-    "message": "Video saraksts: izvēlieties tos programmā Dannex Download Manager"
+    "message": "Video saraksts: izvēlieties tos programmā DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM gatavojas video apstrādei. Mēģiniet vēlreiz pēc brīža."
@@ -168,7 +168,7 @@
     "message": "Meklēšana ilga pārāk ilgi"
   },
   "video_busy": {
-    "message": "Dannex Download Manager ir aizņemts ar citiem video"
+    "message": "DDownloader ir aizņemts ar citiem video"
   },
   "video_queued": {
     "message": "Pievienots rindai"
@@ -225,7 +225,7 @@
     "message": "Šis dators"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager citā datorā"
+    "message": "DDownloader citā datorā"
   },
   "popup_remote_code": {
     "message": "Savienošanas kods"
@@ -273,13 +273,13 @@
     "message": "IZSL"
   },
   "tip_on": {
-    "message": "Programma Dannex Download Manager ir ieslēgta."
+    "message": "Programma DDownloader ir ieslēgta."
   },
   "tip_off": {
-    "message": "Programma Dannex Download Manager ir izslēgta."
+    "message": "Programma DDownloader ir izslēgta."
   },
   "tip_remote": {
-    "message": "Lejupielādes tiek sūtītas programmai Dannex Download Manager adresē $address$.",
+    "message": "Lejupielādes tiek sūtītas programmai DDownloader adresē $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Izslēgts programmā Dannex Download Manager"
+    "message": "Izslēgts programmā DDownloader"
   },
   "status_duplicate": {
     "message": "Instalēta cita šī paplašinājuma kopija"
@@ -318,19 +318,19 @@
     "message": "Vairāk"
   },
   "page_checking": {
-    "message": "Notiek Dannex Download Manager meklēšana…"
+    "message": "Notiek DDownloader meklēšana…"
   },
   "page_on_lead": {
-    "message": "Lejupielādes, ko sākat šajā pārlūkprogrammā, nonāk programmā Dannex Download Manager."
+    "message": "Lejupielādes, ko sākat šajā pārlūkprogrammā, nonāk programmā DDownloader."
   },
   "page_off_lead": {
     "message": "Tas ir izslēgts, tāpēc lejupielādes paliek šajā pārlūkprogrammā."
   },
   "page_remote_title": {
-    "message": "Lejupielādes nonāk citā Dannex Download Manager"
+    "message": "Lejupielādes nonāk citā DDownloader"
   },
   "page_remote_lead": {
-    "message": "Lejupielādes, ko sākat šajā pārlūkprogrammā, nonāk programmā Dannex Download Manager adresē $address$.",
+    "message": "Lejupielādes, ko sākat šajā pārlūkprogrammā, nonāk programmā DDownloader adresē $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Šim paplašinājumam ir nepieciešama bezmaksas lietotne Dannex Download Manager. Instalējiet to, un šī lapa atjaunināsies pati."
+    "message": "Šim paplašinājumam ir nepieciešama bezmaksas lietotne DDownloader. Instalējiet to, un šī lapa atjaunināsies pati."
   },
   "page_lead_not_running": {
-    "message": "Pārlūkprogramma mēģināja to startēt, taču tas aizņēma pārāk ilgu laiku. Startējiet Dannex Download Manager pats un mēģiniet vēlreiz."
+    "message": "Pārlūkprogramma mēģināja to startēt, taču tas aizņēma pārāk ilgu laiku. Startējiet DDownloader pats un mēģiniet vēlreiz."
   },
   "page_lead_host_failed": {
-    "message": "Parasti iemesls ir drošības programmatūra. Atļaujiet Dannex Download Manager savā pretvīrusu programmā vai instalējiet to vēlreiz."
+    "message": "Parasti iemesls ir drošības programmatūra. Atļaujiet DDownloader savā pretvīrusu programmā vai instalējiet to vēlreiz."
   },
   "page_lead_forbidden": {
-    "message": "Šī Dannex Download Manager versija ir pārāk veca šim paplašinājumam. Instalējiet jaunāko."
+    "message": "Šī DDownloader versija ir pārāk veca šim paplašinājumam. Instalējiet jaunāko."
   },
   "page_lead_too_large": {
     "message": "Vietne nosūtīja pārāk daudz pierakstīšanās datu. Izrakstieties no vietnes, pierakstieties vēlreiz un mēģiniet vēlreiz."
   },
   "page_download": {
-    "message": "Lejupielādēt Dannex Download Manager"
+    "message": "Lejupielādēt DDownloader"
   },
   "page_files_windows": {
     "message": "Windows 10 un 11 sistēmai."
@@ -375,28 +375,28 @@
     "message": "Palaidiet lejupielādēto instalēšanas programmu."
   },
   "page_step_macos": {
-    "message": "Atveriet .dmg failu, velciet Dannex Download Manager uz mapi Programmas un vienreiz startējiet to."
+    "message": "Atveriet .dmg failu, velciet DDownloader uz mapi Programmas un vienreiz startējiet to."
   },
   "page_step_linux": {
-    "message": "Instalējiet .deb vai .rpm failu (vai palaidiet AppImage) un pēc tam vienreiz startējiet Dannex Download Manager."
+    "message": "Instalējiet .deb vai .rpm failu (vai palaidiet AppImage) un pēc tam vienreiz startējiet DDownloader."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager darbojas Windows, Mac un Linux datoros. Instalējiet to vienā no tiem un pievienojiet šo paplašinājumu tur esošai pārlūkprogrammai."
+    "message": "DDownloader darbojas Windows, Mac un Linux datoros. Instalējiet to vienā no tiem un pievienojiet šo paplašinājumu tur esošai pārlūkprogrammai."
   },
   "page_step_wait": {
-    "message": "Atstājiet šo lapu atvērtu. Tā mainās pati, kad Dannex Download Manager ir gatava."
+    "message": "Atstājiet šo lapu atvērtu. Tā mainās pati, kad DDownloader ir gatava."
   },
   "page_step_restart": {
     "message": "Pēc minūtes nekas nenotiek? Restartējiet pārlūkprogrammu."
   },
   "page_step_installed": {
-    "message": "Jau instalēta? Programmā Dannex Download Manager atveriet Opcijas → Vispārīgi → Pārbaudīt pārlūkprogrammas integrāciju."
+    "message": "Jau instalēta? Programmā DDownloader atveriet Opcijas → Vispārīgi → Pārbaudīt pārlūkprogrammas integrāciju."
   },
   "page_try_again": {
     "message": "Mēģināt vēlreiz"
   },
   "page_app_options": {
-    "message": "Atvērt Dannex Download Manager opcijas"
+    "message": "Atvērt DDownloader opcijas"
   },
   "page_duplicate_title": {
     "message": "Noņemt šo kopiju"
@@ -411,10 +411,10 @@
     "message": "Atvērt paplašinājumu lapu"
   },
   "page_update_app_how": {
-    "message": "Programmā Dannex Download Manager izvēlieties Palīdzība → Pārbaudīt atjauninājumus..."
+    "message": "Programmā DDownloader izvēlieties Palīdzība → Pārbaudīt atjauninājumus..."
   },
   "page_behind": {
-    "message": "Jaunāka šī paplašinājuma versija tika piegādāta kopā ar Dannex Download Manager $version$.",
+    "message": "Jaunāka šī paplašinājuma versija tika piegādāta kopā ar DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Pārlādējiet paplašinājumu, lai to izmantotu."
   },
   "page_behind_other": {
-    "message": "Pievienojiet jauno no Dannex Download Manager mapes tāpat, kā pievienojāt šo."
+    "message": "Pievienojiet jauno no DDownloader mapes tāpat, kā pievienojāt šo."
   },
   "page_check_updates": {
     "message": "Pārbaudīt atjauninājumus"

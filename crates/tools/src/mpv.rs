@@ -1,9 +1,9 @@
-//! The Dannex Player's engine: mpv (mpv.io, GPL-2.0-or-later), never named to the person (the
-//! app calls it "Dannex Player"; ATTRIBUTION.md and the log say what it is).
+//! The DDownloader Player's engine: mpv (mpv.io, GPL-2.0-or-later), never named to the person (the
+//! app calls it "DDownloader Player"; ATTRIBUTION.md and the log say what it is).
 //!
 //! - **Windows and macOS**: the official build from mpv's own GitHub releases
 //!   (`mpv-v0.42.0-x86_64-pc-windows-msvc.zip`, `mpv-v0.42.0-macos-15-arm.zip`...), downloaded
-//!   by itself while it is wanted ([`wanted`]: by default; the setup's "Install Dannex Player"
+//!   by itself while it is wanted ([`wanted`]: by default; the setup's "Install DDownloader Player"
 //!   unticked, or Options, turn it off), else at the first Play, with DDM's own engine. It is accepted
 //!   only when its SHA-256 is the one GitHub publishes for that release file (the API's `digest`,
 //!   read over TLS from api.github.com; a file without one is refused), then unpacked into
@@ -184,7 +184,7 @@ pub fn refreshable(dir: &Path) -> bool {
     own(dir).is_some()
 }
 
-/// Where the person's choice is kept: "on" or "off" (the setup's "Install Dannex Player", then
+/// Where the person's choice is kept: "on" or "off" (the setup's "Install DDownloader Player", then
 /// Options). None written: wanted (2.0's users who update get it too).
 fn choice_file(dir: &Path) -> PathBuf {
     dir.join("mpv").join("wanted")

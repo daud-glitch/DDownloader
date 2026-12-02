@@ -1,20 +1,20 @@
-; Dannex Download Manager's Windows installer (Inno Setup 6). Built by tools/installer/build.ps1,
+; DDownloader's Windows installer (Inno Setup 6). Built by tools/installer/build.ps1,
 ; which passes /DAppVersion=... and, when a certificate is set up, /DSign with /Smdmsign=...
 ;
 ; Install for the current user (no administrator rights, %LOCALAPPDATA%\Programs) or for
 ; everyone (Program Files); the wizard asks. Tasks: browser integration (native messaging host
-; for Chrome, Edge, Brave and Firefox), .torrent files and magnet links, Dannex Player, start with
+; for Chrome, Edge, Brave and Firefox), .torrent files and magnet links, DDownloader Player, start with
 ; Windows, a desktop shortcut. A running DDM is closed first, in every mode and silently: it saves
 ; its list and quits (ExitRunningApp below), so no "close the applications" page or question
-; comes. Once the files are in, the wizard gets the video helpers (yt-dlp, ffmpeg; Dannex Player
+; comes. Once the files are in, the wizard gets the video helpers (yt-dlp, ffmpeg; DDownloader Player
 ; too when that box is ticked) under one generic line, "Finishing installation...", with a
 ; progress bar: the installed program's --install-helpers (--player) downloads and checks them as
 ; DDM always does (crates/app/src/autohelpers.rs). They can't be skipped and are never named or
 ; explained (the owner's wish); offline, or when a download fails, the setup finishes with one
 ; short note and DDM gets them by itself once it's online. The Finished page can open DDM's "Add
-; Dannex Download Manager to your browser" window (the extension is in the Chrome Web Store).
+; DDownloader to your browser" window (the extension is in the Chrome Web Store).
 ; Uninstalling asks whether to keep the download list and settings; removing them also removes
-; DDM's sign-ins from Windows Credential Manager (dannexdownloadmanager --forget-sign-ins).
+; DDM's sign-ins from Windows Credential Manager (ddownloader --forget-sign-ins).
 ;
 ; The wizard speaks plainly (the owner's wish, 2026-11-27): what is installed, the few choices,
 ; done. No Ready page, no free-space line, no file names while copying; [Code] trims Inno's own
@@ -28,8 +28,8 @@
 #ifndef AppVersion
   #define AppVersion "0.5.2"
 #endif
-#define AppExe "dannexdownloadmanager.exe"
-#define HostExe "dannexdownloadmanager-nmhost.exe"
+#define AppExe "ddownloader.exe"
+#define HostExe "ddownloader-nmhost.exe"
 #define Root "..\.."
 ; The release programs: cargo's target folder (build.ps1 passes /DBin= when CARGO_TARGET_DIR
 ; puts it elsewhere).
@@ -43,37 +43,37 @@
   ; TestEnvironment): MDM_OFFSCREEN copies never write the user's startup entry, associations or
   ; installer language, and DDM_DATA_DIR keeps the list and the helpers in the test's folder.
   #ifndef TestName
-    #define TestName "Dannex Download Manager Setup Test"
+    #define TestName "DDownloader Setup Test"
   #endif
   #define AppName TestName
   #define AppIdValue "{{8E0D5A51-3C1B-4B8E-9F60-2D5B0C7A9E14}"
   #define DataDir TestBuild + "\data"
   #define ProgramsDir TestBuild + "\programs"
   #define DesktopDir TestBuild + "\desktop"
-  #define RegKey "Software\DannexDownloadManagerTestSetup"
-  #define RunValue "DannexDownloadManagerTestSetup"
-  #define TorrentClass "DannexDownloadManagerTestSetup.torrent"
+  #define RegKey "Software\DDownloaderTestSetup"
+  #define RunValue "DDownloaderTestSetup"
+  #define TorrentClass "DDownloaderTestSetup.torrent"
   #define TorrentExt ".ddmtestsetuptorrent"
   #define MagnetClass "ddmtestsetupmagnet"
-  #define HostName "com.dannexdownloadmanager.testsetup"
-  #define RunningMutex "DannexDownloadManagerTestSetup.Running"
+  #define HostName "tech.ddownloader.testsetup"
+  #define RunningMutex "DDownloaderTestSetup.Running"
 #else
-  #define AppName "Dannex Download Manager"
-  ; Never change AppId: upgrades and the uninstaller find the installation by it. Dannex has its
+  #define AppName "DDownloader"
+  ; Never change AppId: upgrades and the uninstaller find the installation by it. DDownloader has its
   ; own (not Mister Download Manager's), so the two install side by side.
   #define AppIdValue "{{CF4A5FBF-E3D1-463D-9E89-4E26D222BC75}"
-  #define DataDir "{userappdata}\dannexdownloadmanager"
+  #define DataDir "{userappdata}\ddownloader"
   #define ProgramsDir "{autoprograms}"
   #define DesktopDir "{autodesktop}"
-  #define RegKey "Software\DannexDownloadManager"
+  #define RegKey "Software\DDownloader"
   ; The Run value Options -> "Launch on startup" writes and reads (win32.rs run_value).
-  #define RunValue "DannexDownloadManager"
-  #define TorrentClass "DannexDownloadManager.torrent"
+  #define RunValue "DDownloader"
+  #define TorrentClass "DDownloader.torrent"
   #define TorrentExt ".torrent"
   #define MagnetClass "magnet"
-  #define HostName "com.dannexdownloadmanager.host"
+  #define HostName "tech.ddownloader.host"
   ; Held while DDM runs (win32.rs mark_running): the fallback when Windows can't list programs.
-  #define RunningMutex "DannexDownloadManager.Running"
+  #define RunningMutex "DDownloader.Running"
 #endif
 ; Light, dark, or as Windows is (a test build's screenshots force one: /DWizardMode=dark).
 #ifndef WizardMode
@@ -85,11 +85,11 @@ AppId={#AppIdValue}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Dannex Download Manager contributors
-AppPublisherURL=https://github.com/Riskraptor/dannexdownloadmanager
-AppSupportURL=https://github.com/Riskraptor/dannexdownloadmanager/issues
-AppUpdatesURL=https://github.com/Riskraptor/dannexdownloadmanager/releases
-AppCopyright=Copyright (C) 2026 Riskraptor and contributors
+AppPublisher=Muhammad Daud
+AppPublisherURL=https://www.ddownloader.tech
+AppSupportURL=https://www.ddownloader.tech/help/
+AppUpdatesURL=https://www.ddownloader.tech/download.html
+AppCopyright=Copyright (C) 2026 Muhammad Daud and contributors
 DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -102,7 +102,7 @@ MinVersion=10.0
 ; The choices page goes straight to Install: the Ready page only repeated them.
 DisableReadyPage=yes
 #if Ver >= EncodeVer(6, 6, 0)
-; The wizard follows Windows' light or dark mode, with Dannex's own panels: the night sky and its
+; The wizard follows Windows' light or dark mode, with DDownloader's own panels: the night sky and its
 ; comet beside the Welcome and Finished pages, the icon in the header. One of each per screen
 ; scale from 100 to 250%, Setup picks the nearest (tools/icon/build_icon.py draws them). No
 ; words in them: the wizard's text is translated.
@@ -119,7 +119,7 @@ SetupIconFile={#Root}\crates\app\assets\icons\app\mdm.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
 OutputDir={#Root}\target\dist
-OutputBaseFilename=DannexDownloadManager-{#AppVersion}-setup
+OutputBaseFilename=DDownloader-{#AppVersion}-setup
 #ifdef TestBuild
 ; A test build is made for one run: quick to make.
 Compression=lzma2/fast
@@ -135,7 +135,7 @@ ChangesAssociations=yes
 ; fallback for anything else holding the files (a browser running the host).
 CloseApplications=yes
 VersionInfoVersion={#AppVersion}
-VersionInfoCompany=Dannex Download Manager contributors
+VersionInfoCompany=DDownloader contributors
 VersionInfoDescription={#AppName} setup
 VersionInfoProductName={#AppName}
 #ifdef Sign
@@ -153,7 +153,7 @@ SignedUninstaller=yes
 [CustomMessages]
 lang_en.TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 lang_en.TaskTorrents=Open .&torrent files and magnet links with DDM
-lang_en.TaskPlayer=Install Dannex &Player to watch videos as they download
+lang_en.TaskPlayer=Install DDownloader &Player to watch videos as they download
 lang_en.TaskStartup=Start DDM when &Windows starts
 lang_en.ChoicesTitle=A few choices
 lang_en.ChoicesDesc={#AppName} can set these up for you.
@@ -172,8 +172,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
 Source: "{#Bin}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
 Source: "{#Bin}\{#HostExe}"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
-Source: "{#Bin}\dannexdownloadmanager-cli.exe"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
-Source: "{#Bin}\dannexdownloadmanager-mcp.exe"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
+Source: "{#Bin}\ddownloader-cli.exe"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
+Source: "{#Bin}\ddownloader-mcp.exe"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
 ; The extension for a browser that can't use its store ("Load unpacked"), and Firefox's add-on
 ; file until addons.mozilla.org lists it; Chrome, Edge, Brave, Opera and Vivaldi take it from the
 ; Chrome Web Store.
@@ -183,14 +183,35 @@ Source: "{#Root}\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ign
 Source: "{#Root}\ATTRIBUTION.md"; DestDir: "{app}"; DestName: "ATTRIBUTION.txt"; Flags: ignoreversion
 
 [InstallDelete]
-; Firefox's add-on file under its former name (Dannex up to 0.6.5): today's is ddm-firefox.xpi.
+; Firefox's add-on file under its former name (DDownloader up to 0.6.5): today's is ddm-firefox.xpi.
 Type: files; Name: "{app}\extension\mdm-firefox.xpi"
+; The programs under their names before the rename (DDownloader up to 2.1.0): today's replace
+; them, and an old copy left beside them would be started by its own startup entry. The running
+; one is closed first ([Code] PrepareToInstall).
+Type: files; Name: "{app}\dannexdownloadmanager.exe"
+Type: files; Name: "{app}\dannexdownloadmanager-nmhost.exe"
+Type: files; Name: "{app}\dannexdownloadmanager-cli.exe"
+Type: files; Name: "{app}\dannexdownloadmanager-mcp.exe"
+; The Start menu group and the desktop shortcut of the name before the rename (its shortcut
+; names a program this setup removes).
+Type: files; Name: "{autoprograms}\Dannex Download Manager\*"
+Type: dirifempty; Name: "{autoprograms}\Dannex Download Manager"
+Type: files; Name: "{autodesktop}\Dannex Download Manager.lnk"
 
 [Icons]
 Name: "{#ProgramsDir}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{#DesktopDir}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Registry]
+; The key, the .torrent class and its ProgId of the names before the rename (up to 2.1.0): the
+; language choice moves to today's key (written below), and the classes and the startup value
+; (below, and [Code] MigrateFormerRunValue) are today's from this install on. The other install
+; mode's key is left to that mode's own setup.
+Root: HKCU; Subkey: "Software\DannexDownloadManager"; Flags: deletekey
+Root: HKCU; Subkey: "Software\Classes\DannexDownloadManager.Torrent"; Flags: deletekey
+Root: HKCU; Subkey: "Software\Classes\.torrent\OpenWithProgids"; ValueType: none; ValueName: "DannexDownloadManager.Torrent"; Flags: deletevalue
+Root: HKLM; Subkey: "Software\DannexDownloadManager"; Flags: deletekey; Check: IsAdminInstallMode
+Root: HKLM; Subkey: "Software\Classes\DannexDownloadManager.Torrent"; Flags: deletekey; Check: IsAdminInstallMode
 ; The language chosen in the wizard ({language}: "lang_" + a languages.tsv code with "_" for "-",
 ; see languages.py inno_name). The app
 ; takes it on its first start, when it has no language setting yet (settings.rs), then deletes it.
@@ -217,7 +238,7 @@ Filename: "{app}\{#HostExe}"; Parameters: "--register"; Flags: runhidden; Tasks:
 Filename: "{app}\{#HostExe}"; Parameters: "--register --all-users"; Flags: runhidden; Tasks: browser; Check: IsAdminInstallMode
 #endif
 Filename: "{app}\{#AppExe}"; Description: "{cm:Launch}"; Flags: nowait postinstall skipifsilent
-; DDM's "Add Dannex Download Manager to your browser" window (the Chrome Web Store's page in each
+; DDM's "Add DDownloader to your browser" window (the Chrome Web Store's page in each
 ; browser it finds), until a browser's extension has reached DDM.
 Filename: "{app}\{#AppExe}"; Parameters: "/show extension"; Description: "{cm:AddExtension}"; Flags: nowait postinstall skipifsilent; Tasks: browser; Check: ExtensionMissing
 ; Update now in DDM runs this setup silently with /relaunch=1: DDM starts again once installed,
@@ -232,6 +253,9 @@ Filename: "{app}\{#HostExe}"; Parameters: "--unregister --all-users"; Flags: run
 
 [UninstallDelete]
 Type: files; Name: "{app}\{#HostName}*.json"
+; The host's manifests under the name before the rename (the helper's --unregister takes them
+; away too; this is for a helper that is already gone).
+Type: files; Name: "{app}\com.dannexdownloadmanager.host*.json"
 
 [Code]
 const
@@ -298,7 +322,8 @@ begin
   try
     Wmi := CreateOleObject('WbemScripting.SWbemLocator');
     Wmi := Wmi.ConnectServer('.', 'root\CIMV2');
-    Found := Wmi.ExecQuery('SELECT ExecutablePath, SessionId FROM Win32_Process WHERE Name = ''{#AppExe}''');
+    { The program's file name, as named here: the new one's, or the one from before the rename. }
+    Found := Wmi.ExecQuery('SELECT ExecutablePath, SessionId FROM Win32_Process WHERE Name = ''' + ExtractFileName(Exe) + '''');
     Result := 0;
     for I := 0 to Found.Count - 1 do
     begin
@@ -337,7 +362,7 @@ begin
   Result := not DDMRunning(Exe);
   if Result then
     Exit;
-  Log('Dannex Download Manager is running: asking it to save and quit');
+  Log('DDownloader is running: asking it to save and quit');
   Asked := False;
   if FileExists(Exe) then
   begin
@@ -347,7 +372,7 @@ begin
       Asked := Exec(Exe, '/exit', '', SW_HIDE, ewWaitUntilTerminated, Code);
   end;
   if not Asked then
-    Log('Dannex Download Manager: /exit could not be run');
+    Log('DDownloader: /exit could not be run');
   Waited := 0;
   while DDMRunning(Exe) and (Waited < ExitWait) do
   begin
@@ -358,27 +383,50 @@ begin
   end;
   Result := not DDMRunning(Exe);
   if Result then
-    Log('Dannex Download Manager has quit')
+    Log('DDownloader has quit')
   else
-    Log('Dannex Download Manager is still running: Restart Manager takes over');
+    Log('DDownloader is still running: Restart Manager takes over');
 end;
 
 var
   { Shown while a running DDM closes: "Closing applications..." (Inno's own, translated). }
   ClosingPage: TOutputMarqueeProgressWizardPage;
 
+{ The startup value of the name before the rename starts a program this setup removes: it is
+  taken away, so a start with Windows doesn't run the old copy (today's value is written by
+  [Registry] for the task the person chose). }
+procedure MigrateFormerRunValue;
+var
+  Value: String;
+begin
+  if not RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'DannexDownloadManager', Value) then
+    Exit;
+  if Pos('dannexdownloadmanager.exe', Lowercase(Value)) = 0 then
+    Exit;
+  RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'DannexDownloadManager');
+  { Its entry in Settings -> Startup apps, which Windows keeps by value name. }
+  RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run', 'DannexDownloadManager');
+  Log('The startup value of the name before the rename taken away');
+end;
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
-  Exe: String;
+  Exe, Former: String;
 begin
   Result := '';
+  MigrateFormerRunValue;
   Exe := ExpandConstant('{app}\{#AppExe}');
-  if not DDMRunning(Exe) then
+  { An upgrade over a copy from before the rename: its program runs under its own name. }
+  Former := ExpandConstant('{app}\dannexdownloadmanager.exe');
+  if not DDMRunning(Exe) and not (FileExists(Former) and DDMRunning(Former)) then
     Exit;
   ClosingPage.SetText(SetupMessage(msgStatusClosingApplications), '');
   ClosingPage.Show;
   try
-    ExitRunningApp(Exe, IsAdminInstallMode, ClosingPage);
+    if DDMRunning(Exe) then
+      ExitRunningApp(Exe, IsAdminInstallMode, ClosingPage);
+    if FileExists(Former) and DDMRunning(Former) then
+      ExitRunningApp(Former, IsAdminInstallMode, ClosingPage);
   finally
     ClosingPage.Hide;
   end;
@@ -405,7 +453,7 @@ begin
   end;
 end;
 
-{ After the files: the installed program gets yt-dlp and ffmpeg (and Dannex Player when its box
+{ After the files: the installed program gets yt-dlp and ffmpeg (and DDownloader Player when its box
   is ticked: --player) into the user's data folder and checks them (yt-dlp's signed checksum
   list, ffmpeg's published checksums), while the bar shows how far it is, under Inno's own
   "Finishing installation..." (no names, no explanation). Installed for everyone, the setup runs
@@ -586,5 +634,10 @@ begin
       Exec(ExpandConstant('{app}\{#AppExe}'), '--forget-sign-ins', '', SW_HIDE, ewWaitUntilTerminated, Code);
   end;
   if (CurUninstallStep = usPostUninstall) and RemoveData then
+  begin
     DelTree(Data, True, True, True);
+    { The data folder of the name before the rename, when a copy from then left it behind (the
+      app takes it over at its next start; this is for one that never started). }
+    DelTree(ExpandConstant('{userappdata}\dannexdownloadmanager'), True, True, True);
+  end;
 end;

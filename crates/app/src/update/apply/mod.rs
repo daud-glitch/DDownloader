@@ -107,13 +107,27 @@ fn drop_stage(stage: &Path) {
     let _ = std::fs::remove_dir_all(stage);
 }
 
-/// `new` when it holds the program `exe_name` (a release whose archive lacks it is refused
+/// The name the programs have in a release from the rename on: a copy from before it
+/// (`dannexdownloadmanager.exe`) takes that program, puts it in place and starts it, so an
+/// update keeps working across the rename.
+fn renamed_program(exe_name: &str) -> Option<&'static str> {
+    match exe_name {
+        "dannexdownloadmanager.exe" => Some("ddownloader.exe"),
+        "dannexdownloadmanager" => Some("ddownloader"),
+        _ => None,
+    }
+}
+
+/// `new` when it holds the program for a copy named `exe_name`, with the name it has there: its
+/// own, or the programs' name from the rename on (a release whose archive lacks both is refused
 /// before anything changes).
-fn has_program(new: PathBuf, exe_name: &str) -> Result<PathBuf, Failure> {
+fn program_in(new: PathBuf, exe_name: &str) -> Result<(PathBuf, String), Failure> {
     if new.join(exe_name).is_file() {
-        Ok(new)
-    } else {
-        Err(Failure::Incomplete(exe_name.to_owned()))
+        return Ok((new, exe_name.to_owned()));
+    }
+    match renamed_program(exe_name).filter(|name| new.join(*name).is_file()) {
+        Some(name) => Ok((new, (*name).to_owned())),
+        None => Err(Failure::Incomplete(exe_name.to_owned())),
     }
 }
 

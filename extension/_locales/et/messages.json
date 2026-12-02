@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Saadab brauseris allalaaditavad failid, lingid ja videod teie arvutis olevale rakendusele Dannex Download Manager."
+    "message": "Saadab brauseris allalaaditavad failid, lingid ja videod teie arvutis olevale rakendusele DDownloader."
   },
   "menu": {
     "message": "Laadi alla rakendusega DDM"
@@ -36,7 +36,7 @@
     "message": "Saadetud rakendusse DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager pole installitud või ei käivitunud"
+    "message": "DDownloader pole installitud või ei käivitunud"
   },
   "video_drag": {
     "message": "Lohista video serva mööda, et seda liigutada"
@@ -54,28 +54,28 @@
     "message": "Laadi kõik videod ja heli alla rakendusega DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager pole installitud"
+    "message": "DDownloader pole installitud"
   },
   "status_installed": {
-    "message": "Dannex Download Manager on installitud"
+    "message": "DDownloader on installitud"
   },
   "status_forbidden": {
-    "message": "Värskenda Dannex Download Manager"
+    "message": "Värskenda DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager ei käivitunud"
+    "message": "DDownloader ei käivitunud"
   },
   "status_host_failed": {
-    "message": "Miski blokeerib rakendust Dannex Download Manager"
+    "message": "Miski blokeerib rakendust DDownloader"
   },
   "status_too_large": {
-    "message": "Viimast allalaadimist ei saanud rakendusse Dannex Download Manager saata"
+    "message": "Viimast allalaadimist ei saanud rakendusse DDownloader saata"
   },
   "status_update_app": {
-    "message": "Värskenda Dannex Download Manager, et saada kõik, mida see laiend oskab."
+    "message": "Värskenda DDownloader, et saada kõik, mida see laiend oskab."
   },
   "popup_take": {
-    "message": "Saada allalaadimised rakendusse Dannex Download Manager"
+    "message": "Saada allalaadimised rakendusse DDownloader"
   },
   "popup_proxy": {
     "message": "Laadi alla selle brauseri VPN-i või puhverserveri kaudu"
@@ -105,28 +105,28 @@
     "message": "Sinu viimane allalaadimine jäi brauserisse."
   },
   "declined_file_type": {
-    "message": "Selle failitüüp pole rakenduse Dannex Download Manager loendis (Suvandid → Failitüübid)."
+    "message": "Selle failitüüp pole rakenduse DDownloader loendis (Suvandid → Failitüübid)."
   },
   "declined_site": {
-    "message": "Selle sait on rakenduse Dannex Download Manager loendis saitidest, mida ei puututa (Suvandid → Failitüübid)."
+    "message": "Selle sait on rakenduse DDownloader loendis saitidest, mida ei puututa (Suvandid → Failitüübid)."
   },
   "declined_address": {
-    "message": "Selle aadress on rakenduse Dannex Download Manager loendis aadressidest, mida ei puututa (Suvandid → Failitüübid)."
+    "message": "Selle aadress on rakenduse DDownloader loendis aadressidest, mida ei puututa (Suvandid → Failitüübid)."
   },
   "declined_small": {
-    "message": "See on väiksem kui väikseim fail, mille Dannex Download Manager üle võtab (Suvandid → Failitüübid)."
+    "message": "See on väiksem kui väikseim fail, mille DDownloader üle võtab (Suvandid → Failitüübid)."
   },
   "declined_browser": {
-    "message": "Seda brauserit pole rakenduses Dannex Download Manager valikus Suvandid → Üldine märgitud."
+    "message": "Seda brauserit pole rakenduses DDownloader valikus Suvandid → Üldine märgitud."
   },
   "declined_integration_off": {
-    "message": "Brauseri integreerimine on rakenduses Dannex Download Manager valikus Suvandid → Üldine välja lülitatud."
+    "message": "Brauseri integreerimine on rakenduses DDownloader valikus Suvandid → Üldine välja lülitatud."
   },
   "declined_site_access": {
     "message": "See laiend pole sellel saidil lubatud."
   },
   "declined_handed_back": {
-    "message": "Valisite selle allalaadimise jaoks rakenduses Dannex Download Manager käsu „Laadi alla brauseriga”."
+    "message": "Valisite selle allalaadimise jaoks rakenduses DDownloader käsu „Laadi alla brauseriga”."
   },
   "video_off": {
     "message": "Sellel saidil on allalaadimisnupp välja lülitatud"
@@ -159,7 +159,7 @@
     "message": "Siin pole allalaaditavat videot"
   },
   "video_playlist": {
-    "message": "Videode loend: valige need rakenduses Dannex Download Manager"
+    "message": "Videode loend: valige need rakenduses DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM valmistub videotega töötamiseks. Proovi hetke pärast uuesti."
@@ -168,7 +168,7 @@
     "message": "Otsimine võttis liiga kaua aega"
   },
   "video_busy": {
-    "message": "Dannex Download Manager on teiste videotega hõivatud"
+    "message": "DDownloader on teiste videotega hõivatud"
   },
   "video_queued": {
     "message": "Lisatud järjekorda"
@@ -225,7 +225,7 @@
     "message": "See arvuti"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager teises arvutis"
+    "message": "DDownloader teises arvutis"
   },
   "popup_remote_code": {
     "message": "Sidumiskood"
@@ -273,13 +273,13 @@
     "message": "VÄL"
   },
   "tip_on": {
-    "message": "Dannex Download Manager on sisse lülitatud."
+    "message": "DDownloader on sisse lülitatud."
   },
   "tip_off": {
-    "message": "Dannex Download Manager on välja lülitatud."
+    "message": "DDownloader on välja lülitatud."
   },
   "tip_remote": {
-    "message": "Allalaadimised lähevad rakendusse Dannex Download Manager aadressil $address$.",
+    "message": "Allalaadimised lähevad rakendusse DDownloader aadressil $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Rakenduses Dannex Download Manager välja lülitatud"
+    "message": "Rakenduses DDownloader välja lülitatud"
   },
   "status_duplicate": {
     "message": "Selle laiendi teine koopia on installitud"
@@ -318,19 +318,19 @@
     "message": "Veel"
   },
   "page_checking": {
-    "message": "Rakenduse Dannex Download Manager otsimine…"
+    "message": "Rakenduse DDownloader otsimine…"
   },
   "page_on_lead": {
-    "message": "Selles brauseris alustatud allalaadimised lähevad rakendusse Dannex Download Manager."
+    "message": "Selles brauseris alustatud allalaadimised lähevad rakendusse DDownloader."
   },
   "page_off_lead": {
     "message": "See on välja lülitatud, seega allalaadimised jäävad sellesse brauserisse."
   },
   "page_remote_title": {
-    "message": "Allalaadimised lähevad teise rakendusse Dannex Download Manager"
+    "message": "Allalaadimised lähevad teise rakendusse DDownloader"
   },
   "page_remote_lead": {
-    "message": "Selles brauseris alustatud allalaadimised lähevad rakendusse Dannex Download Manager aadressil $address$.",
+    "message": "Selles brauseris alustatud allalaadimised lähevad rakendusse DDownloader aadressil $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "See laiendus vajab tasuta rakendust Dannex Download Manager. Installige see ja see leht värskendub ise."
+    "message": "See laiendus vajab tasuta rakendust DDownloader. Installige see ja see leht värskendub ise."
   },
   "page_lead_not_running": {
-    "message": "Brauser proovis seda käivitada, kuid see võttis liiga kaua aega. Käivita Dannex Download Manager ise ja proovi uuesti."
+    "message": "Brauser proovis seda käivitada, kuid see võttis liiga kaua aega. Käivita DDownloader ise ja proovi uuesti."
   },
   "page_lead_host_failed": {
-    "message": "Tavaliselt on põhjus turvatarkvara. Luba Dannex Download Manager oma viirusetõrjeprogrammis või installi see uuesti."
+    "message": "Tavaliselt on põhjus turvatarkvara. Luba DDownloader oma viirusetõrjeprogrammis või installi see uuesti."
   },
   "page_lead_forbidden": {
-    "message": "See rakenduse Dannex Download Manager versioon on selle laiendi jaoks liiga vana. Installi uusim."
+    "message": "See rakenduse DDownloader versioon on selle laiendi jaoks liiga vana. Installi uusim."
   },
   "page_lead_too_large": {
     "message": "Sait saatis liiga palju sisselogimisandmeid. Logige saidilt välja ja uuesti sisse ning proovige uuesti."
   },
   "page_download": {
-    "message": "Laadi alla Dannex Download Manager"
+    "message": "Laadi alla DDownloader"
   },
   "page_files_windows": {
     "message": "Windows 10 ja 11 jaoks."
@@ -375,28 +375,28 @@
     "message": "Käivita allalaaditud häälestusprogramm."
   },
   "page_step_macos": {
-    "message": "Ava .dmg-fail, lohista Dannex Download Manager kausta Rakendused ja käivita see üks kord."
+    "message": "Ava .dmg-fail, lohista DDownloader kausta Rakendused ja käivita see üks kord."
   },
   "page_step_linux": {
-    "message": "Installi .deb- või .rpm-fail (või käivita AppImage) ja käivita seejärel Dannex Download Manager üks kord."
+    "message": "Installi .deb- või .rpm-fail (või käivita AppImage) ja käivita seejärel DDownloader üks kord."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager töötab Windowsi, Maci ja Linuxi arvutites. Installi see ühte neist ja lisa seal see laiend brauserisse."
+    "message": "DDownloader töötab Windowsi, Maci ja Linuxi arvutites. Installi see ühte neist ja lisa seal see laiend brauserisse."
   },
   "page_step_wait": {
-    "message": "Hoia see leht avatuna. See muutub ise, kui Dannex Download Manager on valmis."
+    "message": "Hoia see leht avatuna. See muutub ise, kui DDownloader on valmis."
   },
   "page_step_restart": {
     "message": "Mitte midagi pärast minutit? Taaskäivita brauser."
   },
   "page_step_installed": {
-    "message": "Juba installitud? Ava rakenduses Dannex Download Manager Suvandid → Üldine → Testi brauseri integreerimist."
+    "message": "Juba installitud? Ava rakenduses DDownloader Suvandid → Üldine → Testi brauseri integreerimist."
   },
   "page_try_again": {
     "message": "Proovi uuesti"
   },
   "page_app_options": {
-    "message": "Ava rakenduse Dannex Download Manager suvandid"
+    "message": "Ava rakenduse DDownloader suvandid"
   },
   "page_duplicate_title": {
     "message": "Eemalda see koopia"
@@ -411,10 +411,10 @@
     "message": "Ava laiendite leht"
   },
   "page_update_app_how": {
-    "message": "Vali rakenduses Dannex Download Manager Spikker → Otsi värskendusi..."
+    "message": "Vali rakenduses DDownloader Spikker → Otsi värskendusi..."
   },
   "page_behind": {
-    "message": "Selle laiendi uuem versioon tuli kaasa rakendusega Dannex Download Manager $version$.",
+    "message": "Selle laiendi uuem versioon tuli kaasa rakendusega DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Laadi laiend kasutamiseks uuesti."
   },
   "page_behind_other": {
-    "message": "Lisa uus rakenduse Dannex Download Manager kaustast samamoodi, nagu selle lisasid."
+    "message": "Lisa uus rakenduse DDownloader kaustast samamoodi, nagu selle lisasid."
   },
   "page_check_updates": {
     "message": "Otsi värskendusi"

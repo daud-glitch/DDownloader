@@ -252,7 +252,7 @@ fn client(cfg: &crate::Config, local: bool) -> Option<reqwest::Client> {
     });
     let mut b = reqwest::Client::builder()
         .user_agent(format!(
-            "DannexDownloadManager/{}.{}",
+            "DDownloader/{}.{}",
             env!("CARGO_PKG_VERSION_MAJOR"),
             env!("CARGO_PKG_VERSION_MINOR")
         ))

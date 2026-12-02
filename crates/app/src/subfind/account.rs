@@ -183,7 +183,7 @@ fn save(p: &mut Prefs, key: &str, user: &str, password: &str) {
         p.os_key = prefs::keep(
             "opensubtitles-key",
             // A product's name: not translated.
-            "Dannex Download Manager: OpenSubtitles API key",
+            "DDownloader: OpenSubtitles API key",
             key,
         );
     }
@@ -194,7 +194,7 @@ fn save(p: &mut Prefs, key: &str, user: &str, password: &str) {
         } else {
             prefs::keep(
                 "opensubtitles-password",
-                &format!("Dannex Download Manager: OpenSubtitles ({user})"),
+                &format!("DDownloader: OpenSubtitles ({user})"),
                 password,
             )
         };

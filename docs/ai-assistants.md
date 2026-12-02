@@ -2,7 +2,7 @@
 
 [← Back to docs index](README.md)
 
-DDM comes with an [MCP](https://modelcontextprotocol.io) server, `dannexdownloadmanager-mcp`, so an AI assistant that supports MCP (Claude Desktop, Claude Code, Cursor, VS Code and others) can work with the downloads in your running DDM. You ask in your own words:
+DDM comes with an [MCP](https://modelcontextprotocol.io) server, `ddownloader-mcp`, so an AI assistant that supports MCP (Claude Desktop, Claude Code, Cursor, VS Code and others) can work with the downloads in your running DDM. You ask in your own words:
 
 - "What is DDM downloading right now, and how long is left?"
 - "Download https://example.com/big.iso to D:\ISOs tonight, don't start it yet."
@@ -31,23 +31,23 @@ The assistant can't change DDM's options, see your browser, or turn the automati
 Listing and acting on downloads needs DDM's automation API, which is off until you turn it on. With DDM running, run this once (it stays on):
 
 ```
-dannexdownloadmanager-cli api on
+ddownloader-cli api on
 ```
 
-`dannexdownloadmanager-cli api off` turns it off again. Without the API, the assistant can still add downloads, the same as DDM's [command line](command-line.md#the-apps-command-line).
+`ddownloader-cli api off` turns it off again. Without the API, the assistant can still add downloads, the same as DDM's [command line](command-line.md#the-apps-command-line).
 
 ### 2. Find the server
 
-`dannexdownloadmanager-mcp` is next to the app:
+`ddownloader-mcp` is next to the app:
 
 | You installed | The server |
 |---|---|
-| Windows, for you only (the installer's default) | `%LOCALAPPDATA%\Programs\Dannex Download Manager\dannexdownloadmanager-mcp.exe` |
-| Windows, for everyone | `C:\Program Files\Dannex Download Manager\dannexdownloadmanager-mcp.exe` |
-| Windows, a zip or [portable copy](portable.md) | `dannexdownloadmanager-mcp.exe` in its folder |
-| macOS | `/Applications/Dannex Download Manager.app/Contents/MacOS/dannexdownloadmanager-mcp` |
-| Linux, the .deb or .rpm | `/usr/bin/dannexdownloadmanager-mcp` |
-| Linux, the .tar.gz | `dannexdownloadmanager-mcp` in its folder (the AppImage doesn't expose it: use the .tar.gz) |
+| Windows, for you only (the installer's default) | `%LOCALAPPDATA%\Programs\DDownloader\ddownloader-mcp.exe` |
+| Windows, for everyone | `C:\Program Files\DDownloader\ddownloader-mcp.exe` |
+| Windows, a zip or [portable copy](portable.md) | `ddownloader-mcp.exe` in its folder |
+| macOS | `/Applications/DDownloader.app/Contents/MacOS/ddownloader-mcp` |
+| Linux, the .deb or .rpm | `/usr/bin/ddownloader-mcp` |
+| Linux, the .tar.gz | `ddownloader-mcp` in its folder (the AppImage doesn't expose it: use the .tar.gz) |
 
 A portable copy's server finds the portable copy's DDM by itself, from its own folder.
 
@@ -58,8 +58,8 @@ A portable copy's server finds the portable copy's DDM by itself, from its own f
 ```json
 {
   "mcpServers": {
-    "dannexdownloadmanager": {
-      "command": "C:\\Users\\you\\AppData\\Local\\Programs\\Dannex Download Manager\\dannexdownloadmanager-mcp.exe"
+    "ddownloader": {
+      "command": "C:\\Users\\you\\AppData\\Local\\Programs\\DDownloader\\ddownloader-mcp.exe"
     }
   }
 }
@@ -68,7 +68,7 @@ A portable copy's server finds the portable copy's DDM by itself, from its own f
 **Claude Code**:
 
 ```
-claude mcp add dannexdownloadmanager -- "C:\Users\you\AppData\Local\Programs\Dannex Download Manager\dannexdownloadmanager-mcp.exe"
+claude mcp add ddownloader -- "C:\Users\you\AppData\Local\Programs\DDownloader\ddownloader-mcp.exe"
 ```
 
 **Cursor**: the same `mcpServers` entry as Claude Desktop's, in `~/.cursor/mcp.json` (or add it in Cursor's MCP settings).
@@ -78,9 +78,9 @@ claude mcp add dannexdownloadmanager -- "C:\Users\you\AppData\Local\Programs\Dan
 ```json
 {
   "servers": {
-    "dannexdownloadmanager": {
+    "ddownloader": {
       "type": "stdio",
-      "command": "C:\\Users\\you\\AppData\\Local\\Programs\\Dannex Download Manager\\dannexdownloadmanager-mcp.exe"
+      "command": "C:\\Users\\you\\AppData\\Local\\Programs\\DDownloader\\ddownloader-mcp.exe"
     }
   }
 }
@@ -96,8 +96,8 @@ DDM itself still sends nothing anywhere: the server talks only to the DDM on thi
 
 | The assistant says | What to do |
 |---|---|
-| Dannex Download Manager isn't running | Start DDM. The server can't start it for you. |
-| The automation API is off | Run `dannexdownloadmanager-cli api on` with DDM running. |
+| DDownloader isn't running | Start DDM. The server can't start it for you. |
+| The automation API is off | Run `ddownloader-cli api on` with DDM running. |
 | DDM didn't answer in time | A window in DDM may be waiting for you (a question, **Add torrent**); answer it and ask again. |
 | DDM refused the request | DDM's channel file is from an earlier start; restart DDM. |
-| The tools don't show up at all | Check the path in the assistant's settings, and restart the assistant. Started by hand, `dannexdownloadmanager-mcp --help` says what it is. |
+| The tools don't show up at all | Check the path in the assistant's settings, and restart the assistant. Started by hand, `ddownloader-mcp --help` says what it is. |

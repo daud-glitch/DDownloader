@@ -342,10 +342,7 @@ fn message_to_command() {
     assert_eq!(c.referer.as_deref(), Some("https://x/"));
     assert_eq!(c.cookies.as_deref(), Some("a=1"));
     assert_eq!(c.user_agent.as_deref(), Some("UA"));
-    assert_eq!(
-        c.name, None,
-        "empty filename means: let Dannex Download Manager decide"
-    );
+    assert_eq!(c.name, None, "empty filename means: let DDownloader decide");
     assert!(!c.later && !c.silent);
     assert_eq!((c.proxy, c.proxy_pac, c.proxy_login), (None, None, false));
 }

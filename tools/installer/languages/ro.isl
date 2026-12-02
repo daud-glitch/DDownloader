@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Romanian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Romanian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Se dezinstalează %1.
 TaskBrowser=Configurează integrarea &browserului (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Deschide fișierele .&torrent și linkurile magnet cu DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Instalează Dannex &Player pentru a viziona videoclipuri în timpul descărcării
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Instalează DDownloader &Player pentru a viziona videoclipuri în timpul descărcării
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Pornește DDM la pornirea &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Câteva opțiuni
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager le poate configura pentru dvs.
+ChoicesDesc=DDownloader Download Manager le poate configura pentru dvs.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Configurarea unor componente se va finaliza data viitoare când veți fi online.
 ;en Launch=Start {#AppName}
-Launch=Pornește Dannex Download Manager
+Launch=Pornește DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Adaugă Dannex Download Manager la &browserul meu
+AddExtension=Adaugă DDownloader Download Manager la &browserul meu
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Ștergeți și lista de descărcări și setările?%n%nFișierele descărcate nu sunt afectate în niciun fel.

@@ -6,7 +6,7 @@ use std::time::Duration;
 use egui::{pos2, vec2};
 
 #[cfg(feature = "test-update")]
-use super::REPO;
+use super::SITE;
 use super::VERSION;
 use super::check::{CheckError, Found, Release, Slot, check};
 use super::marks::{Badge, badge, failure_detail, failure_words, steps_row};
@@ -97,7 +97,7 @@ impl Updates {
             tag: "v9.9.9".into(),
             date: "2026-12-01".into(),
             notes,
-            page: format!("{REPO}/releases"),
+            page: format!("{SITE}/download.html"),
             assets: Vec::new(),
             sizes: Vec::new(),
         };
@@ -107,9 +107,7 @@ impl Updates {
             "offline" => u.result = Some(Err(CheckError::Offline("No such host is known".into()))),
             "failed" => {
                 u.status = Some(UpdateStatus::Failed(crate::update::Failure::InUse(
-                    std::path::PathBuf::from(
-                        r"C:\Apps\Dannex Download Manager\dannexdownloadmanager.exe",
-                    ),
+                    std::path::PathBuf::from(r"C:\Apps\DDownloader\ddownloader.exe"),
                 )))
             }
             "not-installed" => {
@@ -238,9 +236,7 @@ impl Updates {
             Some(Ok(_)) => {
                 badge(&p, left + 7.0, o.y + 30.0, 7.0, Badge::Done, time);
                 let line = crate::i18n::fmt(
-                    crate::i18n::t(
-                        "You have the latest version of Dannex Download Manager ({version}).",
-                    ),
+                    crate::i18n::t("You have the latest version of DDownloader ({version})."),
                     &[("version", VERSION)],
                 );
                 winui::paragraph(&p, left + 22.0, o.y + 34.0, &line, ink, right, 13.0);
@@ -357,7 +353,7 @@ impl Updates {
         // The headline and what is known of the release.
         let headline = crate::i18n::fmt(
             // i18n: Check for updates: headline when a new version is out; {version} like "2.0.2"
-            crate::i18n::t("Dannex Download Manager {version} is available"),
+            crate::i18n::t("DDownloader {version} is available"),
             &[("version", &rel.version)],
         );
         let shown = winui::ellipsize(&p, &winui::tahoma_bold(), &headline, right - left);

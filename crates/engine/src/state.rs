@@ -41,7 +41,7 @@ pub struct ResumeState {
     pub checksum: Option<crate::verify::Hash>,
     /// The first run got past a refusal by asking with `Options::agent_fallback` instead of the
     /// browser's User-Agent (#372): a resume asks the same way. Saved as `asked_as_ddm`; a state
-    /// from Dannex up to 0.6.5 says `asked_as_mdm`.
+    /// from DDownloader up to 0.6.5 says `asked_as_mdm`.
     #[serde(
         default,
         rename = "asked_as_ddm",
@@ -230,7 +230,7 @@ pub fn state_path(dest: &Path) -> PathBuf {
 }
 
 /// A download's state and part files under their former names, newest first: `<dest>.mdm.json`
-/// and `<dest>.mdm.part` (Dannex up to 0.6.5, and Mister Download Manager, whose code DDM's
+/// and `<dest>.mdm.part` (DDownloader up to 0.6.5, and Mister Download Manager, whose code DDM's
 /// is), then `.idmnext.json` and `.idmnext.part` (the app's first codename).
 fn legacy_pairs(dest: &Path) -> [(PathBuf, PathBuf); 2] {
     use crate::naming::{beside, legacy_part_path};
@@ -250,7 +250,7 @@ pub fn legacy_files(dest: &Path) -> Vec<PathBuf> {
 }
 
 /// Whether `state_file` is `dest`'s state file under a former name (`<dest>.mdm.json`): what
-/// `dannexdownloadmanager-cli resume` may be given for a download from before.
+/// `ddownloader-cli resume` may be given for a download from before.
 pub fn is_legacy_state(dest: &Path, state_file: &Path) -> bool {
     legacy_pairs(dest)
         .iter()
@@ -311,7 +311,7 @@ mod migrate_tests {
         assert!(!migrate_legacy(&dest), "nothing left to migrate");
     }
 
-    /// Dannex up to 0.6.5 wrote `.mdm.json` and `.mdm.part`: they become `.ddm.json` and
+    /// DDownloader up to 0.6.5 wrote `.mdm.json` and `.mdm.part`: they become `.ddm.json` and
     /// `.ddm.part`, the state's `asked_as_mdm` read as before.
     #[test]
     fn mdm_files_become_ddm_files() {

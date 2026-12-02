@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Indonesian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Indonesian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Menghapus instalasi %1.
 TaskBrowser=Siapkan integrasi &browser (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Buka file .&torrent dan tautan magnet dengan DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Instal Dannex &Player untuk menonton video saat sedang diunduh
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Instal DDownloader &Player untuk menonton video saat sedang diunduh
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Mulai DDM saat &Windows dimulai
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Beberapa pilihan
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager dapat menyiapkan ini untuk Anda.
+ChoicesDesc=DDownloader Download Manager dapat menyiapkan ini untuk Anda.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Beberapa bagian akan selesai disiapkan saat Anda tersambung ke internet lagi.
 ;en Launch=Start {#AppName}
-Launch=Mulai Dannex Download Manager
+Launch=Mulai DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Tambahkan Dannex Download Manager ke &browser saya
+AddExtension=Tambahkan DDownloader Download Manager ke &browser saya
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Hapus juga daftar unduhan dan pengaturan Anda?%n%nFile yang Anda unduh tidak akan tersentuh.

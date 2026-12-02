@@ -7,7 +7,7 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 
 ### Watch
 
-- **Dannex Player:** DDM's own player window, made with mpv, plays every video and sound format:
+- **DDownloader Player:** DDM's own player window, made with mpv, plays every video and sound format:
   a torrent while it downloads, or any finished download. Subtitles come in your language first,
   a series' next episode starts at once, and each file goes on from where you left it. The setup
   offers it, ticked; DDM installs it and keeps it up to date (on Linux, your system's mpv).
@@ -60,7 +60,7 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 
 ### Your phone and your files
 
-- **Share from your phone:** **Share → Dannex** in any app sends the link to DDM (Android, after
+- **Share from your phone:** **Share → DDownloader** in any app sends the link to DDM (Android, after
   installing DDM's certificate once; on iPhone, a two-step Shortcut). Links shared away from home
   wait on the phone until DDM is reachable.
 - **Send to your phone:** a finished file shows on the phone's page, ready to save.
@@ -104,12 +104,12 @@ shows one certificate warning: accept it once, or install DDM's certificate from
   store, which on Ubuntu opened and installed nothing.
 
 **On Linux with the .deb or .rpm, from 2.0.0 this one time:** if **Update now** opens your app store
-and nothing changes, download the 2.0.1 package from https://dannex.kavangi.co.ke/download.html and
+and nothing changes, download the 2.0.1 package from https://www.ddownloader.tech/download.html and
 open it from your Downloads folder. Later updates install themselves.
 
 ## [2.0.0] - 2026-11-28
 
-Dannex Download Manager 2.0.0: a free, open-source download manager for Windows (with Linux and an
+DDownloader 2.0.0: a free, open-source download manager for Windows (with Linux and an
 experimental macOS version), laid out the way Internet Download Manager users expect, and faster.
 
 ### Downloads
@@ -139,7 +139,7 @@ experimental macOS version), laid out the way Internet Download Manager users ex
 
 ### In your browser
 
-- **The Dannex Download Manager extension**, from the Chrome Web Store for Chrome, Edge, Brave,
+- **The DDownloader extension**, from the Chrome Web Store for Chrome, Edge, Brave,
   Opera and Vivaldi, and for Firefox, hands your downloads to DDM with their sign-in. One click on
   its toolbar button turns it off or on.
 - **The Download video button** over videos, in feeds too (YouTube, TikTok, X and many more): its
@@ -173,10 +173,10 @@ experimental macOS version), laid out the way Internet Download Manager users ex
   notification area.
 - Day and dark mode, 86 languages including right to left, keyboard and screen-reader access, a
   portable version, a phone remote and a server mode.
-- **Help → Support DDM** opens Dannex's page on GitHub Sponsors.
+- **Help → Support DDM** opens DDownloader's page on GitHub Sponsors.
 
 ### Setup
 
 - The setup speaks your language and asks only what it needs. Everything for videos and music
   installs with it; without a connection, it finishes by itself the next time you're online. At
-  the end, one tick adds Dannex Download Manager to your browser.
+  the end, one tick adds DDownloader to your browser.

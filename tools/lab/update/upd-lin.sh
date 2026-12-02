@@ -7,7 +7,7 @@
 # feature (vmtest or release profile: debug builds are "built from source" and never update):
 #   cargo build --profile vmtest -p mdm-app --features test-update -p mdm-labserver
 #
-#   tools/lab/update/upd-lin.sh <folder with dannexdownloadmanager and labserver> [scenario ...]
+#   tools/lab/update/upd-lin.sh <folder with ddownloader and labserver> [scenario ...]
 #   e.g. upd-lin.sh ~/src/mdm/target/vmtest                 (every scenario)
 #        upd-lin.sh ~/src/mdm/target/vmtest targz-good      (one)
 #
@@ -71,11 +71,11 @@ keys=$work/keys
 release() { # release <name> <kind targz|file> <asset> [mkrel args]
   local name=$1 kind=$2 asset=$3; shift 3
   python3 "$here/mkrel.py" --keys "$keys" --out "$work/rel-$name" --base "$base" --asset "$asset" \
-    --kind "$kind" --program "$bin/dannexdownloadmanager" --program-name dannexdownloadmanager "$@" |
+    --kind "$kind" --program "$bin/ddownloader" --program-name ddownloader "$@" |
     sed 's/^/  /' | tee -a "$work/log.txt"
 }
-TGZ=DannexDownloadManager-9.9.9-linux-x86_64.tar.gz
-APP=DannexDownloadManager-9.9.9-linux-x86_64.AppImage
+TGZ=DDownloader-9.9.9-linux-x86_64.tar.gz
+APP=DDownloader-9.9.9-linux-x86_64.AppImage
 log "making the fake releases (throwaway keys in $keys)"
 release targz-good targz $TGZ
 release targz-bad-hash targz $TGZ --sums bad
@@ -88,8 +88,8 @@ run() { # run <name> <targz|appimage> <release> <hold> <close: -|download|prepar
   local name=$1 kind=$2 rel=$3 hold=$4 close=$5 prep=${6:-0} ro=${7:-}
   local w=$work/run-$1 prog srv slow="" pid upd before new
   mkdir -p "$w/copy" "$w/data" "$w/Downloads"
-  if [ "$kind" = appimage ]; then prog=$w/copy/DannexDownloadManager.AppImage; else prog=$w/copy/dannexdownloadmanager; fi
-  cp "$bin/dannexdownloadmanager" "$prog"
+  if [ "$kind" = appimage ]; then prog=$w/copy/DDownloader.AppImage; else prog=$w/copy/ddownloader; fi
+  cp "$bin/ddownloader" "$prog"
   local start_hash; start_hash=$(sha256sum "$prog" | cut -c1-16)
   python3 - "$w/data/downloads.json" "$w/Downloads" <<'PY'
 import json, sys

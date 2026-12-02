@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Quechua: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Quechua: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 hurquchkan.
 TaskBrowser=&Wamp'uqwan t'inkiyta allichay (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=.&torrent willaykunata hinaspa magnet t'inkikunata DDMwan kichay
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Videokunata uraykachkaptin qhawanaykipaq Dannex &Playerta churay
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Videokunata uraykachkaptin qhawanaykipaq DDownloader &Playerta churay
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=&Windows qallariptin DDMta qallariy
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Wakin akllanakuna
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Managerqa kaykunata qampaq wakichiyta atin.
+ChoicesDesc=DDownloader Download Managerqa kaykunata qampaq wakichiyta atin.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Wakin t'aqakunaqa hamuq kutipi internetman t'inkisqa kaptiyki wakichisqa kanqa.
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Managerta qallariy
+Launch=DDownloader Download Managerta qallariy
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dannex Download Managerta &wamp'uqniyman yapay
+AddExtension=DDownloader Download Managerta &wamp'uqniyman yapay
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Chaymanta urayk'uchisqa willk'ana listaykita chaymanta churaykunata pichayta munankichu?%n%nUrayk'uchisqa willk'anakunaqa manam imatapas llamk'achisqachu.

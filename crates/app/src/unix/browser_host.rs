@@ -6,9 +6,9 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 /// The browsers' helper program (crates/nmhost), beside this one.
-const HOST: &str = "dannexdownloadmanager-nmhost";
+const HOST: &str = "ddownloader-nmhost";
 /// The manifest it writes in each browser's folder.
-const MANIFEST: &str = "com.dannexdownloadmanager.host.json";
+const MANIFEST: &str = "tech.ddownloader.host.json";
 /// How long the helper's `--register` has at a start (it writes a few small files).
 const REGISTER_LIMIT: std::time::Duration = std::time::Duration::from_secs(20);
 /// Why the last registration failed, in the system's words (Test browser integration says it);
@@ -323,8 +323,7 @@ mod host_copy_tests {
             std::fs::create_dir_all(d).unwrap();
         }
         let write = |dir: &Path, path: &Path| {
-            let json =
-                serde_json::json!({ "name": "com.dannexdownloadmanager.host", "path": path });
+            let json = serde_json::json!({ "name": "tech.ddownloader.host", "path": path });
             std::fs::write(dir.join(MANIFEST), json.to_string()).unwrap();
         };
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Gecko)];
@@ -343,7 +342,7 @@ mod host_copy_tests {
         );
         write(&b, &helper);
         assert_eq!(registration_in(dirs(), false), Registration::Ready);
-        let gone = t.path().join("gone/dannexdownloadmanager-nmhost");
+        let gone = t.path().join("gone/ddownloader-nmhost");
         write(&b, &gone);
         assert_eq!(
             registration_in(dirs(), false),

@@ -118,7 +118,7 @@ pub struct OptionsDialog {
     pub offer_extension: bool,
     /// Save to → Convert and send... was pressed: the app opens that window (crate::after).
     pub convert_send: bool,
-    /// Archives → Dannex Player, as ticked: OK keeps it (`player::set_wanted`), Cancel doesn't.
+    /// Archives → DDownloader Player, as ticked: OK keeps it (`player::set_wanted`), Cancel doesn't.
     /// None while untouched.
     pub player_wanted: Option<bool>,
 }
@@ -294,14 +294,14 @@ impl OptionsDialog {
                 {
                     crate::help::open_page("options.md");
                 }
-                // Bottom left, across from OK and Help: Dannex's donation page, quietly.
+                // Bottom left, across from OK and Help: DDownloader's donation page, quietly.
                 let painter = ui.painter().clone();
                 if winui::link(
                     ui,
                     &painter,
                     o.x + 8.0,
                     o.y + 494.0 + PAGE_GROW,
-                    // i18n: Options: link at the bottom to Dannex's donation page (GitHub Sponsors); keep the short name DDM as it is
+                    // i18n: Options: link at the bottom to DDownloader's website; keep the short name DDM as it is
                     "Support DDM",
                     "options-sponsor",
                 ) {

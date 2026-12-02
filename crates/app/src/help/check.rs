@@ -1,20 +1,20 @@
-//! Is there a newer DDM? GitHub's latest release (its API, else its release page's address when
-//! the API turns DDM away), through DDM's own connection settings, with every version's notes
-//! since the running one; why not, in plain words ([`CheckError`]).
+//! Is there a newer DDM? The website's release feed (its JSON, else its release page's address
+//! when the feed turns DDM away), through DDM's own connection settings, with every version's
+//! notes since the running one; why not, in plain words ([`CheckError`]).
 
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use super::{LATEST, VERSION};
 
-/// GitHub's page of the newest release, which leads to `releases/tag/<tag>`, and where a
-/// release's files are (`<DOWNLOADS>/<tag>/<file>`): what the check asks when GitHub's API turns
+/// The website's page of the newest release, which leads to `releases/tag/<tag>`, and where a
+/// release's files are (`<DOWNLOADS>/v<version>/<file>`): what the check asks when the feed turns
 /// it away (its limit of 60 requests an hour per address, shared by everyone behind one).
-const LATEST_PAGE: &str = "https://github.com/Riskraptor/dannexdownloadmanager/releases/latest";
-const DOWNLOADS: &str = "https://github.com/Riskraptor/dannexdownloadmanager/releases/download";
+const LATEST_PAGE: &str = "https://www.ddownloader.tech/releases/latest";
+const DOWNLOADS: &str = "https://www.ddownloader.tech/files";
 /// A release's own files at its tag (`<RAW>/<tag>/CHANGELOG.md`): every version's notes since
 /// the running one.
-const RAW: &str = "https://raw.githubusercontent.com/Riskraptor/dannexdownloadmanager";
+const RAW: &str = "https://www.ddownloader.tech/files";
 /// The longest a check may take, all its questions together.
 const CHECK_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -31,7 +31,7 @@ pub struct Release {
     pub page: String,
     /// Its files: (name, download address); Update now takes this copy's from them.
     pub assets: Vec<(String, String)>,
-    /// Their sizes in bytes, where GitHub gave them: (name, bytes).
+    /// Their sizes in bytes, where the feed gave them: (name, bytes).
     pub sizes: Vec<(String, u64)>,
 }
 
@@ -58,11 +58,11 @@ pub enum CheckError {
     Offline(String),
     /// No answer in time ([`CHECK_TIMEOUT`]).
     TimedOut,
-    /// GitHub turned DDM away for now (403, 429), its release page too.
+    /// The feed turned DDM away for now (403, 429), its release page too.
     Limited,
     /// The proxy asked for a login, or refused (407).
     Proxy,
-    /// GitHub answered with another error: its status.
+    /// The server answered with another error: its status.
     Server(u16),
     /// The answer wasn't a release; the detail.
     BadAnswer(String),
@@ -102,8 +102,8 @@ impl CheckError {
             )
             .to_owned(),
             CheckError::Limited => t(
-                // i18n: Check for updates: why it couldn't check: GitHub (where DDM's releases are) refuses too many checks from one network for a while
-                "GitHub is limiting checks right now. Try again in an hour.",
+                // i18n: Check for updates: why it couldn't check: the update server refuses too many checks from one network for a while
+                "The update server is limiting checks right now. Try again in an hour.",
             )
             .to_owned(),
             CheckError::Proxy => t(
@@ -135,7 +135,7 @@ impl CheckError {
 
 pub type Slot = Arc<Mutex<Option<Result<Found, CheckError>>>>;
 
-/// Ask GitHub for the latest release in the background; the answer lands in the slot.
+/// Ask the release feed for the latest release in the background; the answer lands in the slot.
 pub fn check(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> Slot {
     let slot: Slot = Arc::new(Mutex::new(None));
     let (out, ctx) = (slot.clone(), ctx.clone());
@@ -173,7 +173,7 @@ async fn ask(net: &mdm_engine::Options, feed: &str) -> Result<Found, CheckError>
     let ours = feed == LATEST;
     let answer = client_for(net, feed)?
         .get(feed)
-        .header("Accept", "application/vnd.github+json")
+        .header("Accept", "application/json")
         .send()
         .await
         .map_err(|e| CheckError::from_http(&e))?;
@@ -182,7 +182,7 @@ async fn ask(net: &mdm_engine::Options, feed: &str) -> Result<Found, CheckError>
     if status == 404 {
         return Ok(Found::Latest);
     }
-    // Turned away by the API: the release page says the same, with no limit.
+    // Turned away by the feed: the release page says the same, with no limit.
     if matches!(status, 403 | 429) && ours {
         drop(answer);
         return from_release_page(net).await;
@@ -289,7 +289,7 @@ fn tag_in(url: &url::Url) -> Option<String> {
     ok.then(|| tag.to_owned())
 }
 
-/// GitHub's latest-release JSON against the running `current` version.
+/// The feed's release JSON against the running `current` version.
 fn parse_release(json: &str, current: &str) -> Result<Found, CheckError> {
     let v: serde_json::Value =
         serde_json::from_str(json).map_err(|e| CheckError::BadAnswer(e.to_string()))?;
@@ -347,7 +347,7 @@ pub fn newer(a: &str, b: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::help::REPO;
+    use crate::help::SITE;
 
     #[test]
     fn versions_compare_by_number() {
@@ -364,9 +364,9 @@ mod tests {
     }
 
     #[test]
-    fn a_release_is_read_from_github() {
+    fn a_release_is_read_from_the_feed() {
         let json = r###"{"tag_name":"v0.2.0","published_at":"2026-11-05T10:00:00Z",
-            "html_url":"https://github.com/x/y/releases/tag/v0.2.0","body":"## New\n- Faster",
+            "html_url":"https://www.ddownloader.tech/releases/tag/v0.2.0","body":"## New\n- Faster",
             "assets":[{"name":"SHA256SUMS.txt","browser_download_url":"https://x/SHA256SUMS.txt","size":312}]}"###;
         let found = parse_release(json, "0.1.0").unwrap();
         assert_eq!(
@@ -376,7 +376,7 @@ mod tests {
                 tag: "v0.2.0".into(),
                 date: "2026-11-05".into(),
                 notes: "## New\n- Faster".into(),
-                page: "https://github.com/x/y/releases/tag/v0.2.0".into(),
+                page: "https://www.ddownloader.tech/releases/tag/v0.2.0".into(),
                 assets: vec![("SHA256SUMS.txt".into(), "https://x/SHA256SUMS.txt".into())],
                 sizes: vec![("SHA256SUMS.txt".into(), 312)],
             })
@@ -397,32 +397,30 @@ mod tests {
         ));
     }
 
-    /// GitHub's API turning DDM away (its hourly limit, shared by everyone behind one address)
-    /// isn't the end of the check: the release page's address names the newest release.
+    /// The feed turning DDM away (its hourly limit, shared by everyone behind one address) isn't
+    /// the end of the check: the release page's address names the newest release.
     #[test]
     fn the_release_page_names_the_newest_release() {
         let tag = |u: &str| tag_in(&url::Url::parse(u).unwrap());
         assert_eq!(
-            tag("https://github.com/Riskraptor/dannexdownloadmanager/releases/tag/v2.0.1")
-                .as_deref(),
+            tag("https://www.ddownloader.tech/releases/tag/v2.0.1").as_deref(),
             Some("v2.0.1")
         );
         assert_eq!(
-            tag("https://github.com/Riskraptor/dannexdownloadmanager/releases/tag/2.1.0-rc.1/")
-                .as_deref(),
+            tag("https://www.ddownloader.tech/releases/tag/2.1.0-rc.1/").as_deref(),
             Some("2.1.0-rc.1")
         );
         // Still on the page of all releases (none published), or a strange tag: no version.
+        assert_eq!(tag("https://www.ddownloader.tech/releases"), None);
+        assert_eq!(tag("https://www.ddownloader.tech/releases/tag/v1;rm"), None);
         assert_eq!(
-            tag("https://github.com/Riskraptor/dannexdownloadmanager/releases"),
+            tag("https://www.ddownloader.tech/releases/tag/latest"),
             None
         );
-        assert_eq!(tag("https://github.com/x/y/releases/tag/v1;rm"), None);
-        assert_eq!(tag("https://github.com/x/y/releases/tag/latest"), None);
-        assert!(LATEST_PAGE.starts_with(REPO) && DOWNLOADS.starts_with(REPO));
+        assert!(LATEST_PAGE.starts_with(SITE) && DOWNLOADS.starts_with(SITE));
     }
 
-    /// Why a check failed, by what GitHub answered: its limit, the proxy, else its status.
+    /// Why a check failed, by what the server answered: its limit, the proxy, else its status.
     #[test]
     fn a_failed_check_says_why_in_plain_words() {
         assert_eq!(CheckError::from_status(403), CheckError::Limited);

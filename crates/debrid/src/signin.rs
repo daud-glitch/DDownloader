@@ -146,13 +146,7 @@ mod page_tests {
         }
         assert!(own_page(ad, "https://real-debrid.com/device").is_err());
         let tb = ServiceKind::TorBox;
-        assert!(
-            own_page(
-                tb,
-                "https://torbox.app/oauth/device?app=DannexDownloadManager"
-            )
-            .is_ok()
-        );
+        assert!(own_page(tb, "https://torbox.app/oauth/device?app=DDownloader").is_ok());
         assert!(own_page(tb, "https://real-debrid.com/device").is_err());
     }
 }

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping with Dannex Download Manager. Bug reports, ideas, translation fixes and pull
+Thanks for helping with DDownloader. Bug reports, ideas, translation fixes and pull
 requests are all welcome.
 
 ## Getting set up

@@ -127,38 +127,38 @@ const TECHNICAL = /\b(connected|connection|native|host|helper|handshake|origin|n
 // The status page: DDM missing, then installed. It asks every two seconds (never more while
 // hidden), says plainly what's missing, offers DDM's download for this system (the website's
 // download page at its files; GitHub's latest release beside it) with three short steps, and
-// turns into "Dannex Download Manager is installed" by itself once DDM answers, with its on/off
+// turns into "DDownloader is installed" by itself once DDM answers, with its on/off
 // switch and no version in the headline; then asks every five seconds.
 {
   let s = { connected: false, why: "not-installed", version: "0.6.5", browser: "chromium", copy: "store", paused: false, allSites: true, incognito: true };
   const page = runPage("install.js", { answer: (m) => (m.type === "probe" ? s : { ok: true }) });
   await settle();
   const { els } = page;
-  assert.equal(els.headline.textContent, "Dannex Download Manager isn't installed");
+  assert.equal(els.headline.textContent, "DDownloader isn't installed");
   assert.equal(els.lead.textContent, english("page_lead_not_installed"));
   assert.ok(els.hero.classList.contains("bad") && !els.hero.classList.contains("wait"));
   assert.ok(!els.get.hidden);
-  assert.equal(els.download.href, "https://dannex.kavangi.co.ke/download.html#windows");
+  assert.equal(els.download.href, "https://www.ddownloader.tech/download.html#windows");
   assert.equal(els["download-files"].textContent, english("page_files_windows"));
-  assert.equal(els["all-downloads"].href, "https://github.com/Riskraptor/dannexdownloadmanager/releases/latest");
+  assert.equal(els["all-downloads"].href, "https://www.ddownloader.tech/releases/latest");
   assert.deepEqual(els.steps.children.map((li) => li.textContent), ["page_step_windows", "page_step_wait", "page_step_restart"].map((k) => english(k)), "three short steps");
   assert.ok(!els.already.hidden, "and a line for one already installed");
   assert.ok(els.retry.hidden && els["toggle-row"].hidden, "the download is its one button");
-  assert.equal(els.help.href, "https://dannex.kavangi.co.ke/help/browser-help.html#not-installed");
-  assert.equal(els.version.textContent, "Dannex Download Manager 0.6.5", "the version small, at the bottom");
-  assert.equal(els.support.href, "https://github.com/sponsors/Riskraptor", "Support DDM, beside Help");
+  assert.equal(els.help.href, "https://www.ddownloader.tech/help/browser-help.html#not-installed");
+  assert.equal(els.version.textContent, "DDownloader 0.6.5", "the version small, at the bottom");
+  assert.equal(els.support.href, "https://www.ddownloader.tech", "Support DDM, beside Help");
   assert.ok(!TECHNICAL.test(shown(els)), shown(els));
   assert.deepEqual(await page.run(), [2000], "asked again in two seconds");
   // DDM installed meanwhile: installed, by itself.
   s = { ...s, connected: true, why: null, app: "0.6.5" };
   await page.run();
-  assert.equal(els.headline.textContent, "Dannex Download Manager is installed");
-  assert.equal(els.lead.textContent, "Downloads you start in this browser go to Dannex Download Manager.");
+  assert.equal(els.headline.textContent, "DDownloader is installed");
+  assert.equal(els.lead.textContent, "Downloads you start in this browser go to DDownloader.");
   assert.ok(!/\d+\.\d+/.test(els.headline.textContent + els.lead.textContent), "no version in the headline");
   assert.ok(els.hero.classList.contains("ok") && els.get.hidden && els.steps.hidden && els.already.hidden);
   assert.ok(!els["toggle-row"].hidden && els.toggle.checked, "the switch, on");
   assert.ok(els.retry.hidden && els["app-options"].hidden && !els.open, "no other button: nothing opens DDM");
-  assert.equal(els.help.href, "https://dannex.kavangi.co.ke/help/browser-help.html");
+  assert.equal(els.help.href, "https://www.ddownloader.tech/help/browser-help.html");
   assert.ok(!TECHNICAL.test(shown(els)), shown(els));
   assert.deepEqual(await page.run(), [5000], "then every five seconds");
   assert.ok(page.asked.every((t) => t === "probe"));
@@ -185,7 +185,7 @@ for (const [nav, system] of [
 ]) {
   const page = runPage("install.js", { answer: () => ({ connected: false, why: "not-installed", version: "0.6.5", browser: "chromium" }), nav });
   await settle();
-  assert.equal(page.els.download.href, `https://dannex.kavangi.co.ke/download.html${system === "other" ? "" : `#${system}`}`, system);
+  assert.equal(page.els.download.href, `https://www.ddownloader.tech/download.html${system === "other" ? "" : `#${system}`}`, system);
   assert.equal(page.els["download-files"].textContent, english(`page_files_${system}`));
   assert.equal(page.els.steps.children[0].textContent, english(`page_step_${system}`));
   assert.equal(page.els.steps.children.length, system === "other" ? 1 : 3);
@@ -204,11 +204,11 @@ ok("the status page: the download for this computer's system");
   const buttons = (p) => ["retry", "app-options", "remove", "extensions"].filter((id) => !p.els[id].hidden);
   const plain = (p) => assert.ok(!TECHNICAL.test(shown(p.els)), shown(p.els));
   let p = await at({ connected: false, why: "not-running" });
-  assert.equal(p.els.headline.textContent, "Dannex Download Manager didn't start");
+  assert.equal(p.els.headline.textContent, "DDownloader didn't start");
   assert.equal(p.els.lead.textContent, english("page_lead_not_running"));
   assert.ok(p.els.get.hidden && p.els.steps.hidden);
   assert.deepEqual(buttons(p), ["retry"]);
-  assert.equal(p.els.help.href, "https://dannex.kavangi.co.ke/help/browser-help.html#not-running");
+  assert.equal(p.els.help.href, "https://www.ddownloader.tech/help/browser-help.html#not-running");
   plain(p);
   p = await at({ connected: false, why: "host-failed" });
   assert.equal(p.els.headline.textContent, english("status_host_failed"));
@@ -217,14 +217,14 @@ ok("the status page: the download for this computer's system");
   assert.deepEqual(buttons(p), []);
   plain(p);
   p = await at({ connected: false, why: "forbidden" });
-  assert.equal(p.els.headline.textContent, "Update Dannex Download Manager");
+  assert.equal(p.els.headline.textContent, "Update DDownloader");
   assert.equal(p.els.lead.textContent, english("page_lead_forbidden"));
   assert.ok(!p.els.get.hidden);
   plain(p);
   p = await at({ connected: false, why: "too-large" });
   assert.equal(p.els.lead.textContent, english("page_lead_too_large"));
   assert.deepEqual(buttons(p), ["retry"]);
-  assert.equal(p.els.help.href, "https://dannex.kavangi.co.ke/help/browser-help.html#too-large");
+  assert.equal(p.els.help.href, "https://www.ddownloader.tech/help/browser-help.html#too-large");
   plain(p);
   // A reason this version doesn't know: as the helper failing.
   p = await at({ connected: false, why: "something-new" });
@@ -235,7 +235,7 @@ ok("the status page: the download for this computer's system");
   assert.equal(p.els.lead.textContent, english("declined_integration_off"));
   assert.deepEqual(buttons(p), ["app-options"]);
   assert.ok(p.els["toggle-row"].hidden, "this switch can't turn DDM's on");
-  assert.equal(p.els.help.href, "https://dannex.kavangi.co.ke/help/browser-help.html#options");
+  assert.equal(p.els.help.href, "https://www.ddownloader.tech/help/browser-help.html#options");
   p.els["app-options"].click();
   await settle();
   assert.ok(p.asked.includes("open-options"));
@@ -254,7 +254,7 @@ ok("the status page: the download for this computer's system");
   assert.equal(p.els.headline.textContent, english("page_duplicate_title"));
   assert.deepEqual(buttons(p), ["remove", "extensions"]);
   assert.ok(p.els["toggle-row"].hidden);
-  assert.equal(p.els.help.href, "https://dannex.kavangi.co.ke/help/browser-help.html#two-copies");
+  assert.equal(p.els.help.href, "https://www.ddownloader.tech/help/browser-help.html#two-copies");
   p.els.remove.click();
   await settle();
   assert.deepEqual(p.opened.at(-1), ["uninstall", { showConfirmDialog: true }]);
@@ -280,13 +280,13 @@ ok("the status page: the download for this computer's system");
   assert.equal(n.buttons[0].textContent, english("page_reload"));
   n.buttons[0].click();
   assert.ok(n.page.opened.includes("reload"));
-  n = await notes({ store: "https://chromewebstore.google.com/detail/dannex-download-manager/plmckdlgphkcfkifahbkonbibfedckih", copy: "unpacked" });
+  n = await notes({ store: "https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih", copy: "unpacked" });
   assert.deepEqual(n.texts, [english("page_store")]);
   n.buttons[0].click();
-  assert.equal(n.page.opened.at(-1), "https://chromewebstore.google.com/detail/dannex-download-manager/plmckdlgphkcfkifahbkonbibfedckih");
+  assert.equal(n.page.opened.at(-1), "https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih");
   n = await notes({ temporary: true, browser: "firefox" }, { platform: "Win32", userAgent: "Firefox/145.0" });
   assert.deepEqual(n.texts, [english("page_temporary")]);
-  assert.deepEqual([n.links[0].textContent, n.links[0].href], [english("page_learn_more"), "https://dannex.kavangi.co.ke/help/browser-help.html#firefox-temporary"]);
+  assert.deepEqual([n.links[0].textContent, n.links[0].href], [english("page_learn_more"), "https://www.ddownloader.tech/help/browser-help.html#firefox-temporary"]);
   n = await notes({ allSites: false });
   n.buttons[0].click();
   assert.deepEqual(n.page.opened.at(-1), ["request", { origins: ["<all_urls>"] }]);
@@ -315,7 +315,7 @@ ok("the status page: the download for this computer's system");
 // the unpacked copy once listed, never otherwise; nothing that opens DDM, no keys hint, no media
 // names.
 {
-  const page = runPage("options.js", { answer: (m) => (m.type === "state" ? { connected: true, app: "0.6.5", version: "0.6.5", paused: true, copy: "unpacked", store: "https://chromewebstore.google.com/detail/dannex-download-manager/plmckdlgphkcfkifahbkonbibfedckih" } : { ok: true }) });
+  const page = runPage("options.js", { answer: (m) => (m.type === "state" ? { connected: true, app: "0.6.5", version: "0.6.5", paused: true, copy: "unpacked", store: "https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih" } : { ok: true }) });
   await settle();
   assert.equal(page.els.take.checked, false);
   assert.ok(!page.els.store.hidden);
@@ -325,8 +325,8 @@ ok("the status page: the download for this computer's system");
   await settle();
   assert.ok(plain.els.take.checked && plain.els.store.hidden && plain.els.status.hidden);
   assert.ok(!(plain.els.more && plain.els.more.open), "More closed");
-  assert.equal(plain.els.version.textContent, "Dannex Download Manager 0.6.5");
-  assert.deepEqual([plain.els.help.href, plain.els.support.href], ["https://dannex.kavangi.co.ke/help/browser-help.html", "https://github.com/sponsors/Riskraptor"]);
+  assert.equal(plain.els.version.textContent, "DDownloader 0.6.5");
+  assert.deepEqual([plain.els.help.href, plain.els.support.href], ["https://www.ddownloader.tech/help/browser-help.html", "https://www.ddownloader.tech"]);
   // Turned off here: the toolbar button's switch.
   plain.els.take.checked = false;
   await plain.els.take.fire("change", { target: { checked: false } });
@@ -350,7 +350,7 @@ ok("the status page: the download for this computer's system");
   const missing = runPage("options.js", { answer: () => ({ connected: false, why: "not-installed", version: "0.6.5", paused: false }) });
   await settle();
   assert.ok(!missing.els.status.hidden && missing.els.status.classList.contains("bad"));
-  assert.equal(missing.els["status-text"].textContent, "Dannex Download Manager isn't installed");
+  assert.equal(missing.els["status-text"].textContent, "DDownloader isn't installed");
   assert.ok(!missing.els["status-page"].hidden);
   // Another DDM: where downloads go, More open on it.
   const remote = runPage("options.js", { answer: () => ({ connected: true, why: null, version: "0.6.5", paused: false, remote: "https://nas.test:8463/" }) });

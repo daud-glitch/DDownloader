@@ -1,6 +1,6 @@
 // The whole browser integration in real browsers, with nothing on the screen: each browser runs
 // headless with its own new profile and loads the extension (target/extension, from pack.ps1);
-// the native messaging host (target/release) hands what it sends to a separate Dannex Download
+// the native messaging host (target/release) hands what it sends to a separate DDownloader Download
 // Manager instance (its own data folder, MDM_DATA_DIR; off the screens, MDM_OFFSCREEN). Each case
 // checks what DDM received (the lab server's request log, the files in DDM's folders, its list
 // through the automation API, its Download video window through UI Automation) and that the
@@ -37,7 +37,7 @@
 // #532), panelLook (Download panels: over videos off, the first corner, the least length),
 // videoFocus (mouse idle/fullscreen and keyboard focus, #480), start (DDM not running: the
 // host starts it), toolbar (the toolbar button: its panel, off and on, its badge and title, the
-// status page saying Dannex Download Manager is installed, the panel's switch),
+// status page saying DDownloader is installed, the panel's switch),
 // remote (Send downloads to → Another DDM, #157: paired from the options page, a link downloaded by a
 // headless DDM; E2E_REMOTE_URL for one running elsewhere, such as the Docker image: remoteServer),
 // media (real media from the lab: a sound with nothing to point at gets the button on its player's

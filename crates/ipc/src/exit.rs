@@ -39,10 +39,7 @@ fn signal_name(key: &Path) -> String {
         .replace('/', "\\")
         .trim_end_matches('\\')
         .to_lowercase();
-    format!(
-        "Local\\DannexDownloadManager.Exit.{:016x}",
-        fnv1a(text.as_bytes())
-    )
+    format!("Local\\DDownloader.Exit.{:016x}", fnv1a(text.as_bytes()))
 }
 
 /// FNV-1a, 64 bits: the same in every process and every build (std's hasher has per-process
@@ -67,11 +64,8 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("ddm-exit-name-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let name = signal_name(&dir);
-        assert!(
-            name.starts_with("Local\\DannexDownloadManager.Exit."),
-            "{name}"
-        );
-        assert_eq!(name.len(), "Local\\DannexDownloadManager.Exit.".len() + 16);
+        assert!(name.starts_with("Local\\DDownloader.Exit."), "{name}");
+        assert_eq!(name.len(), "Local\\DDownloader.Exit.".len() + 16);
         // A trailing separator, as a person may type DDM_DATA_DIR.
         let mut slash = dir.clone().into_os_string();
         slash.push(std::path::MAIN_SEPARATOR_STR);

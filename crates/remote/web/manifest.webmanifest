@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Dannex Download Manager",
-  "short_name": "Dannex",
+  "name": "DDownloader",
+  "short_name": "DDownloader",
   "description": "Send links from your phone to DDM on your computer, and save what it sends you.",
   "start_url": "./",
   "scope": "./",

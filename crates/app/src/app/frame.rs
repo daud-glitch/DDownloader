@@ -35,7 +35,7 @@ impl App {
         self.poll_moves();
         self.poll_numbering();
         self.poll_torrent_checks();
-        // The Dannex Player: what the players said, torrents waiting to play, Watch now.
+        // The DDownloader Player: what the players said, torrents waiting to play, Watch now.
         self.player_tick();
         self.library_tick();
         self.poll_duplicates(ctx);
@@ -209,7 +209,7 @@ impl App {
                 Err(e) => {
                     if self.save_failed.as_ref() != Some(&e) {
                         self.notice = Some((
-                            crate::i18n::mark("Dannex Download Manager"),
+                            crate::i18n::mark("DDownloader"),
                             crate::i18n::fmt(
                                 crate::i18n::t(
                                     "The download list could not be saved: {error}. Changes are kept while DDM runs.",

@@ -135,7 +135,7 @@ pub(super) async fn session(
 ) -> Result<Measured, String> {
     let couldnt = |e: &dyn std::fmt::Display| {
         crate::i18n::fmt(
-            // i18n: why the Dannex Player couldn't play, with the reason
+            // i18n: why the DDownloader Player couldn't play, with the reason
             crate::i18n::t("The player couldn't start: {error}"),
             &[("error", &e.to_string())],
         )

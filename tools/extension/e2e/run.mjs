@@ -48,7 +48,7 @@ export async function run() {
     }
     if (idmRunning) console.error(`Internet Download Manager runs: going on (${process.env.E2E_IDM_OK === "1" ? "E2E_IDM_OK" : "E2E_IDM_FRESH"}); fresh profiles, no IDM extension in them`);
   }
-  for (const p of [appExe, exe("dannexdownloadmanager-nmhost"), exe("labserver")]) {
+  for (const p of [appExe, exe("ddownloader-nmhost"), exe("labserver")]) {
     if (!fs.existsSync(p)) throw new Error(`build it first: ${p}`);
   }
   const t0 = Date.now();
@@ -111,7 +111,7 @@ export async function run() {
   setBefore(new Set(appProcesses().map(([pid]) => pid)));
   const server = spawn(exe("labserver"), ["--bind", `127.0.0.1:${PORT}`], { stdio: "ignore", windowsHide: true });
   const proxy = startProxy();
-  const nmhost = exe("dannexdownloadmanager-nmhost");
+  const nmhost = exe("ddownloader-nmhost");
   const results = [];
   let regBefore = null;
   let regCheck = null;
@@ -124,14 +124,14 @@ export async function run() {
   let testLeft = [];
   try {
     await until("the lab server", 10000, () => fetch(`${LAB}/`).then((r) => r.ok, () => false));
-    // An installed Dannex Download Manager's registration is never replaced or removed.
+    // An installed DDownloader's registration is never replaced or removed.
     // Linux and macOS: its manifests (files) are put back byte for byte at the end, so a lab
     // machine's (E2E_REPLACE_HOST=1) may be replaced while the run lasts. E2E_HOST_NAME never
     // touches the real name (testHost), so it runs beside an installed copy.
-    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.dannexdownloadmanager.host";
+    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\tech.ddownloader.host";
     const installed = WIN ? spawnSync("reg", ["query", key], { stdio: "ignore" }).status === 0 : regSnapshot().some((m) => m.bytes) && process.env.E2E_REPLACE_HOST !== "1";
     if (installed && !process.env.E2E_HOST_NAME) {
-      throw new Error("Dannex Download Manager's host is already registered (an installed copy): not touching it (E2E_HOST_NAME runs beside it)");
+      throw new Error("DDownloader's host is already registered (an installed copy): not touching it (E2E_HOST_NAME runs beside it)");
     }
     regBefore = regSnapshot(path.join(work, "registry", "before"));
     if (process.env.E2E_HOST_NAME) {

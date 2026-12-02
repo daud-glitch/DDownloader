@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Afrikaans: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Afrikaans: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Deïnstalleer %1.
 TaskBrowser=Stel &blaaierintegrasie op (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Maak .&torrent-lêers en magneetskakels met DDM oop
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Installeer Dannex &Player om video's te kyk terwyl hulle aflaai
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Installeer DDownloader &Player om video's te kyk terwyl hulle aflaai
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Begin DDM wanneer &Windows begin
 ;en ChoicesTitle=A few choices
 ChoicesTitle='n Paar keuses
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager kan dit vir jou opstel.
+ChoicesDesc=DDownloader Download Manager kan dit vir jou opstel.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Sommige dele sal klaar opgestel word die volgende keer dat jy aanlyn is.
 ;en Launch=Start {#AppName}
-Launch=Begin Dannex Download Manager
+Launch=Begin DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Voeg Dannex Download Manager by my &blaaier
+AddExtension=Voeg DDownloader Download Manager by my &blaaier
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Vee ook jou aflaailys en instellings uit?%n%nJou afgelaaide lêers word in elk geval nie aangeraak nie.

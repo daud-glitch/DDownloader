@@ -14,20 +14,17 @@
 | adwaita-icon-theme 51.0, 50 of its icons (the Adwaita theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | The GNOME Project, <https://gitlab.gnome.org/GNOME/adwaita-icon-theme> (commit 70ecd52) | LGPL-3.0 (of LGPL-3.0 or CC BY-SA 3.0 US) — `crates/app/assets/themes/adwaita/icons/LICENSE`, `COPYING` | `crates/app/assets/themes/adwaita/icons/` (its PDF, torrent-file and Hide to the notification area icons are DDM's own) |
 | breeze-icons 6.31, 51 of its icons (the Breeze theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | Uri Herrera and the KDE Visual Design Group, <https://invent.kde.org/frameworks/breeze-icons> (commit 60ca517) | LGPL-3.0-or-later — `crates/app/assets/themes/breeze/icons/LICENSE` | `crates/app/assets/themes/breeze/icons/` (its PDF and Hide to the notification area icons are DDM's own) |
 
-The app icon, "Comet" (`art/Dannex Download Manager.png`: a white-hot head falling towards the
-lower right of a night-sky rounded square, its tail three ember streaks converging into it), is
-original to Dannex Download Manager. It is drawn from geometry as SVG by
-`tools/icon/comet_logo.py` (its sources in `tools/icon/comet/`), and every size the app, its
-installers and their wizard panels, the browser extension, the website and the README use is
-drawn by `tools/icon/build_icon.py`; the README's four block icons, in the same style, by
-`tools/readme/icons.py`. Comet replaced Dannex's first icon (a white D whose counter was a
-download arrow, on an indigo-to-teal rounded square), which itself replaced the icon of the
-project DDM grew from, Mister Download Manager, whose globe with a hat
-and moustache was made by that project's author, Ahmed Nefzaoui, with ChatGPT (OpenAI's image
-generation).
+The app icon (`art/DDownloader.png`: a white download arrow over a landing bar, on a blue rounded
+square that runs from #2563EB to #0EA5E9), is original to DDownloader. It is drawn from geometry
+by `tools/icon/ddownloader_logo.py`, which writes every size the app, its installers and their
+wizard panels, the browser extension, the website and the README use; the README's four block
+icons, in the same style, by `tools/readme/icons.py`. It replaced the comet icon the project
+used before, which itself replaced the icon of the project DDM grew from, Mister Download
+Manager, whose globe with a hat and moustache was made by that project's author, Ahmed Nefzaoui,
+with ChatGPT (OpenAI's image generation).
 
 The Luna, Aero and Aqua themes' icons (`crates/app/assets/themes/luna/icons/`, `aero/icons/`,
-`aqua/icons/`) were drawn for Dannex Download Manager, as were the Metro, Adwaita and Breeze
+`aqua/icons/`) were drawn for DDownloader, as were the Metro, Adwaita and Breeze
 icons named DDM's own above; each set's `SOURCES.txt` lists them.
 
 The README's block icons (`docs/images/icons/`: arrow, globe, gift, magnet) were made for it
@@ -49,9 +46,9 @@ unRAR restriction for its RAR code), run as a separate program when the user has
 It is neither bundled nor linked: UnRAR's licence doesn't allow its code in a GPL program, and a
 built-in 7z decoder made DDM about 1 MB larger.
 
-## Dannex Player
+## DDownloader Player
 
-The Dannex Player (Play, Watch now) is [mpv](https://mpv.io/), by the mpv, MPlayer and mplayer2
+The DDownloader Player (Play, Watch now) is [mpv](https://mpv.io/), by the mpv, MPlayer and mplayer2
 projects (GNU GPL 2.0 or later; its builds also LGPL 2.1 or later parts, FFmpeg's among them),
 run as a separate program with DDM's own settings. It is neither bundled nor linked: on Windows
 and macOS DDM downloads the official build from

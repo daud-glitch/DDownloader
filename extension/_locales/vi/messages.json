@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Gửi các tệp, liên kết và video bạn tải xuống trong trình duyệt tới ứng dụng Dannex Download Manager trên máy tính của bạn."
+    "message": "Gửi các tệp, liên kết và video bạn tải xuống trong trình duyệt tới ứng dụng DDownloader trên máy tính của bạn."
   },
   "menu": {
     "message": "Tải xuống bằng DDM"
@@ -36,7 +36,7 @@
     "message": "Đã gửi đến DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager chưa được cài đặt hoặc chưa khởi động"
+    "message": "DDownloader chưa được cài đặt hoặc chưa khởi động"
   },
   "video_drag": {
     "message": "Kéo để di chuyển dọc theo cạnh video"
@@ -54,28 +54,28 @@
     "message": "Tải xuống tất cả video và âm thanh bằng DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager chưa được cài đặt"
+    "message": "DDownloader chưa được cài đặt"
   },
   "status_installed": {
-    "message": "Dannex Download Manager đã được cài đặt"
+    "message": "DDownloader đã được cài đặt"
   },
   "status_forbidden": {
-    "message": "Cập nhật Dannex Download Manager"
+    "message": "Cập nhật DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager không khởi động được"
+    "message": "DDownloader không khởi động được"
   },
   "status_host_failed": {
-    "message": "Có thứ đang chặn Dannex Download Manager"
+    "message": "Có thứ đang chặn DDownloader"
   },
   "status_too_large": {
-    "message": "Bản tải xuống gần nhất không thể chuyển đến Dannex Download Manager"
+    "message": "Bản tải xuống gần nhất không thể chuyển đến DDownloader"
   },
   "status_update_app": {
-    "message": "Cập nhật Dannex Download Manager để dùng mọi tính năng của tiện ích mở rộng này."
+    "message": "Cập nhật DDownloader để dùng mọi tính năng của tiện ích mở rộng này."
   },
   "popup_take": {
-    "message": "Gửi tải xuống đến Dannex Download Manager"
+    "message": "Gửi tải xuống đến DDownloader"
   },
   "popup_proxy": {
     "message": "Tải xuống qua VPN hoặc proxy của trình duyệt này"
@@ -105,28 +105,28 @@
     "message": "Bản tải xuống gần nhất của bạn đã ở lại trình duyệt."
   },
   "declined_file_type": {
-    "message": "Loại tệp của nó không có trong danh sách của Dannex Download Manager (Tùy chọn → Loại tệp)."
+    "message": "Loại tệp của nó không có trong danh sách của DDownloader (Tùy chọn → Loại tệp)."
   },
   "declined_site": {
-    "message": "Trang web của nó nằm trong danh sách trang web để yên của Dannex Download Manager (Tùy chọn → Loại tệp)."
+    "message": "Trang web của nó nằm trong danh sách trang web để yên của DDownloader (Tùy chọn → Loại tệp)."
   },
   "declined_address": {
-    "message": "Địa chỉ của nó nằm trong danh sách địa chỉ để yên của Dannex Download Manager (Tùy chọn → Loại tệp)."
+    "message": "Địa chỉ của nó nằm trong danh sách địa chỉ để yên của DDownloader (Tùy chọn → Loại tệp)."
   },
   "declined_small": {
-    "message": "Tệp nhỏ hơn tệp nhỏ nhất mà Dannex Download Manager tiếp nhận (Tùy chọn → Loại tệp)."
+    "message": "Tệp nhỏ hơn tệp nhỏ nhất mà DDownloader tiếp nhận (Tùy chọn → Loại tệp)."
   },
   "declined_browser": {
-    "message": "Trình duyệt này chưa được chọn trong Tùy chọn → Chung của Dannex Download Manager."
+    "message": "Trình duyệt này chưa được chọn trong Tùy chọn → Chung của DDownloader."
   },
   "declined_integration_off": {
-    "message": "Tích hợp trình duyệt đã tắt trong Tùy chọn → Chung của Dannex Download Manager."
+    "message": "Tích hợp trình duyệt đã tắt trong Tùy chọn → Chung của DDownloader."
   },
   "declined_site_access": {
     "message": "Tiện ích mở rộng này không được phép trên trang web đó."
   },
   "declined_handed_back": {
-    "message": "Bạn đã chọn Tải xuống bằng trình duyệt cho mục này trong Dannex Download Manager."
+    "message": "Bạn đã chọn Tải xuống bằng trình duyệt cho mục này trong DDownloader."
   },
   "video_off": {
     "message": "Nút tải xuống bị tắt trên trang web này"
@@ -159,7 +159,7 @@
     "message": "Không có video nào để tải xuống ở đây"
   },
   "video_playlist": {
-    "message": "Danh sách video: hãy chọn chúng trong Dannex Download Manager"
+    "message": "Danh sách video: hãy chọn chúng trong DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM đang chuẩn bị cho video. Hãy thử lại sau giây lát."
@@ -168,7 +168,7 @@
     "message": "Việc tìm kiếm mất quá nhiều thời gian"
   },
   "video_busy": {
-    "message": "Dannex Download Manager đang bận với các video khác"
+    "message": "DDownloader đang bận với các video khác"
   },
   "video_queued": {
     "message": "Đã thêm vào hàng đợi"
@@ -225,7 +225,7 @@
     "message": "Máy tính này"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager trên máy tính khác"
+    "message": "DDownloader trên máy tính khác"
   },
   "popup_remote_code": {
     "message": "Mã ghép nối"
@@ -273,13 +273,13 @@
     "message": "TẮT"
   },
   "tip_on": {
-    "message": "Dannex Download Manager đang bật."
+    "message": "DDownloader đang bật."
   },
   "tip_off": {
-    "message": "Dannex Download Manager đang tắt."
+    "message": "DDownloader đang tắt."
   },
   "tip_remote": {
-    "message": "Các bản tải xuống được gửi đến Dannex Download Manager tại $address$.",
+    "message": "Các bản tải xuống được gửi đến DDownloader tại $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Đã tắt trong Dannex Download Manager"
+    "message": "Đã tắt trong DDownloader"
   },
   "status_duplicate": {
     "message": "Đã cài đặt một bản sao khác của tiện ích mở rộng này"
@@ -318,19 +318,19 @@
     "message": "Thêm"
   },
   "page_checking": {
-    "message": "Đang tìm Dannex Download Manager…"
+    "message": "Đang tìm DDownloader…"
   },
   "page_on_lead": {
-    "message": "Các bản tải xuống bạn bắt đầu trong trình duyệt này sẽ chuyển đến Dannex Download Manager."
+    "message": "Các bản tải xuống bạn bắt đầu trong trình duyệt này sẽ chuyển đến DDownloader."
   },
   "page_off_lead": {
     "message": "Tiện ích đang tắt nên các bản tải xuống ở lại trình duyệt này."
   },
   "page_remote_title": {
-    "message": "Bản tải xuống chuyển đến Dannex Download Manager khác"
+    "message": "Bản tải xuống chuyển đến DDownloader khác"
   },
   "page_remote_lead": {
-    "message": "Các bản tải xuống bạn bắt đầu trong trình duyệt này sẽ chuyển đến Dannex Download Manager tại $address$.",
+    "message": "Các bản tải xuống bạn bắt đầu trong trình duyệt này sẽ chuyển đến DDownloader tại $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Tiện ích này cần ứng dụng miễn phí Dannex Download Manager. Hãy cài đặt ứng dụng, trang này sẽ tự cập nhật."
+    "message": "Tiện ích này cần ứng dụng miễn phí DDownloader. Hãy cài đặt ứng dụng, trang này sẽ tự cập nhật."
   },
   "page_lead_not_running": {
-    "message": "Trình duyệt đã thử khởi động nhưng mất quá nhiều thời gian. Hãy tự khởi động Dannex Download Manager, rồi thử lại."
+    "message": "Trình duyệt đã thử khởi động nhưng mất quá nhiều thời gian. Hãy tự khởi động DDownloader, rồi thử lại."
   },
   "page_lead_host_failed": {
-    "message": "Thường là do phần mềm bảo mật. Hãy cho phép Dannex Download Manager trong chương trình diệt vi-rút của bạn, hoặc cài đặt lại."
+    "message": "Thường là do phần mềm bảo mật. Hãy cho phép DDownloader trong chương trình diệt vi-rút của bạn, hoặc cài đặt lại."
   },
   "page_lead_forbidden": {
-    "message": "Phiên bản Dannex Download Manager này quá cũ so với tiện ích mở rộng. Hãy cài đặt bản mới nhất."
+    "message": "Phiên bản DDownloader này quá cũ so với tiện ích mở rộng. Hãy cài đặt bản mới nhất."
   },
   "page_lead_too_large": {
     "message": "Trang web đã gửi quá nhiều dữ liệu đăng nhập. Hãy đăng xuất khỏi trang web rồi đăng nhập lại, sau đó thử lại."
   },
   "page_download": {
-    "message": "Tải xuống Dannex Download Manager"
+    "message": "Tải xuống DDownloader"
   },
   "page_files_windows": {
     "message": "Dành cho Windows 10 và 11."
@@ -375,28 +375,28 @@
     "message": "Chạy trình cài đặt bạn đã tải xuống."
   },
   "page_step_macos": {
-    "message": "Mở tệp .dmg, kéo Dannex Download Manager vào Applications, rồi khởi động một lần."
+    "message": "Mở tệp .dmg, kéo DDownloader vào Applications, rồi khởi động một lần."
   },
   "page_step_linux": {
-    "message": "Cài đặt tệp .deb hoặc .rpm (hoặc chạy AppImage), rồi khởi động Dannex Download Manager một lần."
+    "message": "Cài đặt tệp .deb hoặc .rpm (hoặc chạy AppImage), rồi khởi động DDownloader một lần."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager chạy trên máy tính Windows, Mac và Linux. Hãy cài đặt trên một máy, rồi thêm tiện ích mở rộng này vào trình duyệt ở đó."
+    "message": "DDownloader chạy trên máy tính Windows, Mac và Linux. Hãy cài đặt trên một máy, rồi thêm tiện ích mở rộng này vào trình duyệt ở đó."
   },
   "page_step_wait": {
-    "message": "Hãy giữ trang này mở. Trang tự thay đổi khi Dannex Download Manager sẵn sàng."
+    "message": "Hãy giữ trang này mở. Trang tự thay đổi khi DDownloader sẵn sàng."
   },
   "page_step_restart": {
     "message": "Một phút rồi vẫn chưa có gì? Hãy khởi động lại trình duyệt."
   },
   "page_step_installed": {
-    "message": "Đã cài đặt? Trong Dannex Download Manager, mở Tùy chọn → Chung → Kiểm tra tích hợp trình duyệt."
+    "message": "Đã cài đặt? Trong DDownloader, mở Tùy chọn → Chung → Kiểm tra tích hợp trình duyệt."
   },
   "page_try_again": {
     "message": "Thử lại"
   },
   "page_app_options": {
-    "message": "Mở Tùy chọn của Dannex Download Manager"
+    "message": "Mở Tùy chọn của DDownloader"
   },
   "page_duplicate_title": {
     "message": "Xóa bản sao này"
@@ -411,10 +411,10 @@
     "message": "Mở trang tiện ích mở rộng"
   },
   "page_update_app_how": {
-    "message": "Trong Dannex Download Manager, chọn Trợ giúp → Kiểm tra bản cập nhật..."
+    "message": "Trong DDownloader, chọn Trợ giúp → Kiểm tra bản cập nhật..."
   },
   "page_behind": {
-    "message": "Bản mới hơn của tiện ích mở rộng này có kèm theo Dannex Download Manager $version$.",
+    "message": "Bản mới hơn của tiện ích mở rộng này có kèm theo DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Hãy tải lại tiện ích mở rộng để dùng."
   },
   "page_behind_other": {
-    "message": "Hãy thêm bản mới từ thư mục của Dannex Download Manager, như bạn đã thêm bản này."
+    "message": "Hãy thêm bản mới từ thư mục của DDownloader, như bạn đã thêm bản này."
   },
   "page_check_updates": {
     "message": "Kiểm tra bản cập nhật"

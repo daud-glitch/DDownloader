@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Basque: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Basque: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 desinstalatzen.
 TaskBrowser=Konfiguratu &arakatzailearen integrazioa (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Ireki .&torrent fitxategiak eta magnet estekak DDM-ekin
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Instalatu Dannex &Player bideoak deskargatzen ari diren bitartean ikusteko
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Instalatu DDownloader &Player bideoak deskargatzen ari diren bitartean ikusteko
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Hasi DDM &Windows hasten denean
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Aukera batzuk
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager-ek zuretzat konfigura ditzake aukera hauek.
+ChoicesDesc=DDownloader Download Manager-ek zuretzat konfigura ditzake aukera hauek.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Zati batzuen konfigurazioa linean zauden hurrengo aldian amaituko da.
 ;en Launch=Start {#AppName}
-Launch=Hasi Dannex Download Manager
+Launch=Hasi DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=&Gehitu Dannex Download Manager nire arakatzailean
+AddExtension=&Gehitu DDownloader Download Manager nire arakatzailean
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Zure deskarga-zerrenda eta ezarpenak ere ezabatu?%n%nDeskargatutako fitxategiak ez dira ukitzen, edonola ere.

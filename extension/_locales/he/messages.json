@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "שולח את הקבצים, הקישורים והסרטונים שאתם מורידים בדפדפן אל היישום Dannex Download Manager במחשב שלכם."
+    "message": "שולח את הקבצים, הקישורים והסרטונים שאתם מורידים בדפדפן אל היישום DDownloader במחשב שלכם."
   },
   "menu": {
     "message": "הורד באמצעות DDM"
@@ -36,7 +36,7 @@
     "message": "נשלח אל DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager אינו מותקן או לא הופעל"
+    "message": "DDownloader אינו מותקן או לא הופעל"
   },
   "video_drag": {
     "message": "גרור כדי להזיז אותו לאורך קצה הסרטון"
@@ -54,28 +54,28 @@
     "message": "הורד את כל הסרטונים והשמע באמצעות DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager לא מותקן"
+    "message": "DDownloader לא מותקן"
   },
   "status_installed": {
-    "message": "Dannex Download Manager מותקן"
+    "message": "DDownloader מותקן"
   },
   "status_forbidden": {
-    "message": "עדכון Dannex Download Manager"
+    "message": "עדכון DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager לא הופעל"
+    "message": "DDownloader לא הופעל"
   },
   "status_host_failed": {
-    "message": "משהו חוסם את Dannex Download Manager"
+    "message": "משהו חוסם את DDownloader"
   },
   "status_too_large": {
-    "message": "לא ניתן היה להעביר את ההורדה האחרונה אל Dannex Download Manager"
+    "message": "לא ניתן היה להעביר את ההורדה האחרונה אל DDownloader"
   },
   "status_update_app": {
-    "message": "עדכן את Dannex Download Manager כדי לקבל את כל מה שהתוסף הזה יכול לעשות."
+    "message": "עדכן את DDownloader כדי לקבל את כל מה שהתוסף הזה יכול לעשות."
   },
   "popup_take": {
-    "message": "שלח הורדות אל Dannex Download Manager"
+    "message": "שלח הורדות אל DDownloader"
   },
   "popup_proxy": {
     "message": "הורד דרך ה-VPN או ה-proxy של דפדפן זה"
@@ -105,28 +105,28 @@
     "message": "ההורדה האחרונה שלך נשארה בדפדפן."
   },
   "declined_file_type": {
-    "message": "סוג הקובץ שלו אינו ברשימה של Dannex Download Manager (אפשרויות ← סוגי קבצים)."
+    "message": "סוג הקובץ שלו אינו ברשימה של DDownloader (אפשרויות ← סוגי קבצים)."
   },
   "declined_site": {
-    "message": "האתר שלו נמצא ברשימת האתרים ש-Dannex Download Manager משאיר לדפדפן (אפשרויות ← סוגי קבצים)."
+    "message": "האתר שלו נמצא ברשימת האתרים ש-DDownloader משאיר לדפדפן (אפשרויות ← סוגי קבצים)."
   },
   "declined_address": {
-    "message": "הכתובת שלו נמצאת ברשימת הכתובות ש-Dannex Download Manager משאיר לדפדפן (אפשרויות ← סוגי קבצים)."
+    "message": "הכתובת שלו נמצאת ברשימת הכתובות ש-DDownloader משאיר לדפדפן (אפשרויות ← סוגי קבצים)."
   },
   "declined_small": {
-    "message": "הוא קטן מהקובץ הקטן ביותר ש-Dannex Download Manager מקבל (אפשרויות ← סוגי קבצים)."
+    "message": "הוא קטן מהקובץ הקטן ביותר ש-DDownloader מקבל (אפשרויות ← סוגי קבצים)."
   },
   "declined_browser": {
-    "message": "דפדפן זה אינו מסומן ב״אפשרויות ← כללי״ של Dannex Download Manager."
+    "message": "דפדפן זה אינו מסומן ב״אפשרויות ← כללי״ של DDownloader."
   },
   "declined_integration_off": {
-    "message": "שילוב הדפדפן כבוי ב״אפשרויות ← כללי״ של Dannex Download Manager."
+    "message": "שילוב הדפדפן כבוי ב״אפשרויות ← כללי״ של DDownloader."
   },
   "declined_site_access": {
     "message": "התוסף הזה אינו מורשה באתר זה."
   },
   "declined_handed_back": {
-    "message": "בחרת ב״הורד באמצעות הדפדפן״ עבור הורדה זו ב-Dannex Download Manager."
+    "message": "בחרת ב״הורד באמצעות הדפדפן״ עבור הורדה זו ב-DDownloader."
   },
   "video_off": {
     "message": "לחצן ההורדה כבוי באתר זה"
@@ -159,7 +159,7 @@
     "message": "אין כאן סרטון להורדה"
   },
   "video_playlist": {
-    "message": "רשימת סרטונים: בחר אותם ב-Dannex Download Manager"
+    "message": "רשימת סרטונים: בחר אותם ב-DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM מתכונן לסרטונים. נסה שוב בעוד רגע."
@@ -168,7 +168,7 @@
     "message": "החיפוש ארך זמן רב מדי"
   },
   "video_busy": {
-    "message": "Dannex Download Manager עסוק בסרטונים אחרים"
+    "message": "DDownloader עסוק בסרטונים אחרים"
   },
   "video_queued": {
     "message": "נוסף לתור"
@@ -225,7 +225,7 @@
     "message": "מחשב זה"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager במחשב אחר"
+    "message": "DDownloader במחשב אחר"
   },
   "popup_remote_code": {
     "message": "קוד צימוד"
@@ -273,13 +273,13 @@
     "message": "כבוי"
   },
   "tip_on": {
-    "message": "Dannex Download Manager פועל."
+    "message": "DDownloader פועל."
   },
   "tip_off": {
-    "message": "Dannex Download Manager כבוי."
+    "message": "DDownloader כבוי."
   },
   "tip_remote": {
-    "message": "ההורדות נשלחות אל Dannex Download Manager בכתובת $address$.",
+    "message": "ההורדות נשלחות אל DDownloader בכתובת $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "כבוי ב-Dannex Download Manager"
+    "message": "כבוי ב-DDownloader"
   },
   "status_duplicate": {
     "message": "עותק אחר של התוסף הזה מותקן"
@@ -318,19 +318,19 @@
     "message": "עוד"
   },
   "page_checking": {
-    "message": "מחפש את Dannex Download Manager…"
+    "message": "מחפש את DDownloader…"
   },
   "page_on_lead": {
-    "message": "הורדות שאתה מתחיל בדפדפן זה עוברות ל-Dannex Download Manager."
+    "message": "הורדות שאתה מתחיל בדפדפן זה עוברות ל-DDownloader."
   },
   "page_off_lead": {
     "message": "הוא כבוי, ולכן ההורדות נשארות בדפדפן זה."
   },
   "page_remote_title": {
-    "message": "ההורדות עוברות ל-Dannex Download Manager אחר"
+    "message": "ההורדות עוברות ל-DDownloader אחר"
   },
   "page_remote_lead": {
-    "message": "הורדות שאתה מתחיל בדפדפן זה עוברות ל-Dannex Download Manager בכתובת $address$.",
+    "message": "הורדות שאתה מתחיל בדפדפן זה עוברות ל-DDownloader בכתובת $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "הרחבה זו זקוקה לאפליקציה החינמית Dannex Download Manager. התקן אותה, והדף הזה יתעדכן בעצמו."
+    "message": "הרחבה זו זקוקה לאפליקציה החינמית DDownloader. התקן אותה, והדף הזה יתעדכן בעצמו."
   },
   "page_lead_not_running": {
-    "message": "הדפדפן ניסה להפעיל אותו, אך זה לקח זמן רב מדי. הפעל את Dannex Download Manager בעצמך ונסה שוב."
+    "message": "הדפדפן ניסה להפעיל אותו, אך זה לקח זמן רב מדי. הפעל את DDownloader בעצמך ונסה שוב."
   },
   "page_lead_host_failed": {
-    "message": "תוכנת אבטחה היא הגורם הנפוץ. אשר את Dannex Download Manager בתוכנת האנטי-וירוס שלך, או התקן אותו שוב."
+    "message": "תוכנת אבטחה היא הגורם הנפוץ. אשר את DDownloader בתוכנת האנטי-וירוס שלך, או התקן אותו שוב."
   },
   "page_lead_forbidden": {
-    "message": "הגרסה הזו של Dannex Download Manager ישנה מדי עבור התוסף הזה. התקן את הגרסה האחרונה."
+    "message": "הגרסה הזו של DDownloader ישנה מדי עבור התוסף הזה. התקן את הגרסה האחרונה."
   },
   "page_lead_too_large": {
     "message": "האתר שלח יותר מדי נתוני כניסה. צא מהאתר והיכנס שוב, ואז נסה שוב."
   },
   "page_download": {
-    "message": "הורדת Dannex Download Manager"
+    "message": "הורדת DDownloader"
   },
   "page_files_windows": {
     "message": "עבור Windows 10 ו-11."
@@ -375,28 +375,28 @@
     "message": "הפעל את תוכנית ההתקנה שהורדת."
   },
   "page_step_macos": {
-    "message": "פתח את קובץ ה-.dmg, גרור את Dannex Download Manager אל Applications, והפעל אותו פעם אחת."
+    "message": "פתח את קובץ ה-.dmg, גרור את DDownloader אל Applications, והפעל אותו פעם אחת."
   },
   "page_step_linux": {
-    "message": "התקן את קובץ ה-.deb או ה-.rpm (או הפעל את ה-AppImage), ואז הפעל את Dannex Download Manager פעם אחת."
+    "message": "התקן את קובץ ה-.deb או ה-.rpm (או הפעל את ה-AppImage), ואז הפעל את DDownloader פעם אחת."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager פועל במחשבי Windows, Mac ו-Linux. התקן אותו באחד מהם, והוסף שם את התוסף הזה לדפדפן."
+    "message": "DDownloader פועל במחשבי Windows, Mac ו-Linux. התקן אותו באחד מהם, והוסף שם את התוסף הזה לדפדפן."
   },
   "page_step_wait": {
-    "message": "השאר דף זה פתוח. הוא משתנה מעצמו כש-Dannex Download Manager מוכן."
+    "message": "השאר דף זה פתוח. הוא משתנה מעצמו כש-DDownloader מוכן."
   },
   "page_step_restart": {
     "message": "אין שינוי אחרי דקה? הפעל מחדש את הדפדפן."
   },
   "page_step_installed": {
-    "message": "כבר מותקן? ב-Dannex Download Manager, פתח אפשרויות ← כללי ← בדיקת שילוב הדפדפן."
+    "message": "כבר מותקן? ב-DDownloader, פתח אפשרויות ← כללי ← בדיקת שילוב הדפדפן."
   },
   "page_try_again": {
     "message": "נסה שוב"
   },
   "page_app_options": {
-    "message": "פתח את האפשרויות של Dannex Download Manager"
+    "message": "פתח את האפשרויות של DDownloader"
   },
   "page_duplicate_title": {
     "message": "הסר עותק זה"
@@ -411,10 +411,10 @@
     "message": "פתח את דף התוספים"
   },
   "page_update_app_how": {
-    "message": "ב-Dannex Download Manager, בחר עזרה ← בדוק אם קיימים עדכונים..."
+    "message": "ב-DDownloader, בחר עזרה ← בדוק אם קיימים עדכונים..."
   },
   "page_behind": {
-    "message": "גרסה חדשה יותר של התוסף הזה הגיעה עם Dannex Download Manager $version$.",
+    "message": "גרסה חדשה יותר של התוסף הזה הגיעה עם DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "טען מחדש את התוסף כדי להשתמש בו."
   },
   "page_behind_other": {
-    "message": "הוסף את החדשה מתיקיית Dannex Download Manager, כפי שהוספת את זו."
+    "message": "הוסף את החדשה מתיקיית DDownloader, כפי שהוספת את זו."
   },
   "page_check_updates": {
     "message": "בדוק אם קיימים עדכונים"

@@ -7,7 +7,7 @@ fn a_stopped_downloads_files_are_removed_together() {
     let dest = dir.path().join("file.bin");
     let part = mdm_engine::naming::part_path(&dest);
     let state = mdm_engine::state::state_path(&dest);
-    // And those under their former names (`.mdm.part`, Dannex up to 0.6.5).
+    // And those under their former names (`.mdm.part`, DDownloader up to 0.6.5).
     let legacy = mdm_engine::state::legacy_files(&dest);
     for f in [&dest, &part, &state].into_iter().chain(&legacy) {
         std::fs::write(f, b"x").unwrap();

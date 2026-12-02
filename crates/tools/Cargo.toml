@@ -1,6 +1,6 @@
 [package]
 name = "mdm-tools"
-description = "Verified, pinned installs of helper tools (yt-dlp) for Dannex Download Manager"
+description = "Verified, pinned installs of helper tools (yt-dlp) for DDownloader"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -20,7 +20,7 @@ flate2.workspace = true
 futures.workspace = true
 hex.workspace = true
 mdm-engine.workspace = true
-# The Dannex Player's build (mpv.rs): its zip, and macOS's tar.gz inside it, unpacked safely.
+# The DDownloader Player's build (mpv.rs): its zip, and macOS's tar.gz inside it, unpacked safely.
 mdm-extract.workspace = true
 mdm-ipc.workspace = true
 reqwest.workspace = true

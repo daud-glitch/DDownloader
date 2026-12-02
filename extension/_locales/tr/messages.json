@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Tarayıcınızda indirdiğiniz dosyaları, bağlantıları ve videoları bilgisayarınızdaki Dannex Download Manager uygulamasına gönderir."
+    "message": "Tarayıcınızda indirdiğiniz dosyaları, bağlantıları ve videoları bilgisayarınızdaki DDownloader uygulamasına gönderir."
   },
   "menu": {
     "message": "DDM ile İndir"
@@ -36,7 +36,7 @@
     "message": "DDM uygulamasına gönderildi"
   },
   "video_failed": {
-    "message": "Dannex Download Manager yüklü değil veya başlatılamadı"
+    "message": "DDownloader yüklü değil veya başlatılamadı"
   },
   "video_drag": {
     "message": "Videonun kenarı boyunca taşımak için sürükleyin"
@@ -54,28 +54,28 @@
     "message": "Tüm videoları ve sesleri DDM ile indir"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager yüklü değil"
+    "message": "DDownloader yüklü değil"
   },
   "status_installed": {
-    "message": "Dannex Download Manager yüklü"
+    "message": "DDownloader yüklü"
   },
   "status_forbidden": {
-    "message": "Dannex Download Manager uygulamasını güncelleştir"
+    "message": "DDownloader uygulamasını güncelleştir"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager başlamadı"
+    "message": "DDownloader başlamadı"
   },
   "status_host_failed": {
-    "message": "Bir şey Dannex Download Manager uygulamasını engelliyor"
+    "message": "Bir şey DDownloader uygulamasını engelliyor"
   },
   "status_too_large": {
-    "message": "Son indirme Dannex Download Manager uygulamasına gönderilemedi"
+    "message": "Son indirme DDownloader uygulamasına gönderilemedi"
   },
   "status_update_app": {
-    "message": "Bu uzantının sunduğu her şeyi kullanmak için Dannex Download Manager uygulamasını güncelleştirin."
+    "message": "Bu uzantının sunduğu her şeyi kullanmak için DDownloader uygulamasını güncelleştirin."
   },
   "popup_take": {
-    "message": "İndirmeleri Dannex Download Manager uygulamasına gönder"
+    "message": "İndirmeleri DDownloader uygulamasına gönder"
   },
   "popup_proxy": {
     "message": "Bu tarayıcının VPN veya proxy'si üzerinden indir"
@@ -105,28 +105,28 @@
     "message": "Son indirme tarayıcıda kaldı."
   },
   "declined_file_type": {
-    "message": "Dosya türü, Dannex Download Manager uygulamasının listesinde yok (Seçenekler → Dosya türleri)."
+    "message": "Dosya türü, DDownloader uygulamasının listesinde yok (Seçenekler → Dosya türleri)."
   },
   "declined_site": {
-    "message": "Sitesi, Dannex Download Manager uygulamasının dokunmayacağı siteler listesinde (Seçenekler → Dosya türleri)."
+    "message": "Sitesi, DDownloader uygulamasının dokunmayacağı siteler listesinde (Seçenekler → Dosya türleri)."
   },
   "declined_address": {
-    "message": "Adresi, Dannex Download Manager uygulamasının dokunmayacağı adresler listesinde (Seçenekler → Dosya türleri)."
+    "message": "Adresi, DDownloader uygulamasının dokunmayacağı adresler listesinde (Seçenekler → Dosya türleri)."
   },
   "declined_small": {
-    "message": "Dosya, Dannex Download Manager uygulamasının aldığı en küçük dosyadan daha küçük (Seçenekler → Dosya türleri)."
+    "message": "Dosya, DDownloader uygulamasının aldığı en küçük dosyadan daha küçük (Seçenekler → Dosya türleri)."
   },
   "declined_browser": {
-    "message": "Bu tarayıcı, Dannex Download Manager uygulamasının Seçenekler → Genel bölümünde işaretli değil."
+    "message": "Bu tarayıcı, DDownloader uygulamasının Seçenekler → Genel bölümünde işaretli değil."
   },
   "declined_integration_off": {
-    "message": "Tarayıcı entegrasyonu, Dannex Download Manager uygulamasının Seçenekler → Genel bölümünde kapalı."
+    "message": "Tarayıcı entegrasyonu, DDownloader uygulamasının Seçenekler → Genel bölümünde kapalı."
   },
   "declined_site_access": {
     "message": "Bu uzantıya bu sitede izin verilmiyor."
   },
   "declined_handed_back": {
-    "message": "Bu indirme için Dannex Download Manager uygulamasında Tarayıcıyla indir seçeneğini seçtiniz."
+    "message": "Bu indirme için DDownloader uygulamasında Tarayıcıyla indir seçeneğini seçtiniz."
   },
   "video_off": {
     "message": "Bu sitede indirme düğmesi kapalı"
@@ -159,7 +159,7 @@
     "message": "Burada indirilecek video yok"
   },
   "video_playlist": {
-    "message": "Bir video listesi: videoları Dannex Download Manager uygulamasında seçin"
+    "message": "Bir video listesi: videoları DDownloader uygulamasında seçin"
   },
   "video_no_ytdlp": {
     "message": "DDM videolara hazırlanıyor. Birazdan yeniden deneyin."
@@ -168,7 +168,7 @@
     "message": "Arama çok uzun sürdü"
   },
   "video_busy": {
-    "message": "Dannex Download Manager diğer videolarla meşgul"
+    "message": "DDownloader diğer videolarla meşgul"
   },
   "video_queued": {
     "message": "Sıraya eklendi"
@@ -225,7 +225,7 @@
     "message": "Bu bilgisayar"
   },
   "popup_send_remote": {
-    "message": "Başka bir bilgisayardaki Dannex Download Manager"
+    "message": "Başka bir bilgisayardaki DDownloader"
   },
   "popup_remote_code": {
     "message": "Eşleme kodu"
@@ -273,13 +273,13 @@
     "message": "OFF"
   },
   "tip_on": {
-    "message": "Dannex Download Manager açık."
+    "message": "DDownloader açık."
   },
   "tip_off": {
-    "message": "Dannex Download Manager kapalı."
+    "message": "DDownloader kapalı."
   },
   "tip_remote": {
-    "message": "İndirmeler $address$ adresindeki Dannex Download Manager uygulamasına gider.",
+    "message": "İndirmeler $address$ adresindeki DDownloader uygulamasına gider.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Dannex Download Manager uygulamasında kapatıldı"
+    "message": "DDownloader uygulamasında kapatıldı"
   },
   "status_duplicate": {
     "message": "Bu uzantının başka bir kopyası yüklü"
@@ -318,19 +318,19 @@
     "message": "Daha fazla"
   },
   "page_checking": {
-    "message": "Dannex Download Manager aranıyor…"
+    "message": "DDownloader aranıyor…"
   },
   "page_on_lead": {
-    "message": "Bu tarayıcıda başlattığınız indirmeler Dannex Download Manager uygulamasına gider."
+    "message": "Bu tarayıcıda başlattığınız indirmeler DDownloader uygulamasına gider."
   },
   "page_off_lead": {
     "message": "Kapalı olduğu için indirmeler bu tarayıcıda kalıyor."
   },
   "page_remote_title": {
-    "message": "İndirmeler başka bir Dannex Download Manager uygulamasına gidiyor"
+    "message": "İndirmeler başka bir DDownloader uygulamasına gidiyor"
   },
   "page_remote_lead": {
-    "message": "Bu tarayıcıda başlattığınız indirmeler $address$ adresindeki Dannex Download Manager uygulamasına gider.",
+    "message": "Bu tarayıcıda başlattığınız indirmeler $address$ adresindeki DDownloader uygulamasına gider.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Bu uzantı ücretsiz Dannex Download Manager uygulamasını gerektirir. Uygulamayı yükleyin, bu sayfa kendiliğinden güncellenir."
+    "message": "Bu uzantı ücretsiz DDownloader uygulamasını gerektirir. Uygulamayı yükleyin, bu sayfa kendiliğinden güncellenir."
   },
   "page_lead_not_running": {
-    "message": "Tarayıcı başlatmayı denedi ancak çok uzun sürdü. Dannex Download Manager uygulamasını kendiniz başlatın, ardından yeniden deneyin."
+    "message": "Tarayıcı başlatmayı denedi ancak çok uzun sürdü. DDownloader uygulamasını kendiniz başlatın, ardından yeniden deneyin."
   },
   "page_lead_host_failed": {
-    "message": "Genellikle nedeni güvenlik yazılımıdır. Virüsten koruma programınızda Dannex Download Manager uygulamasına izin verin veya yeniden yükleyin."
+    "message": "Genellikle nedeni güvenlik yazılımıdır. Virüsten koruma programınızda DDownloader uygulamasına izin verin veya yeniden yükleyin."
   },
   "page_lead_forbidden": {
-    "message": "Dannex Download Manager uygulamasının bu sürümü bu uzantı için çok eski. En son sürümü yükleyin."
+    "message": "DDownloader uygulamasının bu sürümü bu uzantı için çok eski. En son sürümü yükleyin."
   },
   "page_lead_too_large": {
     "message": "Site çok fazla oturum açma verisi gönderdi. Siteden çıkış yapıp tekrar giriş yapın, ardından yeniden deneyin."
   },
   "page_download": {
-    "message": "Dannex Download Manager uygulamasını indir"
+    "message": "DDownloader uygulamasını indir"
   },
   "page_files_windows": {
     "message": "Windows 10 ve 11 için."
@@ -375,28 +375,28 @@
     "message": "İndirdiğiniz kurulum programını çalıştırın."
   },
   "page_step_macos": {
-    "message": ".dmg dosyasını açın, Dannex Download Manager uygulamasını Uygulamalar'a sürükleyin ve bir kez başlatın."
+    "message": ".dmg dosyasını açın, DDownloader uygulamasını Uygulamalar'a sürükleyin ve bir kez başlatın."
   },
   "page_step_linux": {
-    "message": ".deb veya .rpm dosyasını yükleyin (ya da AppImage'ı çalıştırın), ardından Dannex Download Manager uygulamasını bir kez başlatın."
+    "message": ".deb veya .rpm dosyasını yükleyin (ya da AppImage'ı çalıştırın), ardından DDownloader uygulamasını bir kez başlatın."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager; Windows, Mac ve Linux bilgisayarlarda çalışır. Bunlardan birine yükleyin ve bu uzantıyı oradaki bir tarayıcıya ekleyin."
+    "message": "DDownloader; Windows, Mac ve Linux bilgisayarlarda çalışır. Bunlardan birine yükleyin ve bu uzantıyı oradaki bir tarayıcıya ekleyin."
   },
   "page_step_wait": {
-    "message": "Bu sayfayı açık tutun. Dannex Download Manager hazır olduğunda kendiliğinden değişir."
+    "message": "Bu sayfayı açık tutun. DDownloader hazır olduğunda kendiliğinden değişir."
   },
   "page_step_restart": {
     "message": "Bir dakika sonra hâlâ bir şey olmadı mı? Tarayıcıyı yeniden başlatın."
   },
   "page_step_installed": {
-    "message": "Zaten yüklü mü? Dannex Download Manager uygulamasında Seçenekler → Genel → Tarayıcı entegrasyonunu test et bölümünü açın."
+    "message": "Zaten yüklü mü? DDownloader uygulamasında Seçenekler → Genel → Tarayıcı entegrasyonunu test et bölümünü açın."
   },
   "page_try_again": {
     "message": "Yeniden dene"
   },
   "page_app_options": {
-    "message": "Dannex Download Manager uygulamasının Seçenekleri'ni aç"
+    "message": "DDownloader uygulamasının Seçenekleri'ni aç"
   },
   "page_duplicate_title": {
     "message": "Bu kopyayı kaldır"
@@ -411,10 +411,10 @@
     "message": "Uzantılar sayfasını aç"
   },
   "page_update_app_how": {
-    "message": "Dannex Download Manager uygulamasında şunu seçin: Yardım → Güncelleştirmeleri denetle..."
+    "message": "DDownloader uygulamasında şunu seçin: Yardım → Güncelleştirmeleri denetle..."
   },
   "page_behind": {
-    "message": "Bu uzantının daha yeni bir sürümü Dannex Download Manager $version$ ile geldi.",
+    "message": "Bu uzantının daha yeni bir sürümü DDownloader $version$ ile geldi.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Kullanmak için uzantıyı yeniden yükleyin."
   },
   "page_behind_other": {
-    "message": "Yenisini, bunu eklediğiniz gibi Dannex Download Manager klasöründen ekleyin."
+    "message": "Yenisini, bunu eklediğiniz gibi DDownloader klasöründen ekleyin."
   },
   "page_check_updates": {
     "message": "Güncelleştirmeleri denetle"

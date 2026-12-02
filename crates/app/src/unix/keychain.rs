@@ -34,7 +34,7 @@ mod secret_service {
     const ITEM: &str = "org.freedesktop.Secret.Item";
     const SESSION: &str = "org.freedesktop.Secret.Session";
     /// Groups DDM's entries in Seahorse and the like.
-    const SCHEMA: &str = "io.github.riskraptor.dannexdownloadmanager.Secret";
+    const SCHEMA: &str = "tech.ddownloader.app.Secret";
 
     /// The D-Bus error's kind; its text (the service's own words) is never kept.
     fn fault(e: zbus::Error) -> Fault {

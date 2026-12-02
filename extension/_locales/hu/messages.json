@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "A böngészőben letöltött fájlokat, hivatkozásokat és videókat a számítógépén lévő Dannex Download Manager alkalmazásnak küldi."
+    "message": "A böngészőben letöltött fájlokat, hivatkozásokat és videókat a számítógépén lévő DDownloader alkalmazásnak küldi."
   },
   "menu": {
     "message": "Letöltés a(z) DDM alkalmazással"
@@ -36,7 +36,7 @@
     "message": "Elküldve a következőnek: DDM"
   },
   "video_failed": {
-    "message": "Az Dannex Download Manager nincs telepítve, vagy nem indult el"
+    "message": "Az DDownloader nincs telepítve, vagy nem indult el"
   },
   "video_drag": {
     "message": "Húzza a videó szélére a mozgatáshoz"
@@ -54,28 +54,28 @@
     "message": "Összes videó és hang letöltése a DDM alkalmazással"
   },
   "status_not_installed": {
-    "message": "A(z) Dannex Download Manager nincs telepítve"
+    "message": "A(z) DDownloader nincs telepítve"
   },
   "status_installed": {
-    "message": "A(z) Dannex Download Manager telepítve van"
+    "message": "A(z) DDownloader telepítve van"
   },
   "status_forbidden": {
-    "message": "Dannex Download Manager frissítése"
+    "message": "DDownloader frissítése"
   },
   "status_not_running": {
-    "message": "A(z) Dannex Download Manager nem indult el"
+    "message": "A(z) DDownloader nem indult el"
   },
   "status_host_failed": {
-    "message": "Valami blokkolja a(z) Dannex Download Manager alkalmazást"
+    "message": "Valami blokkolja a(z) DDownloader alkalmazást"
   },
   "status_too_large": {
-    "message": "Az utolsó letöltést nem lehetett átadni a(z) Dannex Download Manager alkalmazásnak"
+    "message": "Az utolsó letöltést nem lehetett átadni a(z) DDownloader alkalmazásnak"
   },
   "status_update_app": {
-    "message": "Frissítse a(z) Dannex Download Manager alkalmazást, hogy a bővítmény minden képességét használhassa."
+    "message": "Frissítse a(z) DDownloader alkalmazást, hogy a bővítmény minden képességét használhassa."
   },
   "popup_take": {
-    "message": "Letöltések küldése ide: Dannex Download Manager"
+    "message": "Letöltések küldése ide: DDownloader"
   },
   "popup_proxy": {
     "message": "Letöltés a böngésző VPN-jén vagy proxyján keresztül"
@@ -105,28 +105,28 @@
     "message": "Az utolsó letöltése a böngészőnél maradt."
   },
   "declined_file_type": {
-    "message": "A fájltípusa nem szerepel a(z) Dannex Download Manager listáján (Beállítások → Fájltípusok)."
+    "message": "A fájltípusa nem szerepel a(z) DDownloader listáján (Beállítások → Fájltípusok)."
   },
   "declined_site": {
-    "message": "A webhelye szerepel a(z) Dannex Download Manager kihagyandó webhelyeinek listáján (Beállítások → Fájltípusok)."
+    "message": "A webhelye szerepel a(z) DDownloader kihagyandó webhelyeinek listáján (Beállítások → Fájltípusok)."
   },
   "declined_address": {
-    "message": "A címe szerepel a(z) Dannex Download Manager kihagyandó címeinek listáján (Beállítások → Fájltípusok)."
+    "message": "A címe szerepel a(z) DDownloader kihagyandó címeinek listáján (Beállítások → Fájltípusok)."
   },
   "declined_small": {
-    "message": "Kisebb, mint a legkisebb fájl, amelyet a(z) Dannex Download Manager átvesz (Beállítások → Fájltípusok)."
+    "message": "Kisebb, mint a legkisebb fájl, amelyet a(z) DDownloader átvesz (Beállítások → Fájltípusok)."
   },
   "declined_browser": {
-    "message": "Ez a böngésző nincs bejelölve a(z) Dannex Download Manager Beállítások → Általános oldalán."
+    "message": "Ez a böngésző nincs bejelölve a(z) DDownloader Beállítások → Általános oldalán."
   },
   "declined_integration_off": {
-    "message": "A böngészőintegráció ki van kapcsolva a(z) Dannex Download Manager Beállítások → Általános oldalán."
+    "message": "A böngészőintegráció ki van kapcsolva a(z) DDownloader Beállítások → Általános oldalán."
   },
   "declined_site_access": {
     "message": "Ez a bővítmény nem engedélyezett azon a webhelyen."
   },
   "declined_handed_back": {
-    "message": "A(z) Dannex Download Manager alkalmazásban a Letöltés a böngészővel lehetőséget választotta ehhez a letöltéshez."
+    "message": "A(z) DDownloader alkalmazásban a Letöltés a böngészővel lehetőséget választotta ehhez a letöltéshez."
   },
   "video_off": {
     "message": "A letöltés gomb ezen a webhelyen ki van kapcsolva"
@@ -159,7 +159,7 @@
     "message": "Itt nincs letölthető videó"
   },
   "video_playlist": {
-    "message": "Videók listája: válassza ki őket a Dannex Download Manager alkalmazásban"
+    "message": "Videók listája: válassza ki őket a DDownloader alkalmazásban"
   },
   "video_no_ytdlp": {
     "message": "A DDM felkészül a videókra. Próbálja újra egy pillanat múlva."
@@ -168,7 +168,7 @@
     "message": "A keresés túl sokáig tartott"
   },
   "video_busy": {
-    "message": "A Dannex Download Manager alkalmazás más videókkal van elfoglalva"
+    "message": "A DDownloader alkalmazás más videókkal van elfoglalva"
   },
   "video_queued": {
     "message": "Hozzáadva a sorhoz"
@@ -225,7 +225,7 @@
     "message": "Ez a számítógép"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager másik számítógépen"
+    "message": "DDownloader másik számítógépen"
   },
   "popup_remote_code": {
     "message": "Párosítási kód"
@@ -273,13 +273,13 @@
     "message": "KI"
   },
   "tip_on": {
-    "message": "A(z) Dannex Download Manager be van kapcsolva."
+    "message": "A(z) DDownloader be van kapcsolva."
   },
   "tip_off": {
-    "message": "A(z) Dannex Download Manager ki van kapcsolva."
+    "message": "A(z) DDownloader ki van kapcsolva."
   },
   "tip_remote": {
-    "message": "A letöltések a(z) $address$ címen lévő Dannex Download Manager alkalmazásba kerülnek.",
+    "message": "A letöltések a(z) $address$ címen lévő DDownloader alkalmazásba kerülnek.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Kikapcsolva a(z) Dannex Download Manager alkalmazásban"
+    "message": "Kikapcsolva a(z) DDownloader alkalmazásban"
   },
   "status_duplicate": {
     "message": "A bővítmény másik példánya is telepítve van"
@@ -318,19 +318,19 @@
     "message": "Továbbiak"
   },
   "page_checking": {
-    "message": "Dannex Download Manager keresése…"
+    "message": "DDownloader keresése…"
   },
   "page_on_lead": {
-    "message": "A böngészőben indított letöltések a(z) Dannex Download Manager alkalmazásba kerülnek."
+    "message": "A böngészőben indított letöltések a(z) DDownloader alkalmazásba kerülnek."
   },
   "page_off_lead": {
     "message": "Ki van kapcsolva, ezért a letöltések ebben a böngészőben maradnak."
   },
   "page_remote_title": {
-    "message": "A letöltések másik Dannex Download Manager alkalmazásba kerülnek"
+    "message": "A letöltések másik DDownloader alkalmazásba kerülnek"
   },
   "page_remote_lead": {
-    "message": "A böngészőben indított letöltések a(z) $address$ címen lévő Dannex Download Manager alkalmazásba kerülnek.",
+    "message": "A böngészőben indított letöltések a(z) $address$ címen lévő DDownloader alkalmazásba kerülnek.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Ehhez a bővítményhez az ingyenes Dannex Download Manager alkalmazás kell. Telepítse, és ez az oldal magától frissül."
+    "message": "Ehhez a bővítményhez az ingyenes DDownloader alkalmazás kell. Telepítse, és ez az oldal magától frissül."
   },
   "page_lead_not_running": {
-    "message": "A böngésző megpróbálta elindítani, de túl sokáig tartott. Indítsa el a(z) Dannex Download Manager alkalmazást saját kezűleg, majd próbálja újra."
+    "message": "A böngésző megpróbálta elindítani, de túl sokáig tartott. Indítsa el a(z) DDownloader alkalmazást saját kezűleg, majd próbálja újra."
   },
   "page_lead_host_failed": {
-    "message": "Általában biztonsági szoftver az oka. Engedélyezze a(z) Dannex Download Manager alkalmazást a víruskeresőben, vagy telepítse újra."
+    "message": "Általában biztonsági szoftver az oka. Engedélyezze a(z) DDownloader alkalmazást a víruskeresőben, vagy telepítse újra."
   },
   "page_lead_forbidden": {
-    "message": "A(z) Dannex Download Manager ezen verziója túl régi ehhez a bővítményhez. Telepítse a legújabbat."
+    "message": "A(z) DDownloader ezen verziója túl régi ehhez a bővítményhez. Telepítse a legújabbat."
   },
   "page_lead_too_large": {
     "message": "A webhely túl sok bejelentkezési adatot küldött. Jelentkezzen ki a webhelyről, majd be újra, és próbálja újra."
   },
   "page_download": {
-    "message": "Dannex Download Manager letöltése"
+    "message": "DDownloader letöltése"
   },
   "page_files_windows": {
     "message": "Windows 10-hez és 11-hez."
@@ -375,28 +375,28 @@
     "message": "Futtassa a letöltött telepítőt."
   },
   "page_step_macos": {
-    "message": "Nyissa meg a .dmg fájlt, húzza a(z) Dannex Download Manager alkalmazást az Alkalmazások mappába, és indítsa el egyszer."
+    "message": "Nyissa meg a .dmg fájlt, húzza a(z) DDownloader alkalmazást az Alkalmazások mappába, és indítsa el egyszer."
   },
   "page_step_linux": {
-    "message": "Telepítse a .deb vagy .rpm csomagot (vagy futtassa az AppImage-et), majd egyszer indítsa el a(z) Dannex Download Manager alkalmazást."
+    "message": "Telepítse a .deb vagy .rpm csomagot (vagy futtassa az AppImage-et), majd egyszer indítsa el a(z) DDownloader alkalmazást."
   },
   "page_step_other": {
-    "message": "A(z) Dannex Download Manager Windows, Mac és Linux számítógépeken fut. Telepítse az egyikre, és adja hozzá ezt a bővítményt ott egy böngészőhöz."
+    "message": "A(z) DDownloader Windows, Mac és Linux számítógépeken fut. Telepítse az egyikre, és adja hozzá ezt a bővítményt ott egy böngészőhöz."
   },
   "page_step_wait": {
-    "message": "Tartsa nyitva ezt az oldalt. Magától frissül, amikor a(z) Dannex Download Manager készen áll."
+    "message": "Tartsa nyitva ezt az oldalt. Magától frissül, amikor a(z) DDownloader készen áll."
   },
   "page_step_restart": {
     "message": "Egy perc után sem történik semmi? Indítsa újra a böngészőt."
   },
   "page_step_installed": {
-    "message": "Már telepítve van? A(z) Dannex Download Manager alkalmazásban nyissa meg a Beállítások → Általános → Böngészőintegráció tesztelése lehetőséget."
+    "message": "Már telepítve van? A(z) DDownloader alkalmazásban nyissa meg a Beállítások → Általános → Böngészőintegráció tesztelése lehetőséget."
   },
   "page_try_again": {
     "message": "Próbálja újra"
   },
   "page_app_options": {
-    "message": "Dannex Download Manager beállításainak megnyitása"
+    "message": "DDownloader beállításainak megnyitása"
   },
   "page_duplicate_title": {
     "message": "Ennek a példánynak az eltávolítása"
@@ -411,10 +411,10 @@
     "message": "A bővítmények oldalának megnyitása"
   },
   "page_update_app_how": {
-    "message": "A(z) Dannex Download Manager alkalmazásban válassza ezt: Súgó → Frissítések keresése..."
+    "message": "A(z) DDownloader alkalmazásban válassza ezt: Súgó → Frissítések keresése..."
   },
   "page_behind": {
-    "message": "Ennek a bővítménynek újabb verziója jött a(z) Dannex Download Manager $version$ verzióval.",
+    "message": "Ennek a bővítménynek újabb verziója jött a(z) DDownloader $version$ verzióval.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "A használatához töltse újra a bővítményt."
   },
   "page_behind_other": {
-    "message": "Adja hozzá az újat a(z) Dannex Download Manager mappájából, ahogy ezt is hozzáadta."
+    "message": "Adja hozzá az újat a(z) DDownloader mappájából, ahogy ezt is hozzáadta."
   },
   "page_check_updates": {
     "message": "Frissítések keresése"

@@ -41,7 +41,7 @@ impl TurnOffCountdown {
         question(
             ctx,
             "turn-off",
-            "Dannex Download Manager",
+            "DDownloader",
             [374.0, 100.0],
             false,
             winui::LIGHT_BG(),

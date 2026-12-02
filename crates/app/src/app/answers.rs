@@ -19,7 +19,7 @@ impl App {
         self.help_dialogs(ctx);
         self.safety_dialogs(ctx);
         self.missing_dialogs(ctx);
-        // The window that gets the Dannex Player when it is missing as something plays.
+        // The window that gets the DDownloader Player when it is missing as something plays.
         player::dialogs(ctx, &self.rt);
         self.duplicate_answer(ctx);
         self.queue_pick_answer(ctx);

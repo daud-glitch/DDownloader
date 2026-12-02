@@ -1,4 +1,4 @@
-// Dannex Download Manager's download button over videos (a content script, in every page and
+// DDownloader's download button over videos (a content script, in every page and
 // frame). Our own design: a small pill at the video's edge that appears while the pointer is
 // over the video (or it has the keyboard's focus) and fades when the pointer rests or leaves.
 // Clicking it has the app look the video up (an embedded player's own address, which yt-dlp

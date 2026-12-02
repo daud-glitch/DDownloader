@@ -288,8 +288,8 @@ pub fn schema() -> serde_json::Value {
     let defs = generator.take_definitions(true);
     serde_json::json!({
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$id": "https://dannex.kavangi.co.ke/automation-api.schema.json",
-        "title": "Dannex Download Manager automation API",
+        "$id": "https://www.ddownloader.tech/automation-api.schema.json",
+        "title": "DDownloader automation API",
         "description": "One JSON line to the port in ipc.json (on 127.0.0.1), one line back. \
             A request is `Request`. A command (an address to add, start_queue) is answered \
             `ok`; a question is answered with the JSON object for it (`ListAnswer`, \
@@ -299,7 +299,7 @@ pub fn schema() -> serde_json::Value {
             download with the browser is answered `handed-back`. The browser's quality menu \
             (`video_lookup`, `video_poll`, `video_pick`, `video_cancel`, sent by its native \
             host) is answered with a `VideoLookupAnswer`. \
-            Guide: https://github.com/Riskraptor/dannexdownloadmanager/blob/main/docs/command-line.md#the-automation-api",
+            Guide: https://www.ddownloader.tech/blob/main/docs/command-line.md#the-automation-api",
         "$ref": request.get("$ref").cloned().unwrap_or(serde_json::Value::Null),
         "$defs": defs,
     })

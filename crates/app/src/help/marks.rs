@@ -164,7 +164,7 @@ pub(super) fn failure_words(f: &crate::update::Failure) -> (String, String) {
         ),
         F::NoAccess(dir) => (
             fmt(
-                // i18n: Update now failed (headline); {folder} is DDM's folder, like "C:\Program Files\Dannex Download Manager"
+                // i18n: Update now failed (headline); {folder} is DDM's folder, like "C:\Program Files\DDownloader"
                 t("DDM can't change its folder ({folder})."),
                 &[("folder", &path(dir))],
             ),

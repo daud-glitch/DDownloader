@@ -133,7 +133,7 @@ fn portal_open_with(path: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// Options → Downloads → open magnet links and .torrent files with Dannex Download Manager:
+/// Options → Downloads → open magnet links and .torrent files with DDownloader:
 /// Linux records it with xdg-mime for the desktop entry the packages install (turning it off
 /// leaves the choice to the desktop's settings). Not on macOS yet: it hands links to an app as
 /// open-URL events, which the app doesn't receive.
@@ -146,7 +146,7 @@ pub fn set_torrent_handlers(on: bool) {
     if on && !cfg!(target_os = "macos") {
         spawn(Command::new("xdg-mime").args([
             "default",
-            "dannexdownloadmanager.desktop",
+            "ddownloader.desktop",
             "x-scheme-handler/magnet",
             "application/x-bittorrent",
         ]));

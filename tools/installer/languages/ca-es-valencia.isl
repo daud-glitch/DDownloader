@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Valencian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Valencian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Desinstal·lant %1.
 TaskBrowser=Configura la integració del &navegador (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Obri els fitxers .&torrent i els enllaços magnet amb DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Instal·la Dannex &Player per a veure vídeos mentre es baixen
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Instal·la DDownloader &Player per a veure vídeos mentre es baixen
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Inicia DDM quan s’inicie &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Unes quantes opcions
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager les pot configurar per tu.
+ChoicesDesc=DDownloader Download Manager les pot configurar per tu.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Algunes parts acabaran de configurar-se la pròxima vegada que estigues en línia.
 ;en Launch=Start {#AppName}
-Launch=Inicia Dannex Download Manager
+Launch=Inicia DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Afig Dannex Download Manager al meu &navegador
+AddExtension=Afig DDownloader Download Manager al meu &navegador
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Vols esborrar també la llista de descàrregues i la configuració?%n%nEls fitxers descarregats no es toquen de cap manera.

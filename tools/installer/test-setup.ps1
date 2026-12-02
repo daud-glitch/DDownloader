@@ -1,5 +1,5 @@
 # The Windows setup installed and removed for real, every choice and path, without touching the
-# installed Dannex Download Manager: tools/installer/mdm.iss's test build (/DTestBuild=<work>) has
+# installed DDownloader: tools/installer/mdm.iss's test build (/DTestBuild=<work>) has
 # its own AppId, name, install, Start menu and desktop folders, registry names, browser host name,
 # keychain entries and data folder, all under or named for the work folder. It runs on a Windows
 # desktop of its own (CreateDesktop), with DDM off the screens (MDM_OFFSCREEN): nothing shows on
@@ -36,7 +36,7 @@
 #                   Restart Manager page; the helpers step runs with --player and gets what is
 #                   missing (online: yt-dlp when -Tools has only ffmpeg); Finished without the
 #                   offline note
-#   wizard-noplayer interactive, Dannex Player unticked: --install-helpers alone
+#   wizard-noplayer interactive, DDownloader Player unticked: --install-helpers alone
 #   offline         interactive, the network unreachable (a proxy that answers nothing): the
 #                   Finished page says some parts finish once online; DDM, started online, gets
 #                   the missing helper by itself
@@ -132,16 +132,16 @@ $Programs = Join-Path $Work "programs"
 $Desktop = Join-Path $Work "desktop"
 $Logs = Join-Path $Work "logs"
 $Setups = Join-Path $Work "setups"
-$Exe = Join-Path $App "dannexdownloadmanager.exe"
-$AppName = "Dannex Download Manager Setup Test"
+$Exe = Join-Path $App "ddownloader.exe"
+$AppName = "DDownloader Setup Test"
 $Uninstall = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{8E0D5A51-3C1B-4B8E-9F60-2D5B0C7A9E14}_is1"
 $RunKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
-$RunValue = "DannexDownloadManagerTestSetup"
-$LangKey = "HKCU:\Software\DannexDownloadManagerTestSetup"
-$TorrentClass = "HKCU:\Software\Classes\DannexDownloadManagerTestSetup.torrent"
+$RunValue = "DDownloaderTestSetup"
+$LangKey = "HKCU:\Software\DDownloaderTestSetup"
+$TorrentClass = "HKCU:\Software\Classes\DDownloaderTestSetup.torrent"
 $TorrentExt = "HKCU:\Software\Classes\.ddmtestsetuptorrent"
 $MagnetClass = "HKCU:\Software\Classes\ddmtestsetupmagnet"
-$HostName = "com.dannexdownloadmanager.testsetup"
+$HostName = "tech.ddownloader.testsetup"
 $HostKeys = @("Software\Google\Chrome\NativeMessagingHosts", "Software\Chromium\NativeMessagingHosts",
   "Software\Microsoft\Edge\NativeMessagingHosts", "Software\BraveSoftware\Brave-Browser\NativeMessagingHosts",
   "Software\Mozilla\NativeMessagingHosts")
@@ -153,7 +153,7 @@ $env:DDM_DATA_DIR = $Data
 $env:MDM_OFFSCREEN = "1"
 $env:MDM_KEYCHAIN_SERVICE = $KeychainService
 $env:MDM_TEST_RUN_VALUE = $RunValue
-$env:MDM_TEST_INSTALL_KEY = "Software\DannexDownloadManagerTestSetup"
+$env:MDM_TEST_INSTALL_KEY = "Software\DDownloaderTestSetup"
 $env:MDM_TEST_HOST_NAME = $HostName
 
 # ---- The installed DDM, read before and compared after ---------------------------------------
@@ -163,12 +163,12 @@ function Get-RealState {
     param($key, $name)
     try { (Get-ItemProperty -LiteralPath $key -ErrorAction Stop).$name } catch { $null }
   }
-  $vals["run"] = & $read $RunKey "DannexDownloadManager"
+  $vals["run"] = & $read $RunKey "DDownloader"
   $vals["magnet"] = & $read "HKCU:\Software\Classes\magnet\shell\open\command" "(default)"
   $vals["torrent-ext"] = & $read "HKCU:\Software\Classes\.torrent" "(default)"
-  $vals["torrent-class"] = & $read "HKCU:\Software\Classes\DannexDownloadManager.torrent\shell\open\command" "(default)"
-  $vals["install-language"] = & $read "HKCU:\Software\DannexDownloadManager" "InstallLanguage"
-  foreach ($k in $HostKeys) { $vals["host $k"] = & $read "HKCU:\$k\com.dannexdownloadmanager.host" "(default)" }
+  $vals["torrent-class"] = & $read "HKCU:\Software\Classes\DDownloader.torrent\shell\open\command" "(default)"
+  $vals["install-language"] = & $read "HKCU:\Software\DDownloader" "InstallLanguage"
+  foreach ($k in $HostKeys) { $vals["host $k"] = & $read "HKCU:\$k\tech.ddownloader.host" "(default)" }
   $vals["chrome-offer"] = (Get-ChildItem "HKCU:\Software\Google\Chrome\Extensions" -ErrorAction SilentlyContinue | ForEach-Object PSChildName) -join ","
   $real = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{CF4A5FBF-E3D1-463D-9E89-4E26D222BC75}_is1"
   $vals["installed-version"] = & $read $real "DisplayVersion"
@@ -177,11 +177,11 @@ function Get-RealState {
     foreach ($f in Get-ChildItem -LiteralPath $loc -File -Filter *.exe) { $vals["file $($f.Name)"] = "$($f.Length) $($f.LastWriteTimeUtc.Ticks)" }
     # The installed DDM's own processes (DDM and its crash monitor): running as they were, or not
     # running as they weren't. (The person may start or quit it meanwhile: that shows here too.)
-    $installed = Join-Path $loc "dannexdownloadmanager.exe"
-    $vals["processes"] = (Get-CimInstance Win32_Process -Filter "Name='dannexdownloadmanager.exe'" |
+    $installed = Join-Path $loc "ddownloader.exe"
+    $vals["processes"] = (Get-CimInstance Win32_Process -Filter "Name='ddownloader.exe'" |
         Where-Object { $_.ExecutablePath -ieq $installed } | ForEach-Object { "$($_.ProcessId)" } | Sort-Object) -join ","
   }
-  $vals["sign-ins"] = @(cmdkey /list | Select-String -SimpleMatch "Dannex Download Manager/").Count
+  $vals["sign-ins"] = @(cmdkey /list | Select-String -SimpleMatch "DDownloader/").Count
   return $vals
 }
 
@@ -276,7 +276,7 @@ function Get-Value($key, $name) {
 
 # Programs running from the test's install folder (DDM and its crash monitor).
 function Get-TestProcs {
-  @(Get-CimInstance Win32_Process -Filter "Name='dannexdownloadmanager.exe'" |
+  @(Get-CimInstance Win32_Process -Filter "Name='ddownloader.exe'" |
       Where-Object { $_.ExecutablePath -and ($_.ExecutablePath -ieq $Exe) })
 }
 
@@ -397,7 +397,7 @@ function Test-ListHas([string]$url) {
 # to close.
 function Check-ClosedFirst([string]$log, [bool]$wasRunning = $true) {
   $text = Get-Content -Raw (Join-Path $Logs $log)
-  if ($wasRunning) { Check ($text -match "Dannex Download Manager has quit") "the setup closed the running DDM itself" }
+  if ($wasRunning) { Check ($text -match "DDownloader has quit") "the setup closed the running DDM itself" }
   # Its words when it finds one: "RestartManager found an application using one of our files".
   Check ($text -notmatch "RestartManager found an application|Defaulting to Abort") "Restart Manager found nothing to close"
   Check ($text -notmatch "is still running") "DDM didn't stay running"
@@ -535,7 +535,7 @@ function Stop-TestDDM {
 }
 
 function Check-Installed([string]$from) {
-  foreach ($f in "dannexdownloadmanager.exe", "dannexdownloadmanager-nmhost.exe", "dannexdownloadmanager-cli.exe", "dannexdownloadmanager-mcp.exe") {
+  foreach ($f in "ddownloader.exe", "ddownloader-nmhost.exe", "ddownloader-cli.exe", "ddownloader-mcp.exe") {
     $a = Join-Path $App $f; $b = Join-Path $from $f
     Check ((Test-Path $a) -and ((Get-FileHash $a).Hash -eq (Get-FileHash $b).Hash)) "$f is the one from $from"
   }
@@ -555,7 +555,7 @@ function Check-Choices([string[]]$on, [switch]$Started) {
         $cmd = Get-Value "$TorrentClass\shell\open\command" "(default)"
         $mag = Get-Value "$MagnetClass\shell\open\command" "(default)"
         $ext = Get-Value $TorrentExt "(default)"
-        $ok = ($cmd -like "*$Exe*") -and ($mag -like "*$Exe*") -and ($ext -eq "DannexDownloadManagerTestSetup.torrent")
+        $ok = ($cmd -like "*$Exe*") -and ($mag -like "*$Exe*") -and ($ext -eq "DDownloaderTestSetup.torrent")
         Check ($want -eq $ok) ".torrent files and magnet links open with the test's DDM: $want"
       }
       "startup" {
@@ -677,7 +677,7 @@ $scenarios["wizard"] = {
   Check ($r.code -eq 0) "the wizard's exit code 0 ($($r.code))"
   Check-ClosedFirst "wizard.log"
   $text = Get-Content -Raw (Join-Path $Logs "wizard.log")
-  Check ($text -match "The video helpers: --install-helpers --player") "the helpers step asked for Dannex Player too"
+  Check ($text -match "The video helpers: --install-helpers --player") "the helpers step asked for DDownloader Player too"
   Check ($text -match "The video helpers: exit code 0") "and got everything (online)"
   Check (($r.seen -join "`n") -notmatch [regex]::Escape("The following applications are using files")) "no page listing applications to close"
   Check (($r.seen -join "`n") -match "Setup has finished installing") "the Finished page"

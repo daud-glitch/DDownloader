@@ -40,7 +40,7 @@ const SORRY: &[&str] = &[
 pub fn text(input: &Input, home: Option<&Path>) -> String {
     let kind = input.kind.unwrap_or(Kind::Crash);
     let mut s = String::new();
-    let _ = writeln!(s, "---- Dannex Download Manager crash report ----");
+    let _ = writeln!(s, "---- DDownloader crash report ----");
     let n = input.time.bytes().map(usize::from).sum::<usize>();
     let _ = writeln!(s, "// {}", SORRY[n % SORRY.len()]);
     let _ = writeln!(s);
@@ -355,7 +355,7 @@ pub fn description(kind: Kind, notes: &Notes) -> &'static str {
 
 /// A short, stable name for the problem, the same for every report of it (it finds the issue
 /// already filed for it): the kind and the first of DDM's own functions on the stack that
-/// matters ("freeze in dannexdownloadmanager::winui::combo_edit").
+/// matters ("freeze in ddownloader::winui::combo_edit").
 pub fn signature(kind: Kind, input: &Input) -> String {
     let main_module = main_module(input);
     // The freeze ended before the snapshot: its stack says nothing about it, and without this
@@ -535,12 +535,12 @@ fn over_before_snapshot(kind: Kind, input: &Input) -> bool {
 
 /// The first frame in the program's own code, past the system, Rust's standard library, locks,
 /// panics and the crash reporter itself: a function of the program's own crates first (named as
-/// its main module, the dump's first: "dannexdownloadmanager", or DDM's `mdm_*` crates), else
+/// its main module, the dump's first: "ddownloader", or DDM's `mdm_*` crates), else
 /// of any crate linked into it (egui, winit…).
 fn first_own_frame(frames: &[Frame], main_module: Option<&str>) -> Option<String> {
     let own_crate = main_module
         .map(|m| m.split('.').next().unwrap_or(m).replace('-', "_"))
-        .unwrap_or_else(|| "dannexdownloadmanager".to_owned());
+        .unwrap_or_else(|| "ddownloader".to_owned());
     let paths: Vec<String> = frames
         .iter()
         .filter(|f| main_module.is_none_or(|m| f.module.as_deref() == Some(m)))
@@ -691,7 +691,7 @@ mod tests {
             function: Some(f.to_owned()),
             file: Some(r"D:\build\mdm\crates\app\src\winui.rs".to_owned()),
             line: Some(2088),
-            module: Some("dannexdownloadmanager.exe".to_owned()),
+            module: Some("ddownloader.exe".to_owned()),
             offset: 0x1234,
         }
     }
@@ -706,8 +706,8 @@ mod tests {
                     frames: vec![
                         frame("parking_lot::raw_rwlock::RawRwLock::lock_exclusive_slow"),
                         frame("egui::context::Context::write<egui::memory::Memory>"),
-                        frame("dannexdownloadmanager::winui::combo_edit::{{closure}}"),
-                        frame("dannexdownloadmanager::dialogs::AddUrl::show"),
+                        frame("ddownloader::winui::combo_edit::{{closure}}"),
+                        frame("ddownloader::dialogs::AddUrl::show"),
                     ],
                 },
                 Thread {
@@ -746,7 +746,7 @@ mod tests {
         };
         assert_eq!(
             signature(Kind::Freeze, &input),
-            "freeze in dannexdownloadmanager::winui::combo_edit"
+            "freeze in ddownloader::winui::combo_edit"
         );
         let t = text(&input, Some(Path::new(r"C:\Users\Someone")));
         assert!(t.contains("-- Window thread (frozen): main (1) --"));
@@ -814,8 +814,8 @@ mod tests {
     fn stopped_in_own_code() -> Analysis {
         let mut a = frozen();
         a.threads[0].frames = vec![
-            frame("dannexdownloadmanager::app::App::dialogs"),
-            frame("dannexdownloadmanager::app::impl$2::ui"),
+            frame("ddownloader::app::App::dialogs"),
+            frame("ddownloader::app::impl$2::ui"),
         ];
         a
     }
@@ -835,12 +835,12 @@ mod tests {
         // Without symbols, DDM's own module counts as ordinary code, a system one as a wait.
         let mut bare = stopped_in_own_code();
         bare.modules = vec![crate::analyze::ModuleInfo {
-            name: "dannexdownloadmanager.exe".into(),
+            name: "ddownloader.exe".into(),
             ..Default::default()
         }];
         bare.threads[0].frames[0].function = None;
         let f = freeze_with(&bare, 400).notes.freeze.unwrap();
-        let main = Some("dannexdownloadmanager.exe");
+        let main = Some("ddownloader.exe");
         assert_eq!(
             stuck(&f, bare.threads[0].frames.first(), main),
             Some(Stuck::Starved)
@@ -863,7 +863,7 @@ mod tests {
     }
 
     /// #355, as reported: the dump was written 7 s after it was asked for, when the window thread
-    /// was back in the event loop. Not a deadlock, not "in dannexdownloadmanager::app".
+    /// was back in the event loop. Not a deadlock, not "in ddownloader::app".
     #[test]
     fn a_freeze_over_before_the_snapshot_says_so() {
         let mut a = frozen();
@@ -879,8 +879,8 @@ mod tests {
                 "winit::platform_impl::windows::event_loop::EventLoop::wait_for_messages<enum2$<eframe::native::winit_integration::UserEvent> >",
             ),
             frame("eframe::run_native"),
-            frame("dannexdownloadmanager::app"),
-            frame("dannexdownloadmanager::main"),
+            frame("ddownloader::app"),
+            frame("ddownloader::main"),
         ];
         let input = freeze_with(&a, 0);
         assert_eq!(
@@ -903,7 +903,7 @@ mod tests {
         let input = freeze_with(&a, 10);
         assert_eq!(
             signature(Kind::Freeze, &input),
-            "freeze in dannexdownloadmanager::winui::combo_edit"
+            "freeze in ddownloader::winui::combo_edit"
         );
         assert!(
             text(&input, None).contains("Its thread was waiting (it ran 0.0 of 7.5 s): a deadlock")
@@ -916,7 +916,7 @@ mod tests {
         let input = freeze_with(&a, 7_300);
         assert_eq!(
             signature(Kind::Freeze, &input),
-            "freeze in dannexdownloadmanager::app::App::dialogs"
+            "freeze in ddownloader::app::App::dialogs"
         );
         assert!(
             text(&input, None)
@@ -959,8 +959,8 @@ mod tests {
     #[test]
     fn function_names_lose_generics_and_closures() {
         assert_eq!(
-            trim_function("dannexdownloadmanager::winui::combo_edit::{{closure}}"),
-            "dannexdownloadmanager::winui::combo_edit"
+            trim_function("ddownloader::winui::combo_edit::{{closure}}"),
+            "ddownloader::winui::combo_edit"
         );
         assert_eq!(
             trim_function("mdm_engine::job::Job<alloc::string::String>::run"),

@@ -2,10 +2,10 @@
 //!
 //! The monitor waits without a window. When DDM crashes, panics or freezes, mdm-crash writes the
 //! dump and this window opens: what happened, a box for what the user was doing, the whole report
-//! to read, and Send on GitHub (the browser opens the Crash report form filled in; nothing is sent
-//! by itself). Behind it, the report is made readable: the release's symbols are fetched when the
-//! stacks show bare addresses, and GitHub is searched for the issue already filed for the same
-//! problem. An unexplained exit (it may be the system shutting down) is only saved, no window.
+//! to read, and Report the problem (copies the report and opens the website's guide, which says
+//! how to send it; nothing is sent by itself). Behind it, the report is made readable: the
+//! release's symbols are fetched when the stacks show bare addresses. An unexplained exit (it may
+//! be the system shutting down) is only saved, no window.
 
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, channel};
@@ -14,7 +14,7 @@ use std::time::Duration;
 
 use egui::{Pos2, Rect, Ui, ViewportBuilder};
 use mdm_crash::MonitorArgs;
-use mdm_crash::github::{self, Found};
+use mdm_crash::link;
 use mdm_crash::monitor::{self, Event};
 use mdm_crash::protocol::{Kind, Notes};
 use mdm_crash::report::{self, Made};
@@ -101,7 +101,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
         ViewportBuilder::default()
             // As the title bar reads it (right to left in an RTL interface); found by it below.
             .with_title(crate::i18n::window_title(crate::i18n::t(
-                "Dannex Download Manager crash report",
+                "DDownloader crash report",
             )))
             .with_inner_size([CLIENT[0] * zoom, CLIENT[1] * zoom])
             .with_resizable(false)
@@ -129,7 +129,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
     );
     plan.watched = false;
     let data = m.data.clone();
-    crate::renderer::run("dannexdownloadmanager-crash", &plan, options, move |cc| {
+    crate::renderer::run("ddownloader-crash", &plan, options, move |cc| {
         crate::scale::start(&cc.egui_ctx, zoom);
         crate::theme::select(&crate::theme::startup_id(&settings.theme), &cc.egui_ctx);
         crate::theme::apply(&cc.egui_ctx);
@@ -183,8 +183,6 @@ struct Shared {
     fetching: Option<(u64, Option<u64>)>,
     /// The symbols couldn't be fetched (why).
     no_symbols: Option<String>,
-    searching: bool,
-    found: Option<Found>,
 }
 
 struct ReportWindow {
@@ -192,7 +190,6 @@ struct ReportWindow {
     shared: Arc<Mutex<Shared>>,
     events: Receiver<Event>,
     what: String,
-    attach: bool,
     recovered: bool,
     /// Something to tell under the report (copied, sent…).
     told: Option<String>,
@@ -217,7 +214,6 @@ impl ReportWindow {
             shared,
             events,
             what: String::new(),
-            attach: false,
             told: None,
             icon: None,
             caption_set: false,
@@ -264,13 +260,6 @@ fn prepare(job: &Job, shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
         else {
             return;
         };
-        let Ok(http) = reqwest::Client::builder()
-            .user_agent(concat!("DannexDownloadManager/", env!("CARGO_PKG_VERSION")))
-            .timeout(Duration::from_secs(120))
-            .build()
-        else {
-            return;
-        };
         // The release's symbols, when the stacks need them and they aren't here yet.
         if let (Some(v), true, false) = (version.as_deref(), missing, from_source)
             && !mdm_crash::symbols::have(&data, v)
@@ -298,19 +287,6 @@ fn prepare(job: &Job, shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
                     set(&shared, &ctx, |s| s.no_symbols = Some(e));
                 }
             }
-        }
-        // The issue already filed for the same problem.
-        let signature = shared
-            .lock()
-            .ok()
-            .and_then(|s| s.made.as_ref().map(|m| m.signature.clone()));
-        if let Some(sig) = signature {
-            set(&shared, &ctx, |s| s.searching = true);
-            let found = rt.block_on(github::find(&http, &sig));
-            set(&shared, &ctx, |s| {
-                s.searching = false;
-                s.found = found;
-            });
         }
     });
 }
@@ -344,7 +320,7 @@ impl eframe::App for ReportWindow {
         #[cfg(windows)]
         if !self.caption_dwm {
             self.caption_dwm = crate::win32::caption_dark(
-                &crate::i18n::window_title(crate::i18n::t("Dannex Download Manager crash report")),
+                &crate::i18n::window_title(crate::i18n::t("DDownloader crash report")),
                 crate::theme::dark_surface(),
             );
         }
@@ -372,29 +348,23 @@ impl ReportWindow {
         match self.job.kind {
             // i18n: crash report window heading: the window of DDM stopped answering, then answered again
             Kind::Freeze if self.recovered => {
-                crate::i18n::t("Dannex Download Manager stopped responding for a while")
+                crate::i18n::t("DDownloader stopped responding for a while")
             }
             // i18n: crash report window heading: DDM's window doesn't answer (frozen)
-            Kind::Freeze => crate::i18n::t("Dannex Download Manager stopped responding"),
+            Kind::Freeze => crate::i18n::t("DDownloader stopped responding"),
             // i18n: crash report window heading: an internal error, DDM still running
-            Kind::Panic if alive => crate::i18n::t("Dannex Download Manager hit an internal error"),
+            Kind::Panic if alive => crate::i18n::t("DDownloader hit an internal error"),
             // i18n: crash report window heading: DDM crashed and is gone
-            _ => crate::i18n::t("Dannex Download Manager closed unexpectedly"),
+            _ => crate::i18n::t("DDownloader closed unexpectedly"),
         }
     }
 
     fn body(&mut self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();
         let alive = self.app_alive();
-        let (made, fetching, no_symbols, searching, found) = {
+        let (made, fetching, no_symbols) = {
             let s = self.shared.lock().unwrap_or_else(|e| e.into_inner());
-            (
-                s.made.clone(),
-                s.fetching,
-                s.no_symbols.clone(),
-                s.searching,
-                s.found.clone(),
-            )
+            (s.made.clone(), s.fetching, s.no_symbols.clone())
         };
 
         // The app's icon and the heading.
@@ -423,9 +393,9 @@ impl ReportWindow {
             &p,
             o.x + 60.0,
             o.y + 50.0,
-            // i18n: crash report window: what the report is and what Send does
+            // i18n: crash report window: what the report is and what Report the problem does
             crate::i18n::t(
-                "A report was saved. Sending it to the developers on GitHub helps them fix this; you can read everything it holds below first. Nothing is sent by itself: Send opens the report form in your browser, filled in, for you to check and submit.",
+                "A report was saved. You can read everything it holds below first. Nothing is sent by itself: Report the problem copies it to your clipboard and opens the help page, which says how to send it.",
             ),
             winui::TEXT(),
             o.x + 604.0,
@@ -499,15 +469,6 @@ impl ReportWindow {
                     ("total", &total.map_or_else(|| "?".to_owned(), mb)),
                 ],
             ))
-        } else if let Some(f) = &found {
-            Some(crate::i18n::fmt(
-                // i18n: crash report window: the same problem has an issue on GitHub already; {number} and {title} are the issue's
-                crate::i18n::t("Already reported as issue #{number}: {title}"),
-                &[("number", &f.number.to_string()), ("title", &f.title)],
-            ))
-        } else if searching {
-            // i18n: crash report window: looking on GitHub for an issue about the same problem
-            Some(crate::i18n::t("Looking for this problem on GitHub…").to_owned())
         } else if no_symbols.is_some() {
             // i18n: crash report window: the symbols couldn't be downloaded; the report still works
             Some(crate::i18n::t("The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).").to_owned())
@@ -524,29 +485,11 @@ impl ReportWindow {
                 winui::full_on_hover(ui, rc, "crash-status", &s);
             }
         }
-        if let Some(d) = made.as_ref().and_then(|m| m.dump.as_ref())
-            && d.exists()
-        {
-            winui::checkbox(
-                ui,
-                o + egui::vec2(16.0, 462.0),
-                &mut self.attach,
-                // i18n: crash report window: checkbox; the .dmp file holds what DDM had in memory
-                "Also attach the crash data (.dmp): it may hold addresses, cookies and passwords",
-                true,
-            );
-        }
-
         // The buttons, each as wide as its label in this language (#204): the row fills the
         // window's width, those wider than their label giving room to those that need it.
         let y = 500.0;
-        let send_label = if found.is_some() {
-            // i18n: crash report window button: open the GitHub issue already filed (and copy the report to add it there)
-            "Open the reported issue"
-        } else {
-            // i18n: crash report window button: open GitHub's crash report form filled in
-            "Send on GitHub"
-        };
+        // i18n: crash report window button: copy the report and open the help page that says how to send it
+        let send_label = "Report the problem";
         // A frozen DDM can be ended; a gone one started again.
         let frozen = self.job.kind == Kind::Freeze && alive && !self.recovered;
         let restart_label = if frozen {
@@ -636,38 +579,16 @@ impl ReportWindow {
         };
         let full = self.full_text(&made);
         if send {
-            if let Some(f) = &found {
-                crate::copy_text(ui.ctx(), full.clone());
-                crate::launch::open(&f.html_url);
-                // i18n: crash report window: after opening the existing issue
-                self.told = Some(
-                    crate::i18n::t(
-                        "The report is on your clipboard: paste it in a comment on the issue.",
-                    )
-                    .to_owned(),
-                );
-            } else {
-                let url = github::new_issue_url(
-                    &format!(
-                        "{}: {}",
-                        report::description(made.kind, &made.notes),
-                        made.signature
-                    ),
-                    &self.fields(&made),
-                    &made.text,
-                    "(The report was cut to fit here. The whole of it is in the .txt file in the folder that just opened: please drag it into this box.)",
-                );
-                crate::launch::open(url);
-                crate::dialogs::show_in_folder(&made.path);
-                // i18n: crash report window: after Send opened the browser
-                self.told = Some(crate::i18n::t("The form opened in your browser. Drag the report's file (and the .dmp, if you chose to) into it, then submit.").to_owned());
-            }
-            if self.attach
-                && let Some(d) = &made.dump
-            {
-                crate::dialogs::show_in_folder(d);
-            }
-            tracing::info!("crash report sent to the browser ({})", made.signature);
+            crate::copy_text(ui.ctx(), full.clone());
+            crate::launch::open(link::report_page());
+            // i18n: crash report window: after Report the problem copied the report and opened the help page
+            self.told = Some(
+                crate::i18n::t(
+                    "The report is on your clipboard: the help page says where to send it.",
+                )
+                .to_owned(),
+            );
+            tracing::info!("crash report copied for the user ({})", made.signature);
         }
         if copy {
             crate::copy_text(ui.ctx(), full);
@@ -698,45 +619,6 @@ impl ReportWindow {
             made.text.clone()
         } else {
             format!("What I was doing:\n{}\n\n{}", self.what.trim(), made.text)
-        }
-    }
-
-    fn fields(&self, made: &Made) -> github::Fields {
-        fields(&made.notes, made.kind, &made.signature, &self.what)
-    }
-}
-
-/// The Crash report form's fields (.github/ISSUE_TEMPLATE/crash.yml ids), the report aside.
-fn fields(notes: &Notes, kind: Kind, signature: &str, what: &str) -> github::Fields {
-    let s = notes.session.clone().unwrap_or_default();
-    vec![
-        ("version", format!("{} ({})", s.version, s.commit)),
-        ("os", s.os),
-        ("os-version", s.os_version),
-        ("install", s.install),
-        ("kind", kind.word().to_owned()),
-        ("signature", signature.to_owned()),
-        ("what", what.trim().to_owned()),
-    ]
-}
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn the_report_fills_fields_the_crash_form_has() {
-        // A Windows checkout may give the form CRLF line ends.
-        let form = include_str!("../../../.github/ISSUE_TEMPLATE/crash.yml").replace("\r\n", "\n");
-        let f = super::fields(&Default::default(), super::Kind::Freeze, "freeze in x", "");
-        for (id, _) in f.iter().chain([("report", String::new())].iter()) {
-            let line = format!("id: {id}\n");
-            assert!(form.contains(&line), "no field {id} in crash.yml");
-            // Text fields only (GitHub's page drops a prefilled dropdown's value).
-            let before = form.split(&line).next().unwrap();
-            assert!(
-                before.ends_with("- type: input\n    ")
-                    || before.ends_with("- type: textarea\n    "),
-                "{id} isn't a text field"
-            );
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Maltese: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Maltese: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Qed tiddiżinstalla %1.
 TaskBrowser=Issettja l-integrazzjoni tal-&brawżer (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Iftaħ fajls .&torrent u links manjetiċi b'DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Installa Dannex &Player biex tara vidjos waqt li jkunu qed jitniżżlu
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Installa DDownloader &Player biex tara vidjos waqt li jkunu qed jitniżżlu
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Ibda DDM meta tibda l-&Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Ftit għażliet
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager jista' jissettjahom għalik.
+ChoicesDesc=DDownloader Download Manager jista' jissettjahom għalik.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=L-issettjar ta’ xi partijiet jitlesta d-darba li jmiss li jkollok konnessjoni mal-internet.
 ;en Launch=Start {#AppName}
-Launch=Ibda Dannex Download Manager
+Launch=Ibda DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Żid Dannex Download Manager mal-&brawżer tiegħi
+AddExtension=Żid DDownloader Download Manager mal-&brawżer tiegħi
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Tħassar ukoll il-lista tat-tniżżil u s-settings tiegħek?%n%nIl-fajls imniżżla tiegħek ma jintmessux fi kwalunkwe każ.

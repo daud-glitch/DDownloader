@@ -1,17 +1,17 @@
 # Roadmap
 
-What's done, what's being built and what's planned for Dannex Download Manager. Released
+What's done, what's being built and what's planned for DDownloader. Released
 changes are in [CHANGELOG.md](CHANGELOG.md). Ideas and bug reports are welcome in
-[Issues](https://github.com/Riskraptor/dannexdownloadmanager/issues).
+[Issues](https://www.ddownloader.tech/issues).
 
 ✅ done · 🔄 being built · 📋 planned · 🔍 looking into it
 
-## Dannex 2.1.0
+## DDownloader 2.1.0
 
 ### Done
 
 - ✅ The setup closes a running DDM by itself (it saves first), a silent setup too, and offers
-  Dannex Player, ticked unless you untick it
+  DDownloader Player, ticked unless you untick it
 - ✅ A torrent's unticked files never reach the disk; series picked by season or episode, samples
   and extras left out in a click; faster web seeds
 - ✅ Safe by default: the Mark of the Web on every download, SHA-256 shown, VirusTotal with your
@@ -32,7 +32,7 @@ changes are in [CHANGELOG.md](CHANGELOG.md). Ideas and bug reports are welcome i
   from a slow server with mirrors
 - ✅ Metered connections wait, downloads leave room for calls and games, data plans with cheap
   hours and caps, and **Why is it slow?** with a one-click fix
-- ✅ Dannex Player, DDM's own player window: watch a torrent while it downloads, or without saving
+- ✅ DDownloader Player, DDM's own player window: watch a torrent while it downloads, or without saving
   it (Watch now), subtitles in your language first, the next episode at once, where you left off
 - ✅ Library: Continue watching, series by season with the next episode, movies and music, each
   played where it was left
@@ -41,7 +41,7 @@ changes are in [CHANGELOG.md](CHANGELOG.md). Ideas and bug reports are welcome i
 - ✅ LAN Boost: your computers share their downloads at local-network speed, paired by a code
   you compare on both screens
 
-## Dannex 2.0.1
+## DDownloader 2.0.1
 
 ### Done
 
@@ -50,7 +50,7 @@ changes are in [CHANGELOG.md](CHANGELOG.md). Ideas and bug reports are welcome i
 - ✅ Linux .deb and .rpm copies install their update themselves (the system's password prompt, then
   apt, dnf, zypper or rpm), instead of opening it in an app store that couldn't read it
 
-## Dannex 2.0.0
+## DDownloader 2.0.0
 
 The first release.
 
@@ -90,12 +90,12 @@ The first release.
 - ✅ The Site Grabber: sites that read offline, projects you can always come back to, one quiet batch
 - ✅ Themes chosen from live pictures, with their own accent, icons, text size and row height, shared
   as a file; the notification area's tip and menu; What's new once after an update
-- ✅ Comet, Dannex's own icon, everywhere; a new website of its own
+- ✅ Comet, DDownloader's own icon, everywhere; a new website of its own
 - ✅ A setup in your language that installs everything for videos and music, finishing by itself
   once online, and adds the extension to your browser
-- ✅ DDM's own plain wording in every window; Dannex's names on disk and in pages (.ddm.part,
+- ✅ DDM's own plain wording in every window; DDownloader's names on disk and in pages (.ddm.part,
   ddm.log), with earlier files carried over
-- ✅ Help → Support DDM, About and Options link to Dannex's page on GitHub Sponsors
+- ✅ Help → Support DDM, About and Options link to DDownloader's page on GitHub Sponsors
 - ✅ 86 languages, right to left, keyboard and screen readers, day and dark mode, a portable
   version, a phone remote and a server mode
 
@@ -113,7 +113,7 @@ These ship in a later version, when they're ready.
 
 ### Shipped, still to confirm
 
-In the code of Dannex 2.0.0; each waits on a check that only real hardware, a real site or the
+In the code of DDownloader 2.0.0; each waits on a check that only real hardware, a real site or the
 person who reported it can make.
 
 - 🔍 Helium on Linux and macOS: DDM offers it the extension through Helium's own services, now that

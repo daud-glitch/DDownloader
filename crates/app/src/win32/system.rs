@@ -245,9 +245,9 @@ fn install_key() -> Option<String> {
     if crate::offscreen() {
         return std::env::var("MDM_TEST_INSTALL_KEY")
             .ok()
-            .filter(|k| k.starts_with(r"Software\DannexDownloadManagerTest"));
+            .filter(|k| k.starts_with(r"Software\DDownloaderTest"));
     }
-    Some(r"Software\DannexDownloadManager".to_owned())
+    Some(r"Software\DDownloader".to_owned())
 }
 
 /// An Inno language name (`lang_pt_br`, tools/installer/languages.py) as a languages.tsv code.

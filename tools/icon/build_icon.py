@@ -1,4 +1,4 @@
-"""Builds every size of Dannex Download Manager's icon ("Comet", tools/icon/comet_logo.py), each
+"""Builds every size of DDownloader's icon ("Comet", tools/icon/comet_logo.py), each
 drawn at its own size from its SVG (never scaled down from a bigger picture):
 
 - 16, 20, 24 and 32 px: the pixel masters (the tile filling the square, the shapes placed for
@@ -6,9 +6,9 @@ drawn at its own size from its SVG (never scaled down from a bigger picture):
 - 40 px and up: the full drawing, with its light, halo and the tile's shadow.
 
 Writes:
-- art/Dannex Download Manager.png, the 1024 px master (the Linux packages are made from it:
+- art/DDownloader.png, the 1024 px master (the Linux packages are made from it:
   tools/installer/build-linux.sh; so are the README's social card and the browser stores'
-  tiles), and art/Dannex Download Manager (macOS).png, the same on macOS's icon grid (the tile
+  tiles), and art/DDownloader (macOS).png, the same on macOS's icon grid (the tile
   824 px of 1024) for the macOS package (build-macos.sh);
 - crates/app/assets/icons/app/mdm-<size>.png and mdm.ico (every size), the app's own (the
   window's title bar, taskbar and Alt+Tab icons and the tray's 3D look are picked from them by
@@ -25,7 +25,11 @@ Writes:
   itself) and logo-64/256/640, and the README's docs/images/logo.png;
 - tools/installer/wizard/: the Inno Setup wizard's panels (side-<w>x<h>.png for the Welcome and
   Finished pages, small-<n>.png for the header), one per screen scale from 100 to 250%;
-- art/icon-preview.png, a sheet to check them by eye: every size at 1:1 on light, dark and night;
+- art/icon-preview.png, a sheet to check them by eye: every size at 1:1 on light, dark and night.
+
+The app's icon is drawn by tools/icon/ddownloader_logo.py now (a download arrow in a blue tile);
+this script and comet_logo.py made the earlier comet's sets and are kept for the toolbar's 3D
+previews (toolbar_3d.py).
   the small ones magnified; the tray, classic and 3D, with its progress bar; the off look in a
   light and a dark toolbar; the installer's side panel.
 
@@ -52,7 +56,7 @@ VIDEO_JS = ROOT / "extension" / "video.js"
 SITE = ROOT / "website"
 WIZARD = ROOT / "tools" / "installer" / "wizard"
 # The master on macOS's icon grid, for the .app's AppIcon.icns (tools/installer/build-macos.sh).
-MACOS_MASTER = ROOT / "art" / "Dannex Download Manager (macOS).png"
+MACOS_MASTER = ROOT / "art" / "DDownloader (macOS).png"
 SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 MARKS = [16, 20, 24, 32, 40, 48]
 # The extension's toolbar button sizes (its manifest's default_icon, background.js ICONS).

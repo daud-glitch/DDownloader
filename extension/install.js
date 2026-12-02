@@ -1,10 +1,10 @@
 // The status page (install.html): what the toolbar button opens while it can't hand downloads to
-// Dannex Download Manager, what opens by itself once when the extension is installed where DDM
+// DDownloader, what opens by itself once when the extension is installed where DDM
 // isn't, and the toolbar button's right-click menu → Help. In plain words: DDM is installed (and
 // the on/off switch), or what is wrong and the one thing to do, for each of the background's
 // reasons (`why`, the help page's sections: docs/browser-help.md), with DDM's download for this
 // computer's system when DDM is missing. It asks again every two seconds (every five once DDM
-// answers, never while hidden), so it turns into "Dannex Download Manager is installed" by itself.
+// answers, never while hidden), so it turns into "DDownloader is installed" by itself.
 // Below, what else is worth knowing: an update, the browser's site access, private windows,
 // Firefox's temporary add-on, the Chrome Web Store's copy, the last download the browser kept.
 // pages.js has what the extension's pages share.
@@ -16,8 +16,8 @@ $("support").href = SUPPORT;
 // Where DDM is downloaded: the website's download page, at this system's files (it always has
 // the latest release's, and picks the file as its own buttons do); GitHub's latest release beside
 // it. Links only: the extension itself fetches nothing.
-const DOWNLOADS = "https://dannex.kavangi.co.ke/download.html";
-const RELEASES = "https://github.com/Riskraptor/dannexdownloadmanager/releases/latest";
+const DOWNLOADS = "https://www.ddownloader.tech/download.html";
+const RELEASES = "https://www.ddownloader.tech/releases/latest";
 const FAST = 2000;
 const SLOW = 5000;
 

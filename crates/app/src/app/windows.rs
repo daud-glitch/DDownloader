@@ -227,7 +227,7 @@ impl App {
             "move-rename" => self.run(Cmd::MoveRename, None, ctx),
             "shortcuts" => self.run(Cmd::Shortcuts, None, ctx),
             // The Help menu's windows and Download a gallery, for screenshots (#192). updates
-            // asks GitHub, as Help → Check for updates does.
+            // asks the update feed, as Help → Check for updates does.
             "tell-friend" => self.run(Cmd::TellFriend, None, ctx),
             "updates" => self.run(Cmd::CheckUpdates, None, ctx),
             // The note a new version shows once after an update (notes.rs), with this version's

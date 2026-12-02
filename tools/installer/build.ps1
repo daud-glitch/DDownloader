@@ -1,9 +1,11 @@
 # Builds the Windows release into target/dist/:
-#   DannexDownloadManager-<version>-setup.exe     the installer (tools/installer/mdm.iss)
-#   DannexDownloadManager-<version>-portable.zip  the same programs with a `data` folder (portable
+#   DDownloader-<version>-setup.exe     the installer (tools/installer/mdm.iss)
+#   DDownloader-<version>-portable.zip  the same programs with a `data` folder (portable
 #                                                 mode: settings beside the exe, no registry)
-#   DannexDownloadManager-<version>-x64.zip       the same programs, data in %APPDATA% as installed
+#   DDownloader-<version>-x64.zip       the same programs, data in %APPDATA% as installed
 #   SHA256SUMS.txt
+# Each is also written under the name before the rename (DannexDownloadManager-...), for one
+# release: a copy from then updates itself with it.
 # Needs Inno Setup 6 (ISCC.exe on PATH, in $env:ISCC, or in its default folders).
 # Code signing: set $env:MDM_SIGN_COMMAND to a signtool command line with $f for the file, e.g.
 #   signtool sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /a $f
@@ -58,7 +60,7 @@ function New-Zip([string]$name, [bool]$portable) {
   $stage = Join-Path $dist "stage\$name"
   if (Test-Path $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
   New-Item -ItemType Directory -Force $stage | Out-Null
-  foreach ($exe in "dannexdownloadmanager.exe", "dannexdownloadmanager-nmhost.exe", "dannexdownloadmanager-cli.exe", "dannexdownloadmanager-mcp.exe") {
+  foreach ($exe in "ddownloader.exe", "ddownloader-nmhost.exe", "ddownloader-cli.exe", "ddownloader-mcp.exe") {
     Copy-Item (Join-Path $bin $exe) $stage
   }
   New-Item -ItemType Directory -Force (Join-Path $stage "extension") | Out-Null
@@ -69,7 +71,7 @@ function New-Zip([string]$name, [bool]$portable) {
   if ($portable) {
     New-Item -ItemType Directory -Force (Join-Path $stage "data") | Out-Null
     Set-Content -Encoding utf8 (Join-Path $stage "data\README.txt") @"
-This folder makes Dannex Download Manager portable: the download list and settings are kept
+This folder makes DDownloader portable: the download list and settings are kept
 here instead of in your profile, and nothing is written to the registry. Delete the folder to
 use the profile instead. Browser integration needs the installer.
 "@
@@ -99,11 +101,21 @@ use the profile instead. Browser integration needs the installer.
   }
 }
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-New-Zip "DannexDownloadManager-$version-portable" $true
-New-Zip "DannexDownloadManager-$version-x64" $false
+New-Zip "DDownloader-$version-portable" $true
+New-Zip "DDownloader-$version-x64" $false
 Remove-Item -LiteralPath (Join-Path $dist "stage") -Recurse -Force
 
-$files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "DannexDownloadManager-$version-*" }
+# The names before the programs were renamed (DDownloader up to 2.1.0): a copy from then looks
+# for these in the release and updates itself to this one (it starts the program under today's
+# name). The same files under both names, for one release; drop this block (and the legacy names
+# Install::assets keeps) once 2.2 is the oldest copy in use.
+Get-ChildItem $dist -File | Where-Object { $_.Name -like "DDownloader-$version-*" } | ForEach-Object {
+  $legacy = Join-Path $dist ($_.Name -replace '^DDownloader-', 'DannexDownloadManager-')
+  try { New-Item -ItemType HardLink -Path $legacy -Target $_.FullName -Force | Out-Null }
+  catch { Copy-Item -LiteralPath $_.FullName -Destination $legacy -Force }
+}
+
+$files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "DDownloader-$version-*" -or $_.Name -like "DannexDownloadManager-$version-*" }
 $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
   Set-Content -Encoding ascii (Join-Path $dist "SHA256SUMS.txt")
 $files | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }

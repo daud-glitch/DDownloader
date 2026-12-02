@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download Dannex Download Manager {{VERSION}} — free for Windows, Linux and Mac</title>
-  <meta name="description" content="Download Dannex Download Manager {{VERSION}} free: one click for Windows, plus Linux packages, a Mac version to try and the browser extension. No ads, nothing bundled.">
+  <title>Download DDownloader {{VERSION}} — free for Windows, Linux and Mac</title>
+  <meta name="description" content="Download DDownloader {{VERSION}} free: one click for Windows, plus Linux packages, a Mac version to try and the browser extension. No ads, nothing bundled.">
   <meta name="theme-color" content="#111842">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="{{SITE}}/download.html">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Dannex Download Manager">
-  <meta property="og:title" content="Download Dannex Download Manager {{VERSION}}">
+  <meta property="og:site_name" content="DDownloader">
+  <meta property="og:title" content="Download DDownloader {{VERSION}}">
   <meta property="og:description" content="Free for Windows and Linux, with a Mac version to try. One installer, then the browser extension.">
   <meta property="og:url" content="{{SITE}}/download.html">
   <meta property="og:image" content="{{SITE}}/assets/social.png">
@@ -63,7 +63,7 @@
       <div class="wrap">
         <header class="sec-head">
           <h2 id="files-title">Every system, every file</h2>
-          <p>Each file is built from the public source by GitHub Actions and listed with its checksum.</p>
+          <p>Each file is built automatically from the public source and listed with its checksum.</p>
         </header>
         <div class="timetable">
           <section class="tt-group" id="windows" aria-labelledby="tt-win">
@@ -106,7 +106,7 @@
     <div class="wrap narrow prose page-body">
       <h2 id="linux-mac">On Linux or a Mac</h2>
       <p><b>Linux</b>: the <b>.deb</b> and <b>.rpm</b> bring what DDM needs. DDM connects itself to your browsers at each start; then add the extension from your browser's store. Checked on GNOME, KDE Plasma, Xfce and Cinnamon. <a href="/help/getting-started.html#on-linux">More in the help</a>.</p>
-      <p><b>macOS</b>: open the <b>.dmg</b> and drag Dannex Download Manager to Applications, then right-click it and choose <b>Open</b> the first time. The Mac version is experimental: tell us what doesn't work.</p>
+      <p><b>macOS</b>: open the <b>.dmg</b> and drag DDownloader to Applications, then right-click it and choose <b>Open</b> the first time. The Mac version is experimental: tell us what doesn't work.</p>
 
       <h2>What you need</h2>
       <ul>
@@ -117,12 +117,12 @@
       </ul>
 
       <h2 id="check-your-download">Check your download</h2>
-      <p>Every release lists the SHA-256 checksum of each file in <a href="{{FILE_SUMS}}">SHA256SUMS.txt</a>. On Windows, compare it with <code>certutil -hashfile file SHA256</code>; on macOS and Linux with <code>shasum -a 256 file</code>. The build logs are on <a href="{{REPO}}/actions">GitHub</a>.</p>
+      <p>Every release lists the SHA-256 checksum of each file in <a href="{{FILE_SUMS}}">SHA256SUMS.txt</a>. On Windows, compare it with <code>certutil -hashfile file SHA256</code>; on macOS and Linux with <code>shasum -a 256 file</code>. The build logs are published with each release.</p>
 
       <h2>Older versions and the source code</h2>
-      <p>Every release, with its notes and files, is on <a href="{{REPO}}/releases">GitHub Releases</a>. The source code is at <a href="{{REPO}}">github.com/Riskraptor/dannexdownloadmanager</a> under the GNU GPL, version 3; <a href="/contributing.html#getting-set-up">building it yourself</a> takes one <code>cargo build</code>.</p>
+      <p>Every release, with its notes and files, is on <a href="/download.html">the download page</a>. The source code is public under the GNU GPL, version 3; <a href="/contributing.html#getting-set-up">building it yourself</a> takes one <code>cargo build</code>.</p>
 
-      <div class="cta-band"><p>Something not working? We'd like to know.</p><a class="btn btn-line" href="{{REPO}}/issues">Report a problem</a></div>
+      <div class="cta-band"><p>Something not working? We'd like to know.</p><a class="btn btn-line" href="https://www.ddownloader.tech/issues">Report a problem</a></div>
     </div>
   </main>
   <!--@footer-->

@@ -80,7 +80,7 @@ impl WhatsNew {
                 let (left, right) = (o.x + 12.0, o.x + w - 12.0);
                 let headline = crate::i18n::fmt(
                     // i18n: headline of the window a new version shows once after an update; {version} like "1.2.0"
-                    crate::i18n::t("What's new in Dannex Download Manager {version}"),
+                    crate::i18n::t("What's new in DDownloader {version}"),
                     &[("version", &version)],
                 );
                 let shown = winui::ellipsize(&p, &winui::tahoma_bold(), &headline, right - left);
@@ -132,7 +132,7 @@ impl WhatsNew {
                     "all-release-notes",
                 ) && !crate::offscreen()
                 {
-                    crate::launch::open(format!("{}/releases", crate::help::REPO));
+                    crate::launch::open(format!("{}/download.html", crate::help::SITE));
                 }
                 let ok = winui::button(
                     ui,

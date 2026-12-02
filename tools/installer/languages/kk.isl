@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Kazakh: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Kazakh: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 жойылуда.
 TaskBrowser=&Браузер интеграциясын орнату (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=.&torrent файлдары мен магнит сілтемелерін DDM арқылы ашу
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Бейнелерді жүктеп алу кезінде көру үшін Dannex &Player орнату
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Бейнелерді жүктеп алу кезінде көру үшін DDownloader &Player орнату
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=&Windows іске қосылғанда DDM бағдарламасын іске қосу
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Бірнеше параметр
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager бұларды сіз үшін реттей алады.
+ChoicesDesc=DDownloader Download Manager бұларды сіз үшін реттей алады.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Кейбір бөліктерді орнату келесі жолы интернетке қосылғаныңызда аяқталады.
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Manager бағдарламасын іске қосу
+Launch=DDownloader Download Manager бағдарламасын іске қосу
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dannex Download Manager бағдарламасын &браузеріме қосу
+AddExtension=DDownloader Download Manager бағдарламасын &браузеріме қосу
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Жүктеп алу тізіміңіз бен параметрлеріңізді де жою керек пе?%n%nЖүктеп алынған файлдарыңызға ешқандай жағдайда қол тигізілмейді.

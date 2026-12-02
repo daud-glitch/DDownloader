@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "உலாவியில் நீங்கள் பதிவிறக்கும் கோப்புகள், இணைப்புகள், வீடியோக்களை உங்கள் கணினியில் உள்ள Dannex Download Manager ஆப்ஸுக்கு அனுப்புகிறது."
+    "message": "உலாவியில் நீங்கள் பதிவிறக்கும் கோப்புகள், இணைப்புகள், வீடியோக்களை உங்கள் கணினியில் உள்ள DDownloader ஆப்ஸுக்கு அனுப்புகிறது."
   },
   "menu": {
     "message": "DDM மூலம் பதிவிறக்கவும்"
@@ -36,7 +36,7 @@
     "message": "DDMக்கு அனுப்பப்பட்டது"
   },
   "video_failed": {
-    "message": "Dannex Download Manager நிறுவப்படவில்லை அல்லது தொடங்கவில்லை"
+    "message": "DDownloader நிறுவப்படவில்லை அல்லது தொடங்கவில்லை"
   },
   "video_drag": {
     "message": "வீடியோவின் விளிம்பில் நகர்த்த இழுக்கவும்"
@@ -54,28 +54,28 @@
     "message": "DDM மூலம் அனைத்து வீடியோக்களையும் ஆடியோவையும் பதிவிறக்கவும்"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager நிறுவப்படவில்லை"
+    "message": "DDownloader நிறுவப்படவில்லை"
   },
   "status_installed": {
-    "message": "Dannex Download Manager நிறுவப்பட்டுள்ளது"
+    "message": "DDownloader நிறுவப்பட்டுள்ளது"
   },
   "status_forbidden": {
-    "message": "Dannex Download Manager ஐப் புதுப்பி"
+    "message": "DDownloader ஐப் புதுப்பி"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager தொடங்கவில்லை"
+    "message": "DDownloader தொடங்கவில்லை"
   },
   "status_host_failed": {
-    "message": "ஏதோ ஒன்று Dannex Download Manager ஐத் தடுக்கிறது"
+    "message": "ஏதோ ஒன்று DDownloader ஐத் தடுக்கிறது"
   },
   "status_too_large": {
-    "message": "கடைசிப் பதிவிறக்கம் Dannex Download Manager க்குச் செல்ல முடியவில்லை"
+    "message": "கடைசிப் பதிவிறக்கம் DDownloader க்குச் செல்ல முடியவில்லை"
   },
   "status_update_app": {
-    "message": "இந்த நீட்டிப்பு செய்யக்கூடிய அனைத்தையும் பெற Dannex Download Manager ஐப் புதுப்பிக்கவும்."
+    "message": "இந்த நீட்டிப்பு செய்யக்கூடிய அனைத்தையும் பெற DDownloader ஐப் புதுப்பிக்கவும்."
   },
   "popup_take": {
-    "message": "பதிவிறக்கங்களை Dannex Download Manager க்கு அனுப்பு"
+    "message": "பதிவிறக்கங்களை DDownloader க்கு அனுப்பு"
   },
   "popup_proxy": {
     "message": "இந்த உலாவியின் VPN அல்லது ப்ராக்ஸி வழியாகப் பதிவிறக்கு"
@@ -105,28 +105,28 @@
     "message": "உங்கள் கடைசிப் பதிவிறக்கம் உலாவியிலேயே இருந்தது."
   },
   "declined_file_type": {
-    "message": "அதன் கோப்பு வகை Dannex Download Manager இன் பட்டியலில் இல்லை (விருப்பங்கள் → கோப்பு வகைகள்)."
+    "message": "அதன் கோப்பு வகை DDownloader இன் பட்டியலில் இல்லை (விருப்பங்கள் → கோப்பு வகைகள்)."
   },
   "declined_site": {
-    "message": "அதன் தளம் Dannex Download Manager இன் விடப்படும் தளங்களின் பட்டியலில் உள்ளது (விருப்பங்கள் → கோப்பு வகைகள்)."
+    "message": "அதன் தளம் DDownloader இன் விடப்படும் தளங்களின் பட்டியலில் உள்ளது (விருப்பங்கள் → கோப்பு வகைகள்)."
   },
   "declined_address": {
-    "message": "அதன் முகவரி Dannex Download Manager இன் விடப்படும் முகவரிகளின் பட்டியலில் உள்ளது (விருப்பங்கள் → கோப்பு வகைகள்)."
+    "message": "அதன் முகவரி DDownloader இன் விடப்படும் முகவரிகளின் பட்டியலில் உள்ளது (விருப்பங்கள் → கோப்பு வகைகள்)."
   },
   "declined_small": {
-    "message": "இது Dannex Download Manager எடுக்கும் மிகச் சிறிய கோப்பை விடச் சிறியது (விருப்பங்கள் → கோப்பு வகைகள்)."
+    "message": "இது DDownloader எடுக்கும் மிகச் சிறிய கோப்பை விடச் சிறியது (விருப்பங்கள் → கோப்பு வகைகள்)."
   },
   "declined_browser": {
-    "message": "இந்த உலாவி Dannex Download Manager இன் விருப்பங்கள் → பொது என்பதில் தேர்ந்தெடுக்கப்படவில்லை."
+    "message": "இந்த உலாவி DDownloader இன் விருப்பங்கள் → பொது என்பதில் தேர்ந்தெடுக்கப்படவில்லை."
   },
   "declined_integration_off": {
-    "message": "உலாவி ஒருங்கிணைப்பு Dannex Download Manager இன் விருப்பங்கள் → பொது என்பதில் முடக்கப்பட்டுள்ளது."
+    "message": "உலாவி ஒருங்கிணைப்பு DDownloader இன் விருப்பங்கள் → பொது என்பதில் முடக்கப்பட்டுள்ளது."
   },
   "declined_site_access": {
     "message": "இந்த நீட்டிப்புக்கு அந்தத் தளத்தில் அனுமதி இல்லை."
   },
   "declined_handed_back": {
-    "message": "Dannex Download Manager இல் இதற்கு உலாவி மூலம் பதிவிறக்கவும் என்பதைத் தேர்ந்தெடுத்தீர்கள்."
+    "message": "DDownloader இல் இதற்கு உலாவி மூலம் பதிவிறக்கவும் என்பதைத் தேர்ந்தெடுத்தீர்கள்."
   },
   "video_off": {
     "message": "இந்தத் தளத்தில் பதிவிறக்கப் பொத்தான் முடக்கப்பட்டுள்ளது"
@@ -159,7 +159,7 @@
     "message": "இங்கே பதிவிறக்க வீடியோ எதுவும் இல்லை"
   },
   "video_playlist": {
-    "message": "வீடியோக்களின் பட்டியல்: அவற்றை Dannex Download Manager இல் தேர்ந்தெடுக்கவும்"
+    "message": "வீடியோக்களின் பட்டியல்: அவற்றை DDownloader இல் தேர்ந்தெடுக்கவும்"
   },
   "video_no_ytdlp": {
     "message": "காணொளிகளுக்காக DDM தயாராகிறது. சிறிது நேரத்தில் மீண்டும் முயலவும்."
@@ -168,7 +168,7 @@
     "message": "தேட மிக அதிக நேரம் ஆனது"
   },
   "video_busy": {
-    "message": "Dannex Download Manager பிற வீடியோக்களில் பிஸியாக உள்ளது"
+    "message": "DDownloader பிற வீடியோக்களில் பிஸியாக உள்ளது"
   },
   "video_queued": {
     "message": "வரிசையில் சேர்க்கப்பட்டது"
@@ -225,7 +225,7 @@
     "message": "இந்தக் கணினி"
   },
   "popup_send_remote": {
-    "message": "மற்றொரு கணினியில் Dannex Download Manager"
+    "message": "மற்றொரு கணினியில் DDownloader"
   },
   "popup_remote_code": {
     "message": "இணைக்கும் குறியீடு"
@@ -273,13 +273,13 @@
     "message": "அணை"
   },
   "tip_on": {
-    "message": "Dannex Download Manager இயக்கப்பட்டுள்ளது."
+    "message": "DDownloader இயக்கப்பட்டுள்ளது."
   },
   "tip_off": {
-    "message": "Dannex Download Manager அணைக்கப்பட்டுள்ளது."
+    "message": "DDownloader அணைக்கப்பட்டுள்ளது."
   },
   "tip_remote": {
-    "message": "பதிவிறக்கங்கள் $address$ இல் உள்ள Dannex Download Manager க்குச் செல்கின்றன.",
+    "message": "பதிவிறக்கங்கள் $address$ இல் உள்ள DDownloader க்குச் செல்கின்றன.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Dannex Download Manager இல் முடக்கப்பட்டது"
+    "message": "DDownloader இல் முடக்கப்பட்டது"
   },
   "status_duplicate": {
     "message": "இந்த நீட்டிப்பின் மற்றொரு நகல் நிறுவப்பட்டுள்ளது"
@@ -318,19 +318,19 @@
     "message": "மேலும்"
   },
   "page_checking": {
-    "message": "Dannex Download Manager ஐத் தேடுகிறது…"
+    "message": "DDownloader ஐத் தேடுகிறது…"
   },
   "page_on_lead": {
-    "message": "இந்த உலாவியில் நீங்கள் தொடங்கும் பதிவிறக்கங்கள் Dannex Download Manager க்குச் செல்கின்றன."
+    "message": "இந்த உலாவியில் நீங்கள் தொடங்கும் பதிவிறக்கங்கள் DDownloader க்குச் செல்கின்றன."
   },
   "page_off_lead": {
     "message": "இது முடக்கப்பட்டுள்ளது, எனவே பதிவிறக்கங்கள் இந்த உலாவியிலேயே இருக்கும்."
   },
   "page_remote_title": {
-    "message": "பதிவிறக்கங்கள் மற்றொரு Dannex Download Manager க்குச் செல்கின்றன"
+    "message": "பதிவிறக்கங்கள் மற்றொரு DDownloader க்குச் செல்கின்றன"
   },
   "page_remote_lead": {
-    "message": "இந்த உலாவியில் நீங்கள் தொடங்கும் பதிவிறக்கங்கள் $address$ இல் உள்ள Dannex Download Manager க்குச் செல்கின்றன.",
+    "message": "இந்த உலாவியில் நீங்கள் தொடங்கும் பதிவிறக்கங்கள் $address$ இல் உள்ள DDownloader க்குச் செல்கின்றன.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "இந்த நீட்டிப்புக்கு இலவச Dannex Download Manager ஆப்ஸ் தேவை. அதை நிறுவுங்கள், இந்தப் பக்கம் தானாகப் புதுப்பிக்கப்படும்."
+    "message": "இந்த நீட்டிப்புக்கு இலவச DDownloader ஆப்ஸ் தேவை. அதை நிறுவுங்கள், இந்தப் பக்கம் தானாகப் புதுப்பிக்கப்படும்."
   },
   "page_lead_not_running": {
-    "message": "உலாவி அதைத் தொடங்க முயன்றது, ஆனால் மிக நீண்ட நேரம் ஆனது. Dannex Download Manager ஐ நீங்களே தொடங்கி, பிறகு மீண்டும் முயலவும்."
+    "message": "உலாவி அதைத் தொடங்க முயன்றது, ஆனால் மிக நீண்ட நேரம் ஆனது. DDownloader ஐ நீங்களே தொடங்கி, பிறகு மீண்டும் முயலவும்."
   },
   "page_lead_host_failed": {
-    "message": "பொதுவாகப் பாதுகாப்பு மென்பொருளே காரணம். உங்கள் வைரஸ் தடுப்பு நிரலில் Dannex Download Manager ஐ அனுமதிக்கவும், அல்லது அதை மீண்டும் நிறுவவும்."
+    "message": "பொதுவாகப் பாதுகாப்பு மென்பொருளே காரணம். உங்கள் வைரஸ் தடுப்பு நிரலில் DDownloader ஐ அனுமதிக்கவும், அல்லது அதை மீண்டும் நிறுவவும்."
   },
   "page_lead_forbidden": {
-    "message": "Dannex Download Manager இன் இந்தப் பதிப்பு இந்த நீட்டிப்புக்கு மிகப் பழையது. சமீபத்தியதை நிறுவவும்."
+    "message": "DDownloader இன் இந்தப் பதிப்பு இந்த நீட்டிப்புக்கு மிகப் பழையது. சமீபத்தியதை நிறுவவும்."
   },
   "page_lead_too_large": {
     "message": "தளம் மிக அதிகமான உள்நுழைவுத் தரவை அனுப்பியது. தளத்திலிருந்து வெளியேறி மீண்டும் உள்நுழைந்து, மறுபடியும் முயலவும்."
   },
   "page_download": {
-    "message": "Dannex Download Manager ஐப் பதிவிறக்கு"
+    "message": "DDownloader ஐப் பதிவிறக்கு"
   },
   "page_files_windows": {
     "message": "Windows 10 மற்றும் 11 க்கு."
@@ -375,28 +375,28 @@
     "message": "நீங்கள் பதிவிறக்கிய அமைப்பை இயக்கவும்."
   },
   "page_step_macos": {
-    "message": ".dmg ஐத் திறந்து, Dannex Download Manager ஐ Applications க்கு இழுத்து, ஒருமுறை தொடங்கவும்."
+    "message": ".dmg ஐத் திறந்து, DDownloader ஐ Applications க்கு இழுத்து, ஒருமுறை தொடங்கவும்."
   },
   "page_step_linux": {
-    "message": ".deb அல்லது .rpm ஐ நிறுவவும் (அல்லது AppImage ஐ இயக்கவும்), பிறகு Dannex Download Manager ஐ ஒருமுறை தொடங்கவும்."
+    "message": ".deb அல்லது .rpm ஐ நிறுவவும் (அல்லது AppImage ஐ இயக்கவும்), பிறகு DDownloader ஐ ஒருமுறை தொடங்கவும்."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager Windows, Mac மற்றும் Linux கணினிகளில் இயங்கும். அவற்றில் ஒன்றில் அதை நிறுவி, அங்குள்ள உலாவியில் இந்த நீட்டிப்பைச் சேர்க்கவும்."
+    "message": "DDownloader Windows, Mac மற்றும் Linux கணினிகளில் இயங்கும். அவற்றில் ஒன்றில் அதை நிறுவி, அங்குள்ள உலாவியில் இந்த நீட்டிப்பைச் சேர்க்கவும்."
   },
   "page_step_wait": {
-    "message": "இந்தப் பக்கத்தைத் திறந்தே வைக்கவும். Dannex Download Manager தயாரானதும் இது தானாக மாறும்."
+    "message": "இந்தப் பக்கத்தைத் திறந்தே வைக்கவும். DDownloader தயாரானதும் இது தானாக மாறும்."
   },
   "page_step_restart": {
     "message": "ஒரு நிமிடத்திற்குப் பிறகும் எதுவும் இல்லையா? உலாவியை மீண்டும் தொடங்கவும்."
   },
   "page_step_installed": {
-    "message": "ஏற்கனவே நிறுவியுள்ளீர்களா? Dannex Download Manager இல் விருப்பங்கள் → பொது → உலாவி ஒருங்கிணைப்பைச் சோதி என்பதைத் திறக்கவும்."
+    "message": "ஏற்கனவே நிறுவியுள்ளீர்களா? DDownloader இல் விருப்பங்கள் → பொது → உலாவி ஒருங்கிணைப்பைச் சோதி என்பதைத் திறக்கவும்."
   },
   "page_try_again": {
     "message": "மீண்டும் முயலவும்"
   },
   "page_app_options": {
-    "message": "Dannex Download Manager இன் விருப்பங்களைத் திற"
+    "message": "DDownloader இன் விருப்பங்களைத் திற"
   },
   "page_duplicate_title": {
     "message": "இந்த நகலை அகற்று"
@@ -411,10 +411,10 @@
     "message": "நீட்டிப்புகள் பக்கத்தைத் திற"
   },
   "page_update_app_how": {
-    "message": "Dannex Download Manager இல் இதைத் தேர்ந்தெடுக்கவும்: உதவி → புதுப்பிப்புகளைச் சரிபார்..."
+    "message": "DDownloader இல் இதைத் தேர்ந்தெடுக்கவும்: உதவி → புதுப்பிப்புகளைச் சரிபார்..."
   },
   "page_behind": {
-    "message": "இந்த நீட்டிப்பின் புதிய பதிப்பு Dannex Download Manager $version$ உடன் வந்தது.",
+    "message": "இந்த நீட்டிப்பின் புதிய பதிப்பு DDownloader $version$ உடன் வந்தது.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "பயன்படுத்த நீட்டிப்பை மீண்டும் ஏற்றவும்."
   },
   "page_behind_other": {
-    "message": "இதை நீங்கள் சேர்த்தது போல, Dannex Download Manager இன் கோப்புறையிலிருந்து புதியதைச் சேர்க்கவும்."
+    "message": "இதை நீங்கள் சேர்த்தது போல, DDownloader இன் கோப்புறையிலிருந்து புதியதைச் சேர்க்கவும்."
   },
   "page_check_updates": {
     "message": "புதுப்பிப்புகளைச் சரிபார்"

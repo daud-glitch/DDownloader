@@ -20,7 +20,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-repo_url=https://github.com/Riskraptor/dannexdownloadmanager.git
+repo_url=https://www.ddownloader.tech.git
 checkout="$HOME/mdm"
 # sudo_ takes the password from MDM_SUDO_PASSWORD when set (through stdin, so never pipe into it).
 sudo_() { if [ -n "${MDM_SUDO_PASSWORD:-}" ]; then echo "$MDM_SUDO_PASSWORD" | sudo -S -p '' "$@"; else sudo "$@"; fi; }

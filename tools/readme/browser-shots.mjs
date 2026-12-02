@@ -2,7 +2,7 @@
 // tabs and address bar): the Blender Foundation's Big Buck Bunny (CC BY 3.0, ATTRIBUTION.md) on
 // YouTube, and the same film as a plain video file. Nothing shows on the screen: the window
 // opens far off the screens without taking the focus (and keeps painting there), Windows draws
-// it into the picture (PrintWindow), and a separate Dannex Download Manager runs off the screen
+// it into the picture (PrintWindow), and a separate DDownloader runs off the screen
 // for the button to ask (MDM_DATA_DIR, MDM_OFFSCREEN). Windows only.
 //
 // It runs beside an installed DDM: the host is registered under a test name only
@@ -85,11 +85,11 @@ async function main() {
   process.env.MDM_DATA_DIR = data;
   process.env.MDM_OFFSCREEN = "1";
 
-  const nmhost = exe("dannexdownloadmanager-nmhost");
-  for (const p of [exe("dannexdownloadmanager"), nmhost, path.join(root, "target", "extension", "chromium", "manifest.json")]) {
+  const nmhost = exe("ddownloader-nmhost");
+  for (const p of [exe("ddownloader"), nmhost, path.join(root, "target", "extension", "chromium", "manifest.json")]) {
     if (!fs.existsSync(p)) throw new Error(`build it first: ${p}`);
   }
-  const app = spawn(exe("dannexdownloadmanager"), [], { env: process.env, stdio: "ignore" });
+  const app = spawn(exe("ddownloader"), [], { env: process.env, stdio: "ignore" });
   let browser = null;
   let host = null;
   cleanup = () => {
@@ -104,7 +104,7 @@ async function main() {
     }
   };
   try {
-    await until("Dannex Download Manager", 20000, () => fs.existsSync(path.join(data, "ipc.json")));
+    await until("DDownloader", 20000, () => fs.existsSync(path.join(data, "ipc.json")));
     // The host under a test name, for Chrome only: an installed copy's registration (the real
     // name) stays as it is, and a browser you have open never reaches this run's host.
     host = testHost(process.env.SHOTS_HOST_NAME || "com.mdm.shotstest", ["chrome"], nmhost, work);

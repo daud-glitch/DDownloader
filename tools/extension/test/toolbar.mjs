@@ -111,7 +111,7 @@ for (const [why, options] of [
   ["forbidden", { host: false, hostError: "Access to the specified native messaging host is forbidden." }],
   ["host-failed", { host: false, hostError: "Native host has exited." }],
   // DDM didn't start in time for a download (the host waited 20 s).
-  ["not-running", { reply: { ok: false, why: "not-running", error: "Dannex Download Manager did not start" } }],
+  ["not-running", { reply: { ok: false, why: "not-running", error: "DDownloader did not start" } }],
 ]) {
   const { api, calls, listeners, store } = fakeApi({ firefox: false, ...options });
   load(api, false);

@@ -40,7 +40,7 @@
 #   cargo build --profile vmtest -p mdm-app --features test-update -p mdm-labserver   # Linux (mdm-lab)
 #
 # Windows:
-#   tools\lab\update\upd-win.ps1 -Exe target\release\dannexdownloadmanager.exe -Server target\release\labserver.exe
+#   tools\lab\update\upd-win.ps1 -Exe target\release\ddownloader.exe -Server target\release\labserver.exe
 #   ... -Only good,setup-good       some scenarios
 #   ... -Shots -ShotDir <folder>    also the window's states in en, de, ar, light and dark (after
 #                                   the scenarios), with PrintWindow (tools\lab\cap-own.ps1)
@@ -146,16 +146,16 @@ if ($LASTEXITCODE) { throw "fakesetup.cs didn't compile" }
 $keys = "$Work\keys"
 $base = "http://127.0.0.1:$Port/files"
 $assets = @{
-  portable = "DannexDownloadManager-9.9.9-portable.zip"
-  plain = "DannexDownloadManager-9.9.9-x64.zip"
-  setup = "DannexDownloadManager-9.9.9-setup.exe"
+  portable = "DDownloader-9.9.9-portable.zip"
+  plain = "DDownloader-9.9.9-x64.zip"
+  setup = "DDownloader-9.9.9-setup.exe"
 }
 function Release([string]$name, [string]$kind, [string[]]$more) {
   $out = "$Work\rel-$name"
   $type = if ($kind -eq "setup") { "file" } else { "zip" }
   $program = if ($kind -eq "setup") { $fakeSetup } else { $Exe }
   & python "$PSScriptRoot\mkrel.py" --keys $keys --out $out --base $base --asset $assets[$kind] --kind $type `
-    --program $program --program-name dannexdownloadmanager.exe @more | ForEach-Object { Log "  $_" }
+    --program $program --program-name ddownloader.exe @more | ForEach-Object { Log "  $_" }
   if ($LASTEXITCODE) { throw "mkrel.py failed" }
   $out
 }
@@ -189,12 +189,12 @@ json.dump({"next_id": 1, "items": [], "version": 2, "settings": s}, open(path, "
 function Hash([string]$p) { if (Test-Path $p) { (Get-FileHash -Algorithm SHA256 $p).Hash } else { "" } }
 
 # A window of process $id that wasn't in $before, waited for up to $secs. Never the main window
-# ("Dannex Download Manager 2.0.1" in every language): it can turn visible again meanwhile, and a
+# ("DDownloader 2.0.1" in every language): it can turn visible again meanwhile, and a
 # WM_CLOSE meant for a dialog would quit the copy.
 function NewWindow([int]$id, $before, [double]$secs = 15) {
   $until = (Get-Date).AddSeconds($secs)
   while ((Get-Date) -lt $until) {
-    $w = [UW]::Of([uint32]$id) | Where-Object { $before -notcontains $_.Key -and $_.Value -notlike "Dannex Download Manager*" } | Select-Object -First 1
+    $w = [UW]::Of([uint32]$id) | Where-Object { $before -notcontains $_.Key -and $_.Value -notlike "DDownloader*" } | Select-Object -First 1
     if ($w) { return $w }
     Start-Sleep -Milliseconds 100
   }
@@ -206,7 +206,7 @@ function Run([string]$name, [hashtable]$s, [string]$lang = "en", [bool]$dark = $
   $kind = $s.kind
   $w = "$Work\$name"; $copy = "$w\copy"
   New-Item -ItemType Directory -Force $copy, "$w\Downloads" | Out-Null
-  Copy-Item $Exe "$copy\dannexdownloadmanager.exe"
+  Copy-Item $Exe "$copy\ddownloader.exe"
   $data = if ($kind -eq "portable") { "$copy\data" } else { "$w\data" }
   New-Item -ItemType Directory -Force $data | Out-Null
   # The setup's copy: its uninstaller beside the program (Install::detect).
@@ -227,7 +227,7 @@ function Run([string]$name, [hashtable]$s, [string]$lang = "en", [bool]$dark = $
   if ($kind -ne "portable") { $env:MDM_DATA_DIR = $data }
   if ($kind -eq "setup") {
     New-Item -ItemType Directory -Force "$w\payload" | Out-Null
-    Copy-Item $Exe "$w\payload\dannexdownloadmanager.exe"
+    Copy-Item $Exe "$w\payload\ddownloader.exe"
     [IO.File]::WriteAllText("$w\payload\NEW-COPY.txt", "NEW-COPY 9.9.9`n")
     $env:MDM_FAKE_SETUP_TO = $copy
     $env:MDM_FAKE_SETUP_FROM = "$w\payload"
@@ -243,20 +243,20 @@ function Run([string]$name, [hashtable]$s, [string]$lang = "en", [bool]$dark = $
     $held = [IO.File]::Open("$copy\$($s.lock)", "Open", "Read", "None")
   }
   $r = @{ started = $false; oldEnded = $false; marker = $false; intact = $true; resumed = $false; failWindow = $false; status = "" }
-  $exeHash = Hash "$copy\dannexdownloadmanager.exe"
+  $exeHash = Hash "$copy\ddownloader.exe"
   try {
-    $app = Start-Process -PassThru "$copy\dannexdownloadmanager.exe"
+    $app = Start-Process -PassThru "$copy\ddownloader.exe"
     $main = $null
     for ($i = 0; $i -lt 200 -and -not $main; $i++) { Start-Sleep -Milliseconds 100; $main = [UW]::Of([uint32]$app.Id) | Select-Object -First 1 }
     if (-not $main) { throw "$name`: DDM showed no window" }
     Start-Sleep 2
     if ($s.resume) {
-      & "$copy\dannexdownloadmanager.exe" /d "http://127.0.0.1:$Port/gen/80M/movie.bin?rate=300K" /p "$w\Downloads" /n | Out-Null
+      & "$copy\ddownloader.exe" /d "http://127.0.0.1:$Port/gen/80M/movie.bin?rate=300K" /p "$w\Downloads" /n | Out-Null
       Start-Sleep 4
       Log "  a download is running: $((Get-ChildItem "$w\Downloads" -Recurse -File | Measure-Object Length -Sum).Sum) bytes"
     }
     $before = [UW]::Of([uint32]$app.Id) | ForEach-Object { $_.Key }
-    & "$copy\dannexdownloadmanager.exe" /show updates | Out-Null
+    & "$copy\ddownloader.exe" /show updates | Out-Null
     $upd = NewWindow $app.Id $before 45
     if (-not $upd) { throw "$name`: no update window" }
     Start-Sleep 2
@@ -264,7 +264,7 @@ function Run([string]$name, [hashtable]$s, [string]$lang = "en", [bool]$dark = $
       & "$root\tools\lab\cap-own.ps1" -ProcessId $app.Id -Title $upd.Value -Out "$ShotDir\update-found-$suffix.png" | Out-Null
       Log "  shot update-found-$suffix.png"
     }
-    & "$copy\dannexdownloadmanager.exe" /show update-now | Out-Null
+    & "$copy\ddownloader.exe" /show update-now | Out-Null
     Log "  Update now pressed ($($upd.Value))"
     if ($shots) {
       Start-Sleep 4
@@ -299,7 +299,7 @@ function Run([string]$name, [hashtable]$s, [string]$lang = "en", [bool]$dark = $
     while ((Get-Date) -lt $deadline) {
       if (-not $r.oldEnded -and $app.HasExited) { $r.oldEnded = $true; Log "  the old copy ended" }
       if (-not $r.started) {
-        $newProc = Get-CimInstance Win32_Process -Filter "Name='dannexdownloadmanager.exe'" | Where-Object { $_.CommandLine -like "*$copy*" -and $_.CommandLine -like "*/updated*" } | Select-Object -First 1
+        $newProc = Get-CimInstance Win32_Process -Filter "Name='ddownloader.exe'" | Where-Object { $_.CommandLine -like "*$copy*" -and $_.CommandLine -like "*/updated*" } | Select-Object -First 1
         if ($newProc) { $r.started = $true; Log "  a new copy started: $($newProc.CommandLine)" }
       }
       if ($r.oldEnded -and $r.started) { break }
@@ -335,12 +335,12 @@ function Run([string]$name, [hashtable]$s, [string]$lang = "en", [bool]$dark = $
     }
     $r.marker = Test-Path "$copy\NEW-COPY.txt"
     $left = @(Get-ChildItem $copy -Name -Force | Where-Object { $_ -like "*.old" -or $_ -like ".ddm-update*" })
-    $r.intact = ($left.Count -eq 0) -and ((Hash "$copy\dannexdownloadmanager.exe") -eq $exeHash)
+    $r.intact = ($left.Count -eq 0) -and ((Hash "$copy\ddownloader.exe") -eq $exeHash)
     Log "  folder: $((Get-ChildItem $copy -Name -Force) -join ', ')"
     return $r
   } finally {
     if ($held) { $held.Close() }
-    Get-CimInstance Win32_Process -Filter "Name='dannexdownloadmanager.exe'" | Where-Object { $_.CommandLine -like "*$copy*" } |
+    Get-CimInstance Win32_Process -Filter "Name='ddownloader.exe'" | Where-Object { $_.CommandLine -like "*$copy*" } |
       ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
     if ($app -and -not $app.HasExited) { Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue }
     Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue
@@ -384,18 +384,18 @@ function DemoShots([string]$lang, [bool]$dark) {
   $suffix = "$lang-" + $(if ($dark) { "dark" } else { "light" })
   $w = "$Work\demo-$suffix"; $copy = "$w\copy"
   New-Item -ItemType Directory -Force "$copy\data", "$w\Downloads" | Out-Null
-  Copy-Item $Exe "$copy\dannexdownloadmanager.exe"
+  Copy-Item $Exe "$copy\ddownloader.exe"
   Settings "$copy\data\downloads.json" $lang $dark "$w\Downloads"
   $env:MDM_OFFSCREEN = "1"
   try {
-    $app = Start-Process -PassThru "$copy\dannexdownloadmanager.exe"
+    $app = Start-Process -PassThru "$copy\ddownloader.exe"
     $main = $null
     for ($i = 0; $i -lt 200 -and -not $main; $i++) { Start-Sleep -Milliseconds 100; $main = [UW]::Of([uint32]$app.Id) | Select-Object -First 1 }
     Start-Sleep 2
     foreach ($state in "failed", "not-installed", "offline", "latest", "whats-new") {
       $before = [UW]::Of([uint32]$app.Id) | ForEach-Object { $_.Key }
       $show = if ($state -eq "whats-new") { "whats-new:2.0.0" } else { "update-demo:$state" }
-      & "$copy\dannexdownloadmanager.exe" /show $show | Out-Null
+      & "$copy\ddownloader.exe" /show $show | Out-Null
       $win = NewWindow $app.Id $before 30
       if (-not $win) { Log "  no window for $state"; continue }
       Start-Sleep 2

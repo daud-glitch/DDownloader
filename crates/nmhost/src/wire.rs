@@ -39,7 +39,7 @@ pub(super) struct Message {
     pub(super) proxy: Option<String>,
     pub(super) proxy_pac: Option<String>,
     pub(super) proxy_login: bool,
-    /// The user asked for this download (right-click → Download with Dannex Download Manager):
+    /// The user asked for this download (right-click → Download with DDownloader):
     /// Options' automatic-capture rules don't apply, as IDM's "Download with IDM" takes any link.
     pub(super) explicit: bool,
     /// May the download button show over videos on page `url`? With `referrer`: the tab's
@@ -66,7 +66,7 @@ pub(super) struct Message {
     pub(super) texts: Vec<String>,
     /// The toolbar button: leave this site (a host name) to the browser.
     pub(super) exclude_site: Option<String>,
-    /// Bring Dannex Download Manager's window up: the toolbar button's Open Dannex Download
+    /// Bring DDownloader's window up: the toolbar button's Open DDownloader Download
     /// Manager of extensions up to 0.6.5 (the extension no longer has it); kept so theirs still
     /// does what it says with this host.
     pub(super) open: bool,
@@ -140,7 +140,7 @@ pub(super) struct Reply {
     /// (docs/browser-help.md): `not-running`, `too-large`, `refused`, `options`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) why: Option<&'static str>,
-    /// Dannex Download Manager's version (this host comes with it).
+    /// DDownloader's version (this host comes with it).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) version: Option<&'static str>,
     /// For `rules`: Options → File types.

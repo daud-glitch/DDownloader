@@ -140,10 +140,13 @@ pub fn lock_after_update() -> Option<std::fs::File> {
 }
 
 /// Whether file `name` of the update folder is kept at a start of version `running`: a release
-/// file of a newer version (`DannexDownloadManager-<version>-…`, whole or in part) is, for the
-/// next Update now to take without a second download; the rest goes.
+/// file of a newer version (`DDownloader-<version>-…`, whole or in part, or under the names
+/// before the rename) is, for the next Update now to take without a second download; the rest
+/// goes.
 pub fn kept_for_retry(name: &str, running: &str) -> bool {
-    name.strip_prefix("DannexDownloadManager-")
+    ["DDownloader-", "DannexDownloadManager-"]
+        .iter()
+        .find_map(|prefix| name.strip_prefix(*prefix))
         .and_then(|rest| rest.split('-').next())
         .is_some_and(|version| crate::help::newer(version, running))
 }
@@ -208,14 +211,13 @@ mod tests {
     #[test]
     fn a_newer_versions_file_is_kept_for_the_next_try() {
         for (name, kept) in [
+            ("DDownloader-9.9.9-setup.exe", true),
+            ("DDownloader-9.9.9-portable.zip.download", true),
+            ("DDownloader-9.9.9-x64.zip.download.ddm.part", true),
+            // A file a release published under the name before the rename: as new as its version.
             ("DannexDownloadManager-9.9.9-setup.exe", true),
-            ("DannexDownloadManager-9.9.9-portable.zip.download", true),
-            (
-                "DannexDownloadManager-9.9.9-x64.zip.download.ddm.part",
-                true,
-            ),
-            ("DannexDownloadManager-2.0.1-setup.exe", false),
-            ("DannexDownloadManager-1.0.0-setup.exe", false),
+            ("DDownloader-2.0.1-setup.exe", false),
+            ("DDownloader-1.0.0-setup.exe", false),
             ("unpacked", false),
             ("mount", false),
         ] {

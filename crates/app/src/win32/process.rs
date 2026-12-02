@@ -13,7 +13,7 @@ pub(super) static CRASH_HANDLER: std::sync::OnceLock<mdm_crash::crash_handler::C
 /// with the process. The crash monitor holds it too (it runs the same program).
 pub fn mark_running() {
     use windows_sys::Win32::System::Threading::CreateMutexW;
-    let name: Vec<u16> = "DannexDownloadManager.Running\0".encode_utf16().collect();
+    let name: Vec<u16> = "DDownloader.Running\0".encode_utf16().collect();
     // SAFETY: NUL-terminated name; the handle is deliberately kept for the process's life.
     unsafe {
         CreateMutexW(std::ptr::null(), 0, name.as_ptr());
@@ -101,7 +101,7 @@ pub fn listen_for_exit(name: &str, on_exit: impl Fn() + Send + 'static) -> bool 
 }
 
 /// Set the exit event `name`: the copy waiting on it saves and quits. False when none is (no
-/// copy runs, or one of Dannex 2.0.1 or earlier, which knows only the command channel).
+/// copy runs, or one of DDownloader 2.0.1 or earlier, which knows only the command channel).
 pub fn signal_exit(name: &str) -> bool {
     use windows_sys::Win32::Foundation::CloseHandle;
     use windows_sys::Win32::System::Threading::{EVENT_MODIFY_STATE, OpenEventW, SetEvent};
@@ -250,7 +250,7 @@ pub fn process_alive(pid: u32) -> bool {
     }
 }
 
-/// The command line in this windowed program (main.rs, `dannexdownloadmanager-cli`'s
+/// The command line in this windowed program (main.rs, `ddownloader-cli`'s
 /// launcher started it): the console it was started from, for what it prints and reads and for
 /// Ctrl+C. Input and output the launcher handed over stay as they are (a file, a pipe, the console
 /// itself); only those it didn't have get the console's. With the launcher's process id, this
@@ -376,7 +376,7 @@ mod exit_signal_tests {
     /// A name no other test, copy or DDM uses.
     fn test_name(what: &str) -> String {
         format!(
-            "Local\\DannexDownloadManager.Exit.test-{what}-{}-{}",
+            "Local\\DDownloader.Exit.test-{what}-{}-{}",
             std::process::id(),
             mdm_ipc::random_token()
         )

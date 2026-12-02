@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Konkani: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Konkani: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 अनइंस्टॉल करता.
 TaskBrowser=&ब्रावझर एकीकरण सेट करात (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=DDM वापरून .&torrent फायली आनी मॅग्नेट दुवे उगडात
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=डाउनलोड जातना विड्यो पळोवपाक Dannex &Player इन्स्टॉल करात
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=डाउनलोड जातना विड्यो पळोवपाक DDownloader &Player इन्स्टॉल करात
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=&Windows सुरू जाता तेन्ना DDM सुरू करात
 ;en ChoicesTitle=A few choices
 ChoicesTitle=कांय पर्याय
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager तुमचे खातीर हे पर्याय सेट करूंक शकता.
+ChoicesDesc=DDownloader Download Manager तुमचे खातीर हे पर्याय सेट करूंक शकता.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=फुडल्या खेपे तुमी ऑनलायन आसतना कांय भागांचें सेटअप पुराय जातलें.
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Manager सुरू करात
+Launch=DDownloader Download Manager सुरू करात
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dannex Download Manager म्हज्या &ब्राउजराक जोडात
+AddExtension=DDownloader Download Manager म्हज्या &ब्राउजराक जोडात
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=तुमची डाउनलोड वळेरी आनी सेटिंग्स लेगीत काडून उडोवची?%n%nतुमच्यो डाउनलोड केल्ल्यो फायली खंयच्याच पद्दतीन हात लावच्यो न्हय.

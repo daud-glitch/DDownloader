@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Cherokee: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Cherokee: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=ᎤᏕᎳᎰᏒᎢ %1.
 TaskBrowser=&ᏇᎶᏌ ᎢᏂᏖᏇᏏᏂ ᎠᏛᏅᎢᏍᏗ (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=.&torrent ᏗᎪᏪᎵ ᎠᎴ ᎹᎩᏁᏘ ᎵᏂᎩ ᎠᏍᏚᎢᏍᏗ DDM ᎬᏗ
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Dannex &Player ᎠᏛᏅᎢᏍᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎠᎪᏩᏛᏗ ᎢᏳᏃ ᎠᏂᎪᏩᏘᏍᎬ
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=DDownloader &Player ᎠᏛᏅᎢᏍᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎠᎪᏩᏛᏗ ᎢᏳᏃ ᎠᏂᎪᏩᏘᏍᎬ
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=DDM ᎠᎴᏅᏗ &Windows ᎤᎴᏅᎲ ᎢᏳᏃ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ᎢᎸᏍᎩ ᏗᏑᏰᏍᏗ
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager ᏰᎵ ᎯᎠ ᏓᏣᏛᏅᎢᏍᏓᏁᎵ.
+ChoicesDesc=DDownloader Download Manager ᏰᎵ ᎯᎠ ᏓᏣᏛᏅᎢᏍᏓᏁᎵ.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=ᎢᎦᏛ ᏧᏓᎴᏅᏛ ᏛᏍᏆᏗ ᏔᎵᏁ ᎢᏳᏃ ᎢᏗᎦᎴᏴᏔᏅᎯ ᏣᏓᏟᏌᏅᎭ.
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Manager ᎠᎴᏅᏗ
+Launch=DDownloader Download Manager ᎠᎴᏅᏗ
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dannex Download Manager ᎠᏆᏤᎵ &ᏇᎶᏌ ᎠᏁᏉᏤᏗ
+AddExtension=DDownloader Download Manager ᎠᏆᏤᎵ &ᏇᎶᏌ ᎠᏁᏉᏤᏗ
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=ᎠᎴᏬ ᏕᏣᏓᎴᏔᏅᏍᎪᎢ ᏗᏟᎶᏍᏗ ᏗᏓᎴᏔᏅᏍᏗ ᎠᎴ ᏗᏟᎶᏍᏗ?%n%nᏗᏟᎶᏍᏗ ᏗᏓᎴᏔᏅᏍᏗ ᎥᏝ ᏱᏗᏓᎴᏔᏅᏍᎦ.

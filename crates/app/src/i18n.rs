@@ -157,7 +157,7 @@ pub fn isolate(value: &str) -> String {
 }
 
 /// A window's title as the system's title bar is to read it: in a right-to-left interface, in a
-/// right-to-left embedding (RLE…PDF; title bars are laid out left to right, so "حول Dannex
+/// right-to-left embedding (RLE…PDF; title bars are laid out left to right, so "حول DDownloader
 /// Download Manager" read the Latin name first); as it is otherwise. The window is found by this
 /// text too (win32).
 pub fn window_title(title: &str) -> String {

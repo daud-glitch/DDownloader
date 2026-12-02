@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Scottish Gaelic: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Scottish Gaelic: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=A' dì-stàladh %1.
 TaskBrowser=Suidhich amalachadh &brabhsair (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Fosgail faidhlichean .&torrent agus ceanglaichean magnet le DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Stàlaich Dannex &Player gus coimhead air bhidio fhad ’s a thathar gan luchdadh a-nuas
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Stàlaich DDownloader &Player gus coimhead air bhidio fhad ’s a thathar gan luchdadh a-nuas
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Tòisich DDM nuair a thòisicheas &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Beagan roghainnean
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Is urrainn do Dannex Download Manager iad seo a shuidheachadh dhut.
+ChoicesDesc=Is urrainn do DDownloader Download Manager iad seo a shuidheachadh dhut.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Thèid rèiteachadh cuid de na pàirtean a chrìochnachadh an ath thuras a bhios tu air loidhne.
 ;en Launch=Start {#AppName}
-Launch=Tòisich Dannex Download Manager
+Launch=Tòisich DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Cuir Dannex Download Manager ris a’ &bhrabhsair agam
+AddExtension=Cuir DDownloader Download Manager ris a’ &bhrabhsair agam
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Sguab às an liosta luchdachadh sìos agus na roghainnean agad cuideachd?%n%nCha tèid suathadh air na faidhlichean a luchdaich thu sìos co-dhiù.

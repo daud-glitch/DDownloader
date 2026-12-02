@@ -1,4 +1,4 @@
-// Dannex Download Manager's remote control page (#141): what every part of it uses. Served by
+// DDownloader's remote control page (#141): what every part of it uses. Served by
 // DDM itself; no other site is reached. Every text shown goes through T() (the app's
 // translations, /api/texts): the English texts in these scripts are the catalog's keys
 // (crates/app/src/remote.rs lists them for the catalog). The scripts run in index.html's order,
@@ -10,7 +10,7 @@ let TX = {};
 let LANG = 'en';
 let token = null;
 
-// The device's token; kept as 'mdm-token' up to Dannex 0.6.5: moved to today's name, so a phone
+// The device's token; kept as 'mdm-token' up to DDownloader 0.6.5: moved to today's name, so a phone
 // paired then stays paired.
 try {
   token = localStorage.getItem('ddm-token');

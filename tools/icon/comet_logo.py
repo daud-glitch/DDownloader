@@ -1,4 +1,4 @@
-"""Dannex Download Manager's icon, "Comet": a file arriving from far away, fast. A white-hot head
+"""DDownloader's icon, "Comet": a file arriving from far away, fast. A white-hot head
 falls towards the lower right of a night-sky tile, its tail three streaks (the parallel
 connections a download is fetched over) converging into it. Ember colours on night; no letter.
 
@@ -37,7 +37,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = Path(__file__).resolve().parent / "comet"
-MASTER = ROOT / "art" / "Dannex Download Manager.png"
+MASTER = ROOT / "art" / "DDownloader.png"
 MASTER_SIZE = 1024
 
 # The palette (also the website's and the installer's).

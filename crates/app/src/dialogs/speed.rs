@@ -6,7 +6,7 @@ use super::*;
 
 // i18n: Speed Limiter settings: checkbox; the limiter is turned on each time the program starts
 pub(super) const SPEED_ON_STARTUP: &str =
-    crate::i18n::mark("Turn the limiter on whenever Dannex Download Manager starts");
+    crate::i18n::mark("Turn the limiter on whenever DDownloader starts");
 
 /// Downloads → Speed Limiter → Settings... (notes/ui-spec/scheduler-and-misc.md §2).
 pub struct SpeedSettings {

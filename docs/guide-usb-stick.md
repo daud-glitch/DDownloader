@@ -6,10 +6,10 @@ The portable copy runs straight from a USB stick and keeps its list and settings
 
 ## 1. Put DDM on the stick
 
-1. Download `DannexDownloadManager-<version>-portable.zip` from [Releases](https://github.com/Riskraptor/dannexdownloadmanager/releases).
+1. Download `DDownloader-<version>-portable.zip` from [Releases](https://www.ddownloader.tech/download.html).
 2. Unzip it onto the stick, for example to `E:\DDM`.
-3. Check that there is a `data` folder next to `dannexdownloadmanager.exe`. That folder is what makes DDM portable. Don't delete it.
-4. Run `dannexdownloadmanager.exe` and pick your language.
+3. Check that there is a `data` folder next to `ddownloader.exe`. That folder is what makes DDM portable. Don't delete it.
+4. Run `ddownloader.exe` and pick your language.
 
 ## 2. Save downloads to the stick
 

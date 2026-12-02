@@ -15,9 +15,8 @@ async fn a_published_release_is_taken_by_the_updater() {
     let tag = std::env::var("MDM_LIVE_RELEASE").expect("MDM_LIVE_RELEASE=vX.Y.Z");
     let version = tag.trim_start_matches('v');
     let name = std::env::var("MDM_LIVE_FILE")
-        .unwrap_or_else(|_| format!("DannexDownloadManager-{version}-portable.zip"));
-    let base =
-        format!("https://github.com/Riskraptor/dannexdownloadmanager/releases/download/{tag}");
+        .unwrap_or_else(|_| format!("DDownloader-{version}-portable.zip"));
+    let base = format!("https://www.ddownloader.tech/releases/download/{tag}");
     let assets: Vec<(String, String)> = ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", name.as_str()]
         .iter()
         .map(|n| (n.to_string(), format!("{base}/{n}")))

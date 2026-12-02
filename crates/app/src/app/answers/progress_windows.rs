@@ -140,7 +140,7 @@ impl App {
                 self.download_with_browser(id);
                 self.progress.retain(|p| p.id != id);
             }
-            // The Dannex Player (its window stays: the download goes on).
+            // The DDownloader Player (its window stays: the download goes on).
             progress::Action::Play => self.play(id),
             progress::Action::Keep => self.keep_watched(id),
             progress::Action::Rename(name) => {

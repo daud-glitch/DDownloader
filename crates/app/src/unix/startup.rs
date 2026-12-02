@@ -10,6 +10,21 @@ use super::program;
 fn startup_file() -> Option<PathBuf> {
     let home = PathBuf::from(std::env::var_os("HOME")?);
     if cfg!(target_os = "macos") {
+        Some(home.join("Library/LaunchAgents/tech.ddownloader.app.plist"))
+    } else {
+        let config = std::env::var_os("XDG_CONFIG_HOME")
+            .map(PathBuf::from)
+            .filter(|p| p.is_absolute())
+            .unwrap_or_else(|| home.join(".config"));
+        Some(config.join("autostart/ddownloader.desktop"))
+    }
+}
+
+/// Where "start with the session" was kept before the program was renamed: today's file's name,
+/// with the old program's in it.
+fn former_startup_file() -> Option<PathBuf> {
+    let home = PathBuf::from(std::env::var_os("HOME")?);
+    if cfg!(target_os = "macos") {
         Some(home.join("Library/LaunchAgents/io.github.riskraptor.dannexdownloadmanager.plist"))
     } else {
         let config = std::env::var_os("XDG_CONFIG_HOME")
@@ -22,6 +37,7 @@ fn startup_file() -> Option<PathBuf> {
 
 pub fn run_at_startup() -> bool {
     startup_file().is_some_and(|f| f.is_file())
+        || former_startup_file().is_some_and(|f| f.is_file())
 }
 
 /// The startup entry for the program `exe`: started with the session, DDM waits in the
@@ -40,7 +56,7 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
              <!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \
              \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n\
              <plist version=\"1.0\">\n<dict>\n\
-             \x20 <key>Label</key><string>io.github.riskraptor.dannexdownloadmanager</string>\n\
+             \x20 <key>Label</key><string>tech.ddownloader.app</string>\n\
              \x20 <key>ProgramArguments</key><array><string>{exe}</string>\
              <string>{arg}</string></array>\n\
              \x20 <key>RunAtLoad</key><true/>\n\
@@ -56,8 +72,8 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
             })
             .collect();
         format!(
-            "[Desktop Entry]\nType=Application\nName=Dannex Download Manager\n\
-             Exec=\"{quoted}\" {arg}\nIcon=dannexdownloadmanager\nTerminal=false\n\
+            "[Desktop Entry]\nType=Application\nName=DDownloader\n\
+             Exec=\"{quoted}\" {arg}\nIcon=ddownloader\nTerminal=false\n\
              X-GNOME-Autostart-enabled=true\n"
         )
     }
@@ -120,6 +136,16 @@ pub fn update_run_at_startup() {
     let (Some(file), Some(exe)) = (startup_file(), program()) else {
         return;
     };
+    // An entry from before the program was renamed: today's is written for this program (its
+    // program's name and a LaunchAgent's label are today's), and the old file goes.
+    if !file.exists()
+        && let Some(former) = former_startup_file()
+        && former.is_file()
+    {
+        tracing::info!("startup entry of the name before the rename written again");
+        set_run_at_startup(true);
+        let _ = std::fs::remove_file(&former);
+    }
     let Ok(text) = std::fs::read_to_string(&file) else {
         return;
     };
@@ -151,9 +177,9 @@ mod startup_tests {
     #[test]
     fn the_startup_entries_start_mdm_in_the_tray() {
         for exe in [
-            "/home/ana/Apps/Dannex Download Manager.AppImage",
-            "/opt/mdm/dannexdownloadmanager",
-            "/Applications/Dannex Download Manager.app/Contents/MacOS/dannexdownloadmanager",
+            "/home/ana/Apps/DDownloader.AppImage",
+            "/opt/mdm/ddownloader",
+            "/Applications/DDownloader.app/Contents/MacOS/ddownloader",
             "/home/a\"b$c/m&d<m>",
         ] {
             for macos in [false, true] {
@@ -163,18 +189,18 @@ mod startup_tests {
                 assert!(!startup_outdated(&text, Path::new(exe), macos));
             }
         }
-        let desktop = startup_entry(Path::new("/opt/mdm/dannexdownloadmanager"), false);
-        assert!(desktop.contains("Exec=\"/opt/mdm/dannexdownloadmanager\" /startup\n"));
-        let plist = startup_entry(Path::new("/opt/mdm/dannexdownloadmanager"), true);
+        let desktop = startup_entry(Path::new("/opt/mdm/ddownloader"), false);
+        assert!(desktop.contains("Exec=\"/opt/mdm/ddownloader\" /startup\n"));
+        let plist = startup_entry(Path::new("/opt/mdm/ddownloader"), true);
         assert!(plist.contains(
-            "<array><string>/opt/mdm/dannexdownloadmanager</string><string>/startup</string></array>"
+            "<array><string>/opt/mdm/ddownloader</string><string>/startup</string></array>"
         ));
     }
 
     /// An entry of a version before 0.5.0 for this program is written again; another copy's is not.
     #[test]
     fn old_startup_entries_are_rewritten() {
-        let exe = "/home/ana/Apps/Dannex Download Manager.AppImage";
+        let exe = "/home/ana/Apps/DDownloader.AppImage";
         for macos in [false, true] {
             assert!(startup_outdated(
                 &old_entry(exe, macos),

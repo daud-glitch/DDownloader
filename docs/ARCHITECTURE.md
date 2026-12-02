@@ -1,15 +1,15 @@
 # Architecture
 
-How Dannex Download Manager's pieces fit together.
+How DDownloader's pieces fit together.
 
 ## Crates
 
 | Path | Crate | Role |
 |---|---|---|
 | `crates/engine` | `mdm-engine` | Downloads one file over HTTP(S) or FTP(S): probe, segment planner, connection workers, resume state, per-host limits, speed limiter, checksums, proxy scripts |
-| `crates/app` | `mdm-app` | The desktop app (`dannexdownloadmanager.exe`, egui): list, categories, queues, scheduler, dialogs, tray, settings |
-| `crates/cli` | `mdm-cli` | Headless downloads with progress (`get`, `resume`), videos, torrents and the automation API's commands: a library the app's program runs (`dannexdownloadmanager --cli …`), and `dannexdownloadmanager-cli`, a small launcher that starts it with the same arguments, terminal and exit code |
-| `crates/mcp` | `mdm-mcp` | The MCP server (`dannexdownloadmanager-mcp`): AI assistants list, add and control the running app's downloads through the automation API |
+| `crates/app` | `mdm-app` | The desktop app (`ddownloader.exe`, egui): list, categories, queues, scheduler, dialogs, tray, settings |
+| `crates/cli` | `mdm-cli` | Headless downloads with progress (`get`, `resume`), videos, torrents and the automation API's commands: a library the app's program runs (`ddownloader --cli …`), and `ddownloader-cli`, a small launcher that starts it with the same arguments, terminal and exit code |
+| `crates/mcp` | `mdm-mcp` | The MCP server (`ddownloader-mcp`): AI assistants list, add and control the running app's downloads through the automation API |
 | `crates/remote` | `mdm-remote` | The remote control (#141): the HTTPS server a paired phone or computer on the local network uses (its page, pairing codes, device tokens, the self-signed certificate); every request becomes an automation API command the app answers. Another service's routes ride on its listener (`Remote::set_guest`: LAN Boost's) |
 | `crates/lan` | `mdm-lan` | LAN Boost: paired DDMs on the home network give each other the files in their lists, finished or still downloading, through the engine's multi-source downloads (`finder`: a `sources::Finder`); pairing approved on both (`pair`: an X25519 exchange whose initiator commits to all of its values first, a six-digit code over everything both sent, a lock after three failed tries with a code shown, `limit`: how often a network may try; the keys in the system's keychain through the app), discovery that only paired DDMs can read (`discovery`), the `/lan/` routes on the remote control's listener (`serve`) |
 | `crates/nmhost` | `mdm-nmhost` | The browser's native messaging host: takes captured downloads from the extension and hands them to the app |
@@ -23,7 +23,7 @@ How Dannex Download Manager's pieces fit together.
 | `crates/labserver` | `mdm-labserver` | An HTTP Range server with a request log and fault injection, Metalink documents of its files (`/metalink/`), mirrors as MirrorBrain and mirrorbits serve them (`/mirrorbrain/`, `dup=`, `digest=`), and an FTP/FTPS server with its own faults, for tests and benchmarks |
 | `extension/` | — | The Chromium (MV3) and Firefox extension |
 | `docs/` | — | The user guide and tutorials, this file, the benchmark data; the website makes the guide its help pages, which Help opens |
-| `website/` | — | dannex.kavangi.co.ke's own pages (home, download, features, themes, FAQ); `tools/website/build.py` adds the help from `docs/` and the news from the CHANGELOG, in 22 languages, and GitHub Pages publishes it |
+| `website/` | — | www.ddownloader.tech's own pages (home, download, features, themes, FAQ); `tools/website/build.py` adds the help from `docs/` and the news from the CHANGELOG, in 22 languages, and GitHub Pages publishes it |
 
 Dependencies point inward: `app`, `cli`, `mcp`, `nmhost` and `remote` use `engine` and `ipc`; the engine knows
 nothing of the UI. The app sees the engine only through its events (progress, segment table
@@ -190,7 +190,7 @@ text's note says where it shows wherever its code sits.
 | `crates/labserver/src/server.rs` (the lab HTTP server) | `routes` (every route, in one place), `log`, `state` (`Config`, `Shared`), `help` (the index page), `links` (`/redirect`, `/hop`), `slots` (`max_conns`), `files` (`/gen`, `/files`, `/form`), `query` (a file's query and the headers it shapes), `tls`, `serve`, `transfer`, `tests` |
 | `crates/app/src/library.rs` (the Library: finished videos and music, Continue watching) | `naming` (shows, episode titles, films and years, albums from names and folders), `media` (one file: its player key, what it is), `scan` (a finished download's files: a torrent's from its kept .torrent), `shelves` (Continue watching, Series with each show's next episode, Movies, Music, Recently added; what plays after a file), `worker` (its own thread: only new or changed downloads scanned, files gone left out, the watched marks written into the player's memory, a snapshot each change), `grab` and `thumbs` (ffmpeg's frames and covers in the background, cached in `library/thumbs`, a few hundred textures kept), `layout` (a page's blocks and heights: only those in view drawn), `view`, `detail`, `tile` (drawing), `menu`, `words`, `sample`, `tests`; the app's side is `app/library_cmds.rs` (its tree node, its view in the list's place, Play with the player) |
 | `crates/tools/src/subtitles_find.rs` (Find subtitles' sites and matching) | `hash` (OpenSubtitles' moviehash: the size and both 64 KiB ends), `name` (a release's name read: title, year, episode, group, source), `langs`, `rank` (synced first, then language and release; whether one is clearly right), `gestdown` (keyless, series), `opensubtitles` (the person's own key and login), `http` (DDM's connection, limits, 429s), `search` (the sites in parallel, each within its time), `cache`, `archive` (a zip's or gzip's subtitle file only), `text` (to UTF-8; SRT, ASS and VTT only), `save` (beside the video, never over the person's own), `tests` |
-| `crates/app/src/subfind.rs` (Find subtitles…: the list's right-click, D in the Dannex Player) | `target` (which video; its hash from the disk or a torrent's first and last pieces; saved subtitles in a torrent's next play), `job` (the search and the pick on the runtime, saved, loaded into the playing player with `sub-add`), `window`, `account` (the person's OpenSubtitles key), `prefs` (`subtitles/subtitles.json`; the key and password in the keychain), `sample` (`/show subtitles:sample`), `tests`; the main window's side is `app/subfind_cmds.rs`, the player's `Event::FindSubs` and `Order::AddSub` |
+| `crates/app/src/subfind.rs` (Find subtitles…: the list's right-click, D in the DDownloader Player) | `target` (which video; its hash from the disk or a torrent's first and last pieces; saved subtitles in a torrent's next play), `job` (the search and the pick on the runtime, saved, loaded into the playing player with `sub-add`), `window`, `account` (the person's OpenSubtitles key), `prefs` (`subtitles/subtitles.json`; the key and password in the keychain), `sample` (`/show subtitles:sample`), `tests`; the main window's side is `app/subfind_cmds.rs`, the player's `Event::FindSubs` and `Order::AddSub` |
 | `crates/app/src/videodlg.rs` (Download video) | `state` (opening it, the video and its choices, what it adds), `body` (the page's form), `single` (the browser's one choice, subtitles), `lookup` (yt-dlp's look-up, keeping yt-dlp current), `words` (failures in plain words, labels), `tests` |
 | `crates/nmhost/src/main.rs` (the native host) | `wire` (the messages), `caller`, `answer`, `menu` (the video button's menu), `deliver` (to the app), `register`, `tests` (with `tests/video`, the video button's questions, and `tests/messages`) |
 | `crates/debrid/src/lib.rs` (debrid accounts) | the services' modules, `http` (the client, each service's budget; `Http` re-exported), `session` (an account signed in: its token, its calls), `signin` (sign-in by code) |
@@ -274,8 +274,8 @@ scrolls.
 ### Data
 
 The download list and settings are saved atomically to the data folder (`downloads.json`):
-`%APPDATA%\dannexdownloadmanager\` on Windows, `~/.local/share/dannexdownloadmanager` on Linux,
-`~/Library/Application Support/dannexdownloadmanager` on macOS, a `data` folder beside a portable
+`%APPDATA%\ddownloader\` on Windows, `~/.local/share/ddownloader` on Linux,
+`~/Library/Application Support/ddownloader` on macOS, a `data` folder beside a portable
 copy, or `DDM_DATA_DIR` (`mdm_ipc::data_dir`). The browser host reads the same file for the
 capture rules, so a change in Options applies to the next captured download.
 

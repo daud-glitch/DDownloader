@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Assamese: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Assamese: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 আনইনষ্টল কৰা হৈ�
 TaskBrowser=&ব্ৰাউজাৰ ইন্টিগ্ৰেচন ছেট আপ কৰক (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=DDM ৰ সৈতে .&torrent ফাইল আৰু মেগনেট লিংক খোলক
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=ডাউনলোড হৈ থকাৰ সময়তে ভিডিঅ’ চাবলৈ Dannex &Player ইনষ্টল কৰক
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=ডাউনলোড হৈ থকাৰ সময়তে ভিডিঅ’ চাবলৈ DDownloader &Player ইনষ্টল কৰক
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=&Windows আৰম্ভ হ’লে DDM আৰম্ভ কৰক
 ;en ChoicesTitle=A few choices
 ChoicesTitle=কেইটামান বিকল্প
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager এ আপোনাৰ বাবে এইবোৰ সাজু কৰি দিব পাৰে।
+ChoicesDesc=DDownloader Download Manager এ আপোনাৰ বাবে এইবোৰ সাজু কৰি দিব পাৰে।
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=পৰৱৰ্তী বাৰ আপুনি অনলাইন হ’লে কিছুমান অংশৰ ছেটআপ সম্পূৰ্ণ হ’ব।
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Manager আৰম্ভ কৰক
+Launch=DDownloader Download Manager আৰম্ভ কৰক
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=মোৰ &ব্ৰাউজাৰত Dannex Download Manager যোগ কৰক
+AddExtension=মোৰ &ব্ৰাউজাৰত DDownloader Download Manager যোগ কৰক
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=আপোনাৰ ডাউনলোড তালিকা আৰু ছেটিংছও বিলোপ কৰিবনে?%n%nআপোনাৰ ডাউনলোড কৰা ফাইলবোৰ কোনো ধৰণে স্পৰ্শ কৰা নহ'ব।

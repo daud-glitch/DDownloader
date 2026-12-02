@@ -68,9 +68,7 @@ impl FirstAsk<'_> {
             Err(e) if agent_refused(&e) && opts.agent_fallback.is_some() => {
                 // #372: the rest of the download goes as DDM too.
                 Asked::Fallback.apply(opts);
-                shared.event(
-                    "The server refused the browser's User-Agent; asking as Dannex Download Manager",
-                );
+                shared.event("The server refused the browser's User-Agent; asking as DDownloader");
                 let client1 = client(opts, url, self.as_get, self.seen)?;
                 let first = first_get(&client1, url, headers, opts, expects, shared, cancel).await;
                 Ok((client1, first, Asked::Fallback))
@@ -80,7 +78,7 @@ impl FirstAsk<'_> {
                 Asked::Own.apply(opts);
                 shared.event(
                     "The server hung up on the browser's User-Agent without answering; asking \
-                     as Dannex Download Manager",
+                     as DDownloader",
                 );
                 let client1 = client(opts, url, self.as_get, self.seen)?;
                 let first = first_get(&client1, url, headers, opts, expects, shared, cancel).await;

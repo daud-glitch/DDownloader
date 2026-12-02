@@ -345,7 +345,7 @@ pub(super) fn cancel_waiting(ctx: &egui::Context, n: usize) -> Outcome<bool> {
     question(
         ctx,
         "cancel-waiting",
-        "Dannex Download Manager",
+        "DDownloader",
         [374.0, 100.0 + extra],
         false,
         winui::BG(),

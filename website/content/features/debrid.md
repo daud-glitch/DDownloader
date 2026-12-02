@@ -4,7 +4,7 @@ title: Real-Debrid, AllDebrid and Premiumize accounts
 headline: Your debrid account, with every connection DDM has.
 line: File-host links unlocked through Real-Debrid, AllDebrid or Premiumize, then downloaded with DDM's speed and resume.
 lede: A debrid service downloads files from file hosts on its own servers and hands back a plain link, without the host's waits, speed caps and captchas. With your account in DDM, that link is downloaded like any file.
-description: Use your Real-Debrid, AllDebrid or Premiumize account in Dannex Download Manager: file-host links unlocked, then downloaded with every connection.
+description: Use your Real-Debrid, AllDebrid or Premiumize account in DDownloader: file-host links unlocked, then downloaded with every connection.
 group: downloading
 order: 60
 since: 0.5
@@ -17,7 +17,7 @@ help: debrid.md
 ## The file host's link, DDM's download
 
 Paste a link from a file host your service supports, in **Add URL**, from the browser's
-**Download with Dannex Download Manager**, or in a batch download. DDM unlocks it through your
+**Download with DDownloader**, or in a batch download. DDM unlocks it through your
 account, then downloads it with all its connections, pause and resume. When the direct link
 expires, DDM asks the service for a new one.
 

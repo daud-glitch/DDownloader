@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Norwegian Nynorsk: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Norwegian Nynorsk: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Avinstallerer %1.
 TaskBrowser=Konfigurer &nettlesarintegrering (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Opne .&torrent-filer og magnetlenkjer med DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Installer Dannex &Player for å sjå videoar medan dei blir lasta ned
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Installer DDownloader &Player for å sjå videoar medan dei blir lasta ned
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Start DDM når &Windows startar
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Nokre val
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager kan setje opp dette for deg.
+ChoicesDesc=DDownloader Download Manager kan setje opp dette for deg.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Nokre delar blir ferdig konfigurerte neste gong du er på nett.
 ;en Launch=Start {#AppName}
-Launch=Start Dannex Download Manager
+Launch=Start DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Legg til Dannex Download Manager i &nettlesaren min
+AddExtension=Legg til DDownloader Download Manager i &nettlesaren min
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Vil du òg slette nedlastingslista og innstillingane dine?%n%nDei nedlasta filene dine blir ikkje rørt uansett.

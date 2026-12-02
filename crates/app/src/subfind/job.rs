@@ -113,7 +113,7 @@ pub fn words(p: &Problem, provider: Provider) -> String {
 /// "Subtitles: English ✓": what the player and the window say once one is loaded.
 pub fn done_words(code: &str) -> String {
     crate::i18n::fmt(
-        // i18n: Find subtitles, in the window and on the Dannex Player's picture once a subtitle was found and loaded: {language} is the subtitle's language by its own name ("English", "Deutsch"); keep the check mark
+        // i18n: Find subtitles, in the window and on the DDownloader Player's picture once a subtitle was found and loaded: {language} is the subtitle's language by its own name ("English", "Deutsch"); keep the check mark
         crate::i18n::t("Subtitles: {language} ✓"),
         &[("language", langs::native(code))],
     )
@@ -194,7 +194,7 @@ pub fn open(ask: Ask, rt: &tokio::runtime::Handle, ctx: &egui::Context, from_pla
     if from_player {
         player::say(
             ask.item,
-            // i18n: on the Dannex Player's picture while subtitles are looked for (D)
+            // i18n: on the DDownloader Player's picture while subtitles are looked for (D)
             crate::i18n::t("Finding subtitles..."),
         );
     }

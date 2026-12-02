@@ -1,4 +1,4 @@
-//! The Dannex Player's side of the main window (`player`): Play for a torrent (streamed while
+//! The DDownloader Player's side of the main window (`player`): Play for a torrent (streamed while
 //! it downloads, starting it if it waits) or a finished file, the file a player moves to chosen,
 //! Add torrent's Watch now and its Keep it, and Watch now's endings (removed with its files, or
 //! moved to the usual folder), cleaned up at start after a crash.
@@ -7,7 +7,7 @@ use super::*;
 
 impl App {
     /// Play (the list's right-click menu, its first item; a torrent's progress window): the
-    /// download in the Dannex Player (`player`). A torrent the session has is streamed from it,
+    /// download in the DDownloader Player (`player`). A torrent the session has is streamed from it,
     /// every playable file in its order, starting where it was left (or at its first episode, its
     /// main file); a stopped one starts first. A finished file plays from the disk.
     pub(super) fn play(&mut self, id: u64) {
@@ -86,7 +86,7 @@ impl App {
         }
         if entries.is_empty() {
             self.notice = Some((
-                crate::i18n::mark("Dannex Player"),
+                crate::i18n::mark("DDownloader Player"),
                 // i18n: message when Play finds no video or sound file in the torrent
                 crate::i18n::t("Nothing to play in it.").to_owned(),
             ));
@@ -383,7 +383,7 @@ impl App {
                     if let Some(i) = self.item(item) {
                         i.note(why.clone());
                     }
-                    self.notice = Some((crate::i18n::mark("Dannex Player"), why));
+                    self.notice = Some((crate::i18n::mark("DDownloader Player"), why));
                 }
                 player::Event::Ended { item, hash, watch } => {
                     if player::playing(item) {
@@ -423,7 +423,7 @@ impl App {
                 ctx.request_repaint_after(Duration::from_millis(250));
             } else {
                 self.notice = Some((
-                    crate::i18n::mark("Dannex Player"),
+                    crate::i18n::mark("DDownloader Player"),
                     // i18n: message when a torrent couldn't play because its download didn't start within 3 minutes
                     crate::i18n::t("The torrent didn't start.").to_owned(),
                 ));
@@ -590,7 +590,7 @@ impl App {
     }
 }
 
-/// The app's side of the Dannex Player: what waits, and Watch now's endings under way.
+/// The app's side of the DDownloader Player: what waits, and Watch now's endings under way.
 pub(super) mod player_side {
     use std::path::{Path, PathBuf};
     use std::sync::Arc;

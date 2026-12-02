@@ -14,7 +14,7 @@ use std::time::{Duration, Instant};
 use mdm_labserver::{Config, Faults, LabServer};
 use sha2::Digest as _;
 
-const APP: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_ddownloader");
 
 fn log(data: &Path) -> String {
     let mut all = String::new();

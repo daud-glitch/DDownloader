@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Kannada: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Kannada: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=%1 ಅನ್ನು ಅನ್‌ಇನ್‌�
 TaskBrowser=&ಬ್ರೌಸರ್ ಏಕೀಕರಣವನ್ನು ಹೊಂದಿಸಿ (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=DDM ನೊಂದಿಗೆ .&torrent ಫೈಲ್‌ಗಳು ಮತ್ತು ಮ್ಯಾಗ್ನೆಟ್ ಲಿಂಕ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=ಡೌನ್‌ಲೋಡ್ ಆಗುವಾಗಲೇ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಲು Dannex &Player ಅನ್ನು ಸ್ಥಾಪಿಸಿ
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=ಡೌನ್‌ಲೋಡ್ ಆಗುವಾಗಲೇ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಲು DDownloader &Player ಅನ್ನು ಸ್ಥಾಪಿಸಿ
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=&Windows ಪ್ರಾರಂಭವಾದಾಗ DDM ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ಕೆಲವು ಆಯ್ಕೆಗಳು
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager ನಿಮಗಾಗಿ ಇವುಗಳನ್ನು ಹೊಂದಿಸಬಹುದು.
+ChoicesDesc=DDownloader Download Manager ನಿಮಗಾಗಿ ಇವುಗಳನ್ನು ಹೊಂದಿಸಬಹುದು.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=ಮುಂದಿನ ಬಾರಿ ನೀವು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದಾಗ ಕೆಲವು ಭಾಗಗಳ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳ್ಳುತ್ತದೆ.
 ;en Launch=Start {#AppName}
-Launch=Dannex Download Manager ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
+Launch=DDownloader Download Manager ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Dannex Download Manager ಅನ್ನು ನನ್ನ &ಬ್ರೌಸರ್‌ಗೆ ಸೇರಿಸಿ
+AddExtension=DDownloader Download Manager ಅನ್ನು ನನ್ನ &ಬ್ರೌಸರ್‌ಗೆ ಸೇರಿಸಿ
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=ನಿಮ್ಮ ಡೌನ್‌ಲೋಡ್ ಪಟ್ಟಿ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಸಹ ಅಳಿಸುವುದೇ?%n%nನಿಮ್ಮ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಯಾವುದೇ ರೀತಿಯಲ್ಲಿ ಸ್ಪರ್ಶಿಸಲಾಗುವುದಿಲ್ಲ.

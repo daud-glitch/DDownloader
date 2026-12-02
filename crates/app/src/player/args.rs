@@ -1,4 +1,4 @@
-//! The Dannex Player's command line: what mpv is told, built from what DDM plays (pure, tested
+//! The DDownloader Player's command line: what mpv is told, built from what DDM plays (pure, tested
 //! here). Its own settings folder (the person's own mpv settings never apply), its window's title
 //! and controls, the streaming cache, the subtitles in the interface's language first, and the
 //! playlist: one group of per-file options per entry (`--{ … --}`: its title, where it starts, its
@@ -7,7 +7,7 @@
 use std::path::Path;
 
 /// The window's name, before the file's.
-pub const PLAYER_NAME: &str = "Dannex Player";
+pub const PLAYER_NAME: &str = "DDownloader Player";
 
 /// One entry of the playlist as mpv is given it.
 #[derive(Clone, Debug, PartialEq)]
@@ -144,7 +144,7 @@ fn options(opts: &Opts<'_>) -> Vec<String> {
     let mut a = vec![
         format!("--config-dir={}", opts.config_dir.display()),
         format!("--input-ipc-server={}", opts.ipc),
-        // "Dannex Player — Sintel.mp4"; before a file has a name, "Dannex Player".
+        // "DDownloader Player — Sintel.mp4"; before a file has a name, "DDownloader Player".
         format!(
             "--title=${{?media-title:{PLAYER_NAME} — ${{media-title}}}}${{!media-title:{PLAYER_NAME}}}"
         ),
@@ -366,7 +366,7 @@ mod tests {
         assert!(has("--config-dir=C:/data/player/config"), "{args:?}");
         assert!(has(r"--input-ipc-server=\\.\pipe\ddm-player-test"));
         assert!(has(
-            "--title=${?media-title:Dannex Player — ${media-title}}${!media-title:Dannex Player}"
+            "--title=${?media-title:DDownloader Player — ${media-title}}${!media-title:DDownloader Player}"
         ));
         assert!(has("--ytdl=no"));
         assert!(has("--volume=72"));

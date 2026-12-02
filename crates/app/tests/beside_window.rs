@@ -16,7 +16,7 @@ use std::path::Path;
 use std::process::{Child, Command, Output, Stdio};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_ddownloader");
 
 /// The app's log so far (every file of `logs/`).
 fn log(data: &Path) -> String {
@@ -41,7 +41,7 @@ fn wait_for(app: &mut Child, data: &Path, what: &str, done: impl Fn() -> bool) {
     }
 }
 
-/// dannexdownloadmanager-cli's command `args`, to the app running on `data`.
+/// ddownloader-cli's command `args`, to the app running on `data`.
 fn cli(data: &Path, args: &[&str]) -> Output {
     Command::new(APP)
         .arg(mdm_cli::FLAG)
@@ -95,7 +95,7 @@ fn delete_with_its_files_takes_the_row_and_its_files_beside_the_window() {
     }
     let done = dl.join("done.zip");
     let (part, state) = (dl.join("done.zip.ddm.part"), dl.join("done.zip.ddm.json"));
-    // And under their former names (Dannex up to 0.6.5): they go too.
+    // And under their former names (DDownloader up to 0.6.5): they go too.
     let (old_part, old_state) = (dl.join("done.zip.mdm.part"), dl.join("done.zip.mdm.json"));
     for f in [
         &done,

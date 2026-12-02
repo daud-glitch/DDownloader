@@ -14,7 +14,7 @@ pub(super) enum Cmd {
     CheckUpdates,
     About,
     TellFriend,
-    /// Help → Support DDM: Dannex's donation page (GitHub Sponsors), in the browser.
+    /// Help → Support DDM: DDownloader's website, in the browser.
     Sponsor,
     Exit,
     Stop,
@@ -160,7 +160,7 @@ pub(super) enum Cmd {
     TorrentEndsFirst,
     TorrentAddTrackers,
     TorrentFiles,
-    /// Right-click → Play (its first item): the download in the Dannex Player (a torrent while it
+    /// Right-click → Play (its first item): the download in the DDownloader Player (a torrent while it
     /// downloads, a finished video or sound file).
     Play,
     /// Right-click → Keep it: a torrent watched without saving (Watch now) becomes a normal

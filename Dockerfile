@@ -1,10 +1,10 @@
-# Dannex Download Manager on a server, without a window (#157): docs/server.md.
+# DDownloader on a server, without a window (#157): docs/server.md.
 #
-#   docker build -t dannexdownloadmanager .
+#   docker build -t ddownloader .
 #   docker run -d --name ddm -p 8463:8463 -v ddm-config:/config -v /srv/downloads:/downloads \
-#     dannexdownloadmanager
+#     ddownloader
 #   docker logs ddm                                  # the address and a pairing code
-#   docker exec ddm dannexdownloadmanager-cli pair   # another code
+#   docker exec ddm ddownloader-cli pair   # another code
 #
 # PROFILE=release (the default) is what ships: slow to build (whole-program optimisation);
 # `--build-arg PROFILE=dev` builds quicker, for a try.
@@ -28,7 +28,7 @@ ENV CARGO_PROFILE_RELEASE_DEBUG=false
 RUN set -e; \
     cargo build --locked --profile "$PROFILE" -p mdm-app -p mdm-cli; \
     out="target/$PROFILE"; if [ "$PROFILE" = dev ]; then out=target/debug; fi; \
-    mkdir -p /out; cp "$out/dannexdownloadmanager" "$out/dannexdownloadmanager-cli" /out/; \
+    mkdir -p /out; cp "$out/ddownloader" "$out/ddownloader-cli" /out/; \
     strip /out/*; \
     rm -rf target /usr/local/cargo/registry /usr/local/cargo/git
 
@@ -47,4 +47,4 @@ EXPOSE 8463
 # Any user works (`--user 99:100` on Unraid): it needs only to write /config and /downloads.
 USER 1000:1000
 # DDM handles docker stop's SIGTERM itself (it saves the list), so it runs as PID 1.
-ENTRYPOINT ["dannexdownloadmanager", "--headless"]
+ENTRYPOINT ["ddownloader", "--headless"]

@@ -1,4 +1,4 @@
-# Dannex Download Manager in Malayalam (മലയാളം): tools/i18n/translate.py
+# DDownloader in Malayalam (മലയാളം): tools/i18n/translate.py
 # writes the rows marked '#, machine'; a native speaker deletes that line after checking.
 # context	source	translation (craft-i18n format, rows as in en.tsv)
 @id	language.name	മലയാളം
@@ -149,7 +149,7 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} file so far|{n} files so far	{n} ഫയൽ ഇതുവരെ|{n} ഫയലുകൾ ഇതുവരെ
-#. count in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. count in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: how many subtitles were found
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -472,7 +472,7 @@
 	A Windows program disguised as {ext}	{ext} ആയി മറച്ചുവെച്ച ഒരു Windows പ്രോഗ്രാം
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	About Dannex Download Manager	Dannex Download Manager-നെക്കുറിച്ച്
+	About DDownloader	DDownloader-നെക്കുറിച്ച്
 #. text in whereis.rs
 #. a download's server's round trip: {ms} a number of milliseconds, {reach} near, medium or far
 #, machine
@@ -539,7 +539,7 @@
 #. window title in extension.rs
 #. title of the window that offers the browser extension
 #, machine
-	Add Dannex Download Manager to your browser	Dannex Download Manager നിങ്ങളുടെ ബ്രൗസറിലേക്ക് ചേർക്കുക
+	Add DDownloader to your browser	DDownloader നിങ്ങളുടെ ബ്രൗസറിലേക്ക് ചേർക്കുക
 #. button in rssdlg.rs
 #. RSS feeds window: button that subscribes to the feed whose address is typed
 #, machine
@@ -563,7 +563,7 @@
 #. link in the empty download list: opens Add URL
 #, machine
 	Add new download	പുതിയ ഡൗൺലോഡ് ചേർക്കുക
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: link that adds the person's own OpenSubtitles API key (needed for films)
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -881,7 +881,7 @@
 #. Site grabber: explore pages on any site the links lead to
 #, machine
 	Any site	ഏത് സൈറ്റും
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: label of the box for the person's own OpenSubtitles API key
 #, machine
 	API key	API കീ
@@ -1012,10 +1012,10 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	At {time}	{time}-ന്
-#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. Site grabber: a file type to collect
 #. Link grabber: a filter button: links to sound files (music)
-#. the Dannex Player's right-click menu: the submenu of the video's sound tracks
+#. the DDownloader Player's right-click menu: the submenu of the video's sound tracks
 #, machine
 	Audio	ഓഡിയോ
 #. text in remote.rs
@@ -1186,7 +1186,7 @@
 	Browse...	ബ്രൗസ് ചെയ്യുക...
 #. text in extension.rs
 #, machine
-	Browser integration isn't set up on this computer, so no browser can reach Dannex Download Manager yet.	ഈ കമ്പ്യൂട്ടറിൽ ബ്രൗസർ സംയോജനം സജ്ജീകരിച്ചിട്ടില്ല, അതിനാൽ ഒരു ബ്രൗസറിനും Dannex Download Manager ഇതുവരെ എത്തിച്ചേരാൻ കഴിയില്ല.
+	Browser integration isn't set up on this computer, so no browser can reach DDownloader yet.	ഈ കമ്പ്യൂട്ടറിൽ ബ്രൗസർ സംയോജനം സജ്ജീകരിച്ചിട്ടില്ല, അതിനാൽ ഒരു ബ്രൗസറിനും DDownloader ഇതുവരെ എത്തിച്ചേരാൻ കഴിയില്ല.
 #. window title in the Options window
 #. window title: the commands DDM adds to the browsers' right-click menu
 #, machine
@@ -1199,13 +1199,13 @@
 #. a country's name (where a download's server is)
 #, machine
 	Brunei	ബ്രൂണൈ
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. on the Dannex Player's picture while it waits for data in the middle of a video
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. on the DDownloader Player's picture while it waits for data in the middle of a video
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Buffering...	ബഫർ ചെയ്യുന്നു...
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. on the Dannex Player's picture while it waits for data in the middle of a video: {percent} of the wait done
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. on the DDownloader Player's picture while it waits for data in the middle of a video: {percent} of the wait done
 #, machine
 	Buffering... {percent}	ബഫർ ചെയ്യുന്നു... {percent}
 #. text in countries.rs
@@ -1352,8 +1352,8 @@
 #. link after "Windows' power options don't allow wake timers": opens Power Options' advanced settings, where it can be changed
 #, machine
 	Change	മാറ്റുക
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player's right-click menu: the submenu of the video's chapters
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player's right-click menu: the submenu of the video's chapters
 #, machine
 	Chapters	അധ്യായങ്ങൾ
 #. text in network.rs; text in the Scheduler window
@@ -1504,7 +1504,7 @@
 	Choose the folder and the category of the files it downloads.	ഗ്രാബർ ഡൗൺലോഡ് ചെയ്യുന്ന ഫയലുകളുടെ ഫോൾഡറും വിഭാഗവും തിരഞ്ഞെടുക്കുക.
 #. text in langpick.rs
 #, machine
-	Choose the language Dannex Download Manager shows its windows in:	Dannex Download Manager അതിൻ്റെ വിൻഡോകളിൽ കാണിക്കുന്ന ഭാഷ തിരഞ്ഞെടുക്കുക:
+	Choose the language DDownloader shows its windows in:	DDownloader അതിൻ്റെ വിൻഡോകളിൽ കാണിക്കുന്ന ഭാഷ തിരഞ്ഞെടുക്കുക:
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the title of the window, and the tooltip of the button, that pick a browser profile's folder
 #, machine
@@ -1549,7 +1549,7 @@
 #. text in the Options window
 #, machine
 	Clock:	ക്ലോക്ക്:
-#. text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in helpers.rs; button in the download list; button in network.rs; button in the Options window; button in rssdlg.rs; button in the Site grabber window (Tasks → Run site grabber); button in the Statistics window (Downloads → Statistics); button in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player); button in the Subscriptions window (Tasks → Subscriptions...); text in the theme picker (View → Theme → Choose a theme...); button in torrentfiles.rs; text in standard windows; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in helpers.rs; button in the download list; button in network.rs; button in the Options window; button in rssdlg.rs; button in the Site grabber window (Tasks → Run site grabber); button in the Statistics window (Downloads → Statistics); button in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); button in the Subscriptions window (Tasks → Subscriptions...); text in the theme picker (View → Theme → Choose a theme...); button in torrentfiles.rs; text in standard windows; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -1568,7 +1568,7 @@
 #. text in a download's progress window
 #. checkbox (progress window's When done tab, the Scheduler): quit the program once the download or the queue is done
 #, machine
-	Close Dannex Download Manager when done	തീരുമ്പോൾ Dannex Download Manager അടയ്ക്കുക
+	Close DDownloader when done	തീരുമ്പോൾ DDownloader അടയ്ക്കുക
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: what to do (under the headline)
 #, machine
@@ -1775,9 +1775,9 @@
 #, machine
 	Copy report	റിപ്പോർട്ട് പകർത്തുക
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. About: the copyright notice; keep the name Riskraptor as it is (the owner's name)
+#. About: the copyright notice; keep the name Muhammad Daud as it is (the owner's name)
 #, machine
-	Copyright © 2026 Riskraptor	പകർപ്പവകാശം © 2026 Riskraptor
+	Copyright © 2026 Muhammad Daud	പകർപ്പവകാശം © 2026 Muhammad Daud
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1809,7 +1809,7 @@
 #. Check for updates: why it couldn't check: the server's answer wasn't what DDM expects
 #, machine
 	Couldn't read the update server's answer.	അപ്ഡേറ്റ് സെർവറിന്റെ മറുപടി വായിക്കാനായില്ല.
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: the subtitle file couldn't be written beside the video, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -1893,61 +1893,61 @@
 	Danish	ഡാനിഷ്
 #. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	Dannex Download Manager	Dannex Download Manager
+	DDownloader	DDownloader
 #. text in unix.rs
 #. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
 #, machine
-	Dannex Download Manager can't open its window: this system lacks {libraries}.	Dannex Download Manager-ന് അതിന്റെ വിൻഡോ തുറക്കാനാകുന്നില്ല: ഈ സിസ്റ്റത്തിൽ {libraries} ഇല്ല.
+	DDownloader can't open its window: this system lacks {libraries}.	DDownloader-ന് അതിന്റെ വിൻഡോ തുറക്കാനാകുന്നില്ല: ഈ സിസ്റ്റത്തിൽ {libraries} ഇല്ല.
 #. text in crashui.rs
 #. crash report window heading: DDM crashed and is gone
 #, machine
-	Dannex Download Manager closed unexpectedly	Dannex Download Manager അപ്രതീക്ഷിതമായി അടച്ചു
+	DDownloader closed unexpectedly	DDownloader അപ്രതീക്ഷിതമായി അടച്ചു
 #. text in crashui.rs
 #, machine
-	Dannex Download Manager crash report	Dannex Download Manager ക്രാഷ് റിപ്പോർട്ട്
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. under the player of a torrent's video in the web browser (the last fallback when the Dannex Player can't be installed)
+	DDownloader crash report	DDownloader ക്രാഷ് റിപ്പോർട്ട്
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
 #, machine
-	Dannex Download Manager downloads this file in order while you watch or listen.	Dannex Download Manager നിങ്ങൾ കാണുമ്പോഴോ കേൾക്കുമ്പോഴോ ഈ ഫയൽ ക്രമത്തിൽ ഡൗൺലോഡ് ചെയ്യുന്നു.
+	DDownloader downloads this file in order while you watch or listen.	DDownloader നിങ്ങൾ കാണുമ്പോഴോ കേൾക്കുമ്പോഴോ ഈ ഫയൽ ക്രമത്തിൽ ഡൗൺലോഡ് ചെയ്യുന്നു.
 #. text in crashui.rs
 #. crash report window heading: an internal error, DDM still running
 #, machine
-	Dannex Download Manager hit an internal error	Dannex Download Manager-ന് ഒരു ആന്തരിക പിശക് സംഭവിച്ചു
+	DDownloader hit an internal error	DDownloader-ന് ഒരു ആന്തരിക പിശക് സംഭവിച്ചു
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 #, machine
-	Dannex Download Manager is running the queue "{queue}"	Dannex Download Manager "{queue}" ക്യൂ പ്രവർത്തിപ്പിക്കുന്നു
+	DDownloader is running the queue "{queue}"	DDownloader "{queue}" ക്യൂ പ്രവർത്തിപ്പിക്കുന്നു
 #. text in crashui.rs
 #. crash report window heading: DDM's window doesn't answer (frozen)
 #, machine
-	Dannex Download Manager stopped responding	Dannex Download Manager പ്രതികരിക്കുന്നത് നിർത്തി
+	DDownloader stopped responding	DDownloader പ്രതികരിക്കുന്നത് നിർത്തി
 #. text in crashui.rs
 #, machine
-	Dannex Download Manager stopped responding for a while	Dannex Download Manager കുറച്ചുനേരമായി പ്രതികരിക്കുന്നില്ല
+	DDownloader stopped responding for a while	DDownloader കുറച്ചുനേരമായി പ്രതികരിക്കുന്നില്ല
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates: headline when a new version is out; {version} like "2.0.2"
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Dannex Download Manager {version} is available	Dannex Download Manager {version} ലഭ്യമാണ്
+	DDownloader {version} is available	DDownloader {version} ലഭ്യമാണ്
 #. text in helpers.rs
 #. Video helpers: {version} = the version of DDM's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Dannex Download Manager's own copy, version {version}	Dannex Download Manager-ന്റെ സ്വന്തം പകർപ്പ്, പതിപ്പ് {version}
+	DDownloader's own copy, version {version}	DDownloader-ന്റെ സ്വന്തം പകർപ്പ്, പതിപ്പ് {version}
 #. text in unix.rs
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
-	Dannex Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Dannex Download Manager-ന്റെ X11 വിൻഡോയ്ക്ക് {libraries} ആവശ്യമാണ്, എന്നാൽ ഈ സിസ്റ്റത്തിൽ അവ ഇല്ല: പകരം Wayland-ൽ തുറക്കുന്നു, അവിടെ മെനുകൾ അവയുടെ ശീർഷകങ്ങളിൽ നിന്ന് അകലെയായി തുറന്നേക്കാം.
-#. message or event log entry in the main window; group box title in the Options window; window title in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
+	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	DDownloader-ന്റെ X11 വിൻഡോയ്ക്ക് {libraries} ആവശ്യമാണ്, എന്നാൽ ഈ സിസ്റ്റത്തിൽ അവ ഇല്ല: പകരം Wayland-ൽ തുറക്കുന്നു, അവിടെ മെനുകൾ അവയുടെ ശീർഷകങ്ങളിൽ നിന്ന് അകലെയായി തുറന്നേക്കാം.
+#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. Options → Archives: group box title: DDM's own video and sound player
 #, machine
-	Dannex Player	Dannex Player പ്ലെയർ
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player window when it couldn't be installed, with the reason
+	DDownloader Player	DDownloader Player പ്ലെയർ
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window when it couldn't be installed, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	Dannex Player couldn't be installed: {error}	Dannex Player പ്ലെയർ ഇൻസ്റ്റാൾ ചെയ്യാനായില്ല: {error}
+	DDownloader Player couldn't be installed: {error}	DDownloader Player പ്ലെയർ ഇൻസ്റ്റാൾ ചെയ്യാനായില്ല: {error}
 #. text in the theme picker (View → Theme → Choose a theme...)
 #. theme picker: the theme's dark side
 #, machine
@@ -1978,7 +1978,7 @@
 #, machine
 	DDM can't be reached on the network now: Options → Remote says why.	DDM-നെ ഇപ്പോൾ നെറ്റ്‌വർക്കിൽ എത്തിച്ചേരാൻ കഴിയില്ല: ഓപ്ഷനുകൾ → റിമോട്ട് എന്തുകൊണ്ടെന്ന് പറയുന്നു.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {folder} is DDM's folder, like "C:\\Program Files\\Dannex Download Manager"
+#. Update now failed (headline); {folder} is DDM's folder, like "C:\\Program Files\\DDownloader"
 #, machine
 	DDM can't change its folder ({folder}).	DDM-ന് അതിന്റെ ഫോൾഡർ ({folder}) മാറ്റാനാവില്ല.
 #. text in gallerydlg.rs
@@ -2031,9 +2031,9 @@
 #, machine
 	DDM found no link in what was shared.	പങ്കിട്ടതിൽ DDM ഒരു ലിങ്കും കണ്ടെത്തിയില്ല.
 #. text in remote.rs
-#. remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "Dannex" as the phone shows them
+#. remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	DDM is in this phone's share menu: in any app, tap Share, then Dannex.	DDM ഈ ഫോണിന്റെ ഷെയർ മെനുവിലുണ്ട്: ഏത് ആപ്പിലും Share തൊടുക, തുടർന്ന് Dannex.
+	DDM is in this phone's share menu: in any app, tap Share, then DDownloader.	DDM ഈ ഫോണിന്റെ ഷെയർ മെനുവിലുണ്ട്: ഏത് ആപ്പിലും Share തൊടുക, തുടർന്ന് DDownloader.
 #. text in remote.rs
 #. remote control page (on a phone): a magnet link shared was added; DDM reads the torrent's files first
 #, machine
@@ -2412,7 +2412,7 @@
 #. Subscriptions window, State column: downloading, {percent} done (45%)
 #, machine
 	Downloading {percent}	ഡൗൺലോഡ് ചെയ്യുന്നു {percent}
-#. text in the download list; text in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the download list; text in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. tab title: download settings
 #. Find subtitles window: column title, how many people downloaded a subtitle
 #, machine
@@ -2859,12 +2859,12 @@
 #. Torrent settings: the DHT, the network peers use to find each other
 #, machine
 	Find peers through the DHT	DHT വഴി പിയറുകളെ കണ്ടെത്തുക
-#. window title in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
-#. window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the Dannex Player)
+#. window title in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
+#. window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the DDownloader Player)
 #, machine
 	Find subtitles	സബ്ടൈറ്റിലുകൾ കണ്ടെത്തുക
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Find subtitles...	സബ്ടൈറ്റിലുകൾ കണ്ടെത്തുക...
@@ -2874,8 +2874,8 @@
 #. text in the Find window
 #, machine
 	Find:	കണ്ടെത്തുക:
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
-#. on the Dannex Player's picture while subtitles are looked for (D)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
+#. on the DDownloader Player's picture while subtitles are looked for (D)
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Finding subtitles...	സബ്ടൈറ്റിലുകൾ കണ്ടെത്തുന്നു...
@@ -3053,8 +3053,8 @@
 #. text in the Batch download window
 #, machine
 	From:	മുതൽ:
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player's right-click menu: the video fills the screen (ticked while it does)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player's right-click menu: the video fills the screen (ticked while it does)
 #, machine
 	Full screen	പൂർണ്ണ സ്ക്രീൻ
 #. text in countries.rs
@@ -3098,7 +3098,7 @@
 #. Options → Virus checking: link after the API key box to VirusTotal's sign-up page, where a free key is had
 #, machine
 	Get a free key	സൗജന്യ കീ നേടുക
-#. link (opens a web page) in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. link (opens a web page) in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: link that opens OpenSubtitles' page where a free account creates its own API key
 #, machine
 	Get a key	ഒരു കീ നേടുക
@@ -3114,7 +3114,7 @@
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Getting ready...	തയ്യാറെടുക്കുന്നു...
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Getting subtitles...	സബ്ടൈറ്റിലുകൾ എടുക്കുന്നു...
@@ -3134,7 +3134,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates: why it couldn't check: GitHub (where DDM's releases are) refuses too many checks from one network for a while
 #, machine
-	GitHub is limiting checks right now. Try again in an hour.	GitHub ഇപ്പോൾ പരിശോധനകൾ പരിമിതപ്പെടുത്തുന്നു. ഒരു മണിക്കൂറിനുശേഷം വീണ്ടും ശ്രമിക്കുക.
+	The update server is limiting checks right now. Try again in an hour.	GitHub ഇപ്പോൾ പരിശോധനകൾ പരിമിതപ്പെടുത്തുന്നു. ഒരു മണിക്കൂറിനുശേഷം വീണ്ടും ശ്രമിക്കുക.
 #. checkbox in the Options window
 #. Options → Save to: checkbox; a finished file gets the date the server gives for it
 #, machine
@@ -3238,7 +3238,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Helpers...	സഹായകർ...
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: a short mark beside a subtitle's language: made for the hearing impaired (sound descriptions); keep it two or three letters
 #, machine
 	HI	HI (കേൾവിക്കുറവ്)
@@ -3274,11 +3274,11 @@
 #. text in the Options window
 #. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDM download a clicked link whatever its type, as the browser's right-click command "Download with DDM" does
 #, machine
-	Hold these keys while clicking a link to have Dannex Download Manager download it, whatever its type:	ഒരു ലിങ്ക് അതിന്റെ തരം എന്തായാലും Dannex Download Manager ഡൗൺലോഡ് ചെയ്യാൻ, അതിൽ ക്ലിക്കുചെയ്യുമ്പോൾ ഈ കീകൾ അമർത്തിപ്പിടിക്കുക:
+	Hold these keys while clicking a link to have DDownloader download it, whatever its type:	ഒരു ലിങ്ക് അതിന്റെ തരം എന്തായാലും DDownloader ഡൗൺലോഡ് ചെയ്യാൻ, അതിൽ ക്ലിക്കുചെയ്യുമ്പോൾ ഈ കീകൾ അമർത്തിപ്പിടിക്കുക:
 #. text in the Options window
 #. Options → General → Keys...: over the list of keys (Alt by default) that leave a clicked link to the browser
 #, machine
-	Hold these keys while clicking a link to let the browser download it instead of Dannex Download Manager:	ഒരു ലിങ്ക് Dannex Download Manager-ന് പകരം ബ്രൗസർ ഡൗൺലോഡ് ചെയ്യാൻ, അതിൽ ക്ലിക്കുചെയ്യുമ്പോൾ ഈ കീകൾ അമർത്തിപ്പിടിക്കുക:
+	Hold these keys while clicking a link to let the browser download it instead of DDownloader:	ഒരു ലിങ്ക് DDownloader-ന് പകരം ബ്രൗസർ ഡൗൺലോഡ് ചെയ്യാൻ, അതിൽ ക്ലിക്കുചെയ്യുമ്പോൾ ഈ കീകൾ അമർത്തിപ്പിടിക്കുക:
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Home page	ഹോം പേജ്
@@ -3333,7 +3333,7 @@
 	Hungary	ഹംഗറി
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	I download with Dannex Download Manager: fast, free and built for powerful control. {link}	ഞാൻ Dannex Download Manager ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുന്നു: വേഗതയുള്ളതും സൗജന്യവും ശക്തമായ നിയന്ത്രണത്തിനായി നിർമ്മിച്ചതും. {link}
+	I download with DDownloader: fast, free and built for powerful control. {link}	ഞാൻ DDownloader ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുന്നു: വേഗതയുള്ളതും സൗജന്യവും ശക്തമായ നിയന്ത്രണത്തിനായി നിർമ്മിച്ചതും. {link}
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3365,15 +3365,15 @@
 #. text in remote.rs
 #. remote control page (on an iPhone): the shortcut's last step; "Show in Share Sheet" as iOS names it
 #, machine
-	In its details, turn on Show in Share Sheet, and name it Dannex.	അതിന്റെ വിശദാംശങ്ങളിൽ Show in Share Sheet ഓണാക്കി Dannex എന്ന് പേരിടുക.
+	In its details, turn on Show in Share Sheet, and name it DDownloader.	അതിന്റെ വിശദാംശങ്ങളിൽ Show in Share Sheet ഓണാക്കി DDownloader എന്ന് പേരിടുക.
 #. text in remote.rs
 #. remote control page (on an iPhone): making a Shortcut that sends links to DDM; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
 #, machine
 	In Shortcuts, make a shortcut with the action Open URLs, set to this address followed by Shortcut Input:	Shortcuts-ൽ, ഈ വിലാസവും തുടർന്ന് Shortcut Input-ഉം ഉപയോഗിച്ച് Open URLs പ്രവർത്തനമുള്ള ഒരു ഷോർട്ട്കട്ട് ഉണ്ടാക്കുക:
 #. text in remote.rs
-#. remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "Dannex" as the phone shows them
+#. remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
 #, machine
-	In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then Dannex.	ബ്രൗസറിന്റെ മെനുവിൽ Install app (അല്ലെങ്കിൽ Add to Home screen) തൊടുക. തുടർന്ന് ഏത് ആപ്പിലും Share തൊട്ട് Dannex തിരഞ്ഞെടുക്കുക.
+	In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.	ബ്രൗസറിന്റെ മെനുവിൽ Install app (അല്ലെങ്കിൽ Add to Home screen) തൊടുക. തുടർന്ന് ഏത് ആപ്പിലും Share തൊട്ട് DDownloader തിരഞ്ഞെടുക്കുക.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	In the categories: close or open a branch, or go to its parent or first category	വിഭാഗങ്ങളിൽ: ഒരു ശാഖ അടയ്ക്കുകയോ തുറക്കുകയോ ചെയ്യുക, അല്ലെങ്കിൽ അതിന്റെ പാരന്റ് വിഭാഗത്തിലേക്കോ ആദ്യ വിഭാഗത്തിലേക്കോ പോകുക
@@ -3420,21 +3420,21 @@
 #, machine
 	Install 7-Zip (free), then right-click the download and choose Extract.	7-Zip (സൗജന്യം) ഇൻസ്റ്റാൾ ചെയ്യുക, തുടർന്ന് ഡൗൺലോഡിൽ റൈറ്റ്-ക്ലിക്ക് ചെയ്ത് എക്‌സ്‌ട്രാക്‌റ്റ് തിരഞ്ഞെടുക്കുക.
 #. checkbox in the Options window
-#. Options → Archives → Dannex Player: checkbox; DDM installs its player by itself and keeps it up to date
+#. Options → Archives → DDownloader Player: checkbox; DDM installs its player by itself and keeps it up to date
 #, machine
 	Install and keep up to date	ഇൻസ്റ്റാൾ ചെയ്ത് അപ്ഡേറ്റായി നിലനിർത്തുക
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
 #, machine
-	Install Dannex Player to play this.	ഇത് പ്ലേ ചെയ്യാൻ Dannex Player പ്ലെയർ ഇൻസ്റ്റാൾ ചെയ്യുക.
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
+	Install DDownloader Player to play this.	ഇത് പ്ലേ ചെയ്യാൻ DDownloader Player പ്ലെയർ ഇൻസ്റ്റാൾ ചെയ്യുക.
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
 #, machine
-	Install Dannex Player to play this. Your system asks for your password.	ഇത് പ്ലേ ചെയ്യാൻ Dannex Player പ്ലെയർ ഇൻസ്റ്റാൾ ചെയ്യുക. നിങ്ങളുടെ സിസ്റ്റം പാസ്‌വേഡ് ചോദിക്കും.
+	Install DDownloader Player to play this. Your system asks for your password.	ഇത് പ്ലേ ചെയ്യാൻ DDownloader Player പ്ലെയർ ഇൻസ്റ്റാൾ ചെയ്യുക. നിങ്ങളുടെ സിസ്റ്റം പാസ്‌വേഡ് ചോദിക്കും.
 #. text in remote.rs
-#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "Dannex" as the phone shows them
+#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	Install DDM on this phone. Then, in any app, tap Share, then Dannex.	ഈ ഫോണിൽ DDM ഇൻസ്റ്റാൾ ചെയ്യുക. തുടർന്ന് ഏത് ആപ്പിലും Share തൊട്ട് Dannex തിരഞ്ഞെടുക്കുക.
+	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.	ഈ ഫോണിൽ DDM ഇൻസ്റ്റാൾ ചെയ്യുക. തുടർന്ന് ഏത് ആപ്പിലും Share തൊട്ട് DDownloader തിരഞ്ഞെടുക്കുക.
 #. link (opens a web page) in extension.rs
 #. link in the browser extension's window: the tutorial that adds it without the browser's store
 #, machine
@@ -3443,12 +3443,12 @@
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
 	Install it from Download page.	ഡൗൺലോഡ് പേജിൽ നിന്ന് ഇത് ഇൻസ്റ്റാൾ ചെയ്യുക.
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
 #, machine
 	Install it with Homebrew (brew install mpv), then press Play again.	Homebrew ഉപയോഗിച്ച് ഇൻസ്റ്റാൾ ചെയ്യുക (brew install mpv), തുടർന്ന് Play വീണ്ടും അമർത്തുക.
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
 #, machine
 	Install the "mpv" package, then press Play again.	“mpv” പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യുക, തുടർന്ന് Play വീണ്ടും അമർത്തുക.
 #. button in gallerydlg.rs
@@ -3459,11 +3459,11 @@
 #. Linux, after a missing library's name, on a distribution DDM doesn't know
 #, machine
 	Install what's missing from your distribution's packages.	നിങ്ങളുടെ ലിനക്സ് വിതരണത്തിലെ പാക്കേജുകളിൽ നിന്ന് ഇല്ലാത്തത് ഇൻസ്റ്റാൾ ചെയ്യുക.
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player window while it is installed; a percentage may follow
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window while it is installed; a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Installing Dannex Player...	Dannex Player പ്ലെയർ ഇൻസ്റ്റാൾ ചെയ്യുന്നു...
+	Installing DDownloader Player...	DDownloader Player പ്ലെയർ ഇൻസ്റ്റാൾ ചെയ്യുന്നു...
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates, after Update now downloaded it: unpacking and putting the new version in place
 #. the trailing ... means it is still going on: keep it
@@ -3706,8 +3706,8 @@
 #. event log entry: a torrent watched without saving was kept (Keep it): it becomes a normal download in the usual folder
 #, machine
 	Kept	സൂക്ഷിച്ചു
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. shown on the Dannex Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. shown on the DDownloader Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
 #, machine
 	Kept in your downloads	നിങ്ങളുടെ ഡൗൺലോഡുകളിൽ സൂക്ഷിച്ചു
 #. text in the Add torrent window
@@ -3761,7 +3761,7 @@
 #. Options → Remote check box (off by default): LAN Boost, other computers' DDMs on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDM as they are
 #, machine
 	LAN Boost: share downloads with your other DDMs	LAN Boost: ഡൗൺലോഡുകൾ നിങ്ങളുടെ മറ്റ് DDM-കളുമായി പങ്കിടുക
-#. text in langpick.rs; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in langpick.rs; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title (the interface language)
 #. Find subtitles window: label before the drop-down of the subtitles' language
 #, machine
@@ -4518,7 +4518,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	No connection. Next try {time}.	കണക്ഷൻ ഇല്ല. അടുത്ത ശ്രമം {time}.
-#. text in torrent downloads; text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
+#. text in torrent downloads; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. an error: the app has no folder for its own data
 #, machine
 	no data folder	ഡാറ്റ ഫോൾഡർ ഇല്ല
@@ -4591,7 +4591,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	No mail app: the message is copied, paste it in your mail.	മെയിൽ ആപ്പ് ഇല്ല: സന്ദേശം പകർത്തിയിട്ടുണ്ട്, അത് മെയിലിൽ ഒട്ടിക്കുക.
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: the person's OpenSubtitles account has no downloads left today
 #, machine
 	No OpenSubtitles downloads left today	ഇന്ന് OpenSubtitles ഡൗൺലോഡുകൾ ശേഷിക്കുന്നില്ല
@@ -4625,7 +4625,7 @@
 #. progress window: inside the empty speed graph, before the download has sent anything in this session
 #, machine
 	No speed data yet	ഇതുവരെ വേഗത ഡാറ്റയില്ല
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: no subtitle was found for the video in the languages asked
 #, machine
 	No subtitles found	സബ്ടൈറ്റിലുകൾ കണ്ടെത്തിയില്ല
@@ -4645,7 +4645,7 @@
 #. the Download video window: yt-dlp found no video on the page
 #, machine
 	No video found on this page. Play the video, then use the Download video button over it.	ഈ പേജിൽ വീഡിയോകളൊന്നും കണ്ടെത്തിയില്ല. വീഡിയോ പ്ലേ ചെയ്യുക, തുടർന്ന് അതിനു മുകളിലുള്ള ഡൗൺലോഡ് വീഡിയോ ബട്ടൺ ഉപയോഗിക്കുക.
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: the download has no video file to find subtitles for
 #, machine
 	No video in it.	ഇതിൽ വീഡിയോ ഇല്ല.
@@ -4714,7 +4714,7 @@
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	Not a regular expression: {error}	ഒരു സാധാരണ എക്സ്പ്രഷൻ അല്ല: {error}
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: what the site sent isn't a subtitle file DDM keeps (SRT, ASS, VTT)
 #, machine
 	Not a subtitle file	സബ്ടൈറ്റിൽ ഫയൽ അല്ല
@@ -4767,8 +4767,8 @@
 #. value in a column's filter list in the download list
 #, machine
 	Not in a queue	ഒരു ക്യൂവിലുമില്ല
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. why the Dannex Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. why the DDownloader Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
 #, machine
 	not installed	ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല
 #. text in helpers.rs
@@ -4790,8 +4790,8 @@
 #. tooltip of the greyed "Only while I'm using the computer" (Speed Limiter settings) on Linux and macOS
 #, machine
 	Not on this system yet: DDM can't tell here whether you are using the computer, so the limit applies all the time	ഈ സിസ്റ്റത്തിൽ ഇതുവരെ ഇല്ല: നിങ്ങൾ കമ്പ്യൂട്ടർ ഉപയോഗിക്കുന്നുണ്ടോ എന്ന് DDM-ന് ഇവിടെ അറിയാൻ കഴിയില്ല, അതിനാൽ പരിധി എപ്പോഴും ബാധകമാണ്
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. shown briefly on the Dannex Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. shown briefly on the DDownloader Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
 #, machine
 	Not saved. Press K to keep it.	സംരക്ഷിച്ചിട്ടില്ല. സൂക്ഷിക്കാൻ K അമർത്തുക.
 #. message or event log entry in the main window
@@ -4894,7 +4894,7 @@
 #. text in the Options window
 #, machine
 	Offer to download links copied to the clipboard	ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തിയ ലിങ്കുകൾ ഡൗൺലോഡ് ചെയ്യാൻ വാഗ്ദാനം ചെയ്യുക
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player); text in the Subscriptions window (Tasks → Subscriptions...)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); text in the Subscriptions window (Tasks → Subscriptions...)
 #. Find subtitles: no network (the subtitle sites can't be reached)
 #. Subscriptions window, Last check column: the last check found no connection
 #, machine
@@ -5040,7 +5040,7 @@
 	Open folder	ഫോൾഡർ തുറക്കുക
 #. checkbox in the Add torrent window
 #, machine
-	Open magnet links and .torrent files with Dannex Download Manager	മാഗ്നറ്റ് ലിങ്കുകളും .torrent ഫയലുകളും Dannex Download Manager ഉപയോഗിച്ച് തുറക്കുക
+	Open magnet links and .torrent files with DDownloader	മാഗ്നറ്റ് ലിങ്കുകളും .torrent ഫയലുകളും DDownloader ഉപയോഗിച്ച് തുറക്കുക
 #. message or event log entry in the main window
 #. title of the file dialog of Tasks → Open Metalink file
 #, machine
@@ -5110,15 +5110,15 @@
 #. event log entry, past tense: "Download with the browser" opened the download's address in the web browser, which downloads the file itself (the site lets only browsers through)
 #, machine
 	Opened in the browser, which downloads it itself	ബ്രൗസറിൽ തുറന്നു, ബ്രൗസർ തന്നെ ഇത് ഡൗൺലോഡ് ചെയ്യുന്നു
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title: the person's own OpenSubtitles account (API key, username, password) for Find subtitles; a site's name, keep it
 #, machine
 	OpenSubtitles	OpenSubtitles സബ്ടൈറ്റിൽ സൈറ്റ്
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: link to the person's OpenSubtitles account settings (an account is set)
 #, machine
 	OpenSubtitles account	OpenSubtitles അക്കൗണ്ട്
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: OpenSubtitles refused the person's API key, or their username and password
 #, machine
 	OpenSubtitles didn't accept the key	OpenSubtitles കീ സ്വീകരിച്ചില്ല
@@ -5205,7 +5205,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
-	Pair with Dannex Download Manager	Dannex Download Manager മായി ജോടിയാക്കുക
+	Pair with DDownloader	DDownloader മായി ജോടിയാക്കുക
 #. window title in the Options window
 #. window title: Options → Remote → Pair with DDM... (LAN Boost: pairs this DDM with another computer's DDM on the home network; keep DDM as it is)
 #, machine
@@ -5251,7 +5251,7 @@
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
 	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDM removes\nleftovers by itself. Empty it to write next to each file again.	ഡൗൺലോഡുകൾ പൂർത്തിയാകുന്നതുവരെ ഭാഗിക ഫയലുകൾ ഇവിടെ തുടരും. ഡൗൺലോഡിന്റെ ഫോൾഡറിൽ നിന്ന് മറ്റൊരു ഡ്രൈവിലാണെങ്കിൽ,\nഅതിന്റെ ഫയൽ പിന്നീട് പകർത്തും. ബാക്കിയായവ DDM സ്വയം\nനീക്കം ചെയ്യുന്നു. ഓരോ ഫയലിനും അടുത്ത് വീണ്ടും എഴുതാൻ ഇത് ശൂന്യമാക്കുക.
-#. text in the Batch download window; text in a dialog box; text in the Options window; label in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Batch download window; text in a dialog box; text in the Options window; label in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: label of the box for the person's OpenSubtitles password
 #, machine
 	Password	പാസ്‌വേഡ്
@@ -5290,11 +5290,11 @@
 #. Link grabber: where links came from: the clipboard (pasted with Ctrl+V)
 #, machine
 	Pasted	ഒട്ടിച്ചത്
-#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
+#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. verb: pause the download
 #. remote control page (on a phone): button: pause a download
 #. Subscriptions window: button that pauses the selected subscription (no checks, no downloads)
-#. the Dannex Player's right-click menu: pauses the video playing
+#. the DDownloader Player's right-click menu: pauses the video playing
 #, machine
 	Pause	താൽക്കാലികമായി നിർത്തുക
 #. text in the tray icon's menu
@@ -5366,26 +5366,26 @@
 #. a way of asking a DNS, in its name in messages: "Cloudflare (plain DNS)"
 #, machine
 	plain DNS	പ്ലെയിൻ DNS
-#. text in library.rs; button in the Options window; text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
+#. text in library.rs; button in the Options window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. Library: an album page's button that plays it from its first track
 #. verb: plays the sound
-#. the Dannex Player's right-click menu: plays the paused video
+#. the DDownloader Player's right-click menu: plays the paused video
 #, machine
 	Play	പ്ലേ ചെയ്യുക
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. button of the Dannex Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. button of the DDownloader Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
 #, machine
 	Play in browser	ബ്രൗസറിൽ പ്ലേ ചെയ്യുക
 #. button in a download's progress window
-#. button of a running torrent's progress window: plays its video or sound in the Dannex Player while the pieces arrive (the same words as the right-click item)
+#. button of a running torrent's progress window: plays its video or sound in the DDownloader Player while the pieces arrive (the same words as the right-click item)
 #, machine
 	Play while downloading	ഡൗൺലോഡ് ചെയ്യുമ്പോൾ പ്ലേ ചെയ്യുക
 #. text in library.rs
 #. Library: a show page's button that plays its next episode; {episode} is "S01E03"
 #, machine
 	Play {episode}	{episode} പ്ലേ ചെയ്യുക
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. the Dannex Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
 #, machine
 	Playlist	പ്ലേലിസ്റ്റ്
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
@@ -5621,7 +5621,7 @@
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
 	Reinstall from Download page. Your downloads and settings are kept.	ഡൗൺലോഡ് പേജിൽ നിന്ന് വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക. നിങ്ങളുടെ ഡൗൺലോഡുകളും ക്രമീകരണങ്ങളും നിലനിർത്തും.
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: column title, the release (copy of the video) a subtitle was made for
 #, machine
 	Release	റിലീസ്
@@ -5903,7 +5903,7 @@
 #. text in langpick.rs
 #, machine
 	Search:	തിരയുക:
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window, while the subtitle sites are asked
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -6340,8 +6340,8 @@
 #. group box title in the Options window
 #. Options → Sounds: group box over the events and the sound each plays
 #, machine
-	Sounds Dannex Download Manager plays	Dannex Download Manager പ്ലേ ചെയ്യുന്ന ശബ്ദങ്ങൾ
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+	Sounds DDownloader plays	DDownloader പ്ലേ ചെയ്യുന്ന ശബ്ദങ്ങൾ
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: column title, the subtitle site it comes from
 #, machine
 	Source	ഉറവിടം
@@ -6425,7 +6425,7 @@
 #. text in the Options window
 #. Options → General: checkbox; DDM starts when the computer starts (the user signs in)
 #, machine
-	Start Dannex Download Manager with the computer	കമ്പ്യൂട്ടറിനൊപ്പം Dannex Download Manager ആരംഭിക്കുക
+	Start DDownloader with the computer	കമ്പ്യൂട്ടറിനൊപ്പം DDownloader ആരംഭിക്കുക
 #. button in a dialog box; button in the Download video window
 #, machine
 	Start Download	ഡൗൺലോഡ് ആരംഭിക്കുക
@@ -6454,7 +6454,7 @@
 	Start the queue now	ക്യൂ ഇപ്പോൾ ആരംഭിക്കുക
 #. checkbox in the Scheduler window
 #, machine
-	Start when Dannex Download Manager starts	Dannex Download Manager ആരംഭിക്കുമ്പോൾ ആരംഭിക്കുക
+	Start when DDownloader starts	DDownloader ആരംഭിക്കുമ്പോൾ ആരംഭിക്കുക
 #. message or event log entry in the main window
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 #, machine
@@ -6468,20 +6468,20 @@
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	കമ്പ്യൂട്ടറിനൊപ്പം ആരംഭിക്കുമ്പോൾ, ഇത് ചെറുതാക്കിയ നിലയിൽ ആരംഭിക്കുന്നു: ഇവിടെ അറിയിപ്പ് ഏരിയയിൽ ഇതിന്റെ ഐക്കൺ കാണിക്കില്ല
 #. text in the Options window
-#. tooltip of "Start Dannex Download Manager with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Start DDownloader with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	കമ്പ്യൂട്ടറിനൊപ്പം ആരംഭിക്കുമ്പോൾ, ഇത് അറിയിപ്പ് ഏരിയയിൽ കാത്തിരിക്കുന്നു
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. on the Dannex Player's picture while a torrent's video waits for its first pieces from the peers
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. on the DDownloader Player's picture while a torrent's video waits for its first pieces from the peers
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Starting...	ആരംഭിക്കുന്നു...
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. on the Dannex Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
 #, machine
 	Starting... {percent}	ആരംഭിക്കുന്നു... {percent}
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. on the Dannex Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
 #, machine
 	Starting... {percent} · {wait}	ആരംഭിക്കുന്നു... {percent} · {wait}
 #. text in the Options window; text in the Subscriptions window (Tasks → Subscriptions...)
@@ -6597,11 +6597,11 @@
 #. window title (Tasks → Subscriptions…): channels, playlists and podcasts whose new items download by themselves
 #, machine
 	Subscriptions	സബ്സ്ക്രിപ്ഷനുകൾ
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. a subscription's settings: the subtitles chosen in Download video saved with each video
 #. a torrent's file: subtitles whose language its name doesn't say
 #. label before the list of a video's subtitle languages
-#. the Dannex Player's right-click menu: the submenu of the video's subtitle tracks
+#. the DDownloader Player's right-click menu: the submenu of the video's subtitle tracks
 #, machine
 	Subtitles	സബ്‌ടൈറ്റിലുകൾ
 #. text in the download list (sizes, speeds, status)
@@ -6626,8 +6626,8 @@
 #. a torrent's file: subtitles in a language ("Subtitles · English")
 #, machine
 	Subtitles · {language}	സബ്ടൈറ്റിലുകൾ · {language}
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
-#. Find subtitles, in the window and on the Dannex Player's picture once a subtitle was found and loaded: {language} is the subtitle's language by its own name ("English", "Deutsch"); keep the check mark
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
+#. Find subtitles, in the window and on the DDownloader Player's picture once a subtitle was found and loaded: {language} is the subtitle's language by its own name ("English", "Deutsch"); keep the check mark
 #, machine
 	Subtitles: {language} ✓	സബ്ടൈറ്റിലുകൾ: {language} ✓
 #. text in countries.rs
@@ -6638,7 +6638,7 @@
 #, machine
 	Sunday	ഞായർ
 #. link (opens a web page) in the Options window; link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Options: link at the bottom to Dannex's donation page (GitHub Sponsors); keep the short name DDM as it is
+#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDM as it is
 #, machine
 	Support DDM	DDM-നെ പിന്തുണയ്ക്കുക
 #. text in countries.rs
@@ -6675,11 +6675,11 @@
 #. a country's name (where a download's server is)
 #, machine
 	Switzerland	സ്വിറ്റ്സർലൻഡ്
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: a short mark before a subtitle timed to this very video file (found by its fingerprint)
 #, machine
 	Synced	സമന്വയിപ്പിച്ചത്
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: the subtitle selected was found by the video file's own fingerprint, so it is timed to this very file
 #, machine
 	Synced to this file	ഈ ഫയലുമായി സമന്വയിപ്പിച്ചത്
@@ -6824,7 +6824,7 @@
 #. text in extension.rs
 #. a check of Test browser integration: the browsers find DDM's helper program
 #, machine
-	The browsers can find Dannex Download Manager	ബ്രൗസറുകൾക്ക് Dannex Download Manager കണ്ടെത്താനാകും
+	The browsers can find DDownloader	ബ്രൗസറുകൾക്ക് DDownloader കണ്ടെത്താനാകും
 #. text in remote.rs
 #. remote control page (on a phone): what the certificate is, said plainly
 #, machine
@@ -6859,7 +6859,7 @@
 #. text in the Scheduler window
 #. tooltip on the Scheduler's "Wake the computer to run this queue"
 #, machine
-	The computer is woken a minute before the start time and kept awake while the queue runs. Dannex Download Manager has to be running (it can wait in the notification area).	ആരംഭിക്കുന്നതിന് ഒരു മിനിറ്റ് മുമ്പ് കമ്പ്യൂട്ടർ ഉണർത്തുകയും ക്യൂ പ്രവർത്തിക്കുമ്പോൾ ഉണർന്നിരിക്കുകയും ചെയ്യും. Dannex Download Manager പ്രവർത്തിച്ചുകൊണ്ടിരിക്കണം (അത് നോട്ടിഫിക്കേഷൻ ഏരിയയിൽ കാത്തിരിക്കാം).
+	The computer is woken a minute before the start time and kept awake while the queue runs. DDownloader has to be running (it can wait in the notification area).	ആരംഭിക്കുന്നതിന് ഒരു മിനിറ്റ് മുമ്പ് കമ്പ്യൂട്ടർ ഉണർത്തുകയും ക്യൂ പ്രവർത്തിക്കുമ്പോൾ ഉണർന്നിരിക്കുകയും ചെയ്യും. DDownloader പ്രവർത്തിച്ചുകൊണ്ടിരിക്കണം (അത് നോട്ടിഫിക്കേഷൻ ഏരിയയിൽ കാത്തിരിക്കാം).
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue": when it will happen; {date} = e.g. 06/11/2026, {time} = e.g. 22:59:00
 #. {time} = a time of day (keep the braces as they are)
@@ -6982,7 +6982,7 @@
 #, machine
 	the FTP server answered {code} {reply}	FTP സെർവർ {code} {reply} എന്ന് മറുപടി നൽകി
 #. text in extension.rs
-#. a check of Test browser integration: the browsers are set up, but the small helper program they start (dannexdownloadmanager-nmhost) is gone
+#. a check of Test browser integration: the browsers are set up, but the small helper program they start (ddownloader-nmhost) is gone
 #, machine
 	The helper program the browsers start is missing	ബ്രൗസറുകൾ ആരംഭിക്കുന്ന സഹായ പ്രോഗ്രാം കാണുന്നില്ല
 #. text in network.rs
@@ -7083,8 +7083,8 @@
 #. a magnet link's lookup ran out of time: the peers that answered had no file list
 #, machine
 	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.	മറുപടി നൽകിയ പിയറുകളുടെ പക്കൽ ഇതുവരെ ഫയൽ ലിസ്റ്റ് ഇല്ലായിരിക്കാം. കൂടുതൽ പേർ ഈ ടോറന്റ് പങ്കിടുമ്പോൾ വീണ്ടും തിരയുക.
-#. text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
-#. why the Dannex Player couldn't play, with the reason
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. why the DDownloader Player couldn't play, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	The player couldn't start: {error}	പ്ലെയർ ആരംഭിക്കാനായില്ല: {error}
@@ -7312,7 +7312,7 @@
 #. text in remote.rs
 #. remote control page (on an iPhone): where iOS installs and trusts a certificate; use the names iOS shows in the language
 #, machine
-	then Settings, Profile Downloaded, Install; then General, About, Certificate Trust Settings, and turn on Dannex Download Manager.	തുടർന്ന് Settings, Profile Downloaded, Install; പിന്നെ General, About, Certificate Trust Settings എന്നിവയിൽ Dannex Download Manager ഓണാക്കുക.
+	then Settings, Profile Downloaded, Install; then General, About, Certificate Trust Settings, and turn on DDownloader.	തുടർന്ന് Settings, Profile Downloaded, Install; പിന്നെ General, About, Certificate Trust Settings എന്നിവയിൽ DDownloader ഓണാക്കുക.
 #. text in categories.rs
 #, machine
 	There is already a category with this name	ഈ പേരിൽ ഒരു വിഭാഗം ഇതിനകം ഉണ്ട്
@@ -7635,7 +7635,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Tonga	ടോംഗ
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: what the site sent is far larger than a subtitle file
 #, machine
 	Too large for a subtitle file	സബ്ടൈറ്റിൽ ഫയലിന് വളരെ വലുത്
@@ -7716,11 +7716,11 @@
 #. a country's name (where a download's server is)
 #, machine
 	Trinidad and Tobago	ട്രിനിഡാഡ് ആൻഡ് ടൊബാഗോ
-#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the Dannex Player (DDM's own video and sound player window, its messages over the picture)
+#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. Options → Remote → Pair with DDM: button: start pairing again
 #. button in Download video: try at once to get what it needs for videos (it was offline)
 #. button: try the update again after it failed
-#. button of the Dannex Player window: install it again after a failure
+#. button of the DDownloader Player window: install it again after a failure
 #, machine
 	Try again	വീണ്ടും ശ്രമിക്കുക
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -7788,7 +7788,7 @@
 #. text in extension.rs
 #. step 8 of turning on the Safari extension
 #, machine
-	Turn on "Dannex Download Manager" and allow it on all websites.	"Dannex Download Manager" ഓണാക്കി എല്ലാ വെബ്‌സൈറ്റുകളിലും അനുവദിക്കുക.
+	Turn on "DDownloader" and allow it on all websites.	"DDownloader" ഓണാക്കി എല്ലാ വെബ്‌സൈറ്റുകളിലും അനുവദിക്കുക.
 #. text in extension.rs
 #. step 4 of turning on the Safari extension; the quoted switch name is what Safari's settings show in this language: use Apple's own words for it, or keep the English name when unsure
 #, machine
@@ -7811,7 +7811,7 @@
 	Turn the limiter off	ലിമിറ്റർ ഓഫാക്കുക
 #. text in a dialog box
 #, machine
-	Turn the limiter on whenever Dannex Download Manager starts	Dannex Download Manager ആരംഭിക്കുമ്പോഴെല്ലാം ലിമിറ്റർ ഓണാക്കുക
+	Turn the limiter on whenever DDownloader starts	DDownloader ആരംഭിക്കുമ്പോഴെല്ലാം ലിമിറ്റർ ഓണാക്കുക
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7947,7 +7947,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Uruguay	ഉറുഗ്വേ
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: button that downloads the subtitle selected, saves it beside the video and shows it in the player
 #, machine
 	Use	ഉപയോഗിക്കുക
@@ -8045,11 +8045,11 @@
 #. text in the Options window
 #, machine
 	User:	ഉപയോക്താവ്:
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: label of the box for the person's OpenSubtitles username
 #, machine
 	Username	ഉപയോക്തൃനാമം
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: under the username and password boxes: they may stay empty (the key alone works, with fewer downloads a day)
 #, machine
 	Username and password are optional.	ഉപയോക്തൃനാമവും പാസ്‌വേഡും ഓപ്ഷണലാണ്.
@@ -8266,7 +8266,7 @@
 #, machine
 	Warn me before downloads are stopped	ഡൗൺലോഡുകൾ നിർത്തുന്നതിന് മുമ്പ് എന്നെ അറിയിക്കുക
 #. button in the Add torrent window
-#. Add torrent's button: play the torrent at once in the Dannex Player without saving it (it goes when the player closes, unless kept)
+#. Add torrent's button: play the torrent at once in the DDownloader Player without saving it (it goes when the player closes, unless kept)
 #, machine
 	Watch now	ഇപ്പോൾ കാണുക
 #. text in library.rs
@@ -8328,7 +8328,7 @@
 #. headline of the window a new version shows once after an update; {version} like "1.2.0"
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	What's new in Dannex Download Manager {version}	Dannex Download Manager {version}-ൽ പുതിയതെന്ത്
+	What's new in DDownloader {version}	DDownloader {version}-ൽ പുതിയതെന്ത്
 #. text in remote.rs
 #. remote control page (on a phone): label of the choice: start the new download now, or let it wait in a queue
 #, machine
@@ -8449,7 +8449,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	You have the latest version of Dannex Download Manager ({version}).	നിങ്ങൾ Dannex Download Manager-ന്റെ ഏറ്റവും പുതിയ പതിപ്പാണ് ({version}) ഉപയോഗിക്കുന്നത്.
+	You have the latest version of DDownloader ({version}).	നിങ്ങൾ DDownloader-ന്റെ ഏറ്റവും പുതിയ പതിപ്പാണ് ({version}) ഉപയോഗിക്കുന്നത്.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates, under the new version's line, when DDM was installed by the Linux system's package manager (pacman, ...), which DDM can't update itself
 #. {version} = a version number (keep the braces as they are)
@@ -8848,12 +8848,12 @@
 #. a debrid service's error in its own words (English); {service} its name
 #, machine
 	{service}: {message}	{service}: {message}
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: a subtitle site ({site}: Gestdown, OpenSubtitles) didn't answer in time or had an error
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	{site} didn't answer	{site} മറുപടി നൽകിയില്ല
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the Dannex Player)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: a subtitle site ({site}) asked DDM to wait (too many requests)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
@@ -8988,18 +8988,18 @@ column	Transfer rate	കൈമാറ്റ നിരക്ക്
 #, machine
 column	Upload speed	അപ്‌ലോഡ് വേഗത
 #. text in the browser extension
-#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Dannex Download Manager as it is
+#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name DDownloader as it is
 #, machine
-extension	A list of videos: choose them in Dannex Download Manager	വീഡിയോകളുടെ ഒരു പട്ടിക: അവ Dannex Download Manager-ൽ തിരഞ്ഞെടുക്കുക
+extension	A list of videos: choose them in DDownloader	വീഡിയോകളുടെ ഒരു പട്ടിക: അവ DDownloader-ൽ തിരഞ്ഞെടുക്കുക
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the app is newer than this extension; keep the name Dannex Download Manager as it is
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the app is newer than this extension; keep the name DDownloader as it is
 #. {version} = a version number (keep the braces as they are)
 #, machine
-extension	A newer version of this extension came with Dannex Download Manager {version}.	ഈ എക്സ്റ്റൻഷന്റെ പുതിയ പതിപ്പ് Dannex Download Manager {version}-നൊപ്പം വന്നു.
+extension	A newer version of this extension came with DDownloader {version}.	ഈ എക്സ്റ്റൻഷന്റെ പുതിയ പതിപ്പ് DDownloader {version}-നൊപ്പം വന്നു.
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): after the app is newer than this extension, in Firefox; keep the name Dannex Download Manager as it is
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): after the app is newer than this extension, in Firefox; keep the name DDownloader as it is
 #, machine
-extension	Add the new one from Dannex Download Manager's folder, as you added this one.	ഇത് ചേർത്തതുപോലെ, Dannex Download Manager-ന്റെ ഫോൾഡറിൽ നിന്ന് പുതിയത് ചേർക്കുക.
+extension	Add the new one from DDownloader's folder, as you added this one.	ഇത് ചേർത്തതുപോലെ, DDownloader-ന്റെ ഫോൾഡറിൽ നിന്ന് പുതിയത് ചേർക്കുക.
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
@@ -9009,13 +9009,13 @@ extension	Added to the queue	ക്യൂവിലേക്ക് ചേർത�
 #, machine
 extension	All downloads	എല്ലാ ഡൗൺലോഡുകളും
 #. text in the browser extension
-#. button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): asks the browser to let the extension read every site again
+#. button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): asks the browser to let the extension read every site again
 #, machine
 extension	Allow on all sites	എല്ലാ സൈറ്റുകളിലും അനുവദിക്കുക
 #. text in the browser extension
 #. a small line under the steps on the extension's status page; Options, General and Test browser integration are names in the app
 #, machine
-extension	Already installed? In Dannex Download Manager, open Options → General → Test browser integration.	ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടോ? Dannex Download Manager-ൽ ഓപ്ഷനുകൾ → പൊതുവായത് → ബ്രൗസർ ഇന്റഗ്രേഷൻ പരിശോധിക്കുക തുറക്കുക.
+extension	Already installed? In DDownloader, open Options → General → Test browser integration.	ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടോ? DDownloader-ൽ ഓപ്ഷനുകൾ → പൊതുവായത് → ബ്രൗസർ ഇന്റഗ്രേഷൻ പരിശോധിക്കുക തുറക്കുക.
 #. text in the browser extension
 #. first line of the toolbar button's tooltip, and a line on the options page: the browser has this extension twice (the Chrome Web Store's and one loaded by hand); this copy does nothing
 #, machine
@@ -9039,14 +9039,14 @@ extension	Browser extension	ബ്രൗസർ എക്സ്റ്റൻഷൻ
 #. text in the browser extension
 #. why a download stayed with the browser: the app's setting 'Use advanced browser integration' is off; keep the setting's name as the app shows it
 #, machine
-extension	Browser integration is turned off in Dannex Download Manager's Options → General.	ബ്രൗസർ ഇന്റഗ്രേഷൻ Dannex Download Manager-ന്റെ ഓപ്ഷനുകൾ → പൊതുവായതിൽ ഓഫ് ആണ്.
+extension	Browser integration is turned off in DDownloader's Options → General.	ബ്രൗസർ ഇന്റഗ്രേഷൻ DDownloader-ന്റെ ഓപ്ഷനുകൾ → പൊതുവായതിൽ ഓഫ് ആണ്.
 #. text in the browser extension
-#. menu command of the download button over a video: opens its settings in Dannex Download Manager
+#. menu command of the download button over a video: opens its settings in DDownloader
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Button settings...	ബട്ടൺ ക്രമീകരണങ്ങൾ...
 #. text in the browser extension
-#. button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): asks the store for a newer version of the extension now
+#. button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): asks the store for a newer version of the extension now
 #, machine
 extension	Check for updates	അപ്ഡേറ്റുകൾ പരിശോധിക്കുക
 #. text in the browser extension
@@ -9070,45 +9070,45 @@ extension	Could not look it up	തിരയാൻ കഴിഞ്ഞില്ല
 #, machine
 extension	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.	അതിലേക്ക് എത്താനായില്ല. ഈ ബ്രൗസറിൽ അതിന്റെ വിലാസം തുറക്കുക, സുരക്ഷാ മുന്നറിയിപ്പ് കടന്ന് തുടരുക, എന്നിട്ട് വീണ്ടും ശ്രമിക്കുക.
 #. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep Dannex Download Manager as it is (the extension has the app's name)
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep DDownloader as it is (the extension has the app's name)
 #, machine
-extension	Dannex Download Manager	Dannex Download Manager
+extension	DDownloader	DDownloader
 #. text in the browser extension
-#. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser tried to start the app for a download and gave up waiting; keep the name Dannex Download Manager as it is
+#. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser tried to start the app for a download and gave up waiting; keep the name DDownloader as it is
 #, machine
-extension	Dannex Download Manager didn't start	Dannex Download Manager ആരംഭിച്ചില്ല
+extension	DDownloader didn't start	DDownloader ആരംഭിച്ചില്ല
 #. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Dannex Download Manager as it is
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name DDownloader as it is
 #, machine
-extension	Dannex Download Manager is busy with other videos	Dannex Download Manager മറ്റ് വീഡിയോകളിൽ തിരക്കിലാണ്
+extension	DDownloader is busy with other videos	DDownloader മറ്റ് വീഡിയോകളിൽ തിരക്കിലാണ്
 #. text in the browser extension
-#. headline of the extension's status page when everything works; keep the name Dannex Download Manager as it is
+#. headline of the extension's status page when everything works; keep the name DDownloader as it is
 #, machine
-extension	Dannex Download Manager is installed	Dannex Download Manager ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്
+extension	DDownloader is installed	DDownloader ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്
 #. text in the browser extension
-#. tooltip of the extension's toolbar button while it is turned off (downloads stay in the browser); keep the name Dannex Download Manager as it is
+#. tooltip of the extension's toolbar button while it is turned off (downloads stay in the browser); keep the name DDownloader as it is
 #, machine
-extension	Dannex Download Manager is off.	Dannex Download Manager ഓഫാണ്.
+extension	DDownloader is off.	DDownloader ഓഫാണ്.
 #. text in the browser extension
-#. tooltip of the extension's toolbar button while it sends downloads to the app; keep the name Dannex Download Manager as it is
+#. tooltip of the extension's toolbar button while it sends downloads to the app; keep the name DDownloader as it is
 #, machine
-extension	Dannex Download Manager is on.	Dannex Download Manager ഓണാണ്.
+extension	DDownloader is on.	DDownloader ഓണാണ്.
 #. text in the browser extension
-#. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser can't find the app on this computer; keep the name Dannex Download Manager as it is
+#. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser can't find the app on this computer; keep the name DDownloader as it is
 #, machine
-extension	Dannex Download Manager isn't installed	Dannex Download Manager ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല
+extension	DDownloader isn't installed	DDownloader ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല
 #. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Dannex Download Manager as it is
+#. shown briefly on the download button when the app could not be reached; keep the name DDownloader as it is
 #, machine
-extension	Dannex Download Manager isn't installed or didn't start	Dannex Download Manager ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല അല്ലെങ്കിൽ ആരംഭിച്ചില്ല
+extension	DDownloader isn't installed or didn't start	DDownloader ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല അല്ലെങ്കിൽ ആരംഭിച്ചില്ല
 #. text in the browser extension
-#. choice on the extension's options page, under Send downloads to: a Dannex Download Manager on another computer (a home server); keep the name Dannex Download Manager as it is
+#. choice on the extension's options page, under Send downloads to: a DDownloader on another computer (a home server); keep the name DDownloader as it is
 #, machine
-extension	Dannex Download Manager on another computer	മറ്റൊരു കമ്പ്യൂട്ടറിലെ Dannex Download Manager
+extension	DDownloader on another computer	മറ്റൊരു കമ്പ്യൂട്ടറിലെ DDownloader
 #. text in the browser extension
-#. a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) on a system the app doesn't run on; keep the name Dannex Download Manager as it is
+#. a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) on a system the app doesn't run on; keep the name DDownloader as it is
 #, machine
-extension	Dannex Download Manager runs on Windows, Mac and Linux computers. Install it on one, and add this extension to a browser there.	Dannex Download Manager Windows, Mac, Linux കമ്പ്യൂട്ടറുകളിൽ പ്രവർത്തിക്കുന്നു. അവയിലൊന്നിൽ ഇത് ഇൻസ്റ്റാൾ ചെയ്ത് അവിടത്തെ ബ്രൗസറിൽ ഈ എക്സ്റ്റൻഷൻ ചേർക്കുക.
+extension	DDownloader runs on Windows, Mac and Linux computers. Install it on one, and add this extension to a browser there.	DDownloader Windows, Mac, Linux കമ്പ്യൂട്ടറുകളിൽ പ്രവർത്തിക്കുന്നു. അവയിലൊന്നിൽ ഇത് ഇൻസ്റ്റാൾ ചെയ്ത് അവിടത്തെ ബ്രൗസറിൽ ഈ എക്സ്റ്റൻഷൻ ചേർക്കുക.
 #. text in the browser extension
 #. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
 #, machine
@@ -9118,19 +9118,19 @@ extension	DDM is getting ready for videos. Try again in a moment.	DDM വീഡ�
 #, machine
 extension	Don't take downloads from this site	ഈ സൈറ്റിൽ നിന്നുള്ള ഡൗൺലോഡുകൾ എടുക്കരുത്
 #. text in the browser extension
-#. command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name Dannex Download Manager as it is
+#. command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
 extension	Download all images with DDM	DDM ഉപയോഗിച്ച് എല്ലാ ചിത്രങ്ങളും ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
-#. a button in the extension's toolbar panel: sends every link in the current tab to Dannex Download Manager's link grabber
+#. a button in the extension's toolbar panel: sends every link in the current tab to DDownloader's link grabber
 #, machine
 extension	Download all links from this page	ഈ പേജിലെ എല്ലാ ലിങ്കുകളും ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
-#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name Dannex Download Manager as it is
+#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name DDownloader as it is
 #, machine
 extension	Download all links with DDM	DDM ഉപയോഗിച്ച് എല്ലാ ലിങ്കുകളും ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
-#. command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name Dannex Download Manager as it is
+#. command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
 extension	Download all videos and audio with DDM	DDM ഉപയോഗിച്ച് എല്ലാ വീഡിയോകളും ഓഡിയോയും ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
@@ -9138,11 +9138,11 @@ extension	Download all videos and audio with DDM	DDM ഉപയോഗിച്ച
 #, machine
 extension	Download audio	ഓഡിയോ ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
-#. button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): opens the app's download page for this computer's system; keep the name Dannex Download Manager as it is
+#. button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): opens the app's download page for this computer's system; keep the name DDownloader as it is
 #, machine
-extension	Download Dannex Download Manager	Dannex Download Manager ഡൗൺലോഡ് ചെയ്യുക
+extension	Download DDownloader	DDownloader ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
-#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name Dannex Download Manager as it is
+#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name DDownloader as it is
 #, machine
 extension	Download selected links with DDM	DDM ഉപയോഗിച്ച് തിരഞ്ഞെടുത്ത ലിങ്കുകൾ ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
@@ -9154,37 +9154,37 @@ extension	Download through this browser's VPN or proxy	ഈ ബ്രൗസറി
 #, machine
 extension	Download video	വീഡിയോ ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
-#. a button in the panel the extension's toolbar button opens: sends the video the current tab plays to Dannex Download Manager's Download video window
+#. a button in the panel the extension's toolbar button opens: sends the video the current tab plays to DDownloader's Download video window
 #, machine
 extension	Download video from this page	ഈ പേജിലെ വീഡിയോ ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
-#. command in the browser's right-click menu on a link, picture, video or sound; keep the name Dannex Download Manager as it is
+#. command in the browser's right-click menu on a link, picture, video or sound; keep the name DDownloader as it is
 #, machine
 extension	Download with DDM	DDM ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the browser doesn't run the extension in private (incognito) windows
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the browser doesn't run the extension in private (incognito) windows
 #, machine
 extension	Downloads from private windows stay in the browser, because this extension isn't allowed there.	സ്വകാര്യ വിൻഡോകളിലെ ഡൗൺലോഡുകൾ ബ്രൗസറിൽ തന്നെ നിൽക്കും, കാരണം ഈ എക്സ്റ്റൻഷന് അവിടെ അനുമതിയില്ല.
 #. text in the browser extension
-#. headline of the extension's status page while downloads go to a Dannex Download Manager on another computer (a home server); keep the name Dannex Download Manager as it is
+#. headline of the extension's status page while downloads go to a DDownloader on another computer (a home server); keep the name DDownloader as it is
 #, machine
-extension	Downloads go to another Dannex Download Manager	ഡൗൺലോഡുകൾ മറ്റൊരു Dannex Download Manager-ലേക്ക് പോകുന്നു
+extension	Downloads go to another DDownloader	ഡൗൺലോഡുകൾ മറ്റൊരു DDownloader-ലേക്ക് പോകുന്നു
 #. text in the browser extension
-#. tooltip of the extension's toolbar button while downloads go to another computer's Dannex Download Manager; $address$ is its web address; keep the name Dannex Download Manager as it is
+#. tooltip of the extension's toolbar button while downloads go to another computer's DDownloader; $address$ is its web address; keep the name DDownloader as it is
 #, machine
-extension	Downloads go to the Dannex Download Manager at {address}.	ഡൗൺലോഡുകൾ {address}-ലെ Dannex Download Manager-ലേക്ക് പോകുന്നു.
+extension	Downloads go to the DDownloader at {address}.	ഡൗൺലോഡുകൾ {address}-ലെ DDownloader-ലേക്ക് പോകുന്നു.
 #. text in the browser extension
 #. the toolbar button's status while downloads go to another DDM
 #, machine
 extension	Downloads go to {address}	ഡൗൺലോഡുകൾ {address} എന്നതിലേക്ക് പോകുന്നു
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): connected and on; keep the name Dannex Download Manager as it is
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): connected and on; keep the name DDownloader as it is
 #, machine
-extension	Downloads you start in this browser go to Dannex Download Manager.	ഈ ബ്രൗസറിൽ നിങ്ങൾ ആരംഭിക്കുന്ന ഡൗൺലോഡുകൾ Dannex Download Manager-ലേക്ക് പോകുന്നു.
+extension	Downloads you start in this browser go to DDownloader.	ഈ ബ്രൗസറിൽ നിങ്ങൾ ആരംഭിക്കുന്ന ഡൗൺലോഡുകൾ DDownloader-ലേക്ക് പോകുന്നു.
 #. text in the browser extension
-#. on the extension's status page under its headline: $address$ is the other computer's web address; keep the name Dannex Download Manager as it is
+#. on the extension's status page under its headline: $address$ is the other computer's web address; keep the name DDownloader as it is
 #, machine
-extension	Downloads you start in this browser go to the Dannex Download Manager at {address}.	ഈ ബ്രൗസറിൽ നിങ്ങൾ ആരംഭിക്കുന്ന ഡൗൺലോഡുകൾ {address}-ലെ Dannex Download Manager-ലേക്ക് പോകുന്നു.
+extension	Downloads you start in this browser go to the DDownloader at {address}.	ഈ ബ്രൗസറിൽ നിങ്ങൾ ആരംഭിക്കുന്ന ഡൗൺലോഡുകൾ {address}-ലെ DDownloader-ലേക്ക് പോകുന്നു.
 #. text in the browser extension
 #. tooltip of the download button over a video: it can be dragged to another place on the video's edge
 #, machine
@@ -9198,23 +9198,23 @@ extension	Enter its https:// address.	അതിൻ്റെ https:// വില�
 #, machine
 extension	Extension options	എക്സ്റ്റൻഷൻ ഓപ്ഷനുകൾ
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) in Firefox, for an add-on loaded with Load Temporary Add-on
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) in Firefox, for an add-on loaded with Load Temporary Add-on
 #, machine
 extension	Firefox will remove this add-on when it closes, because it was added as a temporary add-on.	ഇത് താൽക്കാലിക ആഡ്-ഓണായി ചേർത്തതിനാൽ Firefox അടയ്ക്കുമ്പോൾ ഈ ആഡ്-ഓൺ നീക്കം ചെയ്യും.
 #. text in the browser extension
-#. beside the download button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on Linux
+#. beside the download button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on Linux
 #, machine
 extension	For Linux (AppImage, .deb or .rpm).	Linux-നായി (AppImage, .deb അല്ലെങ്കിൽ .rpm).
 #. text in the browser extension
-#. beside the download button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on a Mac
+#. beside the download button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on a Mac
 #, machine
 extension	For Mac (a .dmg disk image).	Mac-നായി (ഒരു .dmg ഡിസ്ക് ഇമേജ്).
 #. text in the browser extension
-#. beside the download button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on Windows
+#. beside the download button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on Windows
 #, machine
 extension	For Windows 10 and 11.	Windows 10, 11 എന്നിവയ്ക്കായി.
 #. text in the browser extension
-#. beside the download button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on a system the app doesn't run on (a phone, a Chromebook)
+#. beside the download button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on a system the app doesn't run on (a phone, a Chromebook)
 #, machine
 extension	For Windows, Mac and Linux computers.	Windows, Mac, Linux കമ്പ്യൂട്ടറുകൾക്കായി.
 #. text in the browser extension
@@ -9223,7 +9223,7 @@ extension	For Windows, Mac and Linux computers.	Windows, Mac, Linux കമ്പ
 #, machine
 extension	Get automatic updates from the Chrome Web Store...	Chrome Web Store-ൽ നിന്ന് യാന്ത്രിക അപ്ഡേറ്റുകൾ നേടുക...
 #. text in the browser extension
-#. shown once on the status and options pages of the copy loaded by hand from the app's folder, when the extension is in the Chrome Web Store; keep Dannex Download Manager as it is
+#. shown once on the status and options pages of the copy loaded by hand from the app's folder, when the extension is in the Chrome Web Store; keep DDownloader as it is
 #, machine
 extension	Get automatic updates: add this extension from the Chrome Web Store, then remove this copy.	യാന്ത്രിക അപ്ഡേറ്റുകൾ നേടുക: ഈ എക്സ്റ്റൻഷൻ Chrome Web Store-ൽ നിന്ന് ചേർക്കുക, എന്നിട്ട് ഈ പകർപ്പ് നീക്കം ചെയ്യുക.
 #. text in the browser extension
@@ -9236,14 +9236,14 @@ extension	Help	സഹായം
 #, machine
 extension	Hide on this video	ഈ വീഡിയോയിൽ മാത്രം മറയ്ക്കുക
 #. text in the browser extension
-#. on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) after: Update Dannex Download Manager to use everything this extension offers; keep the name Dannex Download Manager as it is
+#. on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) after: Update DDownloader to use everything this extension offers; keep the name DDownloader as it is
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	In Dannex Download Manager, choose Help → Check for updates...	Dannex Download Manager-ൽ ഇത് തിരഞ്ഞെടുക്കുക: സഹായം → അപ്ഡേറ്റുകൾ പരിശോധിക്കുക...
+extension	In DDownloader, choose Help → Check for updates...	DDownloader-ൽ ഇത് തിരഞ്ഞെടുക്കുക: സഹായം → അപ്ഡേറ്റുകൾ പരിശോധിക്കുക...
 #. text in the browser extension
-#. a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on Linux; keep the name Dannex Download Manager as it is
+#. a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on Linux; keep the name DDownloader as it is
 #, machine
-extension	Install the .deb or .rpm (or run the AppImage), then start Dannex Download Manager once.	.deb അല്ലെങ്കിൽ .rpm ഇൻസ്റ്റാൾ ചെയ്യുക (അല്ലെങ്കിൽ AppImage പ്രവർത്തിപ്പിക്കുക), എന്നിട്ട് Dannex Download Manager ഒരിക്കൽ ആരംഭിക്കുക.
+extension	Install the .deb or .rpm (or run the AppImage), then start DDownloader once.	.deb അല്ലെങ്കിൽ .rpm ഇൻസ്റ്റാൾ ചെയ്യുക (അല്ലെങ്കിൽ AppImage പ്രവർത്തിപ്പിക്കുക), എന്നിട്ട് DDownloader ഒരിക്കൽ ആരംഭിക്കുക.
 #. text in the browser extension
 #. pairing failed for another reason
 #, machine
@@ -9251,7 +9251,7 @@ extension	It didn't work. Try again.	ഇത് പ്രവർത്തിച്
 #. text in the browser extension
 #. why a download stayed with the browser: the file is smaller than the app's minimum size setting
 #, machine
-extension	It's smaller than the smallest file Dannex Download Manager takes (Options → File types).	ഇത് Dannex Download Manager എടുക്കുന്ന ഏറ്റവും ചെറിയ ഫയലിനേക്കാൾ ചെറുതാണ് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ).
+extension	It's smaller than the smallest file DDownloader takes (Options → File types).	ഇത് DDownloader എടുക്കുന്ന ഏറ്റവും ചെറിയ ഫയലിനേക്കാൾ ചെറുതാണ് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ).
 #. text in the browser extension
 #. on the extension's status page while its switch is off: every download stays with the browser
 #, machine
@@ -9259,27 +9259,27 @@ extension	It's turned off, so downloads stay in this browser.	ഇത് ഓഫ�
 #. text in the browser extension
 #. why a download stayed with the browser: its address matches the app's list of addresses not to take
 #, machine
-extension	Its address is on Dannex Download Manager's list of addresses to leave alone (Options → File types).	ഇതിന്റെ വിലാസം Dannex Download Manager-ന്റെ ഒഴിവാക്കേണ്ട വിലാസങ്ങളുടെ ലിസ്റ്റിലുണ്ട് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ).
+extension	Its address is on DDownloader's list of addresses to leave alone (Options → File types).	ഇതിന്റെ വിലാസം DDownloader-ന്റെ ഒഴിവാക്കേണ്ട വിലാസങ്ങളുടെ ലിസ്റ്റിലുണ്ട് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ).
 #. text in the browser extension
 #. why a download stayed with the browser: its file type isn't on the app's list; Options and File types are the app's window and its page, as the app names them
 #, machine
-extension	Its file type isn't on Dannex Download Manager's list (Options → File types).	ഇതിന്റെ ഫയൽ തരം Dannex Download Manager-ന്റെ ലിസ്റ്റിലില്ല (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ).
+extension	Its file type isn't on DDownloader's list (Options → File types).	ഇതിന്റെ ഫയൽ തരം DDownloader-ന്റെ ലിസ്റ്റിലില്ല (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ).
 #. text in the browser extension
 #. why a download stayed with the browser: its web site is on the app's list of sites not to take downloads from
 #, machine
-extension	Its site is on Dannex Download Manager's list of sites to leave alone (Options → File types).	ഇതിന്റെ സൈറ്റ് Dannex Download Manager-ന്റെ ഒഴിവാക്കേണ്ട സൈറ്റുകളുടെ ലിസ്റ്റിലുണ്ട് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ).
+extension	Its site is on DDownloader's list of sites to leave alone (Options → File types).	ഇതിന്റെ സൈറ്റ് DDownloader-ന്റെ ഒഴിവാക്കേണ്ട സൈറ്റുകളുടെ ലിസ്റ്റിലുണ്ട് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ).
 #. text in the browser extension
-#. a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it); keep the name Dannex Download Manager as it is
+#. a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it); keep the name DDownloader as it is
 #, machine
-extension	Keep this page open. It changes by itself when Dannex Download Manager is ready.	ഈ പേജ് തുറന്നുവയ്ക്കുക. Dannex Download Manager തയ്യാറാകുമ്പോൾ ഇത് സ്വയം മാറും.
+extension	Keep this page open. It changes by itself when DDownloader is ready.	ഈ പേജ് തുറന്നുവയ്ക്കുക. DDownloader തയ്യാറാകുമ്പോൾ ഇത് സ്വയം മാറും.
 #. text in the browser extension
 #. link on the extension's status page under a note: opens the help page's section about it
 #, machine
 extension	Learn more	കൂടുതലറിയുക
 #. text in the browser extension
-#. title of the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) while it asks for the first time; keep the name Dannex Download Manager as it is
+#. title of the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) while it asks for the first time; keep the name DDownloader as it is
 #, machine
-extension	Looking for Dannex Download Manager…	Dannex Download Manager തിരയുന്നു…
+extension	Looking for DDownloader…	DDownloader തിരയുന്നു…
 #. text in the browser extension
 #. in the menu that opens from the download button over a video, while the app finds which qualities (resolutions, formats) the video can be downloaded in
 #, machine
@@ -9302,7 +9302,7 @@ extension	More options	കൂടുതൽ ഓപ്ഷനുകൾ
 #, machine
 extension	Never on {site}	{site} എന്നതിൽ ഒരിക്കലും വേണ്ട
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): after Check for updates found nothing new
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): after Check for updates found nothing new
 #, machine
 extension	No newer version yet. The browser checks again by itself.	പുതിയ പതിപ്പ് ഇതുവരെ ഇല്ല. ബ്രൗസർ സ്വയം വീണ്ടും പരിശോധിക്കും.
 #. text in the browser extension
@@ -9310,7 +9310,7 @@ extension	No newer version yet. The browser checks again by itself.	പുതി
 #, machine
 extension	No video to download here	ഇവിടെ ഡൗൺലോഡ് ചെയ്യാൻ വീഡിയോ ഒന്നുമില്ല
 #. text in the browser extension
-#. a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it)
+#. a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it)
 #, machine
 extension	Nothing after a minute? Restart the browser.	ഒരു മിനിറ്റിന് ശേഷവും ഒന്നുമില്ലേ? ബ്രൗസർ പുനരാരംഭിക്കുക.
 #. text in the browser extension
@@ -9318,11 +9318,11 @@ extension	Nothing after a minute? Restart the browser.	ഒരു മിനിറ
 #, machine
 extension	OFF	ഓഫ്
 #. text in the browser extension
-#. button on the extension's status page when the app's own Options take no downloads from this browser: opens them in the app; keep the name Dannex Download Manager as it is
+#. button on the extension's status page when the app's own Options take no downloads from this browser: opens them in the app; keep the name DDownloader as it is
 #, machine
-extension	Open Dannex Download Manager's Options	Dannex Download Manager-ന്റെ ഓപ്ഷനുകൾ തുറക്കുക
+extension	Open DDownloader's Options	DDownloader-ന്റെ ഓപ്ഷനുകൾ തുറക്കുക
 #. text in the browser extension
-#. last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name Dannex Download Manager as it is
+#. last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name DDownloader as it is
 #, machine
 extension	Open in DDM…	DDM-ൽ തുറക്കുക…
 #. text in the browser extension
@@ -9330,13 +9330,13 @@ extension	Open in DDM…	DDM-ൽ തുറക്കുക…
 #, machine
 extension	Open it	തുറക്കുക
 #. text in the browser extension
-#. note on the extension's options page, for sending downloads to another computer's Dannex Download Manager: the browser warns about its own certificate once; Options, Remote and Pair a device are names in that app
+#. note on the extension's options page, for sending downloads to another computer's DDownloader: the browser warns about its own certificate once; Options, Remote and Pair a device are names in that app
 #, machine
 extension	Open its address here first, then enter the code from its Options → Remote → Pair a device.	ആദ്യം ഇവിടെ അതിന്റെ വിലാസം തുറക്കുക, തുടർന്ന് അതിന്റെ ഓപ്ഷനുകൾ → റിമോട്ട് → ഉപകരണം ജോടിയാക്കുക എന്നതിൽ നിന്നുള്ള കോഡ് നൽകുക.
 #. text in the browser extension
-#. a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on a Mac; keep the name Dannex Download Manager as it is
+#. a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on a Mac; keep the name DDownloader as it is
 #, machine
-extension	Open the .dmg, drag Dannex Download Manager to Applications, and start it once.	.dmg തുറക്കുക, Dannex Download Manager Applications-ലേക്ക് വലിച്ചിടുക, ഒരിക്കൽ ആരംഭിക്കുക.
+extension	Open the .dmg, drag DDownloader to Applications, and start it once.	.dmg തുറക്കുക, DDownloader Applications-ലേക്ക് വലിച്ചിടുക, ഒരിക്കൽ ആരംഭിക്കുക.
 #. text in the browser extension
 #. button: opens the extension's page in the Chrome Web Store; keep Chrome Web Store as Google names it in this language
 #, machine
@@ -9378,51 +9378,51 @@ extension	Protected audio: it can't be saved	സംരക്ഷിത ഓഡി�
 #, machine
 extension	Protected video: it can't be saved	പരിരക്ഷിത വീഡിയോ: സംരക്ഷിക്കാനാവില്ല
 #. text in the browser extension
-#. button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): loads the extension again from its folder
+#. button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): loads the extension again from its folder
 #, machine
 extension	Reload the extension	എക്സ്റ്റൻഷൻ വീണ്ടും ലോഡ് ചെയ്യുക
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): after the app is newer than this extension, for the copy loaded by hand; keep the name Dannex Download Manager as it is
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): after the app is newer than this extension, for the copy loaded by hand; keep the name DDownloader as it is
 #, machine
 extension	Reload the extension to use it.	ഉപയോഗിക്കാൻ എക്സ്റ്റൻഷൻ വീണ്ടും ലോഡ് ചെയ്യുക.
 #. text in the browser extension
-#. title of the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it) when the extension is installed twice in one browser and this copy stands aside
+#. title of the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) when the extension is installed twice in one browser and this copy stands aside
 #. button: removes this copy of the extension from the browser (the browser asks first)
 #, machine
 extension	Remove this copy	ഈ പകർപ്പ് നീക്കം ചെയ്യുക
 #. text in the browser extension
-#. a step on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), on Windows; Set up browser integration is the setup's own option
+#. a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), on Windows; Set up browser integration is the setup's own option
 #, machine
 extension	Run the setup you downloaded.	നിങ്ങൾ ഡൗൺലോഡ് ചെയ്ത സെറ്റപ്പ് പ്രവർത്തിപ്പിക്കുക.
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the connection to the app failed; keep the name Dannex Download Manager as it is
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the connection to the app failed; keep the name DDownloader as it is
 #, machine
-extension	Security software is the usual cause. Allow Dannex Download Manager in your antivirus program, or install it again.	സാധാരണയായി സുരക്ഷാ സോഫ്റ്റ്വെയറാണ് കാരണം. നിങ്ങളുടെ ആന്റിവൈറസ് പ്രോഗ്രാമിൽ Dannex Download Manager അനുവദിക്കുക, അല്ലെങ്കിൽ വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക.
+extension	Security software is the usual cause. Allow DDownloader in your antivirus program, or install it again.	സാധാരണയായി സുരക്ഷാ സോഫ്റ്റ്വെയറാണ് കാരണം. നിങ്ങളുടെ ആന്റിവൈറസ് പ്രോഗ്രാമിൽ DDownloader അനുവദിക്കുക, അല്ലെങ്കിൽ വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക.
 #. text in the browser extension
 #. link on the extension's options page, after a line saying what is wrong: opens the extension's status page
-#. a button in the extension's toolbar panel while Dannex Download Manager can't be reached: opens the status page that explains what to do
+#. a button in the extension's toolbar panel while DDownloader can't be reached: opens the status page that explains what to do
 #, machine
 extension	See what to do	എന്ത് ചെയ്യണമെന്ന് കാണുക
 #. text in the browser extension
-#. heading on the extension's options page, under More: where downloads go (this computer, or another computer's Dannex Download Manager)
+#. heading on the extension's options page, under More: where downloads go (this computer, or another computer's DDownloader)
 #, machine
 extension	Send downloads to	ഡൗൺലോഡുകൾ ഇതിലേക്ക് അയയ്ക്കുക
 #. text in the browser extension
-#. label of the on/off switch on the extension's status and options pages and in the panel its toolbar button opens: when on, downloads started in this browser go to the app; keep the name Dannex Download Manager as it is
+#. label of the on/off switch on the extension's status and options pages and in the panel its toolbar button opens: when on, downloads started in this browser go to the app; keep the name DDownloader as it is
 #, machine
-extension	Send downloads to Dannex Download Manager	ഡൗൺലോഡുകൾ Dannex Download Manager-ലേക്ക് അയയ്ക്കുക
+extension	Send downloads to DDownloader	ഡൗൺലോഡുകൾ DDownloader-ലേക്ക് അയയ്ക്കുക
 #. text in the browser extension
-#. the extension's description in the browser's list of extensions; keep the name Dannex Download Manager as it is
+#. the extension's description in the browser's list of extensions; keep the name DDownloader as it is
 #, machine
-extension	Sends the files, links and videos you download in your browser to the Dannex Download Manager app on your computer.	നിങ്ങൾ ബ്രൗസറിൽ ഡൗൺലോഡ് ചെയ്യുന്ന ഫയലുകളും ലിങ്കുകളും വീഡിയോകളും നിങ്ങളുടെ കമ്പ്യൂട്ടറിലെ Dannex Download Manager ആപ്പിലേക്ക് അയയ്ക്കുന്നു.
+extension	Sends the files, links and videos you download in your browser to the DDownloader app on your computer.	നിങ്ങൾ ബ്രൗസറിൽ ഡൗൺലോഡ് ചെയ്യുന്ന ഫയലുകളും ലിങ്കുകളും വീഡിയോകളും നിങ്ങളുടെ കമ്പ്യൂട്ടറിലെ DDownloader ആപ്പിലേക്ക് അയയ്ക്കുന്നു.
 #. text in the browser extension
-#. shown briefly on the download button after it was clicked; keep the name Dannex Download Manager as it is
+#. shown briefly on the download button after it was clicked; keep the name DDownloader as it is
 #, machine
 extension	Sent to DDM	DDM ലേക്ക് അയച്ചു
 #. text in the browser extension
-#. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name Dannex Download Manager as it is
+#. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name DDownloader as it is
 #, machine
-extension	Something is blocking Dannex Download Manager	Dannex Download Manager-നെ എന്തോ തടയുന്നു
+extension	Something is blocking DDownloader	DDownloader-നെ എന്തോ തടയുന്നു
 #. text in the browser extension
 #. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDM as it is
 #, machine
@@ -9432,7 +9432,7 @@ extension	Starting as soon as DDM is ready…	DDM തയ്യാറാകുന
 #, machine
 extension	Status and help	സ്ഥിതിയും സഹായവും
 #. text in the browser extension
-#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of Dannex Download Manager)
+#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of DDownloader)
 #, machine
 extension	Support DDM	DDM-നെ പിന്തുണയ്ക്കുക
 #. text in the browser extension
@@ -9440,15 +9440,15 @@ extension	Support DDM	DDM-നെ പിന്തുണയ്ക്കുക
 #, machine
 extension	That quality isn't available: choose another	ആ ഗുണമേന്മ ലഭ്യമല്ല: മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the app didn't start in time; keep the name Dannex Download Manager as it is
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the app didn't start in time; keep the name DDownloader as it is
 #, machine
-extension	The browser tried to start it, but it took too long. Start Dannex Download Manager yourself, then try again.	ബ്രൗസർ അത് ആരംഭിക്കാൻ ശ്രമിച്ചു, പക്ഷേ വളരെ സമയമെടുത്തു. Dannex Download Manager സ്വയം ആരംഭിക്കുക, എന്നിട്ട് വീണ്ടും ശ്രമിക്കുക.
+extension	The browser tried to start it, but it took too long. Start DDownloader yourself, then try again.	ബ്രൗസർ അത് ആരംഭിക്കാൻ ശ്രമിച്ചു, പക്ഷേ വളരെ സമയമെടുത്തു. DDownloader സ്വയം ആരംഭിക്കുക, എന്നിട്ട് വീണ്ടും ശ്രമിക്കുക.
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): after the app is newer than this extension, for the copy from the Chrome Web Store; Check for updates is the button's name
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): after the app is newer than this extension, for the copy from the Chrome Web Store; Check for updates is the button's name
 #, machine
 extension	The browser updates it by itself within a few hours, or now with Check for updates.	ബ്രൗസർ ഏതാനും മണിക്കൂറുകൾക്കുള്ളിൽ സ്വയം അപ്ഡേറ്റ് ചെയ്യും, അല്ലെങ്കിൽ ഇപ്പോൾ തന്നെ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക ഉപയോഗിച്ച്.
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): two copies of the extension in one browser; keep Dannex Download Manager as it is
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): two copies of the extension in one browser; keep DDownloader as it is
 #, machine
 extension	The Chrome Web Store copy is installed too and updates itself. You can remove this one.	Chrome വെബ് സ്റ്റോറിലെ പകർപ്പും ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്, അത് സ്വയം അപ്ഡേറ്റ് ആകും. നിങ്ങൾക്ക് ഇത് നീക്കം ചെയ്യാം.
 #. text in the browser extension
@@ -9456,11 +9456,11 @@ extension	The Chrome Web Store copy is installed too and updates itself. You can
 #, machine
 extension	The download button is off on this site	ഈ സൈറ്റിൽ ഡൗൺലോഡ് ബട്ടൺ ഓഫാണ്
 #. text in the browser extension
-#. headline of the extension's status page, and the first line of its toolbar button's tooltip: a download carried too much sign-in data (cookies) to hand over, so the browser kept it; keep the name Dannex Download Manager as it is
+#. headline of the extension's status page, and the first line of its toolbar button's tooltip: a download carried too much sign-in data (cookies) to hand over, so the browser kept it; keep the name DDownloader as it is
 #, machine
-extension	The last download couldn't go to Dannex Download Manager	അവസാന ഡൗൺലോഡ് Dannex Download Manager-ലേക്ക് പോകാനായില്ല
+extension	The last download couldn't go to DDownloader	അവസാന ഡൗൺലോഡ് DDownloader-ലേക്ക് പോകാനായില്ല
 #. text in the browser extension
-#. on the extension's status page under its headline: a download carried too many cookies to hand over; keep the name Dannex Download Manager as it is
+#. on the extension's status page under its headline: a download carried too many cookies to hand over; keep the name DDownloader as it is
 #, machine
 extension	The site sent too much sign-in data. Sign out of the site and back in, then try again.	സൈറ്റ് വളരെയധികം സൈൻ-ഇൻ ഡാറ്റ അയച്ചു. സൈറ്റിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്ത് വീണ്ടും സൈൻ ഇൻ ചെയ്യുക, തുടർന്ന് വീണ്ടും ശ്രമിക്കുക.
 #. text in the browser extension
@@ -9470,13 +9470,13 @@ extension	There's no code to enter yet: click Pair a device there first.	നൽ�
 #. text in the browser extension
 #. why a download stayed with the browser: the app's Options don't capture downloads from this browser (its box is unticked in the list of browsers)
 #, machine
-extension	This browser isn't ticked in Dannex Download Manager's Options → General.	ഈ ബ്രൗസർ Dannex Download Manager-ന്റെ ഓപ്ഷനുകൾ → പൊതുവായതിൽ ടിക്ക് ചെയ്തിട്ടില്ല.
+extension	This browser isn't ticked in DDownloader's Options → General.	ഈ ബ്രൗസർ DDownloader-ന്റെ ഓപ്ഷനുകൾ → പൊതുവായതിൽ ടിക്ക് ചെയ്തിട്ടില്ല.
 #. text in the browser extension
-#. choice on the extension's options page, under Send downloads to: this computer's Dannex Download Manager
+#. choice on the extension's options page, under Send downloads to: this computer's DDownloader
 #, machine
 extension	This computer	ഈ കമ്പ്യൂട്ടർ
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the user limited the extension's site access in the browser
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the user limited the extension's site access in the browser
 #, machine
 extension	This extension is allowed on some sites only, so downloads from other sites stay in the browser.	ഈ എക്സ്റ്റൻഷന് ചില സൈറ്റുകളിൽ മാത്രമേ അനുമതിയുള്ളൂ, അതിനാൽ മറ്റ് സൈറ്റുകളിൽ നിന്നുള്ള ഡൗൺലോഡുകൾ ബ്രൗസറിൽ തന്നെ നിൽക്കും.
 #. text in the browser extension
@@ -9484,9 +9484,9 @@ extension	This extension is allowed on some sites only, so downloads from other 
 #, machine
 extension	This extension isn't allowed on that site.	ഈ എക്സ്റ്റൻഷന് ആ സൈറ്റിൽ അനുമതിയില്ല.
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the app isn't installed or its browser integration isn't set up; keep the name Dannex Download Manager as it is
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the app isn't installed or its browser integration isn't set up; keep the name DDownloader as it is
 #, machine
-extension	This extension needs the free Dannex Download Manager app. Install it, and this page updates by itself.	ഈ എക്സ്റ്റൻഷന് സൗജന്യ Dannex Download Manager ആപ്പ് ആവശ്യമാണ്. അത് ഇൻസ്റ്റാൾ ചെയ്യുക, ഈ പേജ് സ്വയം അപ്ഡേറ്റ് ആകും.
+extension	This extension needs the free DDownloader app. Install it, and this page updates by itself.	ഈ എക്സ്റ്റൻഷന് സൗജന്യ DDownloader ആപ്പ് ആവശ്യമാണ്. അത് ഇൻസ്റ്റാൾ ചെയ്യുക, ഈ പേജ് സ്വയം അപ്ഡേറ്റ് ആകും.
 #. text in the browser extension
 #. shown in the extension's toolbar panel when the current tab has no links
 #, machine
@@ -9496,19 +9496,19 @@ extension	This page has no links to download.	ഈ പേജിൽ ഡൗൺല�
 #, machine
 extension	This page's video or sound is copy-protected (DRM): it can't be downloaded.	ഈ പേജിലെ വീഡിയോ അല്ലെങ്കിൽ ശബ്ദം പകർത്തുന്നതിൽ നിന്ന് സംരക്ഷിതമാണ് (DRM): ഡൗൺലോഡ് ചെയ്യാനാകില്ല.
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): the app refuses this copy of the extension; keep the name Dannex Download Manager as it is
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the app refuses this copy of the extension; keep the name DDownloader as it is
 #, machine
-extension	This version of Dannex Download Manager is too old for this extension. Install the latest one.	Dannex Download Manager-ന്റെ ഈ പതിപ്പ് ഈ എക്സ്റ്റൻഷന് വളരെ പഴയതാണ്. ഏറ്റവും പുതിയത് ഇൻസ്റ്റാൾ ചെയ്യുക.
+extension	This version of DDownloader is too old for this extension. Install the latest one.	DDownloader-ന്റെ ഈ പതിപ്പ് ഈ എക്സ്റ്റൻഷന് വളരെ പഴയതാണ്. ഏറ്റവും പുതിയത് ഇൻസ്റ്റാൾ ചെയ്യുക.
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), in Firefox, after the text on private windows; Allow, Run in Private Windows and Add-ons and themes are Firefox's own names: use those Firefox shows in this language
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), in Firefox, after the text on private windows; Allow, Run in Private Windows and Add-ons and themes are Firefox's own names: use those Firefox shows in this language
 #, machine
 extension	To change that, choose Allow beside Run in Private Windows on its page in Add-ons and themes.	അത് മാറ്റാൻ, ആഡ്-ഓണുകളും തീമുകളും എന്നതിലെ അതിന്റെ പേജിൽ “Run in Private Windows” എന്നതിനടുത്ത് “അനുവദിക്കുക” തിരഞ്ഞെടുക്കുക.
 #. text in the browser extension
-#. the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it), in Chrome, Edge and the like, after the text on private windows; Allow in Incognito is Chrome's own switch: use the name Chrome shows in this language
+#. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it), in Chrome, Edge and the like, after the text on private windows; Allow in Incognito is Chrome's own switch: use the name Chrome shows in this language
 #, machine
 extension	To change that, turn on Allow in Incognito on its details page.	അത് മാറ്റാൻ, അതിന്റെ വിശദാംശങ്ങളുടെ പേജിൽ ഇൻകോഗ്നിറ്റോയിൽ അനുവദിക്കുക ഓണാക്കുക.
 #. text in the browser extension
-#. button on the status page (an extension page that says whether the browser reaches Dannex Download Manager and how to fix it): asks the app again now
+#. button on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): asks the app again now
 #, machine
 extension	Try again	വീണ്ടും ശ്രമിക്കുക
 #. text in the browser extension
@@ -9520,17 +9520,17 @@ extension	Turn this on if you use a VPN or proxy extension in this browser.	ഈ 
 #, machine
 extension	Turn this on if you use a VPN or proxy extension. The browser asks once.	VPN അല്ലെങ്കിൽ പ്രോക്സി എക്സ്റ്റൻഷൻ ഉപയോഗിക്കുന്നുണ്ടെങ്കിൽ ഇത് ഓണാക്കുക. ബ്രൗസർ ഒരിക്കൽ ചോദിക്കും.
 #. text in the browser extension
-#. headline of the extension's status page, and a line of its toolbar button's tooltip: the app's own Options take no downloads from this browser; keep the name Dannex Download Manager as it is
+#. headline of the extension's status page, and a line of its toolbar button's tooltip: the app's own Options take no downloads from this browser; keep the name DDownloader as it is
 #, machine
-extension	Turned off in Dannex Download Manager	Dannex Download Manager-ൽ ഓഫാക്കി
+extension	Turned off in DDownloader	DDownloader-ൽ ഓഫാക്കി
 #. text in the browser extension
-#. headline of the extension's status page, and the first line of its toolbar button's tooltip: the app on this computer is too old for this extension; keep the name Dannex Download Manager as it is
+#. headline of the extension's status page, and the first line of its toolbar button's tooltip: the app on this computer is too old for this extension; keep the name DDownloader as it is
 #, machine
-extension	Update Dannex Download Manager	Dannex Download Manager അപ്ഡേറ്റ് ചെയ്യുക
+extension	Update DDownloader	DDownloader അപ്ഡേറ്റ് ചെയ്യുക
 #. text in the browser extension
-#. on the extension's status and options pages and in its toolbar button's tooltip: the app is older than the extension; downloads still work; keep the name Dannex Download Manager as it is
+#. on the extension's status and options pages and in its toolbar button's tooltip: the app is older than the extension; downloads still work; keep the name DDownloader as it is
 #, machine
-extension	Update Dannex Download Manager to get everything this extension can do.	ഈ എക്സ്റ്റൻഷന് ചെയ്യാൻ കഴിയുന്നതെല്ലാം ലഭിക്കാൻ Dannex Download Manager അപ്ഡേറ്റ് ചെയ്യുക.
+extension	Update DDownloader to get everything this extension can do.	ഈ എക്സ്റ്റൻഷന് ചെയ്യാൻ കഴിയുന്നതെല്ലാം ലഭിക്കാൻ DDownloader അപ്ഡേറ്റ് ചെയ്യുക.
 #. text in the browser extension
 #. tab above the list of qualities in the menu under the download button over a video: the choices that include picture (video with sound); short, one word
 #, machine
@@ -9552,15 +9552,15 @@ extension	Whole playlist…	മുഴുവൻ പ്ലേലിസ്റ്റ
 #, machine
 extension	Wrong code.	തെറ്റായ കോഡ്.
 #. text in the browser extension
-#. why a download stayed with the browser: in the app, the user chose 'Download with the browser' for this download a moment ago, because the site's bot check lets only browsers through; translate 'Download with the browser' as the app's button and right-click item of that name; keep the name Dannex Download Manager as it is
+#. why a download stayed with the browser: in the app, the user chose 'Download with the browser' for this download a moment ago, because the site's bot check lets only browsers through; translate 'Download with the browser' as the app's button and right-click item of that name; keep the name DDownloader as it is
 #, machine
-extension	You chose Download with the browser for it in Dannex Download Manager.	Dannex Download Manager-ൽ ഈ ഡൗൺലോഡിനായി “ബ്രൗസർ ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക” തിരഞ്ഞെടുത്തു.
+extension	You chose Download with the browser for it in DDownloader.	DDownloader-ൽ ഈ ഡൗൺലോഡിനായി “ബ്രൗസർ ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക” തിരഞ്ഞെടുത്തു.
 #. text in the browser extension
 #. on the extension's status page: the last download the browser kept (its name isn't known, e.g. from a private window); a sentence saying why follows
 #, machine
 extension	Your last download stayed in the browser.	നിങ്ങളുടെ അവസാന ഡൗൺലോഡ് ബ്രൗസറിൽ തന്നെ നിന്നു.
 #. text in the browser extension
-#. on the extension's status page: the last download the browser kept instead of handing it to Dannex Download Manager, with its file name; a sentence saying why follows
+#. on the extension's status page: the last download the browser kept instead of handing it to DDownloader, with its file name; a sentence saying why follows
 #. {name} = a file name (keep the braces as they are)
 #, machine
 extension	Your last download stayed in the browser: {name}	നിങ്ങളുടെ അവസാന ഡൗൺലോഡ് ബ്രൗസറിൽ തന്നെ നിന്നു: {name}
@@ -10130,7 +10130,7 @@ menu	Find (Ctrl-F)	കണ്ടെത്തുക (Ctrl-F)
 #, machine
 menu	Find Next (F3)	അടുത്തത് കണ്ടെത്തുക (F3)
 #. menu command in the main window
-#. right-click menu of a video (or a torrent with one): finds subtitles for it on subtitle sites, saves them beside it and shows them in the Dannex Player
+#. right-click menu of a video (or a torrent with one): finds subtitles for it on subtitle sites, saves them beside it and shows them in the DDownloader Player
 #. the trailing ... means it opens a window: keep it
 #, machine
 menu	Find subtitles...	സബ്ടൈറ്റിലുകൾ കണ്ടെത്തുക...
@@ -10294,7 +10294,7 @@ menu	Other folder...	മറ്റൊരു ഫോൾഡർ...
 #, machine
 menu	Phone	ഫോൺ
 #. menu command in the main window
-#. right-click menu, first item for a finished video or sound file: plays it in the Dannex Player
+#. right-click menu, first item for a finished video or sound file: plays it in the DDownloader Player
 #, machine
 menu	Play	പ്ലേ ചെയ്യുക
 #. menu command in library.rs
@@ -10303,7 +10303,7 @@ menu	Play	പ്ലേ ചെയ്യുക
 #, machine
 menu	Play from the &start	&തുടക്കം മുതൽ പ്ലേ ചെയ്യുക
 #. menu command in the main window
-#. right-click menu, first item for a torrent with a video or sound file still downloading: plays it in the Dannex Player while its pieces arrive
+#. right-click menu, first item for a torrent with a video or sound file still downloading: plays it in the DDownloader Player while its pieces arrive
 #, machine
 menu	Play while downloading	ഡൗൺലോഡ് ചെയ്യുമ്പോൾ പ്ലേ ചെയ്യുക
 #. menu command in the main window
@@ -10444,7 +10444,7 @@ menu	Stop converting and sending	പരിവർത്തനവും അയയ�
 #, machine
 menu	Stop Download	ഡൗൺലോഡ് നിർത്തുക
 #. menu command in the main window
-#. Help menu: opens Dannex's donation page (GitHub Sponsors) in the browser; keep the short name DDM as it is
+#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDM as it is
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Su&pport DDM	DDM-നെ &പിന്തുണയ്ക്കുക

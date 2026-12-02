@@ -14,8 +14,8 @@
 //!   video asked for meanwhile waits and starts by itself once yt-dlp is there (app.rs
 //!   `start_video`, [`video_waits`]).
 //!
-//! - **The Dannex Player** (`mdm_tools::mpv`, the app's `player`) is got the same way while it is
-//!   wanted: by default (2.0's users who update get it too). The setup records its "Install Dannex
+//! - **The DDownloader Player** (`mdm_tools::mpv`, the app's `player`) is got the same way while it is
+//!   wanted: by default (2.0's users who update get it too). The setup records its "Install DDownloader
 //!   Player" choice (`--install-helpers --player` ticked, [`PLAYER`]; `--install-helpers` alone
 //!   not), and gets it after the video helpers when ticked; Options → Archives changes it later.
 //!   Whatever was missing at the setup (offline, or a silent install that skips the step), DDM
@@ -43,7 +43,7 @@ const WAIT_AT_MOST: Duration = Duration::from_secs(10 * 60);
 /// How often the background looks at the network while it waits.
 const LOOK_EVERY: Duration = Duration::from_secs(1);
 
-/// What DDM gets by itself: a video helper, or the Dannex Player (`mdm_tools::mpv`) when the
+/// What DDM gets by itself: a video helper, or the DDownloader Player (`mdm_tools::mpv`) when the
 /// person chose it in the setup (`--install-helpers --player`) and it is still missing.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Part {
@@ -74,7 +74,7 @@ fn missing_parts(dir: &Path) -> Vec<Part> {
     list
 }
 
-/// Whether the Dannex Player was chosen (the setup's choice, or installed once) and isn't there,
+/// Whether the DDownloader Player was chosen (the setup's choice, or installed once) and isn't there,
 /// where DDM installs it (Windows, macOS). Reads the disk.
 fn player_missing(dir: &Path) -> bool {
     mdm_tools::mpv::installs()
@@ -280,7 +280,7 @@ pub fn downloading() -> Option<(Helper, Option<f32>)> {
     })
 }
 
-/// Whether the background is getting the Dannex Player now, and how far it is (None while
+/// Whether the background is getting the DDownloader Player now, and how far it is (None while
 /// unknown): the play window shows it rather than starting a download of its own.
 pub fn player_downloading() -> Option<Option<f32>> {
     shared()
@@ -328,7 +328,7 @@ pub fn video_waits() -> String {
 
 /// The command line switch the setup runs the installed program with.
 pub const SWITCH: &str = "--install-helpers";
-/// With [`SWITCH`]: the setup's "Dannex Player" choice is ticked. The player is got too (after
+/// With [`SWITCH`]: the setup's "DDownloader Player" choice is ticked. The player is got too (after
 /// the video helpers), and remembered as wanted: offline, DDM gets it by itself once online.
 pub const PLAYER: &str = "--player";
 
@@ -402,10 +402,10 @@ fn overall(list: &[Part], at: usize, fraction: f64) -> u32 {
     ((done / total) * 1000.0).round().min(1000.0) as u32
 }
 
-/// `dannexdownloadmanager --install-helpers [--player]`: the setup's step
+/// `ddownloader --install-helpers [--player]`: the setup's step
 /// (tools/installer/mdm.iss). Gets the helpers missing from the data folder's tools folder, as
 /// DDM would, through the proxy, DNS and network adapter its settings name (an update keeps
-/// them), and says how far it is ([`Line`]); with `--player` (the setup's "Dannex Player"
+/// them), and says how far it is ([`Line`]); with `--player` (the setup's "DDownloader Player"
 /// choice), the player too, after them ("get mpv 3 3"...), remembered as wanted first. Exit code
 /// 0 once nothing is missing, 1 when something still is (offline, a failure, too slow): DDM gets
 /// it itself when it runs. Nothing else of the app runs.
@@ -416,7 +416,7 @@ pub fn setup_main() -> std::process::ExitCode {
     };
     let _ = mdm_crash::logs::init(&data, mdm_crash::logs::APP);
     tracing::info!(
-        "Dannex Download Manager {}: the setup's video helpers",
+        "DDownloader {}: the setup's video helpers",
         crate::help::VERSION
     );
     let settings = crate::store::settings_only().unwrap_or_default();
@@ -431,7 +431,7 @@ pub fn setup_main() -> std::process::ExitCode {
         ..mdm_tools::net(settings.proxy())
     };
     let tools = data.join("tools");
-    // The setup's "Install Dannex Player": kept (Options changes it later). Wanted, what isn't
+    // The setup's "Install DDownloader Player": kept (Options changes it later). Wanted, what isn't
     // got now DDM gets by itself once online (`tick`).
     if let Err(e) = mdm_tools::mpv::set_wanted(&tools, player_asked(std::env::args())) {
         tracing::warn!("setup: the player's choice couldn't be kept: {e}");

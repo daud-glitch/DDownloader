@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Vietnamese: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Vietnamese: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Đang gỡ cài đặt %1.
 TaskBrowser=Thiết lập tích hợp &trình duyệt (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Mở tệp .&torrent và liên kết magnet bằng DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Cài đặt Dannex &Player để xem video ngay trong khi tải xuống
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Cài đặt DDownloader &Player để xem video ngay trong khi tải xuống
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Khởi động DDM khi &Windows khởi động
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Một vài lựa chọn
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager có thể thiết lập những mục này cho bạn.
+ChoicesDesc=DDownloader Download Manager có thể thiết lập những mục này cho bạn.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Một số thành phần sẽ hoàn tất thiết lập vào lần tới khi bạn có kết nối mạng.
 ;en Launch=Start {#AppName}
-Launch=Khởi động Dannex Download Manager
+Launch=Khởi động DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Thêm Dannex Download Manager vào &trình duyệt của tôi
+AddExtension=Thêm DDownloader Download Manager vào &trình duyệt của tôi
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Bạn cũng muốn xóa danh sách tải xuống và cài đặt của mình không?%n%nCác tệp đã tải xuống của bạn sẽ không bị ảnh hưởng.

@@ -13,14 +13,14 @@ Browsers built on them work too: Chromium and Helium take the extension as Chrom
 Browser integration has two parts: a small helper program that the browser talks to, and the extension itself.
 
 1. Install DDM with the setup and keep **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. This registers the helper. (The portable copy can't do this; see [Portable mode](portable.md).) On Linux and macOS DDM registers it itself, each time it starts, for the browsers installed then.
-2. Add the extension to each browser you use, as below. Chrome, Edge, Brave, Opera and Vivaldi take it from the Chrome Web Store. For Firefox (until addons.mozilla.org lists it) and for a browser that can't use its store, it also comes with DDM, in the `extension` folder where DDM is installed, and as its own download with every release. Until a browser's extension has reached DDM, DDM's **Add Dannex Download Manager to your browser** window opens at each start (and from the setup's last page, **Add Dannex Download Manager to my browser**): it lists the browsers it found, and **Add the extension** opens its page in the store (Firefox: **Show me how** opens these steps). **Don't ask again** stops the window.
+2. Add the extension to each browser you use, as below. Chrome, Edge, Brave, Opera and Vivaldi take it from the Chrome Web Store. For Firefox (until addons.mozilla.org lists it) and for a browser that can't use its store, it also comes with DDM, in the `extension` folder where DDM is installed, and as its own download with every release. Until a browser's extension has reached DDM, DDM's **Add DDownloader to your browser** window opens at each start (and from the setup's last page, **Add DDownloader to my browser**): it lists the browsers it found, and **Add the extension** opens its page in the store (Firefox: **Show me how** opens these steps). **Don't ask again** stops the window.
 
-![Add Dannex Download Manager to your browser: each browser found, with a button to add the extension to it](images/help/browser-offer.webp)
+![Add DDownloader to your browser: each browser found, with a button to add the extension to it](images/help/browser-offer.webp)
 *DDM's own window lists each browser it found, with the way to add the extension to it.*
 
 ### Firefox
 
-Firefox 140 or later is needed. Firefox installs only add-ons Mozilla has signed, and Dannex's add-on isn't on addons.mozilla.org yet. Until it is, its file is `extension\ddm-firefox.xpi` in DDM's folder (and `...-extension-firefox.xpi` with every release):
+Firefox 140 or later is needed. Firefox installs only add-ons Mozilla has signed, and DDownloader's add-on isn't on addons.mozilla.org yet. Until it is, its file is `extension\ddm-firefox.xpi` in DDM's folder (and `...-extension-firefox.xpi` with every release):
 
 - **Firefox Developer Edition, Nightly or ESR:** open `about:config`, set `xpinstall.signatures.required` to `false`, then open `about:addons`, click the gear, **Install Add-on From File…**, and choose the file.
 - **Any Firefox, until it closes:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose the same file.
@@ -29,28 +29,28 @@ Once it is listed on addons.mozilla.org, **Add to Firefox** on its page installs
 
 ### Chrome, Edge, Brave, Opera and Vivaldi
 
-Add it from the [Chrome Web Store](https://chromewebstore.google.com/detail/dannex-download-manager/plmckdlgphkcfkifahbkonbibfedckih): **Add to Chrome** installs it, and the browser keeps it up to date. DDM's **Add Dannex Download Manager to your browser** window opens that page in each browser it finds (**Add the extension** beside the browser). In Edge, first click **Allow extensions from other stores**; there the button is **Get**. Chrome may also offer it by itself at its next start (**New extension added**): turn it on there.
+Add it from the [Chrome Web Store](https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih): **Add to Chrome** installs it, and the browser keeps it up to date. DDM's **Add DDownloader to your browser** window opens that page in each browser it finds (**Add the extension** beside the browser). In Edge, first click **Allow extensions from other stores**; there the button is **Get**. Chrome may also offer it by itself at its next start (**New extension added**): turn it on there.
 
-If you can't use the store (a browser your workplace manages, or one with its store turned off), load the extension by hand. Its files are in the `extension` folder where DDM is installed: `%LOCALAPPDATA%\Programs\Dannex Download Manager\extension` if you installed it for yourself, or `Program Files\Dannex Download Manager\extension` if you installed it for everyone. Every release also has them as their own download, `...-extension-chromium.zip` (unzip it first).
+If you can't use the store (a browser your workplace manages, or one with its store turned off), load the extension by hand. Its files are in the `extension` folder where DDM is installed: `%LOCALAPPDATA%\Programs\DDownloader\extension` if you installed it for yourself, or `Program Files\DDownloader\extension` if you installed it for everyone. Every release also has them as their own download, `...-extension-chromium.zip` (unzip it first).
 
 1. Open the extensions page: `chrome://extensions`, `edge://extensions` or `brave://extensions`.
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and choose the `extension\chromium` folder.
 
-**Dannex Download Manager** appears in the list. Leave it turned on. Pin its button to the toolbar to see at a glance whether the browser reaches DDM.
+**DDownloader** appears in the list. Leave it turned on. Pin its button to the toolbar to see at a glance whether the browser reaches DDM.
 
 ### Helium
 
-In [Helium](https://helium.computer/), add it from the [Chrome Web Store](https://chromewebstore.google.com/detail/dannex-download-manager/plmckdlgphkcfkifahbkonbibfedckih) too: click **Add to Chrome**. Helium fetches extensions through its own services, so this works only while they're allowed. If Helium says **Extension downloads are disabled**, open `helium://settings/privacy/services` (**Settings → Privacy and security → Helium services**), turn on **Allow connecting to Helium services** and **Proxy extension downloads and updates**, and click **Add to Chrome** again. With those off, load the extension by hand, as above (`chrome://extensions` works in Helium too).
+In [Helium](https://helium.computer/), add it from the [Chrome Web Store](https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih) too: click **Add to Chrome**. Helium fetches extensions through its own services, so this works only while they're allowed. If Helium says **Extension downloads are disabled**, open `helium://settings/privacy/services` (**Settings → Privacy and security → Helium services**), turn on **Allow connecting to Helium services** and **Proxy extension downloads and updates**, and click **Add to Chrome** again. With those off, load the extension by hand, as above (`chrome://extensions` works in Helium too).
 
-DDM's setup registers the helper where Helium looks for it, on Windows, Linux and macOS. On Linux and macOS DDM also offers the extension to Helium, through Helium's own services, so with them allowed it arrives by itself at Helium's next start (on macOS Helium asks first: **New extension added** in its menu, where you turn it on). The Linux packages (.deb, .rpm) leave that to the window below, writing nothing in your home folder. On Windows Helium can't be offered the extension this way: DDM's **Add Dannex Download Manager to your browser** window opens the store's page in Helium when Helium was installed with its setup; Helium from its zip isn't found there, so open the store's page in it yourself. Helium presents itself as Google Chrome, on purpose, so in **Options → General → Take downloads from these browsers** it is **Google Chrome**.
+DDM's setup registers the helper where Helium looks for it, on Windows, Linux and macOS. On Linux and macOS DDM also offers the extension to Helium, through Helium's own services, so with them allowed it arrives by itself at Helium's next start (on macOS Helium asks first: **New extension added** in its menu, where you turn it on). The Linux packages (.deb, .rpm) leave that to the window below, writing nothing in your home folder. On Windows Helium can't be offered the extension this way: DDM's **Add DDownloader to your browser** window opens the store's page in Helium when Helium was installed with its setup; Helium from its zip isn't found there, so open the store's page in it yourself. Helium presents itself as Google Chrome, on purpose, so in **Options → General → Take downloads from these browsers** it is **Google Chrome**.
 
 ### Safari (macOS)
 
 The Mac app carries the Safari extension: there is nothing to download. Safari 17 or later and macOS 14 or later are needed.
 
-1. Drag DDM to Applications and start it once. DDM's **Add Dannex Download Manager to your browser** window lists Safari: **How to Add** shows the steps below.
-2. In Safari open **Settings → Extensions** and tick **Dannex Download Manager**. Click **Always Allow on Every Website**: the extension needs to read the site to pass your sign-in on.
+1. Drag DDM to Applications and start it once. DDM's **Add DDownloader to your browser** window lists Safari: **How to Add** shows the steps below.
+2. In Safari open **Settings → Extensions** and tick **DDownloader**. Click **Always Allow on Every Website**: the extension needs to read the site to pass your sign-in on.
 3. While the app is not notarized by Apple (the experimental builds are not), Safari lists the extension only with unsigned extensions allowed: **Settings → Advanced** → **Show features for web developers**, then **Settings → Developer** → **Allow unsigned extensions**. Safari forgets that setting each time it quits.
 
 Safari lets an extension neither see nor stop the browser's downloads, so what works differs from the other browsers:
@@ -64,7 +64,7 @@ Safari lets an extension neither see nor stop the browser's downloads, so what w
 The `-x64.zip` copy has no installer, but you can register the helper yourself. Open a command prompt in DDM's folder and run:
 
 ```
-dannexdownloadmanager-nmhost.exe --register
+ddownloader-nmhost.exe --register
 ```
 
 This is for your Windows account only. `--unregister` undoes it. Then load the extension as above, from the zip's `extension` folder.
@@ -112,20 +112,20 @@ A PDF, a song or a video that the browser would show or play itself goes to DDM 
 
 The extension does almost nothing you can see: everything else is set in DDM's own **Options**. A click on its button turns taking downloads off, and another click turns it back on. It is one switch for the whole browser: every tab, and the tabs you open later, go by it.
 
-- **On**: the button is in colour, with no badge, as any button. Its tooltip says *Dannex Download Manager is on. Click to turn it off.*
+- **On**: the button is in colour, with no badge, as any button. Its tooltip says *DDownloader is on. Click to turn it off.*
 - **Off**: the button is grey, with a small **X** in its corner and **OFF** on it. Every download stays with the browser until you click it again. (Right-click → **Download with DDM** and the keys that force a link still send that one link to DDM: you asked for it.)
-- **DDM can't be reached**: the button is grey with a red **!**. A click opens the extension's status page instead of switching anything: in a sentence or two it says what is wrong and the one thing to do, offers DDM's download for your system when DDM isn't installed, and turns into **Dannex Download Manager is installed** by itself once DDM answers. See [The browser and DDM aren't connected](browser-help.md) for every case.
+- **DDM can't be reached**: the button is grey with a red **!**. A click opens the extension's status page instead of switching anything: in a sentence or two it says what is wrong and the one thing to do, offers DDM's download for your system when DDM isn't installed, and turns into **DDownloader is installed** by itself once DDM answers. See [The browser and DDM aren't connected](browser-help.md) for every case.
 
 Point at the button: its tooltip says which of these it is, and what a click does.
 
 Right-click the button for:
 
 - **Don't take downloads from this site**: adds the current site to DDM's excluded sites. A green **✓** shows on the button for a moment.
-- **Help**: the status page: **Dannex Download Manager is installed** with its on/off switch (the same as the click), or what is wrong; and what else is worth knowing (the browser limiting the extension's site access, private windows, an update, the last download the browser kept and why). Its version is small at the bottom, beside **Help** and **Support DDM** (the maintainer's GitHub Sponsors page).
+- **Help**: the status page: **DDownloader is installed** with its on/off switch (the same as the click), or what is wrong; and what else is worth knowing (the browser limiting the extension's site access, private windows, an update, the last download the browser kept and why). Its version is small at the bottom, beside **Help** and **Support DDM** (the maintainer's GitHub Sponsors page).
 
-Chrome, Edge, Brave, Opera and Vivaldi add their own **Options** item to that menu; in Firefox it's **Manage Extension** → **Options**. The extension's options page holds only **Send downloads to Dannex Download Manager** (the same switch as the click) and, under **More**, the two things only the extension can do: **Download through this browser's VPN or proxy** (see below) and **Send downloads to**: this computer, or Dannex Download Manager on another computer. When DDM can't be reached, it says so there, with **See what to do** for the status page.
+Chrome, Edge, Brave, Opera and Vivaldi add their own **Options** item to that menu; in Firefox it's **Manage Extension** → **Options**. The extension's options page holds only **Send downloads to DDownloader** (the same switch as the click) and, under **More**, the two things only the extension can do: **Download through this browser's VPN or proxy** (see below) and **Send downloads to**: this computer, or DDownloader on another computer. When DDM can't be reached, it says so there, with **See what to do** for the status page.
 
-In Safari the toolbar button's click works the same way, but Safari gives an extension's button no right-click menu: open **Safari → Settings → Extensions → Dannex Download Manager → Settings** for the options page.
+In Safari the toolbar button's click works the same way, but Safari gives an extension's button no right-click menu: open **Safari → Settings → Extensions → DDownloader → Settings** for the options page.
 
 ## A VPN or proxy extension
 

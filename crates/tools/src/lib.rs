@@ -36,7 +36,7 @@ use sha2::{Digest, Sha256};
 
 /// yt-dlp's release signing key, from its repository (`public.key`).
 const YTDLP_KEY: &str = include_str!("../keys/yt-dlp.asc");
-/// Dannex Download Manager's release signing key (Ed25519, fingerprint
+/// DDownloader's release signing key (Ed25519, fingerprint
 /// 72A43319B2A706C5BF9C435A37D0745C2ABFA010, since 0.6.2): release.yml signs each release's
 /// SHA256SUMS.txt with it (the MDM_RELEASE_KEY secret), and DDM updates itself only from a list
 /// it signed.
@@ -136,7 +136,7 @@ pub fn signed_by_ytdlp(sums: &[u8], sig: &[u8]) -> bool {
     signed_by(YTDLP_KEY, sums, sig)
 }
 
-/// Whether `sums` (a release's SHA256SUMS.txt) carries a valid signature `sig` by Dannex
+/// Whether `sums` (a release's SHA256SUMS.txt) carries a valid signature `sig` by DDownloader
 /// Download Manager's release key.
 pub fn signed_by_mdm(sums: &[u8], sig: &[u8]) -> bool {
     if signed_by(MDM_KEY, sums, sig) {
@@ -203,7 +203,7 @@ pub(crate) fn release_client(
 }
 
 /// DDM's own name, sent when it fetches its helpers and its updates.
-pub const USER_AGENT: &str = concat!("DannexDownloadManager/", env!("CARGO_PKG_VERSION"));
+pub const USER_AGENT: &str = concat!("DDownloader/", env!("CARGO_PKG_VERSION"));
 
 /// How DDM downloads its helpers and its updates: through its own engine (several connections,
 /// resumable), as DDM itself, through `proxy` (Options → Proxy / Socks).

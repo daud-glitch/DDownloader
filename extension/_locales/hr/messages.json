@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Šalje datoteke, poveznice i videozapise koje preuzimate u pregledniku aplikaciji Dannex Download Manager na vašem računalu."
+    "message": "Šalje datoteke, poveznice i videozapise koje preuzimate u pregledniku aplikaciji DDownloader na vašem računalu."
   },
   "menu": {
     "message": "Preuzmi pomoću DDM"
@@ -36,7 +36,7 @@
     "message": "Poslano aplikaciji DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager nije instaliran ili se nije pokrenuo"
+    "message": "DDownloader nije instaliran ili se nije pokrenuo"
   },
   "video_drag": {
     "message": "Povucite za pomicanje uz rub videozapisa"
@@ -54,28 +54,28 @@
     "message": "Preuzmi sve videozapise i zvuk pomoću DDM-a"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager nije instaliran"
+    "message": "DDownloader nije instaliran"
   },
   "status_installed": {
-    "message": "Dannex Download Manager je instaliran"
+    "message": "DDownloader je instaliran"
   },
   "status_forbidden": {
-    "message": "Ažurirajte Dannex Download Manager"
+    "message": "Ažurirajte DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager se nije pokrenuo"
+    "message": "DDownloader se nije pokrenuo"
   },
   "status_host_failed": {
-    "message": "Nešto blokira Dannex Download Manager"
+    "message": "Nešto blokira DDownloader"
   },
   "status_too_large": {
-    "message": "Zadnje preuzimanje nije moglo ići u Dannex Download Manager"
+    "message": "Zadnje preuzimanje nije moglo ići u DDownloader"
   },
   "status_update_app": {
-    "message": "Ažurirajte Dannex Download Manager da dobijete sve što ovo proširenje može."
+    "message": "Ažurirajte DDownloader da dobijete sve što ovo proširenje može."
   },
   "popup_take": {
-    "message": "Šalji preuzimanja u Dannex Download Manager"
+    "message": "Šalji preuzimanja u DDownloader"
   },
   "popup_proxy": {
     "message": "Preuzimanje putem VPN-a ili proxyja ovog preglednika"
@@ -105,28 +105,28 @@
     "message": "Vaše zadnje preuzimanje ostalo je u pregledniku."
   },
   "declined_file_type": {
-    "message": "Njezina vrsta datoteke nije na popisu programa Dannex Download Manager (Mogućnosti → Vrste datoteka)."
+    "message": "Njezina vrsta datoteke nije na popisu programa DDownloader (Mogućnosti → Vrste datoteka)."
   },
   "declined_site": {
-    "message": "Njezino je web-mjesto na popisu web-mjesta koja Dannex Download Manager izostavlja (Mogućnosti → Vrste datoteka)."
+    "message": "Njezino je web-mjesto na popisu web-mjesta koja DDownloader izostavlja (Mogućnosti → Vrste datoteka)."
   },
   "declined_address": {
-    "message": "Njezina je adresa na popisu adresa koje Dannex Download Manager izostavlja (Mogućnosti → Vrste datoteka)."
+    "message": "Njezina je adresa na popisu adresa koje DDownloader izostavlja (Mogućnosti → Vrste datoteka)."
   },
   "declined_small": {
-    "message": "Manja je od najmanje datoteke koju Dannex Download Manager preuzima (Mogućnosti → Vrste datoteka)."
+    "message": "Manja je od najmanje datoteke koju DDownloader preuzima (Mogućnosti → Vrste datoteka)."
   },
   "declined_browser": {
-    "message": "Ovaj preglednik nije označen u Mogućnosti → Općenito programa Dannex Download Manager."
+    "message": "Ovaj preglednik nije označen u Mogućnosti → Općenito programa DDownloader."
   },
   "declined_integration_off": {
-    "message": "Integracija preglednika isključena je u Mogućnosti → Općenito programa Dannex Download Manager."
+    "message": "Integracija preglednika isključena je u Mogućnosti → Općenito programa DDownloader."
   },
   "declined_site_access": {
     "message": "Ovo proširenje nije dopušteno na tom web-mjestu."
   },
   "declined_handed_back": {
-    "message": "Za ovo preuzimanje odabrali ste „Preuzmi pomoću preglednika” u aplikaciji Dannex Download Manager."
+    "message": "Za ovo preuzimanje odabrali ste „Preuzmi pomoću preglednika” u aplikaciji DDownloader."
   },
   "video_off": {
     "message": "Gumb za preuzimanje isključen je na ovoj web-lokaciji"
@@ -159,7 +159,7 @@
     "message": "Ovdje nema videozapisa za preuzimanje"
   },
   "video_playlist": {
-    "message": "Popis videozapisa: odaberite ih u Dannex Download Manager"
+    "message": "Popis videozapisa: odaberite ih u DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM se priprema za videozapise. Pokušajte ponovno za trenutak."
@@ -168,7 +168,7 @@
     "message": "Traženje je trajalo predugo"
   },
   "video_busy": {
-    "message": "Dannex Download Manager je zauzet drugim videozapisima"
+    "message": "DDownloader je zauzet drugim videozapisima"
   },
   "video_queued": {
     "message": "Dodano u red čekanja"
@@ -225,7 +225,7 @@
     "message": "Ovo računalo"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager na drugom računalu"
+    "message": "DDownloader na drugom računalu"
   },
   "popup_remote_code": {
     "message": "Kôd za uparivanje"
@@ -273,13 +273,13 @@
     "message": "ISK"
   },
   "tip_on": {
-    "message": "Dannex Download Manager je uključen."
+    "message": "DDownloader je uključen."
   },
   "tip_off": {
-    "message": "Dannex Download Manager je isključen."
+    "message": "DDownloader je isključen."
   },
   "tip_remote": {
-    "message": "Preuzimanja idu u Dannex Download Manager na adresi $address$.",
+    "message": "Preuzimanja idu u DDownloader na adresi $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Isključeno u programu Dannex Download Manager"
+    "message": "Isključeno u programu DDownloader"
   },
   "status_duplicate": {
     "message": "Druga kopija ovog proširenja je instalirana"
@@ -318,19 +318,19 @@
     "message": "Više"
   },
   "page_checking": {
-    "message": "Traži se Dannex Download Manager…"
+    "message": "Traži se DDownloader…"
   },
   "page_on_lead": {
-    "message": "Preuzimanja koja pokrenete u ovom pregledniku idu u Dannex Download Manager."
+    "message": "Preuzimanja koja pokrenete u ovom pregledniku idu u DDownloader."
   },
   "page_off_lead": {
     "message": "Isključeno je pa preuzimanja ostaju u ovom pregledniku."
   },
   "page_remote_title": {
-    "message": "Preuzimanja idu u drugi Dannex Download Manager"
+    "message": "Preuzimanja idu u drugi DDownloader"
   },
   "page_remote_lead": {
-    "message": "Preuzimanja koja pokrenete u ovom pregledniku idu u Dannex Download Manager na adresi $address$.",
+    "message": "Preuzimanja koja pokrenete u ovom pregledniku idu u DDownloader na adresi $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Ovo proširenje treba besplatnu aplikaciju Dannex Download Manager. Instalirajte je i ova će se stranica sama ažurirati."
+    "message": "Ovo proširenje treba besplatnu aplikaciju DDownloader. Instalirajte je i ova će se stranica sama ažurirati."
   },
   "page_lead_not_running": {
-    "message": "Preglednik ga je pokušao pokrenuti, ali je trajalo predugo. Pokrenite Dannex Download Manager sami, pa pokušajte ponovno."
+    "message": "Preglednik ga je pokušao pokrenuti, ali je trajalo predugo. Pokrenite DDownloader sami, pa pokušajte ponovno."
   },
   "page_lead_host_failed": {
-    "message": "Sigurnosni softver uobičajen je uzrok. Dopustite Dannex Download Manager u svom antivirusnom programu ili ga ponovno instalirajte."
+    "message": "Sigurnosni softver uobičajen je uzrok. Dopustite DDownloader u svom antivirusnom programu ili ga ponovno instalirajte."
   },
   "page_lead_forbidden": {
-    "message": "Ova je verzija programa Dannex Download Manager prestara za ovo proširenje. Instalirajte najnoviju."
+    "message": "Ova je verzija programa DDownloader prestara za ovo proširenje. Instalirajte najnoviju."
   },
   "page_lead_too_large": {
     "message": "Web-mjesto poslalo je previše podataka za prijavu. Odjavite se s web-mjesta, ponovno se prijavite i pokušajte ponovno."
   },
   "page_download": {
-    "message": "Preuzmi Dannex Download Manager"
+    "message": "Preuzmi DDownloader"
   },
   "page_files_windows": {
     "message": "Za Windows 10 i 11."
@@ -375,28 +375,28 @@
     "message": "Pokrenite preuzetu instalaciju."
   },
   "page_step_macos": {
-    "message": "Otvorite .dmg, povucite Dannex Download Manager u Applications i jednom ga pokrenite."
+    "message": "Otvorite .dmg, povucite DDownloader u Applications i jednom ga pokrenite."
   },
   "page_step_linux": {
-    "message": "Instalirajte .deb ili .rpm (ili pokrenite AppImage), pa jednom pokrenite Dannex Download Manager."
+    "message": "Instalirajte .deb ili .rpm (ili pokrenite AppImage), pa jednom pokrenite DDownloader."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager radi na računalima sa sustavima Windows, Mac i Linux. Instalirajte ga na jedno i dodajte ovo proširenje u preglednik tamo."
+    "message": "DDownloader radi na računalima sa sustavima Windows, Mac i Linux. Instalirajte ga na jedno i dodajte ovo proširenje u preglednik tamo."
   },
   "page_step_wait": {
-    "message": "Ostavite ovu stranicu otvorenom. Mijenja se sama kad Dannex Download Manager bude spreman."
+    "message": "Ostavite ovu stranicu otvorenom. Mijenja se sama kad DDownloader bude spreman."
   },
   "page_step_restart": {
     "message": "Ništa nakon minute? Ponovno pokrenite preglednik."
   },
   "page_step_installed": {
-    "message": "Već je instalirano? U programu Dannex Download Manager otvorite Mogućnosti → Općenito → Provjera integracije preglednika."
+    "message": "Već je instalirano? U programu DDownloader otvorite Mogućnosti → Općenito → Provjera integracije preglednika."
   },
   "page_try_again": {
     "message": "Pokušaj ponovno"
   },
   "page_app_options": {
-    "message": "Otvori Mogućnosti programa Dannex Download Manager"
+    "message": "Otvori Mogućnosti programa DDownloader"
   },
   "page_duplicate_title": {
     "message": "Ukloni ovu kopiju"
@@ -411,10 +411,10 @@
     "message": "Otvori stranicu proširenja"
   },
   "page_update_app_how": {
-    "message": "U programu Dannex Download Manager odaberite Pomoć → Provjera ažuriranja..."
+    "message": "U programu DDownloader odaberite Pomoć → Provjera ažuriranja..."
   },
   "page_behind": {
-    "message": "Novija verzija ovog proširenja stigla je s programom Dannex Download Manager $version$.",
+    "message": "Novija verzija ovog proširenja stigla je s programom DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Ponovno učitajte proširenje da biste ga koristili."
   },
   "page_behind_other": {
-    "message": "Dodajte novo iz mape programa Dannex Download Manager, kao što ste dodali ovo."
+    "message": "Dodajte novo iz mape programa DDownloader, kao što ste dodali ovo."
   },
   "page_check_updates": {
     "message": "Provjera ažuriranja"

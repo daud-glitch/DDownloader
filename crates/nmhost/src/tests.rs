@@ -7,11 +7,11 @@ mod video;
 #[test]
 fn safari_helper_finds_its_app() {
     let exe = std::path::Path::new(
-        "/Applications/Dannex Download Manager.app/Contents/PlugIns/Dannex Download Manager.appex/Contents/MacOS/dannexdownloadmanager-nmhost",
+        "/Applications/DDownloader.app/Contents/PlugIns/DDownloader.appex/Contents/MacOS/ddownloader-nmhost",
     );
     assert_eq!(
         bundle_of(exe),
-        Some(PathBuf::from("/Applications/Dannex Download Manager.app"))
+        Some(PathBuf::from("/Applications/DDownloader.app"))
     );
     assert_eq!(bundle_of(std::path::Path::new("/usr/bin/nmhost")), None);
 }
@@ -20,7 +20,7 @@ fn safari_helper_finds_its_app() {
 /// served: the manifest's allowed_origins and the host's own caller check agree.
 #[test]
 fn store_and_unpacked_extensions_both_allowed() {
-    let manifest = chromium_manifest(&this_program().unwrap());
+    let manifest = chromium_manifest(&this_program().unwrap(), HOST_NAME);
     for id in chromium_ids() {
         let o = format!("chrome-extension://{id}/");
         assert!(
@@ -35,6 +35,19 @@ fn store_and_unpacked_extensions_both_allowed() {
     assert!(!our_caller(&[
         "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/".into()
     ]));
+}
+
+/// Firefox's manifest allows today's add-on and the one installed before the program was
+/// renamed (the host serves both callers).
+#[test]
+fn both_firefox_addons_allowed() {
+    let manifest = firefox_manifest(&this_program().unwrap(), HOST_NAME);
+    let allowed = manifest["allowed_extensions"].as_array().unwrap();
+    for id in [FIREFOX_ID, FIREFOX_LEGACY_ID] {
+        assert!(allowed.contains(&serde_json::json!(id)), "{manifest}");
+        assert!(our_caller(&["host.firefox.json".to_owned(), id.to_owned()]));
+        assert_eq!(copy_of(id), "firefox");
+    }
 }
 
 /// #3: what the browser hands over is timed in DDM's log, never a question, a setting or a
@@ -167,7 +180,7 @@ fn options_decide_what_is_taken() {
     );
     assert!(r.ok && r.types.unwrap().contains("ZIP"));
     assert_eq!(file_name_of(&msg("https://x.org/f/b.rar?x=1", "")), "b.rar");
-    // Right-click → Download with Dannex Download Manager: any link, whatever Options say.
+    // Right-click → Download with DDownloader: any link, whatever Options say.
     let mut page = msg("https://example.com/page.html", "");
     assert!(verdict(&page, &rules).is_err());
     page.explicit = true;

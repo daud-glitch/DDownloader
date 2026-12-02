@@ -1,7 +1,7 @@
-//! Dannex Download Manager's browser native messaging host (Chrome, Edge, Brave, Firefox).
+//! DDownloader's browser native messaging host (Chrome, Edge, Brave, Firefox).
 //!
 //! - Started by the browser: reads native messages (u32 LE length + JSON) from stdin, hands each
-//!   download to the running Dannex Download Manager over mdm-ipc (starting Dannex Download Manager if needed), answers
+//!   download to the running DDownloader over mdm-ipc (starting DDownloader if needed), answers
 //!   `{"ok": …}`. A download Options says to leave to the browser (file type, excluded site or
 //!   address, browser, integration off: `mdm_ipc::capture`) is answered `{"ok": false}` without
 //!   starting anything, and the extension lets the browser have it. `{"rules": true}` asks for
@@ -27,7 +27,7 @@
 //! - The extension's own window of the app's downloads is gone (extensions up to 0.6.5 asked for
 //!   it with `{"downloads": true}` and `{"downloadsAct": …}`): such a message is refused as one
 //!   the host doesn't know, and nothing is asked of the app.
-//! - `dannexdownloadmanager-nmhost --register` / `--unregister`: writes / removes the host
+//! - `ddownloader-nmhost --register` / `--unregister`: writes / removes the host
 //!   manifests (Chromium's names the extension's origin, Firefox's its add-on ID). Windows: beside
 //!   this exe, with the per-user (HKCU) registry entries the browsers look up; with `--all-users`
 //!   (the installer, installing for everyone, elevated) under HKLM instead. Linux and macOS: in
@@ -35,17 +35,19 @@
 //!   installer step), or the system-wide ones with `--all-users`. A browser that reads a
 //!   system-wide manifest naming this same program (the .deb's or .rpm's) gets none in the home
 //!   folder: the package manager removes the package's with it (#266).
-//! - `dannexdownloadmanager-nmhost --safari` (macOS): the same host for Safari, started by the
+//! - `ddownloader-nmhost --safari` (macOS): the same host for Safari, started by the
 //!   app's Safari extension (tools/safari), which passes each message on; nothing to register.
-//! - `dannexdownloadmanager-nmhost --package-manifests <root>` (Linux, the .deb and .rpm build):
+//! - `ddownloader-nmhost --package-manifests <root>` (Linux, the .deb and .rpm build):
 //!   writes the system-wide manifests under `<root>`, naming the packaged helper
-//!   (`/usr/bin/dannexdownloadmanager-nmhost`). Nothing else.
+//!   (`/usr/bin/ddownloader-nmhost`). Nothing else.
 
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use mdm_ipc::extension::{FIREFOX_ID, STORE_ID, chromium_ids, copy_of, listed_store_id};
+use mdm_ipc::extension::{
+    FIREFOX_ID, FIREFOX_LEGACY_ID, STORE_ID, chromium_ids, copy_of, listed_store_id,
+};
 use serde::{Deserialize, Serialize};
 
 #[cfg(windows)]
@@ -68,11 +70,18 @@ use self::menu::*;
 use self::register::*;
 use self::wire::*;
 
-const HOST_NAME: &str = "com.dannexdownloadmanager.host";
+const HOST_NAME: &str = "tech.ddownloader.host";
+
+/// The host's name before the program was renamed (`com.dannexdownloadmanager.host`): the
+/// manifests are written under it too, for one release, so an extension installed from then (its
+/// copy asks its browser for that name) still reaches DDM. `--unregister` takes it away with
+/// today's, and so does the installer's uninstaller.
+const LEGACY_HOST_NAME: &str = "com.dannexdownloadmanager.host";
 
 /// The name the browsers know the host by: [`HOST_NAME`]. On Windows a test of the setup (its
 /// test build, tools/installer/test-setup.ps1) registers and removes a name of its own instead,
-/// `MDM_TEST_HOST_NAME=com.dannexdownloadmanager.test…`, and never the user's.
+/// `MDM_TEST_HOST_NAME=tech.ddownloader.test…`, and never the user's.
+#[cfg_attr(not(windows), allow(dead_code))]
 fn host_name() -> String {
     #[cfg(windows)]
     if let Some(name) = std::env::var("MDM_TEST_HOST_NAME")
@@ -84,10 +93,10 @@ fn host_name() -> String {
     HOST_NAME.to_owned()
 }
 
-/// A test's host name: `com.dannexdownloadmanager.test…`, in the letters a host name may have.
+/// A test's host name: `tech.ddownloader.test…`, in the letters a host name may have.
 #[cfg_attr(not(windows), allow(dead_code))]
 fn is_test_host(name: &str) -> bool {
-    name.starts_with("com.dannexdownloadmanager.test")
+    name.starts_with("tech.ddownloader.test")
         && name
             .chars()
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '.' || c == '_')
@@ -111,11 +120,11 @@ fn main() {
         // manifests' allowed_origins / allowed_extensions say the same; this is a second check).
         _ if our_caller(&args) => serve(caller_copy(&args)).map_err(|e| e.to_string()),
         _ => Err(format!(
-            "refusing caller {args:?}: not the Dannex Download Manager extension"
+            "refusing caller {args:?}: not the DDownloader extension"
         )),
     };
     if let Err(e) = result {
-        eprintln!("dannexdownloadmanager-nmhost: {e}");
+        eprintln!("ddownloader-nmhost: {e}");
         std::process::exit(1);
     }
 }
@@ -131,13 +140,14 @@ mod host_name_tests {
     /// taken, so a test never writes or removes the user's browser integration.
     #[test]
     fn only_a_test_host_name_replaces_the_real_one() {
-        assert!(is_test_host("com.dannexdownloadmanager.testsetup"));
-        assert!(is_test_host("com.dannexdownloadmanager.test_1"));
+        assert!(is_test_host("tech.ddownloader.testsetup"));
+        assert!(is_test_host("tech.ddownloader.test_1"));
         for name in [
             HOST_NAME,
-            "com.dannexdownloadmanager.Test",
-            "com.dannexdownloadmanager.test\\..\\host",
-            "com.dannexdownloadmanager.test host",
+            LEGACY_HOST_NAME,
+            "tech.ddownloader.Test",
+            "tech.ddownloader.test\\..\\host",
+            "tech.ddownloader.test host",
             "com.example.test",
             "",
         ] {
@@ -147,5 +157,16 @@ mod host_name_tests {
         if std::env::var_os("MDM_TEST_HOST_NAME").is_none() {
             assert_eq!(host_name(), HOST_NAME);
         }
+    }
+
+    /// The manifests go under today's name and the one before the rename; a test's run writes
+    /// its own name only (none of the user's browser integration is its to touch).
+    #[test]
+    fn both_names_are_registered_but_never_for_a_test() {
+        assert_eq!(host_names(HOST_NAME), [HOST_NAME, LEGACY_HOST_NAME]);
+        assert_eq!(
+            host_names("tech.ddownloader.testsetup"),
+            ["tech.ddownloader.testsetup"]
+        );
     }
 }

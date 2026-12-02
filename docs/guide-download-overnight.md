@@ -44,7 +44,7 @@ The **Q** column now shows a queue icon for each of them.
 Back on the **Schedule** tab:
 
 - Tick **When done, turn off the computer** and choose **Shut down**, **Sleep** or **Hibernate**. DDM shows a 30-second countdown first, so you can still cancel if you're at the computer.
-- Or tick **Close Dannex Download Manager when done**.
+- Or tick **Close DDownloader when done**.
 
 ![The Scheduler's choices for when the queue is done, When done, turn off the computer among them](images/help/overnight-done.webp)
 *When the queue is done: open a file, quit DDM, or turn the computer off.*

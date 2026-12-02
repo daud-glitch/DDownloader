@@ -1,4 +1,4 @@
-"""The browser stores' pictures for the Dannex Download Manager extension, from the app's own windows.
+"""The browser stores' pictures for the DDownloader extension, from the app's own windows.
 
     python tools/extension/store/make_images.py [<shots folder> [<dark shots folder>]]
 
@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = HERE / "images"
-LOGO = ROOT / "art" / "Dannex Download Manager.png"
+LOGO = ROOT / "art" / "DDownloader.png"
 # The icon's own colours (tools/icon/comet_logo.py): its night sky, from the light top left to
 # the deep lower right, and the haze its words are set in.
 TOP = (35, 47, 112)
@@ -82,7 +82,7 @@ def promo(w, h, out, big):
     canvas.alpha_composite(logo(side), (int(w * 0.06), (h - side) // 2))
     d = ImageDraw.Draw(canvas)
     x = int(w * 0.06) + side + int(w * 0.04)
-    d.text((x, h // 2 - (78 if big else 44)), "Dannex", font=font(64 if big else 34, True), fill="white")
+    d.text((x, h // 2 - (78 if big else 44)), "DDownloader", font=font(64 if big else 34, True), fill="white")
     d.text((x, h // 2 - (2 if big else 6)), "Download Manager", font=font(40 if big else 22, True), fill="white")
     d.text((x, h // 2 + (52 if big else 24)), "Browser downloads, saved by the app on your computer",
            font=font(24 if big else 13), fill=HAZE)
@@ -97,7 +97,7 @@ def main():
     shot = lambda folder, name: Image.open(folder / f"{name}.png")
     if shots:
         screenshot(shot(shots, "main"), "Your downloads, in DDM",
-                   "Links you click in the browser go to Dannex Download Manager, with its full speed.",
+                   "Links you click in the browser go to DDownloader, with its full speed.",
                    OUT / "screenshot-1.png")
         screenshot(shot(shots, "progress"), "Up to 8 connections per file",
                    "Pause, resume after a restart, limit the speed, see each connection.",

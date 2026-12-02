@@ -3,14 +3,14 @@
 # GitHub's Windows runner (.github/workflows/docs-shots.yml), a stock Windows whose file icons are
 # Windows' own; a run here shows this PC's. At 1x: MDM_ZOOM=2 draws the content
 # twice as large but Windows keeps the title bar at the display's scale, out of proportion. Runs its
-# own Dannex Download Manager instance (its own data folder, MDM_DATA_DIR) and its own labserver,
+# own DDownloader instance (its own data folder, MDM_DATA_DIR) and its own labserver,
 # both addressed by process id: the user's own instance and anything else running are never
 # touched. Nothing shows on the screen: with MDM_OFFSCREEN=1 the app opens every window far off
 # the screens, without focus, taskbar button, tray icon or sound, and PrintWindow captures them
 # there (cap-own.ps1). Dialogs open through the app's
 # own command line (/show <window>), so nothing is clicked or typed on the screen.
 #
-#   tools\lab\docs-shots.ps1 -Exe target\release\dannexdownloadmanager.exe -Server target\release\labserver.exe
+#   tools\lab\docs-shots.ps1 -Exe target\release\ddownloader.exe -Server target\release\labserver.exe
 #   tools\lab\docs-shots.ps1 ... -Lang ar -Only arabic-main
 param(
   [Parameter(Mandatory)][string]$Exe,
@@ -96,7 +96,7 @@ public static class DS {
 function Want([string]$name) { $Only.Count -eq 0 -or $Only -contains $name }
 # The main window's title (the drop target's starts the same way).
 function MainTitle([int]$procId) {
-  @(Titles $procId | Where-Object { $_ -like "Dannex Download Manager*" -and $_ -notlike "*drop target" })[0]
+  @(Titles $procId | Where-Object { $_ -like "DDownloader*" -and $_ -notlike "*drop target" })[0]
 }
 function Titles([int]$procId) { [DS]::Of([uint32]$procId) | ForEach-Object { $_.Value } }
 # Close our windows whose title matches (WM_CLOSE), never another process's.
@@ -222,7 +222,7 @@ try {
   # progress shots would show it paused (/show progress brings that window to the front).
   for ($i = 0; $i -lt 25; $i++) {
     Start-Sleep 1
-    [DS]::Of([uint32]$app.Id) | Where-Object { $_.Value -notlike "Dannex Download Manager*" -and $_.Value -notlike "*$running*" } |
+    [DS]::Of([uint32]$app.Id) | Where-Object { $_.Value -notlike "DDownloader*" -and $_.Value -notlike "*$running*" } |
       ForEach-Object { [DS]::PostMessage($_.Key, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
   }
   Start-Sleep 2
@@ -302,12 +302,12 @@ try {
       # Every window of ours is in the picture: the big file's progress window goes first.
       Close-Ours $app.Id "*$running*"
       & $Exe /show $what.Substring(6)
-      for ($i = 0; $i -lt 50 -and -not (@(Titles $app.Id) -like "dannexdownloadmanager menu*"); $i++) { Start-Sleep -Milliseconds 200 }
+      for ($i = 0; $i -lt 50 -and -not (@(Titles $app.Id) -like "ddownloader menu*"); $i++) { Start-Sleep -Milliseconds 200 }
       # A submenu opens a frame after its menu, and a window off the screens paints a moment
       # after it shows: the count of menu windows settles first.
       $last = -1
       for ($i = 0; $i -lt 20; $i++) {
-        $n = @(Titles $app.Id | Where-Object { $_ -like "dannexdownloadmanager menu*" }).Count
+        $n = @(Titles $app.Id | Where-Object { $_ -like "ddownloader menu*" }).Count
         if ($n -eq $last) { break }
         $last = $n
         Start-Sleep -Milliseconds 500
@@ -315,7 +315,7 @@ try {
       Start-Sleep -Milliseconds 1500
       Shot $app.Id "" $name -All
       # The menu's windows are ours: closed like any other.
-      Close-Ours $app.Id "dannexdownloadmanager menu*"
+      Close-Ours $app.Id "ddownloader menu*"
       Start-Sleep -Milliseconds 800
       continue
     }
@@ -387,7 +387,7 @@ try {
   $crashShot = if ($dark) { "crash-report-dark" } else { "crash-report" }
   if (Want $crashShot) {
     & $Exe /show "crash-test:freeze" | Out-Null
-    $title = "Dannex Download Manager crash report"
+    $title = "DDownloader crash report"
     $mon = 0
     for ($i = 0; $i -lt 60 -and -not $mon; $i++) {
       Start-Sleep -Milliseconds 500

@@ -73,7 +73,7 @@ def copy_static() -> None:
     schema = ROOT / "docs" / "automation-api.schema.json"
     if schema.is_file():
         shutil.copy2(schema, OUT / "automation-api.schema.json")
-    (OUT / "CNAME").write_text("dannex.kavangi.co.ke\n", "utf-8")
+    (OUT / "CNAME").write_text("www.ddownloader.tech\n", "utf-8")
     (OUT / ".nojekyll").write_text("", "utf-8")
     (OUT / "site.webmanifest").write_text(json.dumps({
         "name": NAME, "short_name": "DDM", "start_url": "/", "display": "browser",

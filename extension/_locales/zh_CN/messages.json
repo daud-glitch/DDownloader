@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "将你在浏览器中下载的文件、链接和视频发送到电脑上的 Dannex Download Manager 应用。"
+    "message": "将你在浏览器中下载的文件、链接和视频发送到电脑上的 DDownloader 应用。"
   },
   "menu": {
     "message": "使用 DDM 下载"
@@ -36,7 +36,7 @@
     "message": "已发送到 DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager 未安装或未启动"
+    "message": "DDownloader 未安装或未启动"
   },
   "video_drag": {
     "message": "拖动以沿视频边缘移动"
@@ -54,28 +54,28 @@
     "message": "使用 DDM 下载所有视频和音频"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager 未安装"
+    "message": "DDownloader 未安装"
   },
   "status_installed": {
-    "message": "Dannex Download Manager 已安装"
+    "message": "DDownloader 已安装"
   },
   "status_forbidden": {
-    "message": "更新 Dannex Download Manager"
+    "message": "更新 DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager 未启动"
+    "message": "DDownloader 未启动"
   },
   "status_host_failed": {
-    "message": "有程序正在阻止 Dannex Download Manager"
+    "message": "有程序正在阻止 DDownloader"
   },
   "status_too_large": {
-    "message": "上次的下载无法发送到 Dannex Download Manager"
+    "message": "上次的下载无法发送到 DDownloader"
   },
   "status_update_app": {
-    "message": "更新 Dannex Download Manager 以获得此扩展的全部功能。"
+    "message": "更新 DDownloader 以获得此扩展的全部功能。"
   },
   "popup_take": {
-    "message": "将下载发送到 Dannex Download Manager"
+    "message": "将下载发送到 DDownloader"
   },
   "popup_proxy": {
     "message": "通过此浏览器的 VPN 或代理下载"
@@ -105,28 +105,28 @@
     "message": "您的上一个下载保留在了浏览器中。"
   },
   "declined_file_type": {
-    "message": "其文件类型不在 Dannex Download Manager 的列表中（“选项”→“文件类型”）。"
+    "message": "其文件类型不在 DDownloader 的列表中（“选项”→“文件类型”）。"
   },
   "declined_site": {
-    "message": "其站点在 Dannex Download Manager 的忽略站点列表中（“选项”→“文件类型”）。"
+    "message": "其站点在 DDownloader 的忽略站点列表中（“选项”→“文件类型”）。"
   },
   "declined_address": {
-    "message": "其地址在 Dannex Download Manager 的忽略地址列表中（“选项”→“文件类型”）。"
+    "message": "其地址在 DDownloader 的忽略地址列表中（“选项”→“文件类型”）。"
   },
   "declined_small": {
-    "message": "它小于 Dannex Download Manager 接管的最小文件（“选项”→“文件类型”）。"
+    "message": "它小于 DDownloader 接管的最小文件（“选项”→“文件类型”）。"
   },
   "declined_browser": {
-    "message": "此浏览器未在 Dannex Download Manager 的“选项”→“常规”中勾选。"
+    "message": "此浏览器未在 DDownloader 的“选项”→“常规”中勾选。"
   },
   "declined_integration_off": {
-    "message": "浏览器集成已在 Dannex Download Manager 的“选项”→“常规”中关闭。"
+    "message": "浏览器集成已在 DDownloader 的“选项”→“常规”中关闭。"
   },
   "declined_site_access": {
     "message": "此扩展不允许在该站点上使用。"
   },
   "declined_handed_back": {
-    "message": "您已在 Dannex Download Manager 中为此项选择了使用浏览器下载。"
+    "message": "您已在 DDownloader 中为此项选择了使用浏览器下载。"
   },
   "video_off": {
     "message": "此站点上的下载按钮已关闭"
@@ -159,7 +159,7 @@
     "message": "此处没有可下载的视频"
   },
   "video_playlist": {
-    "message": "视频列表：请在 Dannex Download Manager 中选择"
+    "message": "视频列表：请在 DDownloader 中选择"
   },
   "video_no_ytdlp": {
     "message": "DDM 正在为视频做准备。请稍后重试。"
@@ -168,7 +168,7 @@
     "message": "查找耗时过长"
   },
   "video_busy": {
-    "message": "Dannex Download Manager 正忙于处理其他视频"
+    "message": "DDownloader 正忙于处理其他视频"
   },
   "video_queued": {
     "message": "已添加到队列"
@@ -225,7 +225,7 @@
     "message": "此电脑"
   },
   "popup_send_remote": {
-    "message": "另一台计算机上的 Dannex Download Manager"
+    "message": "另一台计算机上的 DDownloader"
   },
   "popup_remote_code": {
     "message": "配对代码"
@@ -273,13 +273,13 @@
     "message": "关"
   },
   "tip_on": {
-    "message": "Dannex Download Manager 已开启。"
+    "message": "DDownloader 已开启。"
   },
   "tip_off": {
-    "message": "Dannex Download Manager 已关闭。"
+    "message": "DDownloader 已关闭。"
   },
   "tip_remote": {
-    "message": "下载将发送到位于 $address$ 的 Dannex Download Manager。",
+    "message": "下载将发送到位于 $address$ 的 DDownloader。",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "已在 Dannex Download Manager 中关闭"
+    "message": "已在 DDownloader 中关闭"
   },
   "status_duplicate": {
     "message": "已安装此扩展的另一个副本"
@@ -318,19 +318,19 @@
     "message": "更多"
   },
   "page_checking": {
-    "message": "正在查找 Dannex Download Manager…"
+    "message": "正在查找 DDownloader…"
   },
   "page_on_lead": {
-    "message": "您在此浏览器中开始的下载将交给 Dannex Download Manager。"
+    "message": "您在此浏览器中开始的下载将交给 DDownloader。"
   },
   "page_off_lead": {
     "message": "已关闭，因此下载将保留在此浏览器中。"
   },
   "page_remote_title": {
-    "message": "下载将发送到另一个 Dannex Download Manager"
+    "message": "下载将发送到另一个 DDownloader"
   },
   "page_remote_lead": {
-    "message": "您在此浏览器中开始的下载将交给 $address$ 上的 Dannex Download Manager。",
+    "message": "您在此浏览器中开始的下载将交给 $address$ 上的 DDownloader。",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "此扩展需要免费的 Dannex Download Manager 应用。安装后，此页面会自动更新。"
+    "message": "此扩展需要免费的 DDownloader 应用。安装后，此页面会自动更新。"
   },
   "page_lead_not_running": {
-    "message": "浏览器尝试启动它，但耗时过长。请自行启动 Dannex Download Manager，然后重试。"
+    "message": "浏览器尝试启动它，但耗时过长。请自行启动 DDownloader，然后重试。"
   },
   "page_lead_host_failed": {
-    "message": "通常是安全软件所致。请在杀毒程序中允许 Dannex Download Manager，或重新安装。"
+    "message": "通常是安全软件所致。请在杀毒程序中允许 DDownloader，或重新安装。"
   },
   "page_lead_forbidden": {
-    "message": "此版本的 Dannex Download Manager 对此扩展而言太旧。请安装最新版本。"
+    "message": "此版本的 DDownloader 对此扩展而言太旧。请安装最新版本。"
   },
   "page_lead_too_large": {
     "message": "该网站发送的登录数据过多。请退出该网站并重新登录，然后重试。"
   },
   "page_download": {
-    "message": "下载 Dannex Download Manager"
+    "message": "下载 DDownloader"
   },
   "page_files_windows": {
     "message": "适用于 Windows 10 和 11。"
@@ -375,28 +375,28 @@
     "message": "运行您下载的安装程序。"
   },
   "page_step_macos": {
-    "message": "打开 .dmg，将 Dannex Download Manager 拖到“应用程序”，然后启动一次。"
+    "message": "打开 .dmg，将 DDownloader 拖到“应用程序”，然后启动一次。"
   },
   "page_step_linux": {
-    "message": "安装 .deb 或 .rpm（或运行 AppImage），然后启动一次 Dannex Download Manager。"
+    "message": "安装 .deb 或 .rpm（或运行 AppImage），然后启动一次 DDownloader。"
   },
   "page_step_other": {
-    "message": "Dannex Download Manager 可在 Windows、Mac 和 Linux 计算机上运行。请在其中一台上安装，并在该计算机的浏览器中添加此扩展。"
+    "message": "DDownloader 可在 Windows、Mac 和 Linux 计算机上运行。请在其中一台上安装，并在该计算机的浏览器中添加此扩展。"
   },
   "page_step_wait": {
-    "message": "请保持此页面打开。Dannex Download Manager 就绪后，它会自动更新。"
+    "message": "请保持此页面打开。DDownloader 就绪后，它会自动更新。"
   },
   "page_step_restart": {
     "message": "一分钟后仍无反应？请重启浏览器。"
   },
   "page_step_installed": {
-    "message": "已安装？在 Dannex Download Manager 中，打开“选项”→“常规”→“测试浏览器集成”。"
+    "message": "已安装？在 DDownloader 中，打开“选项”→“常规”→“测试浏览器集成”。"
   },
   "page_try_again": {
     "message": "重试"
   },
   "page_app_options": {
-    "message": "打开 Dannex Download Manager 的选项"
+    "message": "打开 DDownloader 的选项"
   },
   "page_duplicate_title": {
     "message": "移除此副本"
@@ -411,10 +411,10 @@
     "message": "打开扩展页面"
   },
   "page_update_app_how": {
-    "message": "在 Dannex Download Manager 中，依次选择：帮助 → 检查更新..."
+    "message": "在 DDownloader 中，依次选择：帮助 → 检查更新..."
   },
   "page_behind": {
-    "message": "Dannex Download Manager $version$ 附带了此扩展的更新版本。",
+    "message": "DDownloader $version$ 附带了此扩展的更新版本。",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "请重新加载扩展以使用它。"
   },
   "page_behind_other": {
-    "message": "请像添加此扩展一样，从 Dannex Download Manager 的文件夹添加新版本。"
+    "message": "请像添加此扩展一样，从 DDownloader 的文件夹添加新版本。"
   },
   "page_check_updates": {
     "message": "检查更新"

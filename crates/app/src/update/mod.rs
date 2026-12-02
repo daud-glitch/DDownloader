@@ -101,7 +101,7 @@ impl Step {
 pub enum Failure {
     /// No connection, or it kept dropping (after [`DOWNLOAD_TRIES`]); the detail.
     Offline(String),
-    /// The server answered with an error (the file gone, GitHub busy); the detail.
+    /// The server answered with an error (the file gone, the server busy); the detail.
     Server(String),
     /// Not enough room on the disk: bytes needed and free, when known.
     NoSpace {
@@ -218,16 +218,16 @@ mod tests {
                 .collect()
         };
         let full = a(&[
-            "DannexDownloadManager-0.2.2-setup.exe",
+            "DDownloader-0.2.2-setup.exe",
             "SHA256SUMS.txt",
             "SHA256SUMS.txt.sig",
         ]);
         assert_eq!(
             asset_for(Install::Installer, "0.2.2", &full).as_deref(),
-            Some("DannexDownloadManager-0.2.2-setup.exe")
+            Some("DDownloader-0.2.2-setup.exe")
         );
         // An unsigned release, another kind's file, a build from source: no.
-        let unsigned = a(&["DannexDownloadManager-0.2.2-setup.exe", "SHA256SUMS.txt"]);
+        let unsigned = a(&["DDownloader-0.2.2-setup.exe", "SHA256SUMS.txt"]);
         assert_eq!(asset_for(Install::Installer, "0.2.2", &unsigned), None);
         assert_eq!(asset_for(Install::PortableZip, "0.2.2", &full), None);
         assert_eq!(asset_for(Install::Source, "0.2.2", &full), None);
@@ -244,9 +244,9 @@ mod tests {
                 .map(|n| (n.to_string(), format!("https://x/{n}")))
                 .collect()
         };
-        let old = "DannexDownloadManager-0.3.0-linux-x86_64-experimental.AppImage";
-        let new = "DannexDownloadManager-0.3.0-linux-x86_64.AppImage";
-        let deb = "DannexDownloadManager-0.3.0-linux-x86_64.deb";
+        let old = "DDownloader-0.3.0-linux-x86_64-experimental.AppImage";
+        let new = "DDownloader-0.3.0-linux-x86_64.AppImage";
+        let deb = "DDownloader-0.3.0-linux-x86_64.deb";
         for (assets, want) in [
             (release(&[old]), Some(old)),
             (release(&[new, deb]), Some(new)),

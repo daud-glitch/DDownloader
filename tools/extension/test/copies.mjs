@@ -253,7 +253,7 @@ import { TOOLBAR_ITEMS, toolbarItems, button, STORE, UNPACKED, ownAsk } from "./
 // its button's menu and a note on its status and options pages; no badge, nothing opened). Not
 // the store's copy, not Firefox, nothing from an older DDM (no `store`) or another address.
 {
-  const page = "https://chromewebstore.google.com/detail/dannex-download-manager/plmckdlgphkcfkifahbkonbibfedckih";
+  const page = "https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih";
   const offer = async (options, firefox = false) => {
     const { api, calls, listeners } = fakeApi({ firefox, ...options });
     load(api, firefox);

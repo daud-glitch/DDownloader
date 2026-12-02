@@ -44,7 +44,7 @@ struct Made {
     /// The names it was made for.
     #[serde(default)]
     names: Vec<String>,
-    /// Signed by the issuer (a certificate from Dannex 2.0.1 or earlier signed itself).
+    /// Signed by the issuer (a certificate from DDownloader 2.0.1 or earlier signed itself).
     #[serde(default)]
     chained: bool,
 }
@@ -174,9 +174,9 @@ fn issuer_params() -> rcgen::CertificateParams {
     use rcgen::{DnType, KeyUsagePurpose};
     let mut p = rcgen::CertificateParams::default();
     p.distinguished_name
-        .push(DnType::OrganizationName, "Dannex Download Manager");
+        .push(DnType::OrganizationName, "DDownloader");
     p.distinguished_name
-        .push(DnType::CommonName, "Dannex Download Manager remote control");
+        .push(DnType::CommonName, "DDownloader remote control");
     p.key_usages = vec![
         KeyUsagePurpose::KeyCertSign,
         KeyUsagePurpose::CrlSign,
@@ -225,10 +225,10 @@ fn authority(dir: &Path) -> Result<Signer, String> {
     let root_key = KeyPair::generate().map_err(rc)?;
     let mut root = rcgen::CertificateParams::default();
     root.distinguished_name
-        .push(DnType::OrganizationName, "Dannex Download Manager");
+        .push(DnType::OrganizationName, "DDownloader");
     let label = match &host {
-        Some(h) => format!("Dannex Download Manager ({h})"),
-        None => "Dannex Download Manager".to_owned(),
+        Some(h) => format!("DDownloader ({h})"),
+        None => "DDownloader".to_owned(),
     };
     root.distinguished_name.push(DnType::CommonName, label);
     root.is_ca = IsCa::Ca(BasicConstraints::Constrained(1));
@@ -350,7 +350,7 @@ fn make(
     let mut params = CertificateParams::new(names.to_vec()).map_err(rc)?;
     params
         .distinguished_name
-        .push(DnType::CommonName, "Dannex Download Manager");
+        .push(DnType::CommonName, "DDownloader");
     params.extended_key_usages = vec![ExtendedKeyUsagePurpose::ServerAuth];
     params.key_usages = vec![KeyUsagePurpose::DigitalSignature];
     params.use_authority_key_identifier_extension = true;
@@ -481,7 +481,7 @@ mod tests {
         );
     }
 
-    /// A certificate from Dannex 2.0.1 or earlier (signed by itself) is replaced by one from
+    /// A certificate from DDownloader 2.0.1 or earlier (signed by itself) is replaced by one from
     /// the authority.
     #[test]
     fn a_self_signed_certificate_is_replaced() {

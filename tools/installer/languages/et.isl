@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Estonian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Estonian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Eemaldan %1.
 TaskBrowser=Seadista &brauseri integreerimine (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Ava .&torrent-failid ja magnetlingid DDM-iga
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Installi Dannex &Player, et vaadata videoid juba allalaadimise ajal
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Installi DDownloader &Player, et vaadata videoid juba allalaadimise ajal
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Käivita DDM &Windowsi käivitumisel
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Mõned valikud
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager saab need teie eest seadistada.
+ChoicesDesc=DDownloader Download Manager saab need teie eest seadistada.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Mõne osa häälestus lõpetatakse järgmisel korral, kui olete võrgus.
 ;en Launch=Start {#AppName}
-Launch=Käivita Dannex Download Manager
+Launch=Käivita DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Lisa Dannex Download Manager &brauserisse
+AddExtension=Lisa DDownloader Download Manager &brauserisse
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Kas kustutada ka teie allalaadimiste loend ja sätted?%n%nTeie allalaaditud faile ei puudutata kummalgi juhul.

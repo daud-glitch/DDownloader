@@ -1,5 +1,5 @@
 //! Find subtitles... from the main window (`crate::subfind`): the list's right-click for a video,
-//! and D in the Dannex Player (the player says which of its files plays).
+//! and D in the DDownloader Player (the player says which of its files plays).
 
 use super::*;
 

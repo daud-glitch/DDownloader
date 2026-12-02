@@ -1,5 +1,5 @@
 # The time from a browser's download to Download File Info and to the file's first bytes (#3),
-# step by step, in a Dannex Download Manager instance of its own (MDM_DATA_DIR, MDM_OFFSCREEN: its
+# step by step, in a DDownloader instance of its own (MDM_DATA_DIR, MDM_OFFSCREEN: its
 # windows open far off the screens) and with its own labserver. Each run hands a download to the
 # native host as a browser does (its own message on the host's standard input, framed as native
 # messaging frames it), waits for Download File Info to show and for the download started behind
@@ -37,8 +37,8 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $bin = (Resolve-Path $(if ([IO.Path]::IsPathRooted($Bin)) { $Bin } else { Join-Path $root $Bin })).Path
-$exe = Join-Path $bin "dannexdownloadmanager.exe"
-$hostExe = Join-Path $bin "dannexdownloadmanager-nmhost.exe"
+$exe = Join-Path $bin "ddownloader.exe"
+$hostExe = Join-Path $bin "ddownloader-nmhost.exe"
 $work = if ($Work) { $Work } else { Join-Path $root "target\start-latency" }
 Add-Type @"
 using System; using System.Text; using System.Runtime.InteropServices; using System.Threading;
@@ -72,7 +72,7 @@ public static class SL {
   public static void CloseAll(uint pid) {
     EnumWindows((h, l) => { uint p; GetWindowThreadProcessId(h, out p);
       if (p == pid && IsWindowVisible(h)) { var sb = new StringBuilder(256); GetWindowText(h, sb, 256);
-        if (!sb.ToString().StartsWith("Dannex Download Manager ")) PostMessage(h, 0x0010, IntPtr.Zero, IntPtr.Zero); }
+        if (!sb.ToString().StartsWith("DDownloader ")) PostMessage(h, 0x0010, IntPtr.Zero, IntPtr.Zero); }
       return true; }, IntPtr.Zero);
   }
   public static bool WaitGone(uint pid, string title, int ms) {
@@ -160,7 +160,7 @@ try {
   [IO.File]::WriteAllText("$data\downloads.json", ($list | ConvertTo-Json -Depth 8))
   if ($Kind -eq "video") {
     if (-not $YtDlp) {
-      $cur = Join-Path ([Environment]::GetFolderPath("ApplicationData")) "dannexdownloadmanager\tools\yt-dlp\current.json"
+      $cur = Join-Path ([Environment]::GetFolderPath("ApplicationData")) "ddownloader\tools\yt-dlp\current.json"
       if (-not (Test-Path $cur)) { throw "no yt-dlp: pass -YtDlp" }
       $YtDlp = (Get-Content $cur -Raw | ConvertFrom-Json).exe
     }

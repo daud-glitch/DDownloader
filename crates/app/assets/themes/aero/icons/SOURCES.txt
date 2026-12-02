@@ -1,6 +1,6 @@
 The Aero theme's icon set (#45).
 
-DDM's own: pictures drawn for Dannex Download Manager in the manner of Windows Vista's and Windows 7's desktop icons (2006-2009): glass, a light top
+DDM's own: pictures drawn for DDownloader in the manner of Windows Vista's and Windows 7's desktop icons (2006-2009): glass, a light top
 half, chrome. Not one of
 Microsoft's icons, or any other project's, is used or copied. GPL-3.0-or-later, as DDM (its
 LICENSE, at the top of the repository).

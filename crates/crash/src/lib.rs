@@ -2,21 +2,21 @@
 //! theirs: the app never writes its own dump. A second DDM process, the monitor, waits beside it;
 //! when the app crashes (a native exception or signal), panics, or its window stops answering, it
 //! asks, and the monitor writes a minidump of every thread from outside. The monitor then reads
-//! the dump with the release's symbols into a report (`report.rs`) and offers to send it on
-//! GitHub.
+//! the dump with the release's symbols into a report (`report.rs`) and offers to copy it for the
+//! person to send.
 //!
 //! - `client`: the app's side (start the monitor, messages, dump requests).
 //! - `monitor`: the monitor's side (the dump server and its events).
 //! - `analyze`: a dump made readable (stacks with function, file and line).
 //! - `modules`: a Linux dump's module list mended first (a program split in two by a gap).
 //! - `report`: the report's text and the problem's signature.
-//! - `github`: the issue form and the search for one already filed.
+//! - `link`: where the report goes on the website (the guide that says how to send it).
 //! - `symbols`: the release's symbols, fetched on demand.
 //! - `logs`: the log DDM keeps in release builds too, and its last lines.
 
 pub mod analyze;
 pub mod client;
-pub mod github;
+pub mod link;
 pub mod logs;
 mod modules;
 pub mod monitor;

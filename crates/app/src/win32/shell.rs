@@ -127,7 +127,7 @@ pub fn set_torrent_handlers(on: bool) {
         HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegDeleteTreeW, RegGetValueW,
         RegSetKeyValueW,
     };
-    const PROGID: &str = "DannexDownloadManager.Torrent";
+    const PROGID: &str = "DDownloader.Torrent";
     // An off-screen copy is a test's (crate::offscreen): the user's associations are never its
     // to change, as the Run value isn't (`run_value`).
     if crate::offscreen() {

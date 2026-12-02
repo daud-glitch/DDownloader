@@ -1,4 +1,4 @@
-//! The Dannex Player's window (another program, mpv): its pipe for DDM's messages, and DDM's own
+//! The DDownloader Player's window (another program, mpv): its pipe for DDM's messages, and DDM's own
 //! icon on its title bar and taskbar button.
 
 use super::*;
@@ -34,7 +34,7 @@ unsafe extern "system" fn visible_cb(hwnd: HWND, lparam: LPARAM) -> windows_sys:
 }
 
 /// Give the player's window (process `pid`) DDM's icon, drawn for its title bar and taskbar button
-/// at its display's scale: it is "Dannex Player", not another program. False while it has no
+/// at its display's scale: it is "DDownloader Player", not another program. False while it has no
 /// window yet (the caller tries again).
 pub fn brand_player_window(pid: u32) -> bool {
     use windows_sys::Win32::UI::WindowsAndMessaging::{

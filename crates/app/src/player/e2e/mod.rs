@@ -1,4 +1,4 @@
-//! The Dannex Player end to end with the real player, headless (`--vo=null --ao=null`: no window,
+//! The DDownloader Player end to end with the real player, headless (`--vo=null --ao=null`: no window,
 //! no sound): torrents streamed from DDM's loopback server out of real librqbit sessions, the
 //! player run by [`super::session`] as the app runs it, and asked over its JSON IPC by a second
 //! client (what plays, where, its tracks, its title). Ignored: they need the player

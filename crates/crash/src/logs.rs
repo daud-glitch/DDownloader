@@ -26,7 +26,7 @@ pub fn dir(data: &Path) -> PathBuf {
 /// The app's log; the monitor's is "monitor".
 pub const APP: &str = "ddm";
 pub const MONITOR: &str = "monitor";
-/// The app's log's former name (`mdm.log`, `mdm.1.log`…: Dannex up to 0.6.5).
+/// The app's log's former name (`mdm.log`, `mdm.1.log`…: DDownloader up to 0.6.5).
 const LEGACY_APP: &str = "mdm";
 
 fn current(dir: &Path, name: &str) -> PathBuf {
@@ -186,7 +186,7 @@ impl<'a> tracing_subscriber::fmt::MakeWriter<'a> for Rolling {
 }
 
 /// Start logging into `<data>/logs`: DDM's own crates at `info`, everything else (egui, winit,
-/// the network stack) at `warn`; `DDM_LOG` (or `MDM_LOG`, its name in Dannex up to 0.6.5)
+/// the network stack) at `warn`; `DDM_LOG` (or `MDM_LOG`, its name in DDownloader up to 0.6.5)
 /// overrides it with an `EnvFilter` (e.g. `DDM_LOG=debug`). Returns false when the folder can't
 /// be written (DDM runs on without a log). librqbit's DHT and tracker clients only at `error`:
 /// their warnings are each public router or tracker that didn't answer (Windows' "connection
@@ -202,7 +202,7 @@ pub fn init(data: &Path, name: &'static str) -> bool {
         .or_else(|_| std::env::var("MDM_LOG"))
         .ok()
         .and_then(|f| EnvFilter::try_new(f).ok())
-        .unwrap_or_else(|| EnvFilter::new("warn,minidump=error,minidump_processor=error,minidump_unwind=error,breakpad_symbols=error,librqbit_dht=error,librqbit_tracker_comms=error,mdm=info,mdm_app=info,dannexdownloadmanager=info,mdm_engine=info,mdm_torrent=info,mdm_crash=info,mdm_tools=info,mdm_ipc=info"));
+        .unwrap_or_else(|| EnvFilter::new("warn,minidump=error,minidump_processor=error,minidump_unwind=error,breakpad_symbols=error,librqbit_dht=error,librqbit_tracker_comms=error,mdm=info,mdm_app=info,ddownloader=info,mdm_engine=info,mdm_torrent=info,mdm_crash=info,mdm_tools=info,mdm_ipc=info"));
     tracing_subscriber::fmt()
         .with_writer(writer)
         .with_ansi(false)
@@ -253,7 +253,7 @@ mod tests {
         assert_eq!(t.last().unwrap(), "last");
     }
 
-    /// A data folder from Dannex 0.6.5 or earlier: its `mdm.log` and rolled `mdm.N.log` become
+    /// A data folder from DDownloader 0.6.5 or earlier: its `mdm.log` and rolled `mdm.N.log` become
     /// `ddm.log` and `ddm.N.log`, their lines kept, and the log goes on in `ddm.log`. A file of
     /// today's name is never replaced.
     #[test]

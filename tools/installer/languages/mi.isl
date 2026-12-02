@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Maori: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Maori: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=E tango ana i a %1.
 TaskBrowser=Whakaritea te whakauru &pūtirotiro (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Whakatuwheratia ngā kōnae .&torrent me ngā hononga autō ki a DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Tāutahia a Dannex &Player hei mātakitaki i ngā ataata i te wā e tikiake ana
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Tāutahia a DDownloader &Player hei mātakitaki i ngā ataata i te wā e tikiake ana
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Tīmatahia a DDM ina tīmata a &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Ētahi kōwhiringa
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Ka taea e Dannex Download Manager te whakarite i ēnei māu.
+ChoicesDesc=Ka taea e DDownloader Download Manager te whakarite i ēnei māu.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Ka oti te tatū o ētahi wāhanga ā te wā e tuihono anō ai koe.
 ;en Launch=Start {#AppName}
-Launch=Tīmatahia a Dannex Download Manager
+Launch=Tīmatahia a DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Tāpirihia a Dannex Download Manager ki taku &pūtirotiro
+AddExtension=Tāpirihia a DDownloader Download Manager ki taku &pūtirotiro
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Mukua hoki tō rārangi tikiake me ngā tautuhinga?%n%nKāore ō kōnae i tikiakehia e pā ki tēnā.

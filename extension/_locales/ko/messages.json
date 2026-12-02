@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "브라우저에서 다운로드하는 파일, 링크, 동영상을 컴퓨터의 Dannex Download Manager 앱으로 보냅니다."
+    "message": "브라우저에서 다운로드하는 파일, 링크, 동영상을 컴퓨터의 DDownloader 앱으로 보냅니다."
   },
   "menu": {
     "message": "DDM으로 다운로드"
@@ -36,7 +36,7 @@
     "message": "DDM으로 보냄"
   },
   "video_failed": {
-    "message": "Dannex Download Manager이(가) 설치되지 않았거나 시작되지 않았습니다."
+    "message": "DDownloader이(가) 설치되지 않았거나 시작되지 않았습니다."
   },
   "video_drag": {
     "message": "비디오 가장자리를 따라 이동하려면 드래그하세요."
@@ -54,28 +54,28 @@
     "message": "DDM으로 모든 비디오 및 오디오 다운로드"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager 설치되지 않음"
+    "message": "DDownloader 설치되지 않음"
   },
   "status_installed": {
-    "message": "Dannex Download Manager 설치됨"
+    "message": "DDownloader 설치됨"
   },
   "status_forbidden": {
-    "message": "Dannex Download Manager 업데이트"
+    "message": "DDownloader 업데이트"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager 시작 실패"
+    "message": "DDownloader 시작 실패"
   },
   "status_host_failed": {
-    "message": "Dannex Download Manager 차단됨"
+    "message": "DDownloader 차단됨"
   },
   "status_too_large": {
-    "message": "마지막 다운로드를 Dannex Download Manager(으)로 보내지 못했습니다"
+    "message": "마지막 다운로드를 DDownloader(으)로 보내지 못했습니다"
   },
   "status_update_app": {
-    "message": "이 확장 프로그램의 모든 기능을 사용하려면 Dannex Download Manager을(를) 업데이트하세요."
+    "message": "이 확장 프로그램의 모든 기능을 사용하려면 DDownloader을(를) 업데이트하세요."
   },
   "popup_take": {
-    "message": "Dannex Download Manager(으)로 다운로드 보내기"
+    "message": "DDownloader(으)로 다운로드 보내기"
   },
   "popup_proxy": {
     "message": "이 브라우저의 VPN 또는 프록시를 통해 다운로드"
@@ -105,28 +105,28 @@
     "message": "마지막 다운로드가 브라우저에 남았습니다."
   },
   "declined_file_type": {
-    "message": "해당 파일 형식이 Dannex Download Manager의 목록에 없습니다(옵션 > 파일 형식)."
+    "message": "해당 파일 형식이 DDownloader의 목록에 없습니다(옵션 > 파일 형식)."
   },
   "declined_site": {
-    "message": "해당 사이트가 Dannex Download Manager의 제외할 사이트 목록에 있습니다(옵션 > 파일 형식)."
+    "message": "해당 사이트가 DDownloader의 제외할 사이트 목록에 있습니다(옵션 > 파일 형식)."
   },
   "declined_address": {
-    "message": "해당 주소가 Dannex Download Manager의 제외할 주소 목록에 있습니다(옵션 > 파일 형식)."
+    "message": "해당 주소가 DDownloader의 제외할 주소 목록에 있습니다(옵션 > 파일 형식)."
   },
   "declined_small": {
-    "message": "Dannex Download Manager에서 가져오는 가장 작은 파일보다 작습니다(옵션 > 파일 형식)."
+    "message": "DDownloader에서 가져오는 가장 작은 파일보다 작습니다(옵션 > 파일 형식)."
   },
   "declined_browser": {
-    "message": "이 브라우저가 Dannex Download Manager의 옵션 > 일반에서 선택되어 있지 않습니다."
+    "message": "이 브라우저가 DDownloader의 옵션 > 일반에서 선택되어 있지 않습니다."
   },
   "declined_integration_off": {
-    "message": "브라우저 통합이 Dannex Download Manager의 옵션 > 일반에서 꺼져 있습니다."
+    "message": "브라우저 통합이 DDownloader의 옵션 > 일반에서 꺼져 있습니다."
   },
   "declined_site_access": {
     "message": "이 확장 프로그램은 해당 사이트에서 허용되지 않습니다."
   },
   "declined_handed_back": {
-    "message": "Dannex Download Manager에서 이 다운로드에 대해 “브라우저로 다운로드”를 선택했습니다."
+    "message": "DDownloader에서 이 다운로드에 대해 “브라우저로 다운로드”를 선택했습니다."
   },
   "video_off": {
     "message": "이 사이트에서는 다운로드 단추가 꺼져 있습니다."
@@ -159,7 +159,7 @@
     "message": "여기에는 다운로드할 비디오가 없습니다"
   },
   "video_playlist": {
-    "message": "비디오 목록: Dannex Download Manager에서 선택하세요"
+    "message": "비디오 목록: DDownloader에서 선택하세요"
   },
   "video_no_ytdlp": {
     "message": "DDM이 동영상을 준비하고 있습니다. 잠시 후 다시 시도하세요."
@@ -168,7 +168,7 @@
     "message": "찾는 데 시간이 너무 오래 걸렸습니다"
   },
   "video_busy": {
-    "message": "Dannex Download Manager가 다른 비디오를 처리하는 중입니다"
+    "message": "DDownloader가 다른 비디오를 처리하는 중입니다"
   },
   "video_queued": {
     "message": "대기열에 추가되었습니다"
@@ -225,7 +225,7 @@
     "message": "이 컴퓨터"
   },
   "popup_send_remote": {
-    "message": "다른 컴퓨터의 Dannex Download Manager"
+    "message": "다른 컴퓨터의 DDownloader"
   },
   "popup_remote_code": {
     "message": "페어링 코드"
@@ -273,13 +273,13 @@
     "message": "꺼짐"
   },
   "tip_on": {
-    "message": "Dannex Download Manager이(가) 켜져 있습니다."
+    "message": "DDownloader이(가) 켜져 있습니다."
   },
   "tip_off": {
-    "message": "Dannex Download Manager이(가) 꺼져 있습니다."
+    "message": "DDownloader이(가) 꺼져 있습니다."
   },
   "tip_remote": {
-    "message": "다운로드는 $address$의 Dannex Download Manager(으)로 전송됩니다.",
+    "message": "다운로드는 $address$의 DDownloader(으)로 전송됩니다.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Dannex Download Manager에서 꺼짐"
+    "message": "DDownloader에서 꺼짐"
   },
   "status_duplicate": {
     "message": "이 확장 프로그램의 다른 복사본이 설치되어 있음"
@@ -318,19 +318,19 @@
     "message": "더 보기"
   },
   "page_checking": {
-    "message": "Dannex Download Manager 찾는 중…"
+    "message": "DDownloader 찾는 중…"
   },
   "page_on_lead": {
-    "message": "이 브라우저에서 시작한 다운로드는 Dannex Download Manager(으)로 전달됩니다."
+    "message": "이 브라우저에서 시작한 다운로드는 DDownloader(으)로 전달됩니다."
   },
   "page_off_lead": {
     "message": "꺼져 있으므로 다운로드가 이 브라우저에 남습니다."
   },
   "page_remote_title": {
-    "message": "다운로드가 다른 Dannex Download Manager(으)로 전달됨"
+    "message": "다운로드가 다른 DDownloader(으)로 전달됨"
   },
   "page_remote_lead": {
-    "message": "이 브라우저에서 시작한 다운로드는 $address$의 Dannex Download Manager(으)로 전달됩니다.",
+    "message": "이 브라우저에서 시작한 다운로드는 $address$의 DDownloader(으)로 전달됩니다.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "이 확장 프로그램에는 무료 Dannex Download Manager 앱이 필요합니다. 설치하면 이 페이지가 자동으로 업데이트됩니다."
+    "message": "이 확장 프로그램에는 무료 DDownloader 앱이 필요합니다. 설치하면 이 페이지가 자동으로 업데이트됩니다."
   },
   "page_lead_not_running": {
-    "message": "브라우저가 시작을 시도했지만 시간이 너무 오래 걸렸습니다. Dannex Download Manager을(를) 직접 시작한 다음 다시 시도하세요."
+    "message": "브라우저가 시작을 시도했지만 시간이 너무 오래 걸렸습니다. DDownloader을(를) 직접 시작한 다음 다시 시도하세요."
   },
   "page_lead_host_failed": {
-    "message": "보안 소프트웨어가 주된 원인입니다. 바이러스 백신 프로그램에서 Dannex Download Manager을(를) 허용하거나 다시 설치하세요."
+    "message": "보안 소프트웨어가 주된 원인입니다. 바이러스 백신 프로그램에서 DDownloader을(를) 허용하거나 다시 설치하세요."
   },
   "page_lead_forbidden": {
-    "message": "이 Dannex Download Manager 버전은 이 확장 프로그램에 비해 너무 오래되었습니다. 최신 버전을 설치하세요."
+    "message": "이 DDownloader 버전은 이 확장 프로그램에 비해 너무 오래되었습니다. 최신 버전을 설치하세요."
   },
   "page_lead_too_large": {
     "message": "사이트에서 로그인 데이터를 너무 많이 보냈습니다. 사이트에서 로그아웃했다가 다시 로그인한 후 다시 시도하세요."
   },
   "page_download": {
-    "message": "Dannex Download Manager 다운로드"
+    "message": "DDownloader 다운로드"
   },
   "page_files_windows": {
     "message": "Windows 10 및 11용입니다."
@@ -375,28 +375,28 @@
     "message": "다운로드한 설치 프로그램을 실행하세요."
   },
   "page_step_macos": {
-    "message": ".dmg를 열고 Dannex Download Manager을(를) 응용 프로그램으로 끌어다 놓은 다음 한 번 시작하세요."
+    "message": ".dmg를 열고 DDownloader을(를) 응용 프로그램으로 끌어다 놓은 다음 한 번 시작하세요."
   },
   "page_step_linux": {
-    "message": ".deb 또는 .rpm을 설치(또는 AppImage 실행)한 다음 Dannex Download Manager을(를) 한 번 시작하세요."
+    "message": ".deb 또는 .rpm을 설치(또는 AppImage 실행)한 다음 DDownloader을(를) 한 번 시작하세요."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager 앱은 Windows, Mac, Linux 컴퓨터에서 실행됩니다. 그중 한 곳에 설치하고, 그 컴퓨터의 브라우저에 이 확장 프로그램을 추가하세요."
+    "message": "DDownloader 앱은 Windows, Mac, Linux 컴퓨터에서 실행됩니다. 그중 한 곳에 설치하고, 그 컴퓨터의 브라우저에 이 확장 프로그램을 추가하세요."
   },
   "page_step_wait": {
-    "message": "이 페이지를 열어 두세요. Dannex Download Manager 준비가 끝나면 페이지가 저절로 바뀝니다."
+    "message": "이 페이지를 열어 두세요. DDownloader 준비가 끝나면 페이지가 저절로 바뀝니다."
   },
   "page_step_restart": {
     "message": "1분이 지나도 변화가 없나요? 브라우저를 다시 시작하세요."
   },
   "page_step_installed": {
-    "message": "이미 설치했나요? Dannex Download Manager에서 옵션 > 일반 > 브라우저 통합 테스트를 여세요."
+    "message": "이미 설치했나요? DDownloader에서 옵션 > 일반 > 브라우저 통합 테스트를 여세요."
   },
   "page_try_again": {
     "message": "다시 시도"
   },
   "page_app_options": {
-    "message": "Dannex Download Manager 옵션 열기"
+    "message": "DDownloader 옵션 열기"
   },
   "page_duplicate_title": {
     "message": "이 복사본 제거"
@@ -411,10 +411,10 @@
     "message": "확장 프로그램 페이지 열기"
   },
   "page_update_app_how": {
-    "message": "Dannex Download Manager에서 도움말 > 업데이트 확인..."
+    "message": "DDownloader에서 도움말 > 업데이트 확인..."
   },
   "page_behind": {
-    "message": "이 확장 프로그램의 새 버전이 Dannex Download Manager $version$에 포함되어 있습니다.",
+    "message": "이 확장 프로그램의 새 버전이 DDownloader $version$에 포함되어 있습니다.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "확장 프로그램을 다시 로드해야 사용할 수 있습니다."
   },
   "page_behind_other": {
-    "message": "이 확장 프로그램을 추가했던 것처럼 Dannex Download Manager 폴더에서 새 버전을 추가하세요."
+    "message": "이 확장 프로그램을 추가했던 것처럼 DDownloader 폴더에서 새 버전을 추가하세요."
   },
   "page_check_updates": {
     "message": "업데이트 확인"

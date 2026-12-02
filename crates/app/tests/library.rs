@@ -2,7 +2,7 @@
 //! downloads (two episodes of a show and a film, clips made by the player's own encoder), the
 //! first episode left at 30 s of its 120 in the player's memory. The app's Library finds them
 //! (a show of two episodes, a film, the episode in Continue watching); its Continue watching's
-//! first entry played (`/show library:play`) starts the Dannex Player, headless, with the show's
+//! first entry played (`/show library:play`) starts the DDownloader Player, headless, with the show's
 //! two episodes, at the place it was left: stopped a few seconds later, the place it remembers
 //! is past 30 s (from the start it would be a few seconds in, and not remembered at all).
 //!
@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_ddownloader");
 
 fn log(data: &Path) -> String {
     std::fs::read_to_string(data.join("logs").join("ddm.log")).unwrap_or_default()

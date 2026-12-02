@@ -2,10 +2,10 @@
 // texts in the browser's language (_locales), laid out in its direction. Loaded first, before each
 // page's own script (one global scope).
 const ext = globalThis.browser ?? globalThis.chrome;
-const HELP = "https://dannex.kavangi.co.ke/help/browser-help.html";
+const HELP = "https://www.ddownloader.tech/help/browser-help.html";
 // Support DDM: the maintainer's GitHub Sponsors page, a plain link in each page's footer (a new
 // tab, opened only by a click).
-const SUPPORT = "https://github.com/sponsors/Riskraptor";
+const SUPPORT = "https://www.ddownloader.tech";
 const t = (key, ...subs) => ext.i18n.getMessage(key, subs) || key;
 const $ = (id) => document.getElementById(id);
 const ask = (m) => Promise.resolve(ext.runtime.sendMessage(m)).catch(() => ({ ok: false }));

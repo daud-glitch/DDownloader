@@ -9,7 +9,7 @@ use mdm_tools::update as tools;
 use super::super::job::Shared;
 use super::super::{Failure, Next, Phase};
 use super::{
-    Here, drop_stage, fresh_stage, has_program, no_return, restart, room, size_of, test_hold,
+    Here, drop_stage, fresh_stage, no_return, program_in, restart, room, size_of, test_hold,
 };
 
 /// The environment the setup's shell finds its paths in (paths of any characters never pass
@@ -47,15 +47,15 @@ pub(super) fn zip(file: &Path, here: &Here, keep: &[&str], sh: &Shared) -> Resul
     let new = tools::unzip_until(file, &stage, &|| sh.stopped())
         .map(|_| tools::single_folder(&stage))
         .map_err(|e| Failure::from_tools(&e))
-        .and_then(|new| has_program(new, &here.exe_name));
-    let new = new.inspect_err(|_| drop_stage(&stage))?;
+        .and_then(|new| program_in(new, &here.exe_name));
+    let (new, program) = new.inspect_err(|_| drop_stage(&stage))?;
     test_hold("MDM_TEST_UPDATE_PREPARE_HOLD", sh);
     no_return(sh, Phase::Replacing).inspect_err(|_| drop_stage(&stage))?;
-    let swapped = tools::swap_in(&new, dir, keep, &[&here.exe_name]);
+    let swapped = tools::swap_in(&new, dir, keep, &[&program]);
     drop_stage(&stage);
     swapped.map_err(|e| Failure::from_tools(&e))?;
     tools::remove_former(dir);
-    Ok(restart(&here.exe))
+    Ok(restart(&here.dir.join(&program)))
 }
 
 /// The command that runs the downloaded setup `setup` (see [`SETUP_SHELL`]), with no window of

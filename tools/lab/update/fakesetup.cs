@@ -4,7 +4,7 @@
 //   - run as `setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /relaunch=1`;
 //   - waits until the running copy's files can be replaced (the real setup asks DDM to quit and
 //     uses the Restart Manager), then puts the new files in;
-//   - with /relaunch=1 starts `dannexdownloadmanager.exe /updated` once installed;
+//   - with /relaunch=1 starts `ddownloader.exe /updated` once installed;
 //   - ends with the setup's exit code (0 installed; 2 cancelled before installing, as when its
 //     password prompt is declined).
 // What it installs, where, and how it ends come from the test, through the environment:
@@ -74,7 +74,7 @@ class FakeSetup
         Note("installed");
         if (Array.IndexOf(args, "/relaunch=1") >= 0)
         {
-            Process.Start(Path.Combine(to, "dannexdownloadmanager.exe"), "/updated");
+            Process.Start(Path.Combine(to, "ddownloader.exe"), "/updated");
             Note("started the new copy");
         }
         return 0;

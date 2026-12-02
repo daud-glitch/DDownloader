@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Persian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Persian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -295,19 +295,19 @@ ShutdownBlockReasonUninstallingApp=در حال حذف نصب %1.
 TaskBrowser=تنظیم یکپارچه‌سازی &مرورگر (Chrome، Edge، Brave، Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=باز کردن فایل‌های .&torrent و لینک‌های مگنت با DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=نصب Dannex &Player برای تماشای ویدیوها هنگام بارگیری
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=نصب DDownloader &Player برای تماشای ویدیوها هنگام بارگیری
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=شروع DDM هنگام راه‌اندازی &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=چند گزینه
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager می‌تواند این موارد را برای شما تنظیم کند.
+ChoicesDesc=DDownloader Download Manager می‌تواند این موارد را برای شما تنظیم کند.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=راه‌اندازی برخی بخش‌ها دفعه بعد که به اینترنت وصل شوید، کامل می‌شود.
 ;en Launch=Start {#AppName}
-Launch=شروع Dannex Download Manager
+Launch=شروع DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=افزودن Dannex Download Manager به &مرورگر من
+AddExtension=افزودن DDownloader Download Manager به &مرورگر من
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=آیا فهرست دانلود و تنظیمات شما نیز حذف شود؟%n%nفایل‌های دانلود شده شما در هر صورت دست‌نخورده باقی می‌مانند.

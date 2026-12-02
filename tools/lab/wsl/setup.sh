@@ -38,7 +38,7 @@
 #   wsl -d mdm-lab -- bash ~/lab/tools/build.sh --release main       # fat LTO, what ships: main-release
 # A branch, pr/<number> or a commit is fetched and checked out (detached), built with the vmtest
 # profile (release without LTO, incremental) on every core, and its four programs
-# (dannexdownloadmanager, -nmhost, -cli, labserver) copied to ~/lab/bin/<label>/ with a COMMIT
+# (ddownloader, -nmhost, -cli, labserver) copied to ~/lab/bin/<label>/ with a COMMIT
 # file. The target folder stays, so the next build recompiles only what changed. The log is
 # ~/lab/build.log. Builds take turns (a lock): every caller shares the one checkout. From Windows
 # the builds are at \\wsl$\mdm-lab\home\lab\lab\bin\.
@@ -71,7 +71,7 @@
 # :99 at 1600x1000, a session bus, and Metacity (GNOME's window manager, without a compositor) for
 # title bars and borders. For anything else on that screen:
 #   . ~/lab/tools/env.sh && bash ~/lab/tools/screen.sh start
-#   ~/lab/bin/main/dannexdownloadmanager &     # on :99, never on Windows
+#   ~/lab/bin/main/ddownloader &     # on :99, never on Windows
 #   import -window root /tmp/screen.png        # or capture.py <window id> <out.png>
 #   bash ~/lab/tools/screen.sh stop            # DDM, the lab server and the screen ended
 #
@@ -106,7 +106,7 @@
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "run as root: wsl -d mdm-lab -u root -- bash $0" >&2; exit 2; }
 user=lab
-repo_url=https://github.com/Riskraptor/dannexdownloadmanager.git
+repo_url=https://www.ddownloader.tech.git
 export DEBIAN_FRONTEND=noninteractive
 
 # --- The distribution's own settings (per distribution; .wslconfig is global and stays as it is).

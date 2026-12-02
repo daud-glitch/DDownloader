@@ -46,7 +46,7 @@ The queues are on the left, with **Download limits** below them. The right side 
 ## Schedule: starting and stopping on time
 
 - **Download once** or **Keep finished files** — the queue's kind, shown at the top: the Main download queue lets each finished download go, the Synchronization queue keeps them.
-- **Start when Dannex Download Manager starts** — start the queue whenever DDM starts.
+- **Start when DDownloader starts** — start the queue whenever DDM starts.
 - **Start at** — a time, then either:
   - **Once on** a date, or
   - **Repeat on** the days you tick.
@@ -100,7 +100,7 @@ sudo pmset repeat wakeorpoweron MTWRFSU 22:59:00
 
 - **When done, open this file** — for example a sound, a script or a program. **...** picks the file.
 - **End the dial-up connection when done** — for a dial-up connection, if you use one (Windows).
-- **Close Dannex Download Manager when done**.
+- **Close DDownloader when done**.
 - **When done, turn off the computer** — choose **Shut down**, **Sleep** or **Hibernate**.
   - DDM first shows a 30-second countdown. **Cancel** stops it; **Turn off now** goes ahead at once.
   - **Don't wait for programs that hold it up** closes programs that would otherwise hold the computer up (unsaved work in them is lost).

@@ -1,6 +1,6 @@
-//! `dannexdownloadmanager-cli`'s commands. The app's program carries them (#25: one download
-//! engine shipped, not two): `dannexdownloadmanager-cli` (main.rs) is a small launcher that runs
-//! `dannexdownloadmanager --cli <arguments>`, and the app's `main` hands those to [`main`].
+//! `ddownloader-cli`'s commands. The app's program carries them (#25: one download
+//! engine shipped, not two): `ddownloader-cli` (main.rs) is a small launcher that runs
+//! `ddownloader --cli <arguments>`, and the app's `main` hands those to [`main`].
 
 use std::ffi::OsString;
 use std::io::Write;
@@ -39,10 +39,10 @@ use self::watch::*;
 #[derive(Parser)]
 #[command(
     version,
-    about = "Dannex Download Manager command line",
-    long_about = "Dannex Download Manager command line: downloads, videos and torrents without the \
+    about = "DDownloader command line",
+    long_about = "DDownloader command line: downloads, videos and torrents without the \
                   window, and the running app's automation API. Guide: \
-                  https://github.com/Riskraptor/dannexdownloadmanager/blob/main/docs/command-line.md"
+                  https://www.ddownloader.tech/blob/main/docs/command-line.md"
 )]
 struct Cli {
     /// Print JSON for programs: one object per line (`progress` events, then `done`, `paused`
@@ -167,7 +167,7 @@ impl std::error::Error for Reported {}
 pub const FLAG: &str = "--cli";
 
 /// The launcher's name, which the commands' help and messages show.
-pub const NAME: &str = "dannexdownloadmanager-cli";
+pub const NAME: &str = "ddownloader-cli";
 
 /// The app's program, started for the command line.
 pub struct Launch {
@@ -213,7 +213,7 @@ pub fn launched(args: Vec<OsString>) -> Option<Launch> {
     })
 }
 
-/// Run the command line `args` (without the program's name): what `dannexdownloadmanager-cli`
+/// Run the command line `args` (without the program's name): what `ddownloader-cli`
 /// does, its output, and its exit code (1 when a command fails).
 pub fn main(args: Vec<OsString>) -> ExitCode {
     main_with(args, None)

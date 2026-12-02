@@ -23,7 +23,7 @@ export const proxyLog = [];
 export const PAC = `function FindProxyForURL(url, host) { return host === "${PROXY_HOST}" ? "PROXY 127.0.0.1:${PROXY_PORT}" : "DIRECT"; }`;
 // The extension's own address in Firefox (moz-extension://UUID/), fixed in the test profile so
 // its pages (the status and options pages) can be opened in a tab.
-export const FIREFOX_ID = "integration@dannexdownloadmanager.com";
+export const FIREFOX_ID = "integration@ddownloader.tech";
 // The extensions the browsers load: pack.ps1's, or their copies for E2E_HOST_NAME (testHost).
 export let chromiumExtension = path.join(root, "target", "extension", "chromium");
 export let firefoxExtension = { type: "archivePath", path: path.join(root, "target", "extension", "ddm-firefox.xpi") };

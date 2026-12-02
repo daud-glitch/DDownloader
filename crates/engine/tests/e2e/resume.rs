@@ -280,8 +280,8 @@ async fn pause_and_resume_continues_where_it_stopped() {
     );
 }
 
-/// A download Dannex 0.6.5 or earlier stopped has `<file>.mdm.part` and `<file>.mdm.json`:
-/// given its old state file (`dannexdownloadmanager-cli resume x.mdm.json`), it continues where
+/// A download DDownloader 0.6.5 or earlier stopped has `<file>.mdm.part` and `<file>.mdm.json`:
+/// given its old state file (`ddownloader-cli resume x.mdm.json`), it continues where
 /// it stopped, under today's names (`.ddm.part`, `.ddm.json`), and no file keeps the old name.
 #[tokio::test]
 async fn a_download_stopped_under_the_former_names_resumes_as_ddm() {

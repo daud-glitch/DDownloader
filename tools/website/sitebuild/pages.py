@@ -169,7 +169,7 @@ def build_news() -> None:
   <link href="{SITE}/news.xml" rel="self"/>
   <link href="{SITE}/news.html"/>
   <updated>{TODAY}T00:00:00Z</updated>
-  <author><name>Dannex Download Manager contributors</name></author>
+  <author><name>DDownloader contributors</name></author>
 {chr(10).join(entries)}
 </feed>
 """
@@ -238,7 +238,7 @@ def build_repo_pages() -> None:
       {page_tools("CONTRIBUTING.md", path, "Contributing")}
     </div>"""
     write(path, f"Contribute — {NAME}",
-          "How to help Dannex Download Manager: report bugs, fix translations, build it from source and send pull requests. The checks CI runs and the project's rules.",
+          "How to help DDownloader: report bugs, fix translations, build it from source and send pull requests. The checks CI runs and the project's rules.",
           body, jsonld=[crumbs_ld(trail)], priority="0.5")
 
 

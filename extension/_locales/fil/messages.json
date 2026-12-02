@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Ipinapadala ang mga file, link at video na dina-download mo sa browser sa Dannex Download Manager app sa iyong computer."
+    "message": "Ipinapadala ang mga file, link at video na dina-download mo sa browser sa DDownloader app sa iyong computer."
   },
   "menu": {
     "message": "I-download gamit ang DDM"
@@ -36,7 +36,7 @@
     "message": "Ipinadala sa DDM"
   },
   "video_failed": {
-    "message": "Hindi naka-install ang Dannex Download Manager o hindi nagsimula"
+    "message": "Hindi naka-install ang DDownloader o hindi nagsimula"
   },
   "video_drag": {
     "message": "I-drag para ilipat ito sa gilid ng video"
@@ -54,28 +54,28 @@
     "message": "I-download ang lahat ng video at audio gamit ang DDM"
   },
   "status_not_installed": {
-    "message": "Hindi naka-install ang Dannex Download Manager"
+    "message": "Hindi naka-install ang DDownloader"
   },
   "status_installed": {
-    "message": "Naka-install ang Dannex Download Manager"
+    "message": "Naka-install ang DDownloader"
   },
   "status_forbidden": {
-    "message": "I-update ang Dannex Download Manager"
+    "message": "I-update ang DDownloader"
   },
   "status_not_running": {
-    "message": "Hindi nagsimula ang Dannex Download Manager"
+    "message": "Hindi nagsimula ang DDownloader"
   },
   "status_host_failed": {
-    "message": "May humaharang sa Dannex Download Manager"
+    "message": "May humaharang sa DDownloader"
   },
   "status_too_large": {
-    "message": "Hindi naipadala sa Dannex Download Manager ang huling download"
+    "message": "Hindi naipadala sa DDownloader ang huling download"
   },
   "status_update_app": {
-    "message": "I-update ang Dannex Download Manager para magamit ang lahat ng kayang gawin ng extension na ito."
+    "message": "I-update ang DDownloader para magamit ang lahat ng kayang gawin ng extension na ito."
   },
   "popup_take": {
-    "message": "Ipadala ang mga download sa Dannex Download Manager"
+    "message": "Ipadala ang mga download sa DDownloader"
   },
   "popup_proxy": {
     "message": "Mag-download sa pamamagitan ng VPN o proxy ng browser na ito"
@@ -105,28 +105,28 @@
     "message": "Nanatili sa browser ang huli mong download."
   },
   "declined_file_type": {
-    "message": "Wala sa listahan ng Dannex Download Manager ang uri ng file nito (Mga Opsyon → Mga uri ng file)."
+    "message": "Wala sa listahan ng DDownloader ang uri ng file nito (Mga Opsyon → Mga uri ng file)."
   },
   "declined_site": {
-    "message": "Nasa listahan ng Dannex Download Manager ng mga site na hindi kukunin ang site nito (Mga Opsyon → Mga uri ng file)."
+    "message": "Nasa listahan ng DDownloader ng mga site na hindi kukunin ang site nito (Mga Opsyon → Mga uri ng file)."
   },
   "declined_address": {
-    "message": "Nasa listahan ng Dannex Download Manager ng mga address na hindi kukunin ang address nito (Mga Opsyon → Mga uri ng file)."
+    "message": "Nasa listahan ng DDownloader ng mga address na hindi kukunin ang address nito (Mga Opsyon → Mga uri ng file)."
   },
   "declined_small": {
-    "message": "Mas maliit ito sa pinakamaliit na file na kinukuha ng Dannex Download Manager (Mga Opsyon → Mga uri ng file)."
+    "message": "Mas maliit ito sa pinakamaliit na file na kinukuha ng DDownloader (Mga Opsyon → Mga uri ng file)."
   },
   "declined_browser": {
-    "message": "Walang tsek ang browser na ito sa Mga Opsyon → General ng Dannex Download Manager."
+    "message": "Walang tsek ang browser na ito sa Mga Opsyon → General ng DDownloader."
   },
   "declined_integration_off": {
-    "message": "Naka-off ang integrasyon ng browser sa Mga Opsyon → General ng Dannex Download Manager."
+    "message": "Naka-off ang integrasyon ng browser sa Mga Opsyon → General ng DDownloader."
   },
   "declined_site_access": {
     "message": "Hindi pinapayagan ang extension na ito sa site na iyon."
   },
   "declined_handed_back": {
-    "message": "Pinili mo ang I-download gamit ang browser para dito sa Dannex Download Manager."
+    "message": "Pinili mo ang I-download gamit ang browser para dito sa DDownloader."
   },
   "video_off": {
     "message": "Naka-off ang button ng download sa site na ito"
@@ -159,7 +159,7 @@
     "message": "Walang video na ida-download dito"
   },
   "video_playlist": {
-    "message": "Listahan ng mga video: piliin ang mga ito sa Dannex Download Manager"
+    "message": "Listahan ng mga video: piliin ang mga ito sa DDownloader"
   },
   "video_no_ytdlp": {
     "message": "Naghahanda ang DDM para sa mga video. Subukang muli sa ilang sandali."
@@ -168,7 +168,7 @@
     "message": "Masyadong natagalan ang paghahanap"
   },
   "video_busy": {
-    "message": "Abala ang Dannex Download Manager sa ibang mga video"
+    "message": "Abala ang DDownloader sa ibang mga video"
   },
   "video_queued": {
     "message": "Naidagdag sa queue"
@@ -225,7 +225,7 @@
     "message": "Ang computer na ito"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager sa ibang computer"
+    "message": "DDownloader sa ibang computer"
   },
   "popup_remote_code": {
     "message": "Code ng pagpapares"
@@ -273,13 +273,13 @@
     "message": "OFF"
   },
   "tip_on": {
-    "message": "Naka-on ang Dannex Download Manager."
+    "message": "Naka-on ang DDownloader."
   },
   "tip_off": {
-    "message": "Naka-off ang Dannex Download Manager."
+    "message": "Naka-off ang DDownloader."
   },
   "tip_remote": {
-    "message": "Pumupunta ang mga download sa Dannex Download Manager sa $address$.",
+    "message": "Pumupunta ang mga download sa DDownloader sa $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Naka-off sa Dannex Download Manager"
+    "message": "Naka-off sa DDownloader"
   },
   "status_duplicate": {
     "message": "May naka-install na isa pang kopya ng extension na ito"
@@ -318,19 +318,19 @@
     "message": "Higit pa"
   },
   "page_checking": {
-    "message": "Hinahanap ang Dannex Download Manager…"
+    "message": "Hinahanap ang DDownloader…"
   },
   "page_on_lead": {
-    "message": "Napupunta sa Dannex Download Manager ang mga download na sinimulan mo sa browser na ito."
+    "message": "Napupunta sa DDownloader ang mga download na sinimulan mo sa browser na ito."
   },
   "page_off_lead": {
     "message": "Naka-off ito, kaya nananatili sa browser na ito ang mga download."
   },
   "page_remote_title": {
-    "message": "Napupunta ang mga download sa ibang Dannex Download Manager"
+    "message": "Napupunta ang mga download sa ibang DDownloader"
   },
   "page_remote_lead": {
-    "message": "Napupunta sa Dannex Download Manager sa $address$ ang mga download na sinimulan mo sa browser na ito.",
+    "message": "Napupunta sa DDownloader sa $address$ ang mga download na sinimulan mo sa browser na ito.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Kailangan ng extension na ito ang libreng app na Dannex Download Manager. I-install ito, at kusang mag-a-update ang page na ito."
+    "message": "Kailangan ng extension na ito ang libreng app na DDownloader. I-install ito, at kusang mag-a-update ang page na ito."
   },
   "page_lead_not_running": {
-    "message": "Sinubukan itong simulan ng browser, pero masyadong natagalan. Simulan mo mismo ang Dannex Download Manager, pagkatapos ay subukan muli."
+    "message": "Sinubukan itong simulan ng browser, pero masyadong natagalan. Simulan mo mismo ang DDownloader, pagkatapos ay subukan muli."
   },
   "page_lead_host_failed": {
-    "message": "Karaniwang sanhi ang security software. Payagan ang Dannex Download Manager sa iyong antivirus program, o i-install itong muli."
+    "message": "Karaniwang sanhi ang security software. Payagan ang DDownloader sa iyong antivirus program, o i-install itong muli."
   },
   "page_lead_forbidden": {
-    "message": "Masyadong luma ang bersyong ito ng Dannex Download Manager para sa extension na ito. I-install ang pinakabago."
+    "message": "Masyadong luma ang bersyong ito ng DDownloader para sa extension na ito. I-install ang pinakabago."
   },
   "page_lead_too_large": {
     "message": "Masyadong maraming sign-in data ang ipinadala ng site. Mag-sign out sa site at mag-sign in ulit, pagkatapos ay subukan ulit."
   },
   "page_download": {
-    "message": "I-download ang Dannex Download Manager"
+    "message": "I-download ang DDownloader"
   },
   "page_files_windows": {
     "message": "Para sa Windows 10 at 11."
@@ -375,28 +375,28 @@
     "message": "Patakbuhin ang setup na na-download mo."
   },
   "page_step_macos": {
-    "message": "Buksan ang .dmg, i-drag ang Dannex Download Manager sa Applications, at simulan ito nang isang beses."
+    "message": "Buksan ang .dmg, i-drag ang DDownloader sa Applications, at simulan ito nang isang beses."
   },
   "page_step_linux": {
-    "message": "I-install ang .deb o .rpm (o patakbuhin ang AppImage), pagkatapos ay simulan ang Dannex Download Manager nang isang beses."
+    "message": "I-install ang .deb o .rpm (o patakbuhin ang AppImage), pagkatapos ay simulan ang DDownloader nang isang beses."
   },
   "page_step_other": {
-    "message": "Tumatakbo ang Dannex Download Manager sa mga computer na Windows, Mac at Linux. I-install ito sa isa, at idagdag ang extension na ito sa isang browser doon."
+    "message": "Tumatakbo ang DDownloader sa mga computer na Windows, Mac at Linux. I-install ito sa isa, at idagdag ang extension na ito sa isang browser doon."
   },
   "page_step_wait": {
-    "message": "Panatilihing bukas ang page na ito. Kusa itong magbabago kapag handa na ang Dannex Download Manager."
+    "message": "Panatilihing bukas ang page na ito. Kusa itong magbabago kapag handa na ang DDownloader."
   },
   "page_step_restart": {
     "message": "Walang nangyari makalipas ang isang minuto? I-restart ang browser."
   },
   "page_step_installed": {
-    "message": "Naka-install na? Sa Dannex Download Manager, buksan ang Mga Opsyon → General → Subukan ang integrasyon ng browser."
+    "message": "Naka-install na? Sa DDownloader, buksan ang Mga Opsyon → General → Subukan ang integrasyon ng browser."
   },
   "page_try_again": {
     "message": "Subukan muli"
   },
   "page_app_options": {
-    "message": "Buksan ang Mga Opsyon ng Dannex Download Manager"
+    "message": "Buksan ang Mga Opsyon ng DDownloader"
   },
   "page_duplicate_title": {
     "message": "Alisin ang kopyang ito"
@@ -411,10 +411,10 @@
     "message": "Buksan ang page ng mga extension"
   },
   "page_update_app_how": {
-    "message": "Sa Dannex Download Manager, piliin ang Tulong → Tingnan kung may update..."
+    "message": "Sa DDownloader, piliin ang Tulong → Tingnan kung may update..."
   },
   "page_behind": {
-    "message": "May kasamang mas bagong bersyon ng extension na ito ang Dannex Download Manager $version$.",
+    "message": "May kasamang mas bagong bersyon ng extension na ito ang DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "I-reload ang extension para magamit ito."
   },
   "page_behind_other": {
-    "message": "Idagdag ang bago mula sa folder ng Dannex Download Manager, tulad ng pagdagdag mo sa isang ito."
+    "message": "Idagdag ang bago mula sa folder ng DDownloader, tulad ng pagdagdag mo sa isang ito."
   },
   "page_check_updates": {
     "message": "Tingnan kung may update"

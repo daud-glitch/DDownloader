@@ -4,7 +4,7 @@ title: Download manager in 86 languages, right to left included
 headline: Your language, from the first window.
 line: Every display language Windows 11 offers, picked by flag, with Arabic, Hebrew and Persian right to left.
 lede: DDM speaks 86 languages, every display language Windows 11 offers, from Afrikaans to Vietnamese. In Arabic, Hebrew, Persian, Urdu and Uyghur the whole window runs from right to left.
-description: Dannex Download Manager in 86 languages: picked by flag, switched at once, right to left for Arabic, Hebrew, Persian, Urdu and Uyghur.
+description: DDownloader in 86 languages: picked by flag, switched at once, right to left for Arabic, Hebrew, Persian, Urdu and Uyghur.
 group: app
 order: 330
 since: 0.1.0

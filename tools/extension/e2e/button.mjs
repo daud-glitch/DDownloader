@@ -104,7 +104,7 @@ export async function hover(session, v) {
 }
 
 // After a click on the button's main part: its qualities' menu opens (DDM looks the video up),
-// and its "Open in Dannex Download Manager…" is clicked, as a user does, which opens the app's
+// and its "Open in DDownloader…" is clicked, as a user does, which opens the app's
 // Download video window, as the click itself did before the menu. A click the app leaves to the
 // window (an older app, a Drive file, no lookups) opens it without the menu: nothing to choose.
 // "menu" or "window", whichever opened it.
@@ -120,7 +120,7 @@ export async function openInMdm(session, pid) {
     const opened = await until("the Download video window", 3000, () => appWindows(pid).includes(VIDEO_WINDOW)).catch(() => false);
     if (opened) return "menu";
   }
-  throw new Error(`"Open in Dannex Download Manager…" opened no window`);
+  throw new Error(`"Open in DDownloader…" opened no window`);
 }
 
 // Where the button's main part is (its .go, read through its closed shadow root: at its left

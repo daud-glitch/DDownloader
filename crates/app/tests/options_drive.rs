@@ -20,7 +20,7 @@ use std::time::{Duration, Instant};
 
 use mdm_labserver::{Config, LabServer};
 
-const APP: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_ddownloader");
 
 /// The app's process, ended with the test whatever happens.
 struct Process(Child);
@@ -301,10 +301,7 @@ $script:found
 
     impl RunValue {
         pub fn new() -> Self {
-            RunValue(format!(
-                "DannexDownloadManagerTestOptions{}",
-                std::process::id()
-            ))
+            RunValue(format!("DDownloaderTestOptions{}", std::process::id()))
         }
 
         /// The command it holds, if it is there.
@@ -331,7 +328,7 @@ $script:found
     }
 }
 
-/// General → "Launch Dannex Download Manager on startup", ticked and OK: the startup entry is
+/// General → "Launch DDownloader on startup", ticked and OK: the startup entry is
 /// written (the program, with `/startup`) and the setting saved; unticked and OK: the entry goes.
 #[cfg(windows)]
 #[test]
@@ -355,7 +352,7 @@ fn launch_on_startup_writes_and_removes_the_startup_entry() {
     assert_eq!(run.read(), None, "no startup entry before");
 
     show(&data, "options");
-    click_when_there(&mut app, &data, "Launch Dannex Download Manager on startup");
+    click_when_there(&mut app, &data, "Launch DDownloader on startup");
     click_when_there(&mut app, &data, "OK");
     wait_until(
         &mut app,
@@ -366,7 +363,7 @@ fn launch_on_startup_writes_and_removes_the_startup_entry() {
     );
     let entry = run.read().unwrap();
     assert!(
-        entry.contains("dannexdownloadmanager") && entry.ends_with("/startup"),
+        entry.contains("ddownloader") && entry.ends_with("/startup"),
         "{entry}"
     );
     wait_until(
@@ -378,7 +375,7 @@ fn launch_on_startup_writes_and_removes_the_startup_entry() {
     );
 
     show(&data, "options");
-    click_when_there(&mut app, &data, "Launch Dannex Download Manager on startup");
+    click_when_there(&mut app, &data, "Launch DDownloader on startup");
     click_when_there(&mut app, &data, "OK");
     wait_until(
         &mut app,
@@ -554,7 +551,7 @@ fn open_with_and_the_extension_offer_are_reachable() {
         &data,
         "the extension's window",
         Duration::from_secs(10),
-        || has_window(pid, "Add Dannex Download Manager to your browser"),
+        || has_window(pid, "Add DDownloader to your browser"),
     );
     quit(&mut app, &data);
 }

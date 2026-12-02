@@ -45,7 +45,7 @@ impl StartLook {
             })
             .unwrap_or_else(|| me.dest.clone())
         };
-        // Its files under a former name (`.mdm.part`, Dannex up to 0.6.5) take today's first.
+        // Its files under a former name (`.mdm.part`, DDownloader up to 0.6.5) take today's first.
         if !self.fresh {
             mdm_engine::state::migrate_legacy(&dest);
         }

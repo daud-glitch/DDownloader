@@ -223,7 +223,7 @@ pub(super) fn log_left(
 /// A line in DDM's log (`<data>/logs/ddm.log`, crates/crash/src/logs.rs), dated as the app's
 /// own lines: the host runs apart from the app, which may not be running at all. Appended
 /// whole, so it never splits a line the app writes at the same time. The log under its former
-/// name (`mdm.log`, Dannex up to 0.6.5) takes today's first, as the app's start does.
+/// name (`mdm.log`, DDownloader up to 0.6.5) takes today's first, as the app's start does.
 pub(super) fn log_line(message: &str) {
     // Unit tests run without a data folder of their own: never into the real DDM's log
     // (tests/host.rs runs the program with its own and reads what it wrote).

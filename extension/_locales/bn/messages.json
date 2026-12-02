@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "আপনি ব্রাউজারে যে ফাইল, লিংক ও ভিডিও ডাউনলোড করেন, সেগুলো আপনার কম্পিউটারের Dannex Download Manager অ্যাপে পাঠায়।"
+    "message": "আপনি ব্রাউজারে যে ফাইল, লিংক ও ভিডিও ডাউনলোড করেন, সেগুলো আপনার কম্পিউটারের DDownloader অ্যাপে পাঠায়।"
   },
   "menu": {
     "message": "DDM দিয়ে ডাউনলোড করুন"
@@ -36,7 +36,7 @@
     "message": "DDM-এ পাঠানো হয়েছে"
   },
   "video_failed": {
-    "message": "Dannex Download Manager ইনস্টল করা নেই বা চালু হয়নি"
+    "message": "DDownloader ইনস্টল করা নেই বা চালু হয়নি"
   },
   "video_drag": {
     "message": "ভিডিওর প্রান্ত বরাবর সরাতে টেনে আনুন"
@@ -54,28 +54,28 @@
     "message": "DDM দিয়ে সমস্ত ভিডিও ও অডিও ডাউনলোড করুন"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager ইনস্টল করা নেই"
+    "message": "DDownloader ইনস্টল করা নেই"
   },
   "status_installed": {
-    "message": "Dannex Download Manager ইনস্টল করা আছে"
+    "message": "DDownloader ইনস্টল করা আছে"
   },
   "status_forbidden": {
-    "message": "Dannex Download Manager আপডেট করুন"
+    "message": "DDownloader আপডেট করুন"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager চালু হয়নি"
+    "message": "DDownloader চালু হয়নি"
   },
   "status_host_failed": {
-    "message": "কিছু একটি Dannex Download Manager-কে আটকে দিচ্ছে"
+    "message": "কিছু একটি DDownloader-কে আটকে দিচ্ছে"
   },
   "status_too_large": {
-    "message": "শেষ ডাউনলোডটি Dannex Download Manager-এ যেতে পারেনি"
+    "message": "শেষ ডাউনলোডটি DDownloader-এ যেতে পারেনি"
   },
   "status_update_app": {
-    "message": "এই এক্সটেনশনের সব সুবিধা পেতে Dannex Download Manager আপডেট করুন।"
+    "message": "এই এক্সটেনশনের সব সুবিধা পেতে DDownloader আপডেট করুন।"
   },
   "popup_take": {
-    "message": "ডাউনলোড Dannex Download Manager-এ পাঠান"
+    "message": "ডাউনলোড DDownloader-এ পাঠান"
   },
   "popup_proxy": {
     "message": "এই ব্রাউজারের ভিপিএন বা প্রক্সির মাধ্যমে ডাউনলোড করুন"
@@ -105,28 +105,28 @@
     "message": "আপনার শেষ ডাউনলোডটি ব্রাউজারেই রয়ে গেছে।"
   },
   "declined_file_type": {
-    "message": "এর ফাইলের ধরন Dannex Download Manager-এর তালিকায় নেই (সেটিংস → ফাইলের ধরন)।"
+    "message": "এর ফাইলের ধরন DDownloader-এর তালিকায় নেই (সেটিংস → ফাইলের ধরন)।"
   },
   "declined_site": {
-    "message": "এর সাইট Dannex Download Manager-এর ছেড়ে দেওয়া সাইটের তালিকায় আছে (সেটিংস → ফাইলের ধরন)।"
+    "message": "এর সাইট DDownloader-এর ছেড়ে দেওয়া সাইটের তালিকায় আছে (সেটিংস → ফাইলের ধরন)।"
   },
   "declined_address": {
-    "message": "এর ঠিকানা Dannex Download Manager-এর ছেড়ে দেওয়া ঠিকানার তালিকায় আছে (সেটিংস → ফাইলের ধরন)।"
+    "message": "এর ঠিকানা DDownloader-এর ছেড়ে দেওয়া ঠিকানার তালিকায় আছে (সেটিংস → ফাইলের ধরন)।"
   },
   "declined_small": {
-    "message": "এটি Dannex Download Manager-এর নেওয়া ক্ষুদ্রতম ফাইলের চেয়েও ছোট (সেটিংস → ফাইলের ধরন)।"
+    "message": "এটি DDownloader-এর নেওয়া ক্ষুদ্রতম ফাইলের চেয়েও ছোট (সেটিংস → ফাইলের ধরন)।"
   },
   "declined_browser": {
-    "message": "এই ব্রাউজারটি Dannex Download Manager-এর সেটিংস → সাধারণে চিহ্নিত করা নেই।"
+    "message": "এই ব্রাউজারটি DDownloader-এর সেটিংস → সাধারণে চিহ্নিত করা নেই।"
   },
   "declined_integration_off": {
-    "message": "Dannex Download Manager-এর সেটিংস → সাধারণে ব্রাউজার ইন্টিগ্রেশন বন্ধ আছে।"
+    "message": "DDownloader-এর সেটিংস → সাধারণে ব্রাউজার ইন্টিগ্রেশন বন্ধ আছে।"
   },
   "declined_site_access": {
     "message": "এই এক্সটেনশন ওই সাইটে অনুমোদিত নয়।"
   },
   "declined_handed_back": {
-    "message": "আপনি Dannex Download Manager-এ এই ডাউনলোডের জন্য “ব্রাউজার দিয়ে ডাউনলোড করুন” বেছে নিয়েছেন।"
+    "message": "আপনি DDownloader-এ এই ডাউনলোডের জন্য “ব্রাউজার দিয়ে ডাউনলোড করুন” বেছে নিয়েছেন।"
   },
   "video_off": {
     "message": "এই সাইটে ডাউনলোড বোতামটি বন্ধ আছে"
@@ -159,7 +159,7 @@
     "message": "এখানে ডাউনলোড করার মতো কোনো ভিডিও নেই"
   },
   "video_playlist": {
-    "message": "ভিডিওর তালিকা: Dannex Download Manager-এ বেছে নিন"
+    "message": "ভিডিওর তালিকা: DDownloader-এ বেছে নিন"
   },
   "video_no_ytdlp": {
     "message": "DDM ভিডিওর জন্য প্রস্তুত হচ্ছে। একটু পরে আবার চেষ্টা করুন।"
@@ -168,7 +168,7 @@
     "message": "খুঁজতে অনেক বেশি সময় লেগেছে"
   },
   "video_busy": {
-    "message": "Dannex Download Manager অন্য ভিডিওর কাজে ব্যস্ত"
+    "message": "DDownloader অন্য ভিডিওর কাজে ব্যস্ত"
   },
   "video_queued": {
     "message": "কিউতে যোগ করা হয়েছে"
@@ -225,7 +225,7 @@
     "message": "এই কম্পিউটার"
   },
   "popup_send_remote": {
-    "message": "অন্য কম্পিউটারে Dannex Download Manager"
+    "message": "অন্য কম্পিউটারে DDownloader"
   },
   "popup_remote_code": {
     "message": "পেয়ারিং কোড"
@@ -273,13 +273,13 @@
     "message": "বন্ধ"
   },
   "tip_on": {
-    "message": "Dannex Download Manager চালু আছে।"
+    "message": "DDownloader চালু আছে।"
   },
   "tip_off": {
-    "message": "Dannex Download Manager বন্ধ আছে।"
+    "message": "DDownloader বন্ধ আছে।"
   },
   "tip_remote": {
-    "message": "ডাউনলোডগুলি $address$-এ থাকা Dannex Download Manager-এ যায়।",
+    "message": "ডাউনলোডগুলি $address$-এ থাকা DDownloader-এ যায়।",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Dannex Download Manager-এ বন্ধ করা আছে"
+    "message": "DDownloader-এ বন্ধ করা আছে"
   },
   "status_duplicate": {
     "message": "এই এক্সটেনশনের আরেকটি কপি ইনস্টল করা আছে"
@@ -318,19 +318,19 @@
     "message": "আরও"
   },
   "page_checking": {
-    "message": "Dannex Download Manager খোঁজা হচ্ছে…"
+    "message": "DDownloader খোঁজা হচ্ছে…"
   },
   "page_on_lead": {
-    "message": "এই ব্রাউজারে শুরু করা ডাউনলোড Dannex Download Manager-এ যায়।"
+    "message": "এই ব্রাউজারে শুরু করা ডাউনলোড DDownloader-এ যায়।"
   },
   "page_off_lead": {
     "message": "এটি বন্ধ আছে, তাই ডাউনলোড এই ব্রাউজারেই থাকে।"
   },
   "page_remote_title": {
-    "message": "ডাউনলোড অন্য একটি Dannex Download Manager-এ যায়"
+    "message": "ডাউনলোড অন্য একটি DDownloader-এ যায়"
   },
   "page_remote_lead": {
-    "message": "এই ব্রাউজারে শুরু করা ডাউনলোড $address$-এ থাকা Dannex Download Manager-এ যায়।",
+    "message": "এই ব্রাউজারে শুরু করা ডাউনলোড $address$-এ থাকা DDownloader-এ যায়।",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "এই এক্সটেনশনের জন্য বিনামূল্যের Dannex Download Manager অ্যাপটি প্রয়োজন। এটি ইনস্টল করুন, এই পৃষ্ঠাটি নিজে থেকেই আপডেট হবে।"
+    "message": "এই এক্সটেনশনের জন্য বিনামূল্যের DDownloader অ্যাপটি প্রয়োজন। এটি ইনস্টল করুন, এই পৃষ্ঠাটি নিজে থেকেই আপডেট হবে।"
   },
   "page_lead_not_running": {
-    "message": "ব্রাউজার এটি চালু করার চেষ্টা করেছিল, কিন্তু অনেক সময় লেগেছে। নিজে Dannex Download Manager চালু করুন, তারপর আবার চেষ্টা করুন।"
+    "message": "ব্রাউজার এটি চালু করার চেষ্টা করেছিল, কিন্তু অনেক সময় লেগেছে। নিজে DDownloader চালু করুন, তারপর আবার চেষ্টা করুন।"
   },
   "page_lead_host_failed": {
-    "message": "সাধারণত নিরাপত্তা সফটওয়্যারই এর কারণ। আপনার অ্যান্টিভাইরাস প্রোগ্রামে Dannex Download Manager-কে অনুমতি দিন, অথবা এটি আবার ইনস্টল করুন।"
+    "message": "সাধারণত নিরাপত্তা সফটওয়্যারই এর কারণ। আপনার অ্যান্টিভাইরাস প্রোগ্রামে DDownloader-কে অনুমতি দিন, অথবা এটি আবার ইনস্টল করুন।"
   },
   "page_lead_forbidden": {
-    "message": "Dannex Download Manager-এর এই সংস্করণ এই এক্সটেনশনের জন্য খুব পুরোনো। সর্বশেষটি ইনস্টল করুন।"
+    "message": "DDownloader-এর এই সংস্করণ এই এক্সটেনশনের জন্য খুব পুরোনো। সর্বশেষটি ইনস্টল করুন।"
   },
   "page_lead_too_large": {
     "message": "সাইটটি অনেক বেশি সাইন-ইন ডেটা পাঠিয়েছে। সাইট থেকে সাইন আউট করে আবার সাইন ইন করুন, তারপর আবার চেষ্টা করুন।"
   },
   "page_download": {
-    "message": "Dannex Download Manager ডাউনলোড করুন"
+    "message": "DDownloader ডাউনলোড করুন"
   },
   "page_files_windows": {
     "message": "Windows 10 ও 11-এর জন্য।"
@@ -375,28 +375,28 @@
     "message": "ডাউনলোড করা সেটআপ চালান।"
   },
   "page_step_macos": {
-    "message": ".dmg খুলুন, Dannex Download Manager-কে Applications-এ টেনে আনুন এবং একবার চালু করুন।"
+    "message": ".dmg খুলুন, DDownloader-কে Applications-এ টেনে আনুন এবং একবার চালু করুন।"
   },
   "page_step_linux": {
-    "message": ".deb বা .rpm ইনস্টল করুন (বা AppImage চালান), তারপর Dannex Download Manager একবার চালু করুন।"
+    "message": ".deb বা .rpm ইনস্টল করুন (বা AppImage চালান), তারপর DDownloader একবার চালু করুন।"
   },
   "page_step_other": {
-    "message": "Dannex Download Manager Windows, Mac ও Linux কম্পিউটারে চলে। এটি কোনো একটিতে ইনস্টল করুন এবং সেখানে কোনো ব্রাউজারে এই এক্সটেনশন যোগ করুন।"
+    "message": "DDownloader Windows, Mac ও Linux কম্পিউটারে চলে। এটি কোনো একটিতে ইনস্টল করুন এবং সেখানে কোনো ব্রাউজারে এই এক্সটেনশন যোগ করুন।"
   },
   "page_step_wait": {
-    "message": "এই পৃষ্ঠাটি খোলা রাখুন। Dannex Download Manager প্রস্তুত হলে এটি নিজে থেকেই বদলে যায়।"
+    "message": "এই পৃষ্ঠাটি খোলা রাখুন। DDownloader প্রস্তুত হলে এটি নিজে থেকেই বদলে যায়।"
   },
   "page_step_restart": {
     "message": "এক মিনিট পরেও কিছু হয়নি? ব্রাউজার পুনরায় চালু করুন।"
   },
   "page_step_installed": {
-    "message": "আগে থেকেই ইনস্টল করা আছে? Dannex Download Manager-এ সেটিংস → সাধারণ → ব্রাউজার ইন্টিগ্রেশন পরীক্ষা করুন নির্বাচন করুন।"
+    "message": "আগে থেকেই ইনস্টল করা আছে? DDownloader-এ সেটিংস → সাধারণ → ব্রাউজার ইন্টিগ্রেশন পরীক্ষা করুন নির্বাচন করুন।"
   },
   "page_try_again": {
     "message": "আবার চেষ্টা করুন"
   },
   "page_app_options": {
-    "message": "Dannex Download Manager-এর সেটিংস খুলুন"
+    "message": "DDownloader-এর সেটিংস খুলুন"
   },
   "page_duplicate_title": {
     "message": "এই কপি সরান"
@@ -411,10 +411,10 @@
     "message": "এক্সটেনশন পৃষ্ঠা খুলুন"
   },
   "page_update_app_how": {
-    "message": "Dannex Download Manager-এ নির্বাচন করুন: সহায়তা → আপডেটের জন্য পরীক্ষা করুন..."
+    "message": "DDownloader-এ নির্বাচন করুন: সহায়তা → আপডেটের জন্য পরীক্ষা করুন..."
   },
   "page_behind": {
-    "message": "এই এক্সটেনশনের একটি নতুন সংস্করণ Dannex Download Manager $version$-এর সঙ্গে এসেছে।",
+    "message": "এই এক্সটেনশনের একটি নতুন সংস্করণ DDownloader $version$-এর সঙ্গে এসেছে।",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "ব্যবহার করতে এক্সটেনশন রিলোড করুন।"
   },
   "page_behind_other": {
-    "message": "নতুনটি Dannex Download Manager-এর ফোল্ডার থেকে যোগ করুন, যেভাবে এটি যোগ করেছিলেন।"
+    "message": "নতুনটি DDownloader-এর ফোল্ডার থেকে যোগ করুন, যেভাবে এটি যোগ করেছিলেন।"
   },
   "page_check_updates": {
     "message": "আপডেটের জন্য পরীক্ষা করুন"

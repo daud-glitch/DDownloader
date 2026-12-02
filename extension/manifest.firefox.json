@@ -4,10 +4,10 @@
     "name": "__MSG_name__",
     "version": "0.1.0",
     "description": "__MSG_description__",
-    "homepage_url": "https://dannex.kavangi.co.ke/",
+    "homepage_url": "https://www.ddownloader.tech/",
     "browser_specific_settings": {
         "gecko": {
-            "id": "integration@dannexdownloadmanager.com",
+            "id": "integration@ddownloader.tech",
             "strict_min_version": "140.0",
             "data_collection_permissions": {
                 "required": [

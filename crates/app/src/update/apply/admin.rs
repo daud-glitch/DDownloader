@@ -196,8 +196,8 @@ mod tests {
             ["/home/u/.local/share/x/updates/unpacked/DDM", "/opt/DDM"]
         );
         let app = Elevated::Folder {
-            new: Path::new("/Users/u/x/Dannex Download Manager.app"),
-            target: Path::new("/Applications/Dannex Download Manager.app"),
+            new: Path::new("/Users/u/x/DDownloader.app"),
+            target: Path::new("/Applications/DDownloader.app"),
             keep_extra: false,
         };
         assert!(!app.script().contains("cp -Rn"));
@@ -210,8 +210,8 @@ mod tests {
         assert!(osa[4].contains("with administrator privileges"));
         assert!(osa[4].contains("quoted form of (item 1 of argv)"));
         // After the script: item 2 the new app, item 3 the one it replaces.
-        assert_eq!(osa[8], "/Users/u/x/Dannex Download Manager.app");
-        assert_eq!(osa[9], "/Applications/Dannex Download Manager.app");
+        assert_eq!(osa[8], "/Users/u/x/DDownloader.app");
+        assert_eq!(osa[9], "/Applications/DDownloader.app");
         let file = Elevated::File {
             new: Path::new("/tmp/x.AppImage"),
             target: Path::new("/opt/apps/DDM.AppImage"),

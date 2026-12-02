@@ -84,7 +84,7 @@ pub(super) async fn run_resume(
         Asked::Fallback.apply(&mut opts);
     }
     shared.limiter.set(opts.speed_limit);
-    // A state file under its former name (`<file>.mdm.json`, Dannex up to 0.6.5): it and its
+    // A state file under its former name (`<file>.mdm.json`, DDownloader up to 0.6.5): it and its
     // part file take today's names first, and the download goes on from there.
     let state_file = if crate::state::is_legacy_state(&saved.dest, &state_file)
         && crate::state::migrate_legacy(&saved.dest)

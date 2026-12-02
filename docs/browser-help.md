@@ -2,7 +2,7 @@
 
 [← Back to docs index](README.md)
 
-When the browser can't hand a download to DDM, it keeps the download itself, so nothing is lost. The extension's toolbar button then turns grey with a red **!**. Click it: the extension's status page opens, says in a sentence or two what's wrong and the one thing to do, and turns into **Dannex Download Manager is installed** by itself once DDM answers (it asks again every two seconds while it is open). Its **Help** link brings you to the matching section below. You can open it any time: right-click the toolbar button → **Help**.
+When the browser can't hand a download to DDM, it keeps the download itself, so nothing is lost. The extension's toolbar button then turns grey with a red **!**. Click it: the extension's status page opens, says in a sentence or two what's wrong and the one thing to do, and turns into **DDownloader is installed** by itself once DDM answers (it asks again every two seconds while it is open). Its **Help** link brings you to the matching section below. You can open it any time: right-click the toolbar button → **Help**.
 
 To check DDM's side, open **Options → General** in DDM and click **Test browser integration...**. It checks that browser integration is on, that this is the installed copy, that the browsers can find DDM, and which browsers' extension has connected (and which copy: the Chrome Web Store's, or the one loaded from DDM's folder); **How to fix it** opens the section for the first that fails.
 
@@ -12,14 +12,14 @@ A click on the toolbar button turns taking downloads from this browser off and o
 
 | State | The button | A click | The status page says | What to do |
 |---|---|---|---|---|
-| On | In colour, no badge; the tooltip: *Dannex Download Manager is on. Click to turn it off.* | Turns it off | **Dannex Download Manager is installed**, its switch on | Nothing |
+| On | In colour, no badge; the tooltip: *DDownloader is on. Click to turn it off.* | Turns it off | **DDownloader is installed**, its switch on | Nothing |
 | Off (you turned it off) | Grey with an **X**, **OFF** | Turns it on | Installed; *It's turned off, so downloads stay in this browser.* | Click it again, or the page's switch |
-| Off in DDM's Options | Grey, **OFF** in amber | Opens the status page | **Turned off in Dannex Download Manager**, and which option | **Open Dannex Download Manager's Options**, see [below](#options) |
-| DDM isn't installed, or browser integration isn't set up | Grey, red **!** | Opens the status page | **Dannex Download Manager isn't installed**, a **Download Dannex Download Manager** button for your system (Windows setup, macOS .dmg, Linux AppImage, .deb or .rpm) and three short steps | Install DDM; the page changes by itself. [More](#not-installed) |
-| DDM didn't start in time | Grey, red **!** | Opens the status page | **Dannex Download Manager didn't start**: start it yourself, then **Try again** | [More](#not-running) |
-| The helper program stopped | Grey, red **!** | Opens the status page | **Something is blocking Dannex Download Manager**: security software; or install it again, with the download | [More](#host-failed) |
-| DDM doesn't accept this copy (DDM older than it) | Grey, red **!** | Opens the status page | **Update Dannex Download Manager**, with the download | [More](#forbidden) |
-| A download's details were too large | Grey, red **!** | Opens the status page | **The last download couldn't go to Dannex Download Manager**, and **Try again** | [More](#too-large) |
+| Off in DDM's Options | Grey, **OFF** in amber | Opens the status page | **Turned off in DDownloader**, and which option | **Open DDownloader's Options**, see [below](#options) |
+| DDM isn't installed, or browser integration isn't set up | Grey, red **!** | Opens the status page | **DDownloader isn't installed**, a **Download DDownloader** button for your system (Windows setup, macOS .dmg, Linux AppImage, .deb or .rpm) and three short steps | Install DDM; the page changes by itself. [More](#not-installed) |
+| DDM didn't start in time | Grey, red **!** | Opens the status page | **DDownloader didn't start**: start it yourself, then **Try again** | [More](#not-running) |
+| The helper program stopped | Grey, red **!** | Opens the status page | **Something is blocking DDownloader**: security software; or install it again, with the download | [More](#host-failed) |
+| DDM doesn't accept this copy (DDM older than it) | Grey, red **!** | Opens the status page | **Update DDownloader**, with the download | [More](#forbidden) |
+| A download's details were too large | Grey, red **!** | Opens the status page | **The last download couldn't go to DDownloader**, and **Try again** | [More](#too-large) |
 | DDM older than the extension | In colour; the tooltip says to update DDM | Turns it off and on | Installed, and **Help → Check for updates...** in DDM | [More](#update-app) |
 | DDM newer than the extension | In colour | Turns it off and on | Installed, and how to get the newer extension | [More](#extension-behind) |
 | Two copies in one Chrome, Edge or Brave | The Chrome Web Store's: as above. The one from DDM's folder: grey, amber **!** | The other copy: opens the status page | **Remove this copy**, with a button that removes it | [More](#two-copies) |
@@ -28,9 +28,9 @@ A click on the toolbar button turns taking downloads from this browser off and o
 | Not allowed in private windows | As above | As above | How to allow it | [More](#private) |
 | Firefox's temporary add-on | As above | As above | Firefox removes it when it closes | [More](#firefox-temporary) |
 | DDM's Options left the last download to the browser | As above | As above | *Your last download stayed in the browser*, its name, and which option | [More](#options) |
-| Another DDM chosen (**Send downloads to**) | In colour; the tooltip names it | Turns it off and on | **Downloads go to another Dannex Download Manager**, and its address | Nothing |
+| Another DDM chosen (**Send downloads to**) | In colour; the tooltip names it | Turns it off and on | **Downloads go to another DDownloader**, and its address | Nothing |
 
-Safari gives an extension's button no right-click menu: the click works the same, and **Safari → Settings → Extensions → Dannex Download Manager → Settings** opens the options page, which says when DDM can't be reached and links to the status page.
+Safari gives an extension's button no right-click menu: the click works the same, and **Safari → Settings → Extensions → DDownloader → Settings** opens the options page, which says when DDM can't be reached and links to the status page.
 
 ### Older and newer {#versions}
 
@@ -45,13 +45,13 @@ The extension and DDM tell each other their versions at each connection, and eve
 
 The browser can't find the small helper program it talks to. It is registered when DDM is installed.
 
-1. Install DDM with the setup from [the Releases page](https://github.com/Riskraptor/dannexdownloadmanager/releases/latest), and keep **Set up browser integration** ticked.
+1. Install DDM with the setup from [the Releases page](https://www.ddownloader.tech/download.html), and keep **Set up browser integration** ticked.
 2. Already installed? Open DDM, then **Options → General → Test browser integration**, and click **Set it up** if it offers to.
 3. The portable copy can't be connected: it writes nothing outside its own folder. Use the installed copy for browser integration. See [Portable mode](portable.md).
 4. On Linux and macOS, DDM sets browser integration up itself each time it starts: start DDM once. **Test browser integration** says what went wrong if it couldn't, such as **The helper program the browsers start is missing**: **Set it up** puts it back.
 5. Restart the browser after setting it up.
 6. **Zen, Helium, Brave Origin or another browser built on Firefox or Chromium, as your only browser on Linux or macOS?** Older versions of DDM set browser integration up only for the browsers they knew; the current one also knows Brave Origin and the Beta, Dev and Nightly versions of Brave, Chrome and Edge. Update DDM and start it once.
-7. **The AppImage on Linux:** the AppImage's files are gone once it quits, so DDM keeps a copy of its helper program in its data folder (`~/.local/share/dannexdownloadmanager/browser-host`) and points the browsers there. Start DDM once after moving or renaming the AppImage, or after an AppImage manager (Gear Lever, AppImageLauncher and the like) moved it, so the helper knows where to start it from.
+7. **The AppImage on Linux:** the AppImage's files are gone once it quits, so DDM keeps a copy of its helper program in its data folder (`~/.local/share/ddownloader/browser-host`) and points the browsers there. Start DDM once after moving or renaming the AppImage, or after an AppImage manager (Gear Lever, AppImageLauncher and the like) moved it, so the helper knows where to start it from.
 8. **Zen on Windows:** Zen 1.21.15b and later have a bug of their own that keeps add-ons from reaching their helper program ([zen-browser/desktop#15432](https://github.com/zen-browser/desktop/issues/15432)), with any add-on that uses one. Until Zen fixes it, Zen 1.21.14b works.
 
 ## DDM didn't start in time {#not-running}
@@ -67,7 +67,7 @@ When DDM isn't running, the browser starts it for each download and waits for it
 
 The browser started DDM's helper, but it stopped before answering. Security software is the usual cause.
 
-- Allow `dannexdownloadmanager-nmhost.exe` (in DDM's folder) in your antivirus or anti-malware program.
+- Allow `ddownloader-nmhost.exe` (in DDM's folder) in your antivirus or anti-malware program.
 - Reinstall DDM to restore its files.
 - On Linux, with Firefox or Chromium installed as a Snap, see [Flatpak and Snap browsers](#linux-sandbox).
 - Uninstalled DDM on Linux? The .deb and .rpm take their browser files with them; the AppImage's and the tar.gz's stay in your home folder: [remove them](getting-started.md#uninstall-linux), and the extension too.
@@ -81,8 +81,8 @@ DDM's helper serves only its own extension. The browser says this copy isn't one
   Until then, remove the store's copy
   and load the one in DDM's folder instead (`extension\chromium`, see
   [Browser integration](browser-integration.md#chrome-edge-brave-opera-and-vivaldi)).
-- **Two copies installed?** Open the browser's extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`) and keep only one **Dannex Download Manager**.
-- **A copy from elsewhere?** Remove it and add the extension as DDM's **Add Dannex Download Manager to your browser** window shows (see [Browser integration](browser-integration.md)).
+- **Two copies installed?** Open the browser's extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`) and keep only one **DDownloader**.
+- **A copy from elsewhere?** Remove it and add the extension as DDM's **Add DDownloader to your browser** window shows (see [Browser integration](browser-integration.md)).
 - **An older DDM?** Update DDM: a newer extension may have an ID an old helper doesn't know.
 
 ## The extension is newer than DDM {#update-app}
@@ -143,16 +143,16 @@ In Chrome, Edge and Brave you can limit an extension to some sites (right-click 
 
 ## Firefox forgets the extension after a restart {#firefox-temporary}
 
-An add-on loaded with **Load Temporary Add-on** (from `about:debugging`) is removed when Firefox closes; its status page says so. Until Dannex's add-on is on addons.mozilla.org (on its way), Firefox Developer Edition, Nightly and ESR can keep it: set `xpinstall.signatures.required` to `false` in `about:config` and install `extension\ddm-firefox.xpi` with **Install Add-on From File…** in `about:addons` ([Browser integration](browser-integration.md#firefox)). Once it is listed there, install it from its page instead: Firefox keeps that one, and updates it.
+An add-on loaded with **Load Temporary Add-on** (from `about:debugging`) is removed when Firefox closes; its status page says so. Until DDownloader's add-on is on addons.mozilla.org (on its way), Firefox Developer Edition, Nightly and ESR can keep it: set `xpinstall.signatures.required` to `false` in `about:config` and install `extension\ddm-firefox.xpi` with **Install Add-on From File…** in `about:addons` ([Browser integration](browser-integration.md#firefox)). Once it is listed there, install it from its page instead: Firefox keeps that one, and updates it.
 
 ## Linux: Flatpak and Snap browsers {#linux-sandbox}
 
 Browsers installed as a Flatpak or a Snap run in a sandbox, which decides whether they can reach DDM.
 
-- **Firefox as a Snap** (Ubuntu's own Firefox) reaches DDM through the desktop, which reads the browser files in your home folder and those the .deb or .rpm installs for everyone. The first time the extension calls DDM, the desktop asks **Allow Firefox to start WebExtension backend?** for Dannex Download Manager: choose **Allow**. After **Don't allow**, the extension says the connection failed and the desktop doesn't ask again; to be asked again, run this in a terminal, then use the extension again:
+- **Firefox as a Snap** (Ubuntu's own Firefox) reaches DDM through the desktop, which reads the browser files in your home folder and those the .deb or .rpm installs for everyone. The first time the extension calls DDM, the desktop asks **Allow Firefox to start WebExtension backend?** for DDownloader: choose **Allow**. After **Don't allow**, the extension says the connection failed and the desktop doesn't ask again; to be asked again, run this in a terminal, then use the extension again:
 
-  `gdbus call --session --dest org.freedesktop.impl.portal.PermissionStore --object-path /org/freedesktop/impl/portal/PermissionStore --method org.freedesktop.impl.portal.PermissionStore.Delete webextensions com.dannexdownloadmanager.host`
-- **Chromium as a Snap** (Ubuntu's Chromium) starts DDM's helper inside its sandbox, where it can't reach DDM, so DDM doesn't list it in **Add Dannex Download Manager to your browser**. Use Firefox, or Google Chrome from its own `.deb`.
+  `gdbus call --session --dest org.freedesktop.impl.portal.PermissionStore --object-path /org/freedesktop/impl/portal/PermissionStore --method org.freedesktop.impl.portal.PermissionStore.Delete webextensions tech.ddownloader.host`
+- **Chromium as a Snap** (Ubuntu's Chromium) starts DDM's helper inside its sandbox, where it can't reach DDM, so DDM doesn't list it in **Add DDownloader to your browser**. Use Firefox, or Google Chrome from its own `.deb`.
 - **Flatpak browsers** (such as Zen's `app.zen_browser.zen`) can't start DDM's helper, so DDM doesn't list them either. Install the browser from your distribution's packages (or the browser maker's own `.deb`, `.rpm`, tarball or AppImage) to use browser integration.
 
 ## Next steps

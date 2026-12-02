@@ -48,7 +48,7 @@ impl mdm_lan::peers::KeyStore for Keychain {
         };
         // The entry's label in the system's own keychain window (not translated: the
         // keychain keeps it).
-        let label = "Dannex Download Manager: LAN Boost pairing";
+        let label = "DDownloader: LAN Boost pairing";
         crate::secrets::System
             .write(&service, &account, label, &hex::encode(key))
             .is_ok()
@@ -109,7 +109,7 @@ pub fn computer_name() -> String {
         .unwrap_or_default();
     let name = mdm_remote::devices::clean_name(name.trim());
     if name.is_empty() {
-        "Dannex Download Manager".to_owned()
+        "DDownloader".to_owned()
     } else {
         name
     }

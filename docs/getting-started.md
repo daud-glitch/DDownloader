@@ -7,13 +7,13 @@ Builds for macOS are new and still experimental: see [On a Mac](#on-a-mac).
 
 ## Choose a download
 
-Every version is on the [Releases](https://github.com/Riskraptor/dannexdownloadmanager/releases) page. For Windows there are three files:
+Every version is on the [Releases](https://www.ddownloader.tech/download.html) page. For Windows there are three files:
 
 | File | What it is |
 |---|---|
-| `DannexDownloadManager-<version>-setup.exe` | The installer. Pick this one unless you have a reason not to. It can set up browser integration and open `.torrent` files and magnet links with DDM. |
-| `DannexDownloadManager-<version>-portable.zip` | A portable copy. The download list and settings stay in a `data` folder next to the program, and nothing is written to the registry. Browser integration needs the installer. See [Portable mode](portable.md). |
-| `DannexDownloadManager-<version>-x64.zip` | The same programs without an installer. It keeps its data in `%APPDATA%\dannexdownloadmanager`, like an installed copy. |
+| `DDownloader-<version>-setup.exe` | The installer. Pick this one unless you have a reason not to. It can set up browser integration and open `.torrent` files and magnet links with DDM. |
+| `DDownloader-<version>-portable.zip` | A portable copy. The download list and settings stay in a `data` folder next to the program, and nothing is written to the registry. Browser integration needs the installer. See [Portable mode](portable.md). |
+| `DDownloader-<version>-x64.zip` | The same programs without an installer. It keeps its data in `%APPDATA%\ddownloader`, like an installed copy. |
 
 ### On Linux
 
@@ -35,64 +35,64 @@ readers (Orca) don't read DDM's windows; browsers installed as a Flatpak can't r
 from Flathub may, through the desktop as the Snap does, but that isn't checked yet); and **View →
 Draw with → Vulkan** is a choice, OpenGL stays the default.
 
-In a Wayland session (GNOME, KDE Plasma and others), DDM's windows run through XWayland when it is there: Wayland doesn't let a program place its own windows, so DDM's menus and drop-down lists would open in the middle of the screen. To run on Wayland itself anyway, start it with `DDM_WAYLAND=1 dannexdownloadmanager`. If the system lacks a library X11 windows need (such as libxkbcommon-x11, which the .deb and .rpm bring but the AppImage and the tar.gz can't), DDM opens on Wayland instead; with no window system it can use, it names what's missing and the command that installs it.
+In a Wayland session (GNOME, KDE Plasma and others), DDM's windows run through XWayland when it is there: Wayland doesn't let a program place its own windows, so DDM's menus and drop-down lists would open in the middle of the screen. To run on Wayland itself anyway, start it with `DDM_WAYLAND=1 ddownloader`. If the system lacks a library X11 windows need (such as libxkbcommon-x11, which the .deb and .rpm bring but the AppImage and the tar.gz can't), DDM opens on Wayland instead; with no window system it can use, it names what's missing and the command that installs it.
 
 #### Uninstall on Linux {#uninstall-linux}
 
-`sudo apt remove dannexdownloadmanager` (or `sudo dnf remove dannexdownloadmanager`) removes the
+`sudo apt remove ddownloader` (or `sudo dnf remove ddownloader`) removes the
 programs, and the small files that tell your browsers where DDM's helper is: the .deb and .rpm
 install those for everyone (in `/etc` and `/usr/lib`), for Chrome, Chromium, Edge, Brave, Vivaldi,
 Helium and Firefox (the Snap too), so DDM doesn't write them in your home folder. For the AppImage
 or the tar.gz, delete the file or the folder.
 
 What DDM keeps in your home folder stays, as with any package: your list and settings
-(`~/.local/share/dannexdownloadmanager`), the AppImage's and the tar.gz's browser files, and
+(`~/.local/share/ddownloader`), the AppImage's and the tar.gz's browser files, and
 those of the browsers that read them only there (Opera, Helium, Thorium, and Firefox's forks:
 Zen, LibreWolf, Floorp, Waterfox). A package can't remove those: it never touches
 home folders. Without DDM they lead nowhere, so the extension says it can't reach DDM. To remove
 them as well, run this as each user who used DDM, **before** uninstalling:
 
 ```sh
-dannexdownloadmanager-nmhost --unregister
+ddownloader-nmhost --unregister
 ```
 
-(From the AppImage: `~/.local/share/dannexdownloadmanager/browser-host/dannexdownloadmanager-nmhost --unregister`.)
+(From the AppImage: `~/.local/share/ddownloader/browser-host/ddownloader-nmhost --unregister`.)
 Already uninstalled? This removes the same files:
 
 ```sh
-find ~/.mozilla ~/.librewolf ~/.config -name com.dannexdownloadmanager.host.json -delete 2>/dev/null
+find ~/.mozilla ~/.librewolf ~/.config -name tech.ddownloader.host.json -delete 2>/dev/null
 ```
 
 ### On a Mac
 
 The macOS builds are fresh and still experimental: we haven't tried them on a Mac ourselves yet,
 so you'd be among the first. Please
-[tell us how it went](https://github.com/Riskraptor/dannexdownloadmanager/issues/new/choose), good or bad.
+[tell us how it went](https://www.ddownloader.tech/issues/new/choose), good or bad.
 
 | File | What it is |
 |---|---|
-| `...-macos-arm64-experimental.dmg` | For a Mac with Apple Silicon (M1 or later: **Apple menu → About This Mac** shows a *Chip*). Open it and drag Dannex Download Manager to Applications. macOS asks before its first start, because the app isn't notarized by Apple: right-click it and choose **Open** (on macOS 15 and later: **System Settings → Privacy & Security → Open Anyway**). |
+| `...-macos-arm64-experimental.dmg` | For a Mac with Apple Silicon (M1 or later: **Apple menu → About This Mac** shows a *Chip*). Open it and drag DDownloader to Applications. macOS asks before its first start, because the app isn't notarized by Apple: right-click it and choose **Open** (on macOS 15 and later: **System Settings → Privacy & Security → Open Anyway**). |
 | `...-macos-x86_64-experimental.dmg` | The same, for a Mac with an Intel processor (About This Mac shows a *Processor*). |
 
 Browser integration is set up by DDM itself at each start (the browsers installed then are found); add the extension as in [Browser integration](browser-integration.md).
 
 ## Install with the setup
 
-1. Run `DannexDownloadManager-<version>-setup.exe`.
+1. Run `DDownloader-<version>-setup.exe`.
 2. Choose the language. Windows' display language is already selected. The setup offers every language DDM has, and DDM starts in the one you pick.
-3. Choose whether to install for you only or for everyone on the computer. For you only needs no administrator rights and goes to `%LOCALAPPDATA%\Programs\Dannex Download Manager`. For everyone goes to `Program Files`.
+3. Choose whether to install for you only or for everyone on the computer. For you only needs no administrator rights and goes to `%LOCALAPPDATA%\Programs\DDownloader`. For everyone goes to `Program Files`.
 4. On **A few choices**, tick what you want:
    - **Set up browser integration (Chrome, Edge, Brave, Firefox)**
-   - **Open .torrent files and magnet links with Dannex Download Manager**
-   - **Install Dannex Player to watch videos as they download** (ticked unless you untick it)
-   - **Start Dannex Download Manager when Windows starts**
+   - **Open .torrent files and magnet links with DDownloader**
+   - **Install DDownloader Player to watch videos as they download** (ticked unless you untick it)
+   - **Start DDownloader when Windows starts**
    - **Create a desktop shortcut** (off unless you tick it)
-5. Click **Install**. Once the files are in, the setup gets DDM's video tools and, when ticked, Dannex Player (about 100 MB, under **Finishing installation...**): see [The video tools](#the-video-tools).
-6. Click **Finish**. **Start Dannex Download Manager** starts it, and **Add Dannex Download Manager to my browser** (with browser integration) opens the window that adds the extension.
+5. Click **Install**. Once the files are in, the setup gets DDM's video tools and, when ticked, DDownloader Player (about 100 MB, under **Finishing installation...**): see [The video tools](#the-video-tools).
+6. Click **Finish**. **Start DDownloader** starts it, and **Add DDownloader to my browser** (with browser integration) opens the window that adds the extension.
 
 If DDM is already running, the setup has it save and close by itself: nothing to close by hand. To update, use **Help → Check for updates → Update now**, or run the setup of the new version; your list and settings stay.
 
-Browser integration needs one more step in each browser: adding the extension. In Chrome, Edge, Brave, Opera and Vivaldi it comes from the Chrome Web Store: DDM's **Add Dannex Download Manager to your browser** window opens its page, where **Add to Chrome** installs it, and the browser keeps it up to date. Firefox takes it as a file from DDM's `extension` folder until addons.mozilla.org lists it (on its way). [Browser integration](browser-integration.md) shows how.
+Browser integration needs one more step in each browser: adding the extension. In Chrome, Edge, Brave, Opera and Vivaldi it comes from the Chrome Web Store: DDM's **Add DDownloader to your browser** window opens its page, where **Add to Chrome** installs it, and the browser keeps it up to date. Firefox takes it as a file from DDM's `extension` folder until addons.mozilla.org lists it (on its way). [Browser integration](browser-integration.md) shows how.
 
 ### Uninstall
 
@@ -101,9 +101,9 @@ Uninstall DDM from Windows **Settings → Apps**. The uninstaller asks whether t
 ## Use a zip copy
 
 1. Unzip the file to a folder you can write to (not straight into `Program Files`).
-2. Run `dannexdownloadmanager.exe`.
+2. Run `ddownloader.exe`.
 
-The zips hold the same programs as the setup: the app, `dannexdownloadmanager-cli.exe` (downloads from the command line; see [Command line and automation](command-line.md)) and the `extension` folder.
+The zips hold the same programs as the setup: the app, `ddownloader-cli.exe` (downloads from the command line; see [Command line and automation](command-line.md)) and the `extension` folder.
 
 ## First start and the language
 
@@ -143,7 +143,7 @@ From top to bottom:
   - **File** — the selected download: **Stop Download**, **Remove**, **Download Now**, **Redownload**.
   - **Downloads** — **Pause All**, **Stop All**, **Delete All Completed**, **Find**, the **Scheduler**, queues, the **Speed Limiter** and **Options**.
   - **View** — show or hide the categories, sort the list (**Arrange files**), **Follow the system's dark mode**, **Always dark**, **Theme**, **Interface size** (every window larger, 100 % to 200 %; **Ctrl +**, **Ctrl −** and **Ctrl 0** too), **Text** (Windows: smooth or classic letters), **Draw with** (OpenGL, or Direct3D on Windows, Vulkan on Linux, Metal on macOS) and **Language**.
-  - **Help** — help pages and tutorials (on the website, in your language when it has it), **Keyboard shortcuts**, **Report a problem**, **Check for updates**, **About**, **Tell a friend** and **Support DDM** (Dannex's page on GitHub Sponsors).
+  - **Help** — help pages and tutorials (on the website, in your language when it has it), **Keyboard shortcuts**, **Report a problem**, **Check for updates**, **About**, **Tell a friend** and **Support DDM** (DDownloader's page on GitHub Sponsors).
 - **Toolbar.** **Add URL**, **Add Torrent**, **Resume**, **Stop**, **Stop All**, **Delete**, **Delete Completed**, **Options**, **Scheduler**, **Start Queue**, **Stop Queue**, **Grabber** (the [site grabber](site-grabber.md)). **Add Torrent**, **Start Queue** and **Stop Queue** are split buttons: the button does the usual thing, and the arrow on its right (lit on its own as you point at it, with a tooltip) opens more choices. The same choices are in **Tasks** and **Downloads**.
 - **Categories** (left). Choose what the list shows: **All Downloads**, **Unfinished**, **Finished** and **Queues**, each with its categories. Drag the gap between the pane and the list to make it wider.
 - **Download list** (right). One row per download. See [The download list](download-list.md).
@@ -259,7 +259,7 @@ every running download's progress as one bar on DDM's taskbar button.
 
 ## Where DDM keeps its data
 
-The download list and settings are in `%APPDATA%\dannexdownloadmanager` (`downloads.json`); on Linux in `~/.local/share/dannexdownloadmanager`, on a Mac in `~/Library/Application Support/dannexdownloadmanager`. A portable copy keeps them in its `data` folder instead. Downloaded files go to your **Downloads** folder, sorted into a folder per category; you can change that in **Options → Save to**.
+The download list and settings are in `%APPDATA%\ddownloader` (`downloads.json`); on Linux in `~/.local/share/ddownloader`, on a Mac in `~/Library/Application Support/ddownloader`. A portable copy keeps them in its `data` folder instead. Downloaded files go to your **Downloads** folder, sorted into a folder per category; you can change that in **Options → Save to**.
 
 ## Next steps
 

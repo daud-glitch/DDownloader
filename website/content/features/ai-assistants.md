@@ -4,11 +4,11 @@ title: Control your downloads from an AI assistant (MCP server)
 headline: Ask your assistant. DDM does the downloading.
 line: Claude, Cursor, VS Code and other MCP assistants can list, add, pause and resume your downloads.
 lede: DDM comes with an MCP server, so an AI assistant that supports MCP can work with the downloads in your running DDM. You ask in your own words, and it lists, adds, pauses or resumes them.
-description: Dannex Download Manager's MCP server lets Claude, Cursor, VS Code and other AI assistants list, add, pause and resume downloads, on this PC only.
+description: DDownloader's MCP server lets Claude, Cursor, VS Code and other AI assistants list, add, pause and resume downloads, on this PC only.
 group: app
 order: 370
 since: 0.2.0
-where: `dannexdownloadmanager-mcp`, beside the app
+where: `ddownloader-mcp`, beside the app
 help: ai-assistants.md
 ---
 
@@ -35,9 +35,9 @@ has to be running: the server can't start it for you.
 
 ## Set up once
 
-The server, `dannexdownloadmanager-mcp`, sits next to the app on Windows, macOS and Linux (on
+The server, `ddownloader-mcp`, sits next to the app on Windows, macOS and Linux (on
 Linux use the `.deb`, `.rpm` or `.tar.gz`: the AppImage doesn't expose it). You turn on the
-automation API once with `dannexdownloadmanager-cli api on`, then tell your assistant where the
+automation API once with `ddownloader-cli api on`, then tell your assistant where the
 server is. The assistant starts it by itself from then on. The [set-up
 guide](ai-assistants.md#set-it-up) has the path for each kind of install and the exact entry for
 Claude Desktop, Claude Code, Cursor and VS Code.
@@ -50,5 +50,5 @@ line](/features/command-line.html) can.
 DDM itself still sends nothing anywhere: the server talks only to the DDM on this computer, over
 a token-protected local channel. But what the assistant reads, it passes on to its own AI
 service. When it lists your downloads, their file names, addresses and folders go to that
-service, under that service's privacy terms. Turn the API off with `dannexdownloadmanager-cli
+service, under that service's privacy terms. Turn the API off with `ddownloader-cli
 api off`, or remove the server from the assistant, when you don't want that.

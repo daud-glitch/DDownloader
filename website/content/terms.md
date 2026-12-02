@@ -1,7 +1,7 @@
 ---
 title: Terms of use
-description: The terms for using Dannex Download Manager and dannex.kavangi.co.ke: free software under the GNU GPL 3.0, used at your own risk, for downloads you have the right to make.
-lede: Dannex Download Manager is free software. These terms are short because the GNU General Public License already says most of it.
+description: The terms for using DDownloader and www.ddownloader.tech: free software under the GNU GPL 3.0, used at your own risk, for downloads you have the right to make.
+lede: DDownloader is free software. These terms are short because the GNU General Public License already says most of it.
 fine: Last updated {{TODAY}}
 priority: 0.3
 ---
@@ -10,7 +10,7 @@ priority: 0.3
 
 ## In short
 
-- You may use, copy, change and share Dannex Download Manager under the **GNU GPL, version 3**.
+- You may use, copy, change and share DDownloader under the **GNU GPL, version 3**.
 - It comes **without any warranty**: use it at your own risk.
 - **Download only what you have the right to.** You are responsible for what you download and share.
 - DDM is **not affiliated** with Tonec Inc. or Internet Download Manager.
@@ -19,7 +19,7 @@ priority: 0.3
 
 ## 1. Who we are
 
-Dannex Download Manager ("DDM", "the software") and the website dannex.kavangi.co.ke ("the site") are made by the Dannex Download Manager contributors ("we"). By using the software or the site you accept these terms. If you don't, please don't use them.
+DDownloader ("DDM", "the software") and the website www.ddownloader.tech ("the site") are made by the DDownloader contributors ("we"). By using the software or the site you accept these terms. If you don't, please don't use them.
 
 ## 2. The software's licence
 
@@ -52,7 +52,7 @@ To the extent allowed by law, we will not be liable for any damages arising from
 
 ## 7. Names and logos
 
-"Dannex Download Manager", "DDM" and the DDM logo identify this project. You may use them to refer to the project, and to name unmodified copies you distribute. If you distribute a changed version, please give it a different name and logo so people aren't confused about who made it; the GPL still applies to the code.
+"DDownloader", "DDM" and the DDM logo identify this project. You may use them to refer to the project, and to name unmodified copies you distribute. If you distribute a changed version, please give it a different name and logo so people aren't confused about who made it; the GPL still applies to the code.
 
 Internet Download Manager and IDM are trademarks of their owner. We name them only to describe and compare, as allowed by law. DDM is **not affiliated with, endorsed by or connected to Tonec Inc.** and contains none of Internet Download Manager's code, artwork or text.
 
@@ -62,8 +62,8 @@ The site's content is provided for information. We try to keep it accurate, incl
 
 ## 9. Changes
 
-We may update these terms; the date at the top says when. Changes apply from then on and are recorded in the project's public history on GitHub.
+We may update these terms; the date at the top says when. Changes apply from then on and are recorded in the project's public history.
 
 ## 10. Contact
 
-Questions about these terms: open an [issue on GitHub]({{REPO}}/issues).
+Questions about these terms: write to **support@ddownloader.tech**.

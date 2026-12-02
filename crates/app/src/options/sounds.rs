@@ -23,7 +23,7 @@ impl OptionsDialog {
             392.0,
             299.0,
             // i18n: Options → Sounds: group box over the events and the sound each plays
-            "Sounds Dannex Download Manager plays",
+            "Sounds DDownloader plays",
         );
         let list_on_screen = r(o, 33.0, 112.0, 366.0, 250.0);
         list_frame(&p, list_on_screen);

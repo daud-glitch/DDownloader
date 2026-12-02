@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Menghantar fail, pautan dan video yang anda muat turun dalam pelayar kepada aplikasi Dannex Download Manager pada komputer anda."
+    "message": "Menghantar fail, pautan dan video yang anda muat turun dalam pelayar kepada aplikasi DDownloader pada komputer anda."
   },
   "menu": {
     "message": "Muat turun dengan DDM"
@@ -36,7 +36,7 @@
     "message": "Dihantar ke DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager tidak dipasang atau tidak bermula"
+    "message": "DDownloader tidak dipasang atau tidak bermula"
   },
   "video_drag": {
     "message": "Seret untuk mengalihkannya di sepanjang tepi video"
@@ -54,28 +54,28 @@
     "message": "Muat turun semua video dan audio dengan DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager tidak dipasang"
+    "message": "DDownloader tidak dipasang"
   },
   "status_installed": {
-    "message": "Dannex Download Manager telah dipasang"
+    "message": "DDownloader telah dipasang"
   },
   "status_forbidden": {
-    "message": "Kemas kini Dannex Download Manager"
+    "message": "Kemas kini DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager tidak bermula"
+    "message": "DDownloader tidak bermula"
   },
   "status_host_failed": {
-    "message": "Sesuatu menyekat Dannex Download Manager"
+    "message": "Sesuatu menyekat DDownloader"
   },
   "status_too_large": {
-    "message": "Muat turun terakhir tidak dapat dihantar ke Dannex Download Manager"
+    "message": "Muat turun terakhir tidak dapat dihantar ke DDownloader"
   },
   "status_update_app": {
-    "message": "Kemas kini Dannex Download Manager untuk mendapatkan semua yang boleh dilakukan sambungan ini."
+    "message": "Kemas kini DDownloader untuk mendapatkan semua yang boleh dilakukan sambungan ini."
   },
   "popup_take": {
-    "message": "Hantar muat turun ke Dannex Download Manager"
+    "message": "Hantar muat turun ke DDownloader"
   },
   "popup_proxy": {
     "message": "Muat turun melalui VPN atau proksi pelayar ini"
@@ -105,28 +105,28 @@
     "message": "Muat turun terakhir anda kekal dalam pelayar."
   },
   "declined_file_type": {
-    "message": "Jenis failnya tiada dalam senarai Dannex Download Manager (Pilihan → Jenis fail)."
+    "message": "Jenis failnya tiada dalam senarai DDownloader (Pilihan → Jenis fail)."
   },
   "declined_site": {
-    "message": "Tapaknya ada dalam senarai tapak yang dibiarkan oleh Dannex Download Manager (Pilihan → Jenis fail)."
+    "message": "Tapaknya ada dalam senarai tapak yang dibiarkan oleh DDownloader (Pilihan → Jenis fail)."
   },
   "declined_address": {
-    "message": "Alamatnya ada dalam senarai alamat yang dibiarkan oleh Dannex Download Manager (Pilihan → Jenis fail)."
+    "message": "Alamatnya ada dalam senarai alamat yang dibiarkan oleh DDownloader (Pilihan → Jenis fail)."
   },
   "declined_small": {
-    "message": "Ia lebih kecil daripada fail terkecil yang diambil Dannex Download Manager (Pilihan → Jenis fail)."
+    "message": "Ia lebih kecil daripada fail terkecil yang diambil DDownloader (Pilihan → Jenis fail)."
   },
   "declined_browser": {
-    "message": "Pelayar ini tidak ditandakan dalam Pilihan → Umum Dannex Download Manager."
+    "message": "Pelayar ini tidak ditandakan dalam Pilihan → Umum DDownloader."
   },
   "declined_integration_off": {
-    "message": "Penyepaduan pelayar dimatikan dalam Pilihan → Umum Dannex Download Manager."
+    "message": "Penyepaduan pelayar dimatikan dalam Pilihan → Umum DDownloader."
   },
   "declined_site_access": {
     "message": "Sambungan ini tidak dibenarkan pada tapak itu."
   },
   "declined_handed_back": {
-    "message": "Anda telah memilih “Muat turun dengan pelayar” untuk muat turun ini dalam Dannex Download Manager."
+    "message": "Anda telah memilih “Muat turun dengan pelayar” untuk muat turun ini dalam DDownloader."
   },
   "video_off": {
     "message": "Butang muat turun dimatikan pada tapak ini"
@@ -159,7 +159,7 @@
     "message": "Tiada video untuk dimuat turun di sini"
   },
   "video_playlist": {
-    "message": "Senarai video: pilih video dalam Dannex Download Manager"
+    "message": "Senarai video: pilih video dalam DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM sedang bersiap untuk video. Cuba lagi sebentar lagi."
@@ -168,7 +168,7 @@
     "message": "Pencarian mengambil masa terlalu lama"
   },
   "video_busy": {
-    "message": "Dannex Download Manager sedang sibuk dengan video lain"
+    "message": "DDownloader sedang sibuk dengan video lain"
   },
   "video_queued": {
     "message": "Ditambah pada giliran"
@@ -225,7 +225,7 @@
     "message": "Komputer ini"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager pada komputer lain"
+    "message": "DDownloader pada komputer lain"
   },
   "popup_remote_code": {
     "message": "Kod pasangan"
@@ -273,13 +273,13 @@
     "message": "MATI"
   },
   "tip_on": {
-    "message": "Dannex Download Manager dihidupkan."
+    "message": "DDownloader dihidupkan."
   },
   "tip_off": {
-    "message": "Dannex Download Manager dimatikan."
+    "message": "DDownloader dimatikan."
   },
   "tip_remote": {
-    "message": "Muat turun dihantar kepada Dannex Download Manager di $address$.",
+    "message": "Muat turun dihantar kepada DDownloader di $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Dimatikan dalam Dannex Download Manager"
+    "message": "Dimatikan dalam DDownloader"
   },
   "status_duplicate": {
     "message": "Salinan lain sambungan ini telah dipasang"
@@ -318,19 +318,19 @@
     "message": "Lagi"
   },
   "page_checking": {
-    "message": "Mencari Dannex Download Manager…"
+    "message": "Mencari DDownloader…"
   },
   "page_on_lead": {
-    "message": "Muat turun yang anda mulakan dalam pelayar ini pergi ke Dannex Download Manager."
+    "message": "Muat turun yang anda mulakan dalam pelayar ini pergi ke DDownloader."
   },
   "page_off_lead": {
     "message": "Ia dimatikan, jadi muat turun kekal dalam pelayar ini."
   },
   "page_remote_title": {
-    "message": "Muat turun pergi ke Dannex Download Manager lain"
+    "message": "Muat turun pergi ke DDownloader lain"
   },
   "page_remote_lead": {
-    "message": "Muat turun yang anda mulakan dalam pelayar ini pergi ke Dannex Download Manager di $address$.",
+    "message": "Muat turun yang anda mulakan dalam pelayar ini pergi ke DDownloader di $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Sambungan ini memerlukan apl percuma Dannex Download Manager. Pasangnya, dan halaman ini akan dikemas kini sendiri."
+    "message": "Sambungan ini memerlukan apl percuma DDownloader. Pasangnya, dan halaman ini akan dikemas kini sendiri."
   },
   "page_lead_not_running": {
-    "message": "Pelayar cuba memulakannya, tetapi mengambil masa terlalu lama. Mulakan Dannex Download Manager sendiri, kemudian cuba lagi."
+    "message": "Pelayar cuba memulakannya, tetapi mengambil masa terlalu lama. Mulakan DDownloader sendiri, kemudian cuba lagi."
   },
   "page_lead_host_failed": {
-    "message": "Perisian keselamatan ialah punca biasa. Benarkan Dannex Download Manager dalam program antivirus anda, atau pasang semula."
+    "message": "Perisian keselamatan ialah punca biasa. Benarkan DDownloader dalam program antivirus anda, atau pasang semula."
   },
   "page_lead_forbidden": {
-    "message": "Versi Dannex Download Manager ini terlalu lama untuk sambungan ini. Pasang yang terkini."
+    "message": "Versi DDownloader ini terlalu lama untuk sambungan ini. Pasang yang terkini."
   },
   "page_lead_too_large": {
     "message": "Laman ini menghantar terlalu banyak data log masuk. Log keluar daripada laman dan log masuk semula, kemudian cuba lagi."
   },
   "page_download": {
-    "message": "Muat turun Dannex Download Manager"
+    "message": "Muat turun DDownloader"
   },
   "page_files_windows": {
     "message": "Untuk Windows 10 dan 11."
@@ -375,28 +375,28 @@
     "message": "Jalankan persediaan yang anda muat turun."
   },
   "page_step_macos": {
-    "message": "Buka .dmg, seret Dannex Download Manager ke Aplikasi, dan mulakan sekali."
+    "message": "Buka .dmg, seret DDownloader ke Aplikasi, dan mulakan sekali."
   },
   "page_step_linux": {
-    "message": "Pasang .deb atau .rpm (atau jalankan AppImage), kemudian mulakan Dannex Download Manager sekali."
+    "message": "Pasang .deb atau .rpm (atau jalankan AppImage), kemudian mulakan DDownloader sekali."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager berjalan pada komputer Windows, Mac dan Linux. Pasangkannya pada salah satu, dan tambah sambungan ini pada pelayar di sana."
+    "message": "DDownloader berjalan pada komputer Windows, Mac dan Linux. Pasangkannya pada salah satu, dan tambah sambungan ini pada pelayar di sana."
   },
   "page_step_wait": {
-    "message": "Biarkan halaman ini terbuka. Ia berubah dengan sendirinya apabila Dannex Download Manager sudah sedia."
+    "message": "Biarkan halaman ini terbuka. Ia berubah dengan sendirinya apabila DDownloader sudah sedia."
   },
   "page_step_restart": {
     "message": "Tiada apa-apa selepas seminit? Mulakan semula pelayar."
   },
   "page_step_installed": {
-    "message": "Sudah dipasang? Dalam Dannex Download Manager, buka Pilihan → Umum → Uji penyepaduan pelayar."
+    "message": "Sudah dipasang? Dalam DDownloader, buka Pilihan → Umum → Uji penyepaduan pelayar."
   },
   "page_try_again": {
     "message": "Cuba lagi"
   },
   "page_app_options": {
-    "message": "Buka Pilihan Dannex Download Manager"
+    "message": "Buka Pilihan DDownloader"
   },
   "page_duplicate_title": {
     "message": "Alih keluar salinan ini"
@@ -411,10 +411,10 @@
     "message": "Buka halaman sambungan"
   },
   "page_update_app_how": {
-    "message": "Dalam Dannex Download Manager, pilih Bantuan → Semak kemas kini..."
+    "message": "Dalam DDownloader, pilih Bantuan → Semak kemas kini..."
   },
   "page_behind": {
-    "message": "Versi sambungan ini yang lebih baharu disertakan bersama Dannex Download Manager $version$.",
+    "message": "Versi sambungan ini yang lebih baharu disertakan bersama DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Muat semula sambungan untuk menggunakannya."
   },
   "page_behind_other": {
-    "message": "Tambah yang baharu daripada folder Dannex Download Manager, seperti anda menambah yang ini."
+    "message": "Tambah yang baharu daripada folder DDownloader, seperti anda menambah yang ini."
   },
   "page_check_updates": {
     "message": "Semak kemas kini"

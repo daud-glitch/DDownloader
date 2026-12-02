@@ -14,7 +14,7 @@ use std::sync::{Arc, atomic::AtomicBool, atomic::Ordering};
 use egui::{Pos2, ViewportCommand, ViewportId, pos2, vec2};
 
 /// The window's title (its OLE target is found by it).
-const TITLE: &str = "Dannex Download Manager drop target"; // not translated: an id
+const TITLE: &str = "DDownloader drop target"; // not translated: an id
 const SIZE: f32 = 56.0;
 
 /// The face, and the face while something droppable is over it (SVG: drawn at the size shown).

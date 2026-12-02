@@ -26,7 +26,11 @@ pub fn firefox_page() -> Option<&'static str> {
     (!FIREFOX_PAGE.is_empty()).then_some(FIREFOX_PAGE)
 }
 /// The Firefox add-on's ID (extension/manifest.firefox.json).
-pub const FIREFOX_ID: &str = "integration@dannexdownloadmanager.com";
+pub const FIREFOX_ID: &str = "integration@ddownloader.tech";
+/// The add-on's ID before the program was renamed: an add-on installed from then still names it,
+/// so the native host serves it ([`copy_of`]) and the manifests allow it (crates/nmhost), one
+/// release longer.
+pub const FIREFOX_LEGACY_ID: &str = "integration@dannexdownloadmanager.com";
 /// Chrome's update service: an external-install entry naming it makes Chrome offer the store's
 /// extension at its next start (developer.chrome.com, "Alternative extension distribution
 /// options").
@@ -63,8 +67,9 @@ pub fn chromium_ids() -> Vec<&'static str> {
 /// The extension's page in the Chrome Web Store (Chrome, Edge, Brave, Opera and Vivaldi all
 /// install from it), once it is listed: the listing's own address, its name then its ID.
 pub fn store_page() -> Option<String> {
-    listed_store_id()
-        .map(|id| format!("https://chromewebstore.google.com/detail/dannex-download-manager/{id}"))
+    listed_store_id().map(|id| {
+        format!("https://chromewebstore.google.com/detail/ddownloader-download-manager/{id}")
+    })
 }
 
 /// The tutorial that adds the extension: from the stores, and by hand (a build of its own, or
@@ -72,7 +77,7 @@ pub fn store_page() -> Option<String> {
 /// the interface language (the app's help::page_url).
 pub const GUIDE_DOC: &str = "guide-catch-browser-downloads.md";
 
-/// The help page for a browser that doesn't reach Dannex Download Manager, at the section for
+/// The help page for a browser that doesn't reach DDownloader, at the section for
 /// `why` (the native host's reasons, and the app's own checks): its file in docs/ and the
 /// section, as GUIDE_DOC.
 pub fn help_doc(why: &str) -> String {
@@ -89,7 +94,7 @@ pub fn copy_of(id: &str) -> &'static str {
         "unpacked"
     } else if store_id() == Some(id) {
         "store"
-    } else if id == FIREFOX_ID {
+    } else if id == FIREFOX_ID || id == FIREFOX_LEGACY_ID {
         "firefox"
     } else if valid_id(id) && id == OTHER_STORE_IDS[0] {
         "edge-store"
@@ -356,6 +361,8 @@ mod tests {
     fn copies_by_their_caller() {
         assert_eq!(copy_of(UNPACKED_ID), "unpacked");
         assert_eq!(copy_of(FIREFOX_ID), "firefox");
+        // The add-on installed before the program was renamed: the same copy.
+        assert_eq!(copy_of(FIREFOX_LEGACY_ID), "firefox");
         assert_eq!(
             copy_of(STORE_ID),
             if valid_id(STORE_ID) { "store" } else { "" }

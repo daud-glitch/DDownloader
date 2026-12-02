@@ -308,7 +308,7 @@ impl TorrentDialog {
             Some(o.x + watch_at.0),
         );
         let ready = has && count > 0 && !self.folder.trim().is_empty() && !busy;
-        // Watch now (the Dannex Player): plays at once without saving it (crate::app::player::
+        // Watch now (the DDownloader Player): plays at once without saving it (crate::app::player::
         // watch), for a torrent with a video or sound file.
         let watchable = ready
             && self.meta.as_ref().is_some_and(|m| {
@@ -319,7 +319,7 @@ impl TorrentDialog {
         if winui::button(
             ui,
             r(o, watch_at.0, 428.0, watch_at.1, 21.0),
-            // i18n: Add torrent's button: play the torrent at once in the Dannex Player without saving it (it goes when the player closes, unless kept)
+            // i18n: Add torrent's button: play the torrent at once in the DDownloader Player without saving it (it goes when the player closes, unless kept)
             "Watch now",
             kind(watchable, false),
             false,

@@ -287,7 +287,7 @@ import { H, res } from "./helpers.mjs";
     assert.equal(en[key], undefined, `${key} is gone`);
   }
   assert.ok(!/open-app|open-panel|keys-hint|media-title-name|"downloads"|add-url/.test(scripts + html), "nothing of the old window, Open DDM, media names or the keys hint");
-  assert.ok(read("pages.js").includes('const SUPPORT = "https://github.com/sponsors/Riskraptor";'), "Support DDM: the owner's GitHub Sponsors page");
+  assert.ok(read("pages.js").includes('const SUPPORT = "https://www.ddownloader.tech";'), "Support DDM: the owner's GitHub Sponsors page");
   assert.equal(en.page_support.message, "Support DDM");
   assert.equal((scripts + html).match(/github\.com\/sponsors/gi).length, 1, "one link, nowhere else: no badge or nag");
   assert.ok(!/innerHTML|insertAdjacentHTML|outerHTML|eval\(|new Function/.test(scripts), "built as text, no code from data");

@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "നിങ്ങൾ ബ്രൗസറിൽ ഡൗൺലോഡ് ചെയ്യുന്ന ഫയലുകളും ലിങ്കുകളും വീഡിയോകളും നിങ്ങളുടെ കമ്പ്യൂട്ടറിലെ Dannex Download Manager ആപ്പിലേക്ക് അയയ്ക്കുന്നു."
+    "message": "നിങ്ങൾ ബ്രൗസറിൽ ഡൗൺലോഡ് ചെയ്യുന്ന ഫയലുകളും ലിങ്കുകളും വീഡിയോകളും നിങ്ങളുടെ കമ്പ്യൂട്ടറിലെ DDownloader ആപ്പിലേക്ക് അയയ്ക്കുന്നു."
   },
   "menu": {
     "message": "DDM ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക"
@@ -36,7 +36,7 @@
     "message": "DDM ലേക്ക് അയച്ചു"
   },
   "video_failed": {
-    "message": "Dannex Download Manager ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല അല്ലെങ്കിൽ ആരംഭിച്ചില്ല"
+    "message": "DDownloader ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല അല്ലെങ്കിൽ ആരംഭിച്ചില്ല"
   },
   "video_drag": {
     "message": "വീഡിയോയുടെ അരികിലൂടെ നീക്കാൻ വലിച്ചിടുക"
@@ -54,28 +54,28 @@
     "message": "DDM ഉപയോഗിച്ച് എല്ലാ വീഡിയോകളും ഓഡിയോയും ഡൗൺലോഡ് ചെയ്യുക"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല"
+    "message": "DDownloader ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല"
   },
   "status_installed": {
-    "message": "Dannex Download Manager ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്"
+    "message": "DDownloader ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്"
   },
   "status_forbidden": {
-    "message": "Dannex Download Manager അപ്ഡേറ്റ് ചെയ്യുക"
+    "message": "DDownloader അപ്ഡേറ്റ് ചെയ്യുക"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager ആരംഭിച്ചില്ല"
+    "message": "DDownloader ആരംഭിച്ചില്ല"
   },
   "status_host_failed": {
-    "message": "Dannex Download Manager-നെ എന്തോ തടയുന്നു"
+    "message": "DDownloader-നെ എന്തോ തടയുന്നു"
   },
   "status_too_large": {
-    "message": "അവസാന ഡൗൺലോഡ് Dannex Download Manager-ലേക്ക് പോകാനായില്ല"
+    "message": "അവസാന ഡൗൺലോഡ് DDownloader-ലേക്ക് പോകാനായില്ല"
   },
   "status_update_app": {
-    "message": "ഈ എക്സ്റ്റൻഷന് ചെയ്യാൻ കഴിയുന്നതെല്ലാം ലഭിക്കാൻ Dannex Download Manager അപ്ഡേറ്റ് ചെയ്യുക."
+    "message": "ഈ എക്സ്റ്റൻഷന് ചെയ്യാൻ കഴിയുന്നതെല്ലാം ലഭിക്കാൻ DDownloader അപ്ഡേറ്റ് ചെയ്യുക."
   },
   "popup_take": {
-    "message": "ഡൗൺലോഡുകൾ Dannex Download Manager-ലേക്ക് അയയ്ക്കുക"
+    "message": "ഡൗൺലോഡുകൾ DDownloader-ലേക്ക് അയയ്ക്കുക"
   },
   "popup_proxy": {
     "message": "ഈ ബ്രൗസറിന്റെ VPN അല്ലെങ്കിൽ പ്രോക്സി വഴി ഡൗൺലോഡ് ചെയ്യുക"
@@ -105,28 +105,28 @@
     "message": "നിങ്ങളുടെ അവസാന ഡൗൺലോഡ് ബ്രൗസറിൽ തന്നെ നിന്നു."
   },
   "declined_file_type": {
-    "message": "ഇതിന്റെ ഫയൽ തരം Dannex Download Manager-ന്റെ ലിസ്റ്റിലില്ല (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ)."
+    "message": "ഇതിന്റെ ഫയൽ തരം DDownloader-ന്റെ ലിസ്റ്റിലില്ല (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ)."
   },
   "declined_site": {
-    "message": "ഇതിന്റെ സൈറ്റ് Dannex Download Manager-ന്റെ ഒഴിവാക്കേണ്ട സൈറ്റുകളുടെ ലിസ്റ്റിലുണ്ട് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ)."
+    "message": "ഇതിന്റെ സൈറ്റ് DDownloader-ന്റെ ഒഴിവാക്കേണ്ട സൈറ്റുകളുടെ ലിസ്റ്റിലുണ്ട് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ)."
   },
   "declined_address": {
-    "message": "ഇതിന്റെ വിലാസം Dannex Download Manager-ന്റെ ഒഴിവാക്കേണ്ട വിലാസങ്ങളുടെ ലിസ്റ്റിലുണ്ട് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ)."
+    "message": "ഇതിന്റെ വിലാസം DDownloader-ന്റെ ഒഴിവാക്കേണ്ട വിലാസങ്ങളുടെ ലിസ്റ്റിലുണ്ട് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ)."
   },
   "declined_small": {
-    "message": "ഇത് Dannex Download Manager എടുക്കുന്ന ഏറ്റവും ചെറിയ ഫയലിനേക്കാൾ ചെറുതാണ് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ)."
+    "message": "ഇത് DDownloader എടുക്കുന്ന ഏറ്റവും ചെറിയ ഫയലിനേക്കാൾ ചെറുതാണ് (ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ)."
   },
   "declined_browser": {
-    "message": "ഈ ബ്രൗസർ Dannex Download Manager-ന്റെ ഓപ്ഷനുകൾ → പൊതുവായതിൽ ടിക്ക് ചെയ്തിട്ടില്ല."
+    "message": "ഈ ബ്രൗസർ DDownloader-ന്റെ ഓപ്ഷനുകൾ → പൊതുവായതിൽ ടിക്ക് ചെയ്തിട്ടില്ല."
   },
   "declined_integration_off": {
-    "message": "ബ്രൗസർ ഇന്റഗ്രേഷൻ Dannex Download Manager-ന്റെ ഓപ്ഷനുകൾ → പൊതുവായതിൽ ഓഫ് ആണ്."
+    "message": "ബ്രൗസർ ഇന്റഗ്രേഷൻ DDownloader-ന്റെ ഓപ്ഷനുകൾ → പൊതുവായതിൽ ഓഫ് ആണ്."
   },
   "declined_site_access": {
     "message": "ഈ എക്സ്റ്റൻഷന് ആ സൈറ്റിൽ അനുമതിയില്ല."
   },
   "declined_handed_back": {
-    "message": "Dannex Download Manager-ൽ ഈ ഡൗൺലോഡിനായി “ബ്രൗസർ ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക” തിരഞ്ഞെടുത്തു."
+    "message": "DDownloader-ൽ ഈ ഡൗൺലോഡിനായി “ബ്രൗസർ ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക” തിരഞ്ഞെടുത്തു."
   },
   "video_off": {
     "message": "ഈ സൈറ്റിൽ ഡൗൺലോഡ് ബട്ടൺ ഓഫാണ്"
@@ -159,7 +159,7 @@
     "message": "ഇവിടെ ഡൗൺലോഡ് ചെയ്യാൻ വീഡിയോ ഒന്നുമില്ല"
   },
   "video_playlist": {
-    "message": "വീഡിയോകളുടെ ഒരു പട്ടിക: അവ Dannex Download Manager-ൽ തിരഞ്ഞെടുക്കുക"
+    "message": "വീഡിയോകളുടെ ഒരു പട്ടിക: അവ DDownloader-ൽ തിരഞ്ഞെടുക്കുക"
   },
   "video_no_ytdlp": {
     "message": "DDM വീഡിയോകൾക്കായി തയ്യാറെടുക്കുകയാണ്. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക."
@@ -168,7 +168,7 @@
     "message": "തിരയാൻ വളരെയധികം സമയമെടുത്തു"
   },
   "video_busy": {
-    "message": "Dannex Download Manager മറ്റ് വീഡിയോകളിൽ തിരക്കിലാണ്"
+    "message": "DDownloader മറ്റ് വീഡിയോകളിൽ തിരക്കിലാണ്"
   },
   "video_queued": {
     "message": "ക്യൂവിലേക്ക് ചേർത്തു"
@@ -225,7 +225,7 @@
     "message": "ഈ കമ്പ്യൂട്ടർ"
   },
   "popup_send_remote": {
-    "message": "മറ്റൊരു കമ്പ്യൂട്ടറിലെ Dannex Download Manager"
+    "message": "മറ്റൊരു കമ്പ്യൂട്ടറിലെ DDownloader"
   },
   "popup_remote_code": {
     "message": "ജോടിയാക്കൽ കോഡ്"
@@ -273,13 +273,13 @@
     "message": "ഓഫ്"
   },
   "tip_on": {
-    "message": "Dannex Download Manager ഓണാണ്."
+    "message": "DDownloader ഓണാണ്."
   },
   "tip_off": {
-    "message": "Dannex Download Manager ഓഫാണ്."
+    "message": "DDownloader ഓഫാണ്."
   },
   "tip_remote": {
-    "message": "ഡൗൺലോഡുകൾ $address$-ലെ Dannex Download Manager-ലേക്ക് പോകുന്നു.",
+    "message": "ഡൗൺലോഡുകൾ $address$-ലെ DDownloader-ലേക്ക് പോകുന്നു.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Dannex Download Manager-ൽ ഓഫാക്കി"
+    "message": "DDownloader-ൽ ഓഫാക്കി"
   },
   "status_duplicate": {
     "message": "ഈ എക്സ്റ്റൻഷന്റെ മറ്റൊരു പകർപ്പ് ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്"
@@ -318,19 +318,19 @@
     "message": "കൂടുതൽ"
   },
   "page_checking": {
-    "message": "Dannex Download Manager തിരയുന്നു…"
+    "message": "DDownloader തിരയുന്നു…"
   },
   "page_on_lead": {
-    "message": "ഈ ബ്രൗസറിൽ നിങ്ങൾ ആരംഭിക്കുന്ന ഡൗൺലോഡുകൾ Dannex Download Manager-ലേക്ക് പോകുന്നു."
+    "message": "ഈ ബ്രൗസറിൽ നിങ്ങൾ ആരംഭിക്കുന്ന ഡൗൺലോഡുകൾ DDownloader-ലേക്ക് പോകുന്നു."
   },
   "page_off_lead": {
     "message": "ഇത് ഓഫ് ആണ്, അതിനാൽ ഡൗൺലോഡുകൾ ഈ ബ്രൗസറിൽ തന്നെ നിൽക്കും."
   },
   "page_remote_title": {
-    "message": "ഡൗൺലോഡുകൾ മറ്റൊരു Dannex Download Manager-ലേക്ക് പോകുന്നു"
+    "message": "ഡൗൺലോഡുകൾ മറ്റൊരു DDownloader-ലേക്ക് പോകുന്നു"
   },
   "page_remote_lead": {
-    "message": "ഈ ബ്രൗസറിൽ നിങ്ങൾ ആരംഭിക്കുന്ന ഡൗൺലോഡുകൾ $address$-ലെ Dannex Download Manager-ലേക്ക് പോകുന്നു.",
+    "message": "ഈ ബ്രൗസറിൽ നിങ്ങൾ ആരംഭിക്കുന്ന ഡൗൺലോഡുകൾ $address$-ലെ DDownloader-ലേക്ക് പോകുന്നു.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "ഈ എക്സ്റ്റൻഷന് സൗജന്യ Dannex Download Manager ആപ്പ് ആവശ്യമാണ്. അത് ഇൻസ്റ്റാൾ ചെയ്യുക, ഈ പേജ് സ്വയം അപ്ഡേറ്റ് ആകും."
+    "message": "ഈ എക്സ്റ്റൻഷന് സൗജന്യ DDownloader ആപ്പ് ആവശ്യമാണ്. അത് ഇൻസ്റ്റാൾ ചെയ്യുക, ഈ പേജ് സ്വയം അപ്ഡേറ്റ് ആകും."
   },
   "page_lead_not_running": {
-    "message": "ബ്രൗസർ അത് ആരംഭിക്കാൻ ശ്രമിച്ചു, പക്ഷേ വളരെ സമയമെടുത്തു. Dannex Download Manager സ്വയം ആരംഭിക്കുക, എന്നിട്ട് വീണ്ടും ശ്രമിക്കുക."
+    "message": "ബ്രൗസർ അത് ആരംഭിക്കാൻ ശ്രമിച്ചു, പക്ഷേ വളരെ സമയമെടുത്തു. DDownloader സ്വയം ആരംഭിക്കുക, എന്നിട്ട് വീണ്ടും ശ്രമിക്കുക."
   },
   "page_lead_host_failed": {
-    "message": "സാധാരണയായി സുരക്ഷാ സോഫ്റ്റ്വെയറാണ് കാരണം. നിങ്ങളുടെ ആന്റിവൈറസ് പ്രോഗ്രാമിൽ Dannex Download Manager അനുവദിക്കുക, അല്ലെങ്കിൽ വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക."
+    "message": "സാധാരണയായി സുരക്ഷാ സോഫ്റ്റ്വെയറാണ് കാരണം. നിങ്ങളുടെ ആന്റിവൈറസ് പ്രോഗ്രാമിൽ DDownloader അനുവദിക്കുക, അല്ലെങ്കിൽ വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക."
   },
   "page_lead_forbidden": {
-    "message": "Dannex Download Manager-ന്റെ ഈ പതിപ്പ് ഈ എക്സ്റ്റൻഷന് വളരെ പഴയതാണ്. ഏറ്റവും പുതിയത് ഇൻസ്റ്റാൾ ചെയ്യുക."
+    "message": "DDownloader-ന്റെ ഈ പതിപ്പ് ഈ എക്സ്റ്റൻഷന് വളരെ പഴയതാണ്. ഏറ്റവും പുതിയത് ഇൻസ്റ്റാൾ ചെയ്യുക."
   },
   "page_lead_too_large": {
     "message": "സൈറ്റ് വളരെയധികം സൈൻ-ഇൻ ഡാറ്റ അയച്ചു. സൈറ്റിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്ത് വീണ്ടും സൈൻ ഇൻ ചെയ്യുക, തുടർന്ന് വീണ്ടും ശ്രമിക്കുക."
   },
   "page_download": {
-    "message": "Dannex Download Manager ഡൗൺലോഡ് ചെയ്യുക"
+    "message": "DDownloader ഡൗൺലോഡ് ചെയ്യുക"
   },
   "page_files_windows": {
     "message": "Windows 10, 11 എന്നിവയ്ക്കായി."
@@ -375,28 +375,28 @@
     "message": "നിങ്ങൾ ഡൗൺലോഡ് ചെയ്ത സെറ്റപ്പ് പ്രവർത്തിപ്പിക്കുക."
   },
   "page_step_macos": {
-    "message": ".dmg തുറക്കുക, Dannex Download Manager Applications-ലേക്ക് വലിച്ചിടുക, ഒരിക്കൽ ആരംഭിക്കുക."
+    "message": ".dmg തുറക്കുക, DDownloader Applications-ലേക്ക് വലിച്ചിടുക, ഒരിക്കൽ ആരംഭിക്കുക."
   },
   "page_step_linux": {
-    "message": ".deb അല്ലെങ്കിൽ .rpm ഇൻസ്റ്റാൾ ചെയ്യുക (അല്ലെങ്കിൽ AppImage പ്രവർത്തിപ്പിക്കുക), എന്നിട്ട് Dannex Download Manager ഒരിക്കൽ ആരംഭിക്കുക."
+    "message": ".deb അല്ലെങ്കിൽ .rpm ഇൻസ്റ്റാൾ ചെയ്യുക (അല്ലെങ്കിൽ AppImage പ്രവർത്തിപ്പിക്കുക), എന്നിട്ട് DDownloader ഒരിക്കൽ ആരംഭിക്കുക."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager Windows, Mac, Linux കമ്പ്യൂട്ടറുകളിൽ പ്രവർത്തിക്കുന്നു. അവയിലൊന്നിൽ ഇത് ഇൻസ്റ്റാൾ ചെയ്ത് അവിടത്തെ ബ്രൗസറിൽ ഈ എക്സ്റ്റൻഷൻ ചേർക്കുക."
+    "message": "DDownloader Windows, Mac, Linux കമ്പ്യൂട്ടറുകളിൽ പ്രവർത്തിക്കുന്നു. അവയിലൊന്നിൽ ഇത് ഇൻസ്റ്റാൾ ചെയ്ത് അവിടത്തെ ബ്രൗസറിൽ ഈ എക്സ്റ്റൻഷൻ ചേർക്കുക."
   },
   "page_step_wait": {
-    "message": "ഈ പേജ് തുറന്നുവയ്ക്കുക. Dannex Download Manager തയ്യാറാകുമ്പോൾ ഇത് സ്വയം മാറും."
+    "message": "ഈ പേജ് തുറന്നുവയ്ക്കുക. DDownloader തയ്യാറാകുമ്പോൾ ഇത് സ്വയം മാറും."
   },
   "page_step_restart": {
     "message": "ഒരു മിനിറ്റിന് ശേഷവും ഒന്നുമില്ലേ? ബ്രൗസർ പുനരാരംഭിക്കുക."
   },
   "page_step_installed": {
-    "message": "ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടോ? Dannex Download Manager-ൽ ഓപ്ഷനുകൾ → പൊതുവായത് → ബ്രൗസർ ഇന്റഗ്രേഷൻ പരിശോധിക്കുക തുറക്കുക."
+    "message": "ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടോ? DDownloader-ൽ ഓപ്ഷനുകൾ → പൊതുവായത് → ബ്രൗസർ ഇന്റഗ്രേഷൻ പരിശോധിക്കുക തുറക്കുക."
   },
   "page_try_again": {
     "message": "വീണ്ടും ശ്രമിക്കുക"
   },
   "page_app_options": {
-    "message": "Dannex Download Manager-ന്റെ ഓപ്ഷനുകൾ തുറക്കുക"
+    "message": "DDownloader-ന്റെ ഓപ്ഷനുകൾ തുറക്കുക"
   },
   "page_duplicate_title": {
     "message": "ഈ പകർപ്പ് നീക്കം ചെയ്യുക"
@@ -411,10 +411,10 @@
     "message": "എക്സ്റ്റൻഷനുകളുടെ പേജ് തുറക്കുക"
   },
   "page_update_app_how": {
-    "message": "Dannex Download Manager-ൽ ഇത് തിരഞ്ഞെടുക്കുക: സഹായം → അപ്ഡേറ്റുകൾ പരിശോധിക്കുക..."
+    "message": "DDownloader-ൽ ഇത് തിരഞ്ഞെടുക്കുക: സഹായം → അപ്ഡേറ്റുകൾ പരിശോധിക്കുക..."
   },
   "page_behind": {
-    "message": "ഈ എക്സ്റ്റൻഷന്റെ പുതിയ പതിപ്പ് Dannex Download Manager $version$-നൊപ്പം വന്നു.",
+    "message": "ഈ എക്സ്റ്റൻഷന്റെ പുതിയ പതിപ്പ് DDownloader $version$-നൊപ്പം വന്നു.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "ഉപയോഗിക്കാൻ എക്സ്റ്റൻഷൻ വീണ്ടും ലോഡ് ചെയ്യുക."
   },
   "page_behind_other": {
-    "message": "ഇത് ചേർത്തതുപോലെ, Dannex Download Manager-ന്റെ ഫോൾഡറിൽ നിന്ന് പുതിയത് ചേർക്കുക."
+    "message": "ഇത് ചേർത്തതുപോലെ, DDownloader-ന്റെ ഫോൾഡറിൽ നിന്ന് പുതിയത് ചേർക്കുക."
   },
   "page_check_updates": {
     "message": "അപ്ഡേറ്റുകൾ പരിശോധിക്കുക"

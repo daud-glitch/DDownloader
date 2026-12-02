@@ -5,17 +5,17 @@
 DDM can be driven without its window in three ways:
 
 - **The app's own command line**, the same switches as IDM's: hand a download to the running app from a script, a batch file or another program.
-- **`dannexdownloadmanager-cli`**, a separate command-line tool: download files, videos and torrents in a terminal, with progress, without the app.
+- **`ddownloader-cli`**, a separate command-line tool: download files, videos and torrents in a terminal, with progress, without the app.
 - **The automation API**: other programs list the running app's downloads (as JSON) and pause, start, remove or delete them, over a local, token-protected channel. AI assistants use it through DDM's MCP server: see [AI assistants](ai-assistants.md).
 
-To run the whole app without a window, on a home server or a NAS, see [Run DDM on a server](server.md) (`dannexdownloadmanager --headless`); to control it from a phone, [Control DDM from your phone](remote-control.md).
+To run the whole app without a window, on a home server or a NAS, see [Run DDM on a server](server.md) (`ddownloader --headless`); to control it from a phone, [Control DDM from your phone](remote-control.md).
 
 The examples use Windows' paths; on macOS and Linux the programs have the same names without `.exe`.
 
 ## The app's command line
 
 ```
-dannexdownloadmanager.exe /d URL [/p folder] [/f name] [/a] [/n] [/s]
+ddownloader.exe /d URL [/p folder] [/f name] [/a] [/n] [/s]
 ```
 
 | Switch | What it does |
@@ -27,7 +27,7 @@ dannexdownloadmanager.exe /d URL [/p folder] [/f name] [/a] [/n] [/s]
 | `/n` | Silent: no **Download File Info** window, the download starts (or is queued, with `/a`) at once. |
 | `/s` | Start the main download queue. |
 | `/exit` | Save and close the running app. The setup uses it before an upgrade; it reaches DDM even when the command channel can't. |
-| `/startup` | Start in the notification area, the window hidden: what **Start Dannex Download Manager with the computer** starts DDM with when you sign in. Where no notification area shows DDM's icon (some Linux desktops), DDM starts minimized. A running DDM stays as it is. |
+| `/startup` | Start in the notification area, the window hidden: what **Start DDownloader with the computer** starts DDM with when you sign in. Where no notification area shows DDM's icon (some Linux desktops), DDM starts minimized. A running DDM stays as it is. |
 | *a `.torrent` file or `magnet:` link* | Open it in **Add torrent** (what Windows passes when DDM opens torrents). |
 | *a Metalink file (`.metalink`, `.meta4`)* | Open it: its one file in **Download File Info**, or its files in **Add Metalink**. See [Metalinks](adding-downloads.md#metalinks). |
 | `--install-helpers` | Get the video tools (yt-dlp, and ffmpeg on Windows) that are missing from DDM's data folder, checked as always, and close: no window, and nothing handed to a running DDM. It prints its progress, one line at a time (`get yt-dlp 1 2`, `progress 250`, `ready yt-dlp 2026.11.23`, `failed ffmpeg <why>`), and ends with exit code 0 once nothing is missing. The setup runs it after copying the files; DDM itself gets missing tools in the background anyway. |
@@ -35,12 +35,12 @@ dannexdownloadmanager.exe /d URL [/p folder] [/f name] [/a] [/n] [/s]
 Switches can start with `/` or `-`, in any case. If DDM is running, the command goes to it; if not, DDM starts and carries it out. For example:
 
 ```
-dannexdownloadmanager.exe /d https://example.com/files/report.pdf /p D:\Reports /n
-dannexdownloadmanager.exe /d https://example.com/big.iso /a
-dannexdownloadmanager.exe /s
+ddownloader.exe /d https://example.com/files/report.pdf /p D:\Reports /n
+ddownloader.exe /d https://example.com/big.iso /a
+ddownloader.exe /s
 ```
 
-## dannexdownloadmanager-cli
+## ddownloader-cli
 
 It comes with every download of DDM, next to the app (the installer puts it in DDM's folder). It works on its own: the app needn't run, except for `status` and `api`.
 
@@ -63,12 +63,12 @@ It comes with every download of DDM, next to the app (the installer puts it in D
 | `remove ID...`, `delete ID...` | Take downloads off the running app's list: `remove` keeps their files, `delete` deletes them too. A running download is paused first (`pause`). |
 | `api on`, `api off` | Turn the running app's automation API on or off. |
 
-`dannexdownloadmanager-cli help <command>` shows every option. A command that fails (the app isn't running, it answers with an error, a download breaks) exits with code 1. For example:
+`ddownloader-cli help <command>` shows every option. A command that fails (the app isn't running, it answers with an error, a download breaks) exits with code 1. For example:
 
 ```
-dannexdownloadmanager-cli get https://example.com/big.iso -o D:\Downloads -c 16 --checksum sha256:9f86d0…
-dannexdownloadmanager-cli video-get "https://www.youtube.com/watch?v=aqz-KE-bpKQ" -f "b[height=720]"
-dannexdownloadmanager-cli torrent-get "magnet:?xt=urn:btih:…" --files 0
+ddownloader-cli get https://example.com/big.iso -o D:\Downloads -c 16 --checksum sha256:9f86d0…
+ddownloader-cli video-get "https://www.youtube.com/watch?v=aqz-KE-bpKQ" -f "b[height=720]"
+ddownloader-cli torrent-get "magnet:?xt=urn:btih:…" --files 0
 ```
 
 ### JSON for scripts and programs
@@ -89,7 +89,7 @@ With `--json` (before or after the command), every command prints JSON instead o
 Sizes are in bytes (`null` while unknown), speeds in bytes per second. A failure prints `{"error": "…"}` and exits with code 1. For example:
 
 ```
-dannexdownloadmanager-cli --json get https://example.com/big.iso -o D:\Downloads
+ddownloader-cli --json get https://example.com/big.iso -o D:\Downloads
 {"event":"progress","downloaded":4194304,"size":1073741824,"speed":52428800,"connections":8,"segments":8}
 …
 {"event":"done","path":"D:\\Downloads\\big.iso","size":1073741824,"seconds":20.4}
@@ -97,14 +97,14 @@ dannexdownloadmanager-cli --json get https://example.com/big.iso -o D:\Downloads
 
 ## The automation API
 
-Other programs can ask the running app what it is downloading, and pause, start, remove or delete downloads. The API is **off by default**; turn it on with `dannexdownloadmanager-cli api on` (and off with `api off`).
+Other programs can ask the running app what it is downloading, and pause, start, remove or delete downloads. The API is **off by default**; turn it on with `ddownloader-cli api on` (and off with `api off`).
 
 ### How a program talks to DDM
 
 1. While it runs, DDM listens on a port of `127.0.0.1` (this computer only) and writes the port and a secret token to `ipc.json` in its data folder:
-   - Windows: `%APPDATA%\dannexdownloadmanager\ipc.json`
-   - macOS: `~/Library/Application Support/dannexdownloadmanager/ipc.json`
-   - Linux: `~/.local/share/dannexdownloadmanager/ipc.json`
+   - Windows: `%APPDATA%\ddownloader\ipc.json`
+   - macOS: `~/Library/Application Support/ddownloader/ipc.json`
+   - Linux: `~/.local/share/ddownloader/ipc.json`
    - A [portable copy](portable.md): `data\ipc.json` next to the program.
 
    The token changes at every start; only programs that can read your data folder (yours) can use it.
@@ -124,14 +124,14 @@ Other programs can ask the running app what it is downloading, and pause, start,
 
 An unknown question or action is answered `{"error": "…"}`, as is a question while the API is off (then with `"code": "api-off"`, for programs to check: the error text may change). A wrong token is answered `denied`.
 
-Every request and answer is described, field by field, in a JSON Schema: [automation-api.schema.json](automation-api.schema.json) (also at `https://dannex.kavangi.co.ke/automation-api.schema.json`). It is made from the code the app answers with, so it stays exact; programs can check what they send and read against it, or generate their types from it.
+Every request and answer is described, field by field, in a JSON Schema: [automation-api.schema.json](automation-api.schema.json) (also at `https://www.ddownloader.tech/automation-api.schema.json`). It is made from the code the app answers with, so it stays exact; programs can check what they send and read against it, or generate their types from it.
 
 ### Examples
 
 PowerShell (Windows):
 
 ```powershell
-$ep = Get-Content "$env:APPDATA\dannexdownloadmanager\ipc.json" | ConvertFrom-Json
+$ep = Get-Content "$env:APPDATA\ddownloader\ipc.json" | ConvertFrom-Json
 $client = New-Object Net.Sockets.TcpClient("127.0.0.1", $ep.port)
 $stream = $client.GetStream()
 $writer = New-Object IO.StreamWriter($stream); $reader = New-Object IO.StreamReader($stream)
@@ -146,7 +146,7 @@ Python:
 ```python
 import json, os, socket
 
-ipc = os.path.join(os.environ["APPDATA"], "dannexdownloadmanager", "ipc.json")  # see above elsewhere
+ipc = os.path.join(os.environ["APPDATA"], "ddownloader", "ipc.json")  # see above elsewhere
 ep = json.load(open(ipc))
 with socket.create_connection(("127.0.0.1", ep["port"])) as s:
     s.sendall((json.dumps({"token": ep["token"], "query": "list"}) + "\n").encode())

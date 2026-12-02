@@ -1,4 +1,4 @@
-// Dannex Download Manager: what a page's own players do out of the content scripts' sight (a
+// DDownloader: what a page's own players do out of the content scripts' sight (a
 // content script in the page's own world, at its start, in every frame; video.js, in the
 // extension's world, can't see either):
 //  - a player the page keeps out of the document (`new Audio()`, as music sites, podcasts and radio

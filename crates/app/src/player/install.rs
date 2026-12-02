@@ -1,4 +1,4 @@
-//! The window that gets the Dannex Player when it is missing as the person plays: one click
+//! The window that gets the DDownloader Player when it is missing as the person plays: one click
 //! installs it, with its progress, then it plays. Windows and macOS: DDM downloads it (checked,
 //! `mdm_tools::mpv`); Linux: the system's package, installed through the package manager, the
 //! desktop asking for the password (or said how, without one). A failure offers to try again;
@@ -99,7 +99,7 @@ fn begin(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> State {
             let res = crate::unix::install_package("mpv").map_err(|e| match e {
                 crate::unix::PackageError::NoTool => String::new(),
                 crate::unix::PackageError::Failed => crate::i18n::t(
-                    // i18n: why the Dannex Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
+                    // i18n: why the DDownloader Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
                     "not installed",
                 )
                 .to_owned(),
@@ -154,11 +154,9 @@ fn in_browser(rt: &tokio::runtime::Handle, plan: &Plan) -> Result<(), String> {
     };
     let page = super::server::Page {
         title: e.name.clone(),
-        // i18n: under the player of a torrent's video in the web browser (the last fallback when the Dannex Player can't be installed)
-        line: crate::i18n::t(
-            "Dannex Download Manager downloads this file in order while you watch or listen.",
-        )
-        .to_owned(),
+        // i18n: under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
+        line: crate::i18n::t("DDownloader downloads this file in order while you watch or listen.")
+            .to_owned(),
         index,
         name: e.name.clone(),
     };
@@ -220,18 +218,18 @@ pub fn show(ctx: &egui::Context, rt: &tokio::runtime::Handle) -> Option<(Plan, F
         });
     let text = match &g.state {
         State::Asking if by_package() => crate::i18n::t(
-            // i18n: the Dannex Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
-            "Install Dannex Player to play this. Your system asks for your password.",
+            // i18n: the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
+            "Install DDownloader Player to play this. Your system asks for your password.",
         )
         .to_owned(),
         State::Asking => crate::i18n::t(
-            // i18n: the Dannex Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
-            "Install Dannex Player to play this.",
+            // i18n: the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
+            "Install DDownloader Player to play this.",
         )
         .to_owned(),
         State::Getting { progress, .. } => {
-            // i18n: the Dannex Player window while it is installed; a percentage may follow
-            let msg = crate::i18n::t("Installing Dannex Player...");
+            // i18n: the DDownloader Player window while it is installed; a percentage may follow
+            let msg = crate::i18n::t("Installing DDownloader Player...");
             match progress
                 .fraction()
                 .or_else(|| crate::autohelpers::player_downloading().flatten())
@@ -242,19 +240,19 @@ pub fn show(ctx: &egui::Context, rt: &tokio::runtime::Handle) -> Option<(Plan, F
                 _ => msg.to_owned(),
             }
         }
-        State::Installed => crate::i18n::t("Installing Dannex Player...").to_owned(),
+        State::Installed => crate::i18n::t("Installing DDownloader Player...").to_owned(),
         State::Failed(why) => crate::i18n::fmt(
-            // i18n: the Dannex Player window when it couldn't be installed, with the reason
-            crate::i18n::t("Dannex Player couldn't be installed: {error}"),
+            // i18n: the DDownloader Player window when it couldn't be installed, with the reason
+            crate::i18n::t("DDownloader Player couldn't be installed: {error}"),
             &[("error", why)],
         ),
         State::Manual if cfg!(target_os = "macos") => crate::i18n::t(
-            // i18n: the Dannex Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
+            // i18n: the DDownloader Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
             "Install it with Homebrew (brew install mpv), then press Play again.",
         )
         .to_owned(),
         State::Manual => crate::i18n::t(
-            // i18n: the Dannex Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
+            // i18n: the DDownloader Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
             "Install the \"mpv\" package, then press Play again.",
         )
         .to_owned(),
@@ -270,8 +268,8 @@ pub fn show(ctx: &egui::Context, rt: &tokio::runtime::Handle) -> Option<(Plan, F
     let mut act: Option<&'static str> = None;
     let out = window(
         ctx,
-        "dannex-player-get",
-        "Dannex Player",
+        "ddownloader-player-get",
+        "DDownloader Player",
         [420.0, 112.0],
         false,
         winui::BG(),
@@ -297,27 +295,27 @@ pub fn show(ctx: &egui::Context, rt: &tokio::runtime::Handle) -> Option<(Plan, F
             let mut row: Vec<(&'static str, f32)> = Vec::new();
             if asking {
                 row.push((
-                    // i18n: button of the Dannex Player window: install it, then it plays
+                    // i18n: button of the DDownloader Player window: install it, then it plays
                     "Install", 120.0,
                 ));
             }
             if failed {
                 row.push((
-                    // i18n: button of the Dannex Player window: install it again after a failure
+                    // i18n: button of the DDownloader Player window: install it again after a failure
                     "Try again",
                     91.0,
                 ));
             }
             if (failed || manual) && browser {
                 row.push((
-                    // i18n: button of the Dannex Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
+                    // i18n: button of the DDownloader Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
                     "Play in browser",
                     120.0,
                 ));
             }
             if (failed || manual) && disk.is_some() {
                 row.push((
-                    // i18n: button of the Dannex Player window when it couldn't be installed: open the finished file in the system's own program for it
+                    // i18n: button of the DDownloader Player window when it couldn't be installed: open the finished file in the system's own program for it
                     "Open", 120.0,
                 ));
             }

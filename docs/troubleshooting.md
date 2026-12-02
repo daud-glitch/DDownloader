@@ -35,7 +35,7 @@ Every download keeps a log of its recent events: retries, redirects, the server'
 ## The browser doesn't send downloads to DDM
 
 1. Was DDM installed with the setup, with **Set up browser integration** ticked? A portable copy can't take browser downloads. Run the setup again to add it.
-2. Is the extension loaded and turned on? Look for **Dannex Download Manager** on the browser's extensions page. In Firefox, a temporary add-on is gone after a restart: [Browser integration](browser-integration.md#firefox) says how to keep it. See [Browser integration](browser-integration.md).
+2. Is the extension loaded and turned on? Look for **DDownloader** on the browser's extensions page. In Firefox, a temporary add-on is gone after a restart: [Browser integration](browser-integration.md#firefox) says how to keep it. See [Browser integration](browser-integration.md).
 3. Is **Options → General → Take downloads from web browsers** on, and your browser ticked under **Take downloads from these browsers**?
 4. Is the file's type in **Options → File types**? Only listed types are taken automatically. **Download with DDM** on the right-click menu takes any link.
 5. Is the site in **Leave downloads from these sites to the browser**?
@@ -73,7 +73,7 @@ DDM keeps Internet Download Manager's compact sizes. On a large or high-resoluti
 
 A window larger than the screen at that size (Options at 200 % on a 1366 × 768 screen) opens as large as the screen allows, and the rest scrolls: with the scroll bars, the mouse wheel, or **Tab** to the next control.
 
-DDM tells Windows it draws for each monitor's own scale, so Windows never stretches its windows into blur, and it draws Windows' fonts grid-fitted to whole pixels. If the text still looks blurred, tell us your screen's resolution and Windows' display scale when you [report it](https://github.com/Riskraptor/dannexdownloadmanager/issues).
+DDM tells Windows it draws for each monitor's own scale, so Windows never stretches its windows into blur, and it draws Windows' fonts grid-fitted to whole pixels. If the text still looks blurred, tell us your screen's resolution and Windows' display scale when you [report it](https://www.ddownloader.tech/issues).
 
 ## The window freezes or draws wrongly
 
@@ -92,7 +92,7 @@ On Windows, DDM draws its windows with Direct3D 12; on Linux and macOS, with Ope
 
 ## The setup or DDM won't start
 
-- If Windows says **Windows protected your PC**, click **More info**, check that the file is `DannexDownloadManager-<version>-setup.exe` from the [Releases](https://github.com/Riskraptor/dannexdownloadmanager/releases) page, then click **Run anyway**.
+- If Windows says **Windows protected your PC**, click **More info**, check that the file is `DDownloader-<version>-setup.exe` from the [Releases](https://www.ddownloader.tech/download.html) page, then click **Run anyway**.
 - DDM runs only once. Starting it again brings the running copy's window to the front. If nothing appears, look for DDM's icon in the notification area.
 - **Linux, from the AppImage or the tar.gz:** if the system lacks a library DDM's window needs (such as `libxkbcommon-x11`), DDM names it on the terminal and in a message box, with the command that installs it (`sudo apt install libxkbcommon-x11-0`, or your distribution's). The .deb and .rpm bring these libraries themselves. In a Wayland session DDM opens its window on Wayland instead.
 - **Linux, the first start is slow:** DDM looks up the system's fonts for every script once, all together, while it starts (fontconfig); a first start on a busy computer can take a few seconds more. Install your distribution's Noto fonts if some scripts or symbols show as boxes.
@@ -103,13 +103,13 @@ A few antivirus programs flag new installers just because they have rarely seen 
 
 To check that your copy is the real one:
 
-1. Download DDM only from [GitHub Releases](https://github.com/Riskraptor/dannexdownloadmanager/releases), where every release is built from the public source by GitHub Actions, or from [Dannex's website](https://dannex.kavangi.co.ke/download.html), whose download buttons lead there. A download from any other site isn't Dannex's.
-2. Get your file's SHA-256. On Windows, run `certutil -hashfile "DannexDownloadManager-2.0.0-setup.exe" SHA256`; on Linux, `sha256sum` and the file's name.
+1. Download DDM only from [GitHub Releases](https://www.ddownloader.tech/download.html), where every release is built from the public source by GitHub Actions, or from [DDownloader's website](https://www.ddownloader.tech/download.html), whose download buttons lead there. A download from any other site isn't DDownloader's.
+2. Get your file's SHA-256. On Windows, run `certutil -hashfile "DDownloader-2.0.0-setup.exe" SHA256`; on Linux, `sha256sum` and the file's name.
 3. Compare it with the same file's line in that release's `SHA256SUMS.txt`.
 
-If they match, it is the file we published. Every release is built on GitHub from the [public source code](https://github.com/Riskraptor/dannexdownloadmanager), so anyone can read what went into it.
+If they match, it is the file we published. Every release is built on GitHub from the [public source code](https://www.ddownloader.tech), so anyone can read what went into it.
 
-If your antivirus quarantined DDM, restore it and add an exception for its folder. If it flags something other than the setup or DDM's own programs, or a copy from anywhere else, don't run it, and please [tell us](https://github.com/Riskraptor/dannexdownloadmanager/issues).
+If your antivirus quarantined DDM, restore it and add an exception for its folder. If it flags something other than the setup or DDM's own programs, or a copy from anywhere else, don't run it, and please [tell us](https://www.ddownloader.tech/issues).
 
 ## HTTPS downloads fail with "no certificates" (Linux)
 
@@ -117,9 +117,9 @@ A minimal Linux system (often with the AppImage, the tar.gz or a build from sour
 
 ## Where your data is
 
-- Installed or the plain zip: `%APPDATA%\dannexdownloadmanager`. The list and settings are in `downloads.json`.
-- Portable: the `data` folder next to `dannexdownloadmanager.exe`.
-- Linux: `~/.local/share/dannexdownloadmanager`; a Mac: `~/Library/Application Support/dannexdownloadmanager`.
+- Installed or the plain zip: `%APPDATA%\ddownloader`. The list and settings are in `downloads.json`.
+- Portable: the `data` folder next to `ddownloader.exe`.
+- Linux: `~/.local/share/ddownloader`; a Mac: `~/Library/Application Support/ddownloader`.
 - Passwords (Sites Logins, the proxy, debrid accounts) are in the system's keychain, not in `downloads.json`; see [Options → Sites Logins](options.md#sites-logins).
 
 To back up your list, quit DDM (**Tasks → Exit**) and copy `downloads.json`.
@@ -145,20 +145,20 @@ While it works, the window shows its steps (**Download**, **Check**, **Install**
 
 **Cancel** stops the update until the new version starts going in place; from then on it can't stop, and closing the window doesn't stop it either: it finishes and DDM restarts. If something goes wrong (no connection, not enough room on the disk, a file another program keeps open), the window says what happened and what to do, with **Try again** and **Download page**. DDM puts the new files in all at once or not at all: when one can't go in, the ones already replaced are put back, so DDM is never left half updated.
 
-DDM installs an update only when the release's list of checksums is signed by DDM's release key and the file matches it; anything else is refused, and **Download** opens the [Releases](https://github.com/Riskraptor/dannexdownloadmanager/releases) page instead.
+DDM installs an update only when the release's list of checksums is signed by DDM's release key and the file matches it; anything else is refused, and **Download** opens the [Releases](https://www.ddownloader.tech/download.html) page instead.
 
 The AppImage can also be updated by AppImage tools (AppImageLauncher, Gear Lever, AppImageUpdate): it carries the address of its updates, and each release has its `.AppImage.zsync` file, so those tools download only the parts that changed. This starts with the AppImage of the version after 0.2.4.
 
 **Help → About DDM** shows the version you have.
 
-![About Dannex Download Manager: its version, licence and links](images/help/about-updates.webp)
+![About DDownloader: its version, licence and links](images/help/about-updates.webp)
 *Help → About: the version you have.*
 
 ## Reporting a problem
 
 Choose **Help → Report a problem**. It opens the bug report form on GitHub with your DDM version, your system and its version, how DDM was installed and its interface language already filled in. Describe what happened, what you expected and the steps that make it happen. For a download, include the address if you can share it, and the reason shown under **Status**.
 
-You can also [open the form yourself](https://github.com/Riskraptor/dannexdownloadmanager/issues/new?template=bug.yml); it asks for the same details.
+You can also [open the form yourself](https://www.ddownloader.tech/issues/new?template=bug.yml); it asks for the same details.
 
 ## Next steps
 

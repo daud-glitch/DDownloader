@@ -351,9 +351,21 @@ fn cross_device(e: &std::io::Error) -> bool {
 }
 
 /// Files an earlier release put in the program's folder under a name a release no longer uses:
-/// Firefox's add-on as `mdm-firefox.xpi` (Dannex up to 0.6.5; today's is `ddm-firefox.xpi`), in
-/// the zips' `extension` folder and at the top of the Linux tar.gz.
-pub const FORMER_FILES: [&str; 2] = ["extension/mdm-firefox.xpi", "mdm-firefox.xpi"];
+/// Firefox's add-on as `mdm-firefox.xpi` (DDownloader up to 0.6.5; today's is `ddm-firefox.xpi`),
+/// in the zips' `extension` folder and at the top of the Linux tar.gz; and the programs under
+/// their names before the rename (up to 2.1.0), which an update puts today's beside.
+pub const FORMER_FILES: [&str; 10] = [
+    "extension/mdm-firefox.xpi",
+    "mdm-firefox.xpi",
+    "dannexdownloadmanager.exe",
+    "dannexdownloadmanager-nmhost.exe",
+    "dannexdownloadmanager-cli.exe",
+    "dannexdownloadmanager-mcp.exe",
+    "dannexdownloadmanager",
+    "dannexdownloadmanager-nmhost",
+    "dannexdownloadmanager-cli",
+    "dannexdownloadmanager-mcp",
+];
 
 /// Remove [`FORMER_FILES`] from `dir`, the program's folder, once an update put today's files
 /// there ([`swap_in`] adds and replaces, it never removes).
@@ -369,6 +381,9 @@ pub fn remove_former(dir: &Path) {
 pub fn remove_old(dir: &Path) {
     let _ = std::fs::remove_dir_all(dir.join(STAGE));
     let _ = std::fs::remove_file(dir.join(PROBE));
+    // The programs of the name before the rename: the update couldn't remove the one it ran
+    // from (Windows holds it), so it goes now, at the first start of the new one.
+    remove_former(dir);
     remove_old_in(dir);
 }
 
@@ -572,17 +587,17 @@ mod tests {
         let root = tempfile::tempdir().unwrap();
         let new = root.path();
         for f in [
-            "dannexdownloadmanager.exe",
+            "ddownloader.exe",
             "NEW-COPY.txt",
             "extension/manifest.json",
             "data/downloads.json",
             "zz.txt",
-            "sub/dannexdownloadmanager.exe",
+            "sub/ddownloader.exe",
         ] {
             std::fs::create_dir_all(new.join(f).parent().unwrap()).unwrap();
             std::fs::write(new.join(f), "x").unwrap();
         }
-        let files: Vec<String> = plan(new, &["data"], &["dannexdownloadmanager.exe"])
+        let files: Vec<String> = plan(new, &["data"], &["ddownloader.exe"])
             .unwrap()
             .iter()
             .map(|p| p.to_string_lossy().replace('\\', "/"))
@@ -592,9 +607,9 @@ mod tests {
             [
                 "NEW-COPY.txt",
                 "extension/manifest.json",
-                "sub/dannexdownloadmanager.exe",
+                "sub/ddownloader.exe",
                 "zz.txt",
-                "dannexdownloadmanager.exe",
+                "ddownloader.exe",
             ]
         );
     }
@@ -658,7 +673,7 @@ mod tests {
         assert!(!writable(&dir.path().join("not-there")));
     }
 
-    /// An update of a zip or tar.gz copy from Dannex 0.6.5 or earlier: Firefox's add-on file
+    /// An update of a zip or tar.gz copy from DDownloader 0.6.5 or earlier: Firefox's add-on file
     /// under its former name goes, today's stays.
     #[test]
     fn files_of_a_former_name_are_removed() {
@@ -683,8 +698,7 @@ mod tests {
         let zip_path = root.path().join("r.zip");
         let mut w = zip::ZipWriter::new(std::fs::File::create(&zip_path).unwrap());
         let opts = zip::write::SimpleFileOptions::default();
-        w.start_file("DannexDownloadManager-9.9.9-x64/mdm.exe", opts)
-            .unwrap();
+        w.start_file("DDownloader-9.9.9-x64/mdm.exe", opts).unwrap();
         w.write_all(b"exe").unwrap();
         w.start_file("../escape.txt", opts).unwrap();
         w.write_all(b"no").unwrap();

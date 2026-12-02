@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "በአሳሽዎ ውስጥ የሚያወርዷቸውን ፋይሎች፣ አገናኞች እና ቪዲዮዎች በኮምፒውተርዎ ላይ ወዳለው Dannex Download Manager መተግበሪያ ይልካል።"
+    "message": "በአሳሽዎ ውስጥ የሚያወርዷቸውን ፋይሎች፣ አገናኞች እና ቪዲዮዎች በኮምፒውተርዎ ላይ ወዳለው DDownloader መተግበሪያ ይልካል።"
   },
   "menu": {
     "message": "በDDM ያውርዱ"
@@ -36,7 +36,7 @@
     "message": "ወደ DDM ተልኳል"
   },
   "video_failed": {
-    "message": "Dannex Download Manager አልተጫነም ወይም አልጀመረም"
+    "message": "DDownloader አልተጫነም ወይም አልጀመረም"
   },
   "video_drag": {
     "message": "በቪዲዮው ጠርዝ ላይ ለማንቀሳቀስ ይጎትቱ"
@@ -54,28 +54,28 @@
     "message": "ሁሉንም ቪዲዮዎች እና ኦዲዮ በDDM ያውርዱ"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager አልተጫነም"
+    "message": "DDownloader አልተጫነም"
   },
   "status_installed": {
-    "message": "Dannex Download Manager ተጭኗል"
+    "message": "DDownloader ተጭኗል"
   },
   "status_forbidden": {
-    "message": "Dannex Download Managerን ያዘምኑ"
+    "message": "DDownloaderን ያዘምኑ"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager አልጀመረም"
+    "message": "DDownloader አልጀመረም"
   },
   "status_host_failed": {
-    "message": "አንድ ነገር Dannex Download Managerን እየከለከለ ነው"
+    "message": "አንድ ነገር DDownloaderን እየከለከለ ነው"
   },
   "status_too_large": {
-    "message": "የመጨረሻው ማውረድ ወደ Dannex Download Manager መሄድ አልቻለም"
+    "message": "የመጨረሻው ማውረድ ወደ DDownloader መሄድ አልቻለም"
   },
   "status_update_app": {
-    "message": "ይህ ቅጥያ ሊያደርገው የሚችለውን ሁሉ ለማግኘት Dannex Download Managerን ያዘምኑ።"
+    "message": "ይህ ቅጥያ ሊያደርገው የሚችለውን ሁሉ ለማግኘት DDownloaderን ያዘምኑ።"
   },
   "popup_take": {
-    "message": "ማውረዶችን ወደ Dannex Download Manager ይላኩ"
+    "message": "ማውረዶችን ወደ DDownloader ይላኩ"
   },
   "popup_proxy": {
     "message": "በዚህ አሳሽ ቪፒኤን ወይም ተኪ በኩል ያውርዱ"
@@ -105,28 +105,28 @@
     "message": "የመጨረሻው ማውረድዎ በአሳሹ ውስጥ ቀርቷል።"
   },
   "declined_file_type": {
-    "message": "የፋይል ዓይነቱ በDannex Download Manager ዝርዝር ውስጥ የለም (አማራጮች → የፋይል ዓይነቶች)።"
+    "message": "የፋይል ዓይነቱ በDDownloader ዝርዝር ውስጥ የለም (አማራጮች → የፋይል ዓይነቶች)።"
   },
   "declined_site": {
-    "message": "ጣቢያው በDannex Download Manager ለመተው በሚደረጉ የጣቢያዎች ዝርዝር ውስጥ አለ (አማራጮች → የፋይል ዓይነቶች)።"
+    "message": "ጣቢያው በDDownloader ለመተው በሚደረጉ የጣቢያዎች ዝርዝር ውስጥ አለ (አማራጮች → የፋይል ዓይነቶች)።"
   },
   "declined_address": {
-    "message": "አድራሻው በDannex Download Manager ለመተው በሚደረጉ የአድራሻዎች ዝርዝር ውስጥ አለ (አማራጮች → የፋይል ዓይነቶች)።"
+    "message": "አድራሻው በDDownloader ለመተው በሚደረጉ የአድራሻዎች ዝርዝር ውስጥ አለ (አማራጮች → የፋይል ዓይነቶች)።"
   },
   "declined_small": {
-    "message": "Dannex Download Manager ከሚወስደው ትንሹ ፋይል ያነሰ ነው (አማራጮች → የፋይል ዓይነቶች)።"
+    "message": "DDownloader ከሚወስደው ትንሹ ፋይል ያነሰ ነው (አማራጮች → የፋይል ዓይነቶች)።"
   },
   "declined_browser": {
-    "message": "ይህ አሳሽ በDannex Download Manager አማራጮች → አጠቃላይ ውስጥ አልተመረጠም።"
+    "message": "ይህ አሳሽ በDDownloader አማራጮች → አጠቃላይ ውስጥ አልተመረጠም።"
   },
   "declined_integration_off": {
-    "message": "የአሳሽ ውህደት በDannex Download Manager አማራጮች → አጠቃላይ ውስጥ ጠፍቷል።"
+    "message": "የአሳሽ ውህደት በDDownloader አማራጮች → አጠቃላይ ውስጥ ጠፍቷል።"
   },
   "declined_site_access": {
     "message": "ይህ ቅጥያ በዚያ ጣቢያ ላይ አልተፈቀደም።"
   },
   "declined_handed_back": {
-    "message": "ለዚህ ማውረድ በDannex Download Manager ውስጥ “በአሳሹ ያውርዱ” የሚለውን መርጠዋል።"
+    "message": "ለዚህ ማውረድ በDDownloader ውስጥ “በአሳሹ ያውርዱ” የሚለውን መርጠዋል።"
   },
   "video_off": {
     "message": "የማውረጃ ቁልፉ በዚህ ጣቢያ ላይ ጠፍቷል"
@@ -159,7 +159,7 @@
     "message": "እዚህ የሚወርድ ቪዲዮ የለም"
   },
   "video_playlist": {
-    "message": "የቪዲዮዎች ዝርዝር፦ በDannex Download Manager ውስጥ ይምረጧቸው"
+    "message": "የቪዲዮዎች ዝርዝር፦ በDDownloader ውስጥ ይምረጧቸው"
   },
   "video_no_ytdlp": {
     "message": "DDM ለቪዲዮዎች በመዘጋጀት ላይ ነው። ትንሽ ቆይተው እንደገና ይሞክሩ።"
@@ -168,7 +168,7 @@
     "message": "መፈለጉ በጣም ረጅም ጊዜ ወሰደ"
   },
   "video_busy": {
-    "message": "Dannex Download Manager በሌሎች ቪዲዮዎች ተጠምዷል"
+    "message": "DDownloader በሌሎች ቪዲዮዎች ተጠምዷል"
   },
   "video_queued": {
     "message": "ወደ ወረፋው ታክሏል"
@@ -225,7 +225,7 @@
     "message": "ይህ ኮምፒውተር"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager በሌላ ኮምፒውተር ላይ"
+    "message": "DDownloader በሌላ ኮምፒውተር ላይ"
   },
   "popup_remote_code": {
     "message": "የማጣመሪያ ኮድ"
@@ -273,13 +273,13 @@
     "message": "ጠፍቷል"
   },
   "tip_on": {
-    "message": "Dannex Download Manager በርቷል።"
+    "message": "DDownloader በርቷል።"
   },
   "tip_off": {
-    "message": "Dannex Download Manager ጠፍቷል።"
+    "message": "DDownloader ጠፍቷል።"
   },
   "tip_remote": {
-    "message": "ማውረዶች በ$address$ ወዳለው Dannex Download Manager ይሄዳሉ።",
+    "message": "ማውረዶች በ$address$ ወዳለው DDownloader ይሄዳሉ።",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "በDannex Download Manager ውስጥ ጠፍቷል"
+    "message": "በDDownloader ውስጥ ጠፍቷል"
   },
   "status_duplicate": {
     "message": "የዚህ ቅጥያ ሌላ ቅጂ ተጭኗል"
@@ -318,19 +318,19 @@
     "message": "ተጨማሪ"
   },
   "page_checking": {
-    "message": "Dannex Download Managerን በመፈለግ ላይ…"
+    "message": "DDownloaderን በመፈለግ ላይ…"
   },
   "page_on_lead": {
-    "message": "በዚህ አሳሽ ውስጥ የሚጀምሩዋቸው ማውረዶች ወደ Dannex Download Manager ይሄዳሉ።"
+    "message": "በዚህ አሳሽ ውስጥ የሚጀምሩዋቸው ማውረዶች ወደ DDownloader ይሄዳሉ።"
   },
   "page_off_lead": {
     "message": "ስለጠፋ ማውረዶች በዚህ አሳሽ ውስጥ ይቆያሉ።"
   },
   "page_remote_title": {
-    "message": "ማውረዶች ወደ ሌላ Dannex Download Manager ይሄዳሉ"
+    "message": "ማውረዶች ወደ ሌላ DDownloader ይሄዳሉ"
   },
   "page_remote_lead": {
-    "message": "በዚህ አሳሽ ውስጥ የሚጀምሩዋቸው ማውረዶች በ$address$ ወዳለው Dannex Download Manager ይሄዳሉ።",
+    "message": "በዚህ አሳሽ ውስጥ የሚጀምሩዋቸው ማውረዶች በ$address$ ወዳለው DDownloader ይሄዳሉ።",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "ይህ ቅጥያ ነፃውን የDannex Download Manager መተግበሪያ ይፈልጋል። ይጫኑት፣ እና ይህ ገጽ በራሱ ይዘምናል።"
+    "message": "ይህ ቅጥያ ነፃውን የDDownloader መተግበሪያ ይፈልጋል። ይጫኑት፣ እና ይህ ገጽ በራሱ ይዘምናል።"
   },
   "page_lead_not_running": {
-    "message": "አሳሹ ሊጀምረው ሞከረ፣ ነገር ግን በጣም ረጅም ጊዜ ወሰደ። Dannex Download Managerን ራስዎ ያስጀምሩ፣ ከዚያ እንደገና ይሞክሩ።"
+    "message": "አሳሹ ሊጀምረው ሞከረ፣ ነገር ግን በጣም ረጅም ጊዜ ወሰደ። DDownloaderን ራስዎ ያስጀምሩ፣ ከዚያ እንደገና ይሞክሩ።"
   },
   "page_lead_host_failed": {
-    "message": "የደህንነት ሶፍትዌር የተለመደው ምክንያት ነው። Dannex Download Managerን በቫይረስ መከላከያ ፕሮግራምዎ ውስጥ ይፍቀዱ፣ ወይም እንደገና ይጫኑት።"
+    "message": "የደህንነት ሶፍትዌር የተለመደው ምክንያት ነው። DDownloaderን በቫይረስ መከላከያ ፕሮግራምዎ ውስጥ ይፍቀዱ፣ ወይም እንደገና ይጫኑት።"
   },
   "page_lead_forbidden": {
-    "message": "ይህ የDannex Download Manager ስሪት ለዚህ ቅጥያ በጣም ያረጀ ነው። የቅርብ ጊዜውን ይጫኑ።"
+    "message": "ይህ የDDownloader ስሪት ለዚህ ቅጥያ በጣም ያረጀ ነው። የቅርብ ጊዜውን ይጫኑ።"
   },
   "page_lead_too_large": {
     "message": "ጣቢያው በጣም ብዙ የመግቢያ ውሂብ ልኳል። ከጣቢያው ወጥተው እንደገና ይግቡ፣ ከዚያ እንደገና ይሞክሩ።"
   },
   "page_download": {
-    "message": "Dannex Download Managerን ያውርዱ"
+    "message": "DDownloaderን ያውርዱ"
   },
   "page_files_windows": {
     "message": "ለWindows 10 እና 11።"
@@ -375,28 +375,28 @@
     "message": "ያወረዱትን ማዋቀሪያ ያስኪዱ።"
   },
   "page_step_macos": {
-    "message": ".dmgን ይክፈቱ፣ Dannex Download Managerን ወደ Applications ይጎትቱ፣ እና አንድ ጊዜ ያስጀምሩት።"
+    "message": ".dmgን ይክፈቱ፣ DDownloaderን ወደ Applications ይጎትቱ፣ እና አንድ ጊዜ ያስጀምሩት።"
   },
   "page_step_linux": {
-    "message": ".deb ወይም .rpm ይጫኑ (ወይም AppImage ያስኪዱ)፣ ከዚያ Dannex Download Managerን አንድ ጊዜ ያስጀምሩ።"
+    "message": ".deb ወይም .rpm ይጫኑ (ወይም AppImage ያስኪዱ)፣ ከዚያ DDownloaderን አንድ ጊዜ ያስጀምሩ።"
   },
   "page_step_other": {
-    "message": "Dannex Download Manager በWindows፣ Mac እና Linux ኮምፒውተሮች ላይ ይሠራል። በአንዱ ላይ ይጫኑት፣ እና እዚያ ይህን ቅጥያ ወደ አሳሽ ያክሉ።"
+    "message": "DDownloader በWindows፣ Mac እና Linux ኮምፒውተሮች ላይ ይሠራል። በአንዱ ላይ ይጫኑት፣ እና እዚያ ይህን ቅጥያ ወደ አሳሽ ያክሉ።"
   },
   "page_step_wait": {
-    "message": "ይህን ገጽ ክፍት ያድርጉት። Dannex Download Manager ዝግጁ ሲሆን በራሱ ይለወጣል።"
+    "message": "ይህን ገጽ ክፍት ያድርጉት። DDownloader ዝግጁ ሲሆን በራሱ ይለወጣል።"
   },
   "page_step_restart": {
     "message": "ከአንድ ደቂቃ በኋላ ምንም የለም? አሳሹን እንደገና ያስጀምሩት።"
   },
   "page_step_installed": {
-    "message": "አስቀድሞ ተጭኗል? በDannex Download Manager ውስጥ አማራጮች → አጠቃላይ → የአሳሽ ውህደትን ሞክር ይክፈቱ።"
+    "message": "አስቀድሞ ተጭኗል? በDDownloader ውስጥ አማራጮች → አጠቃላይ → የአሳሽ ውህደትን ሞክር ይክፈቱ።"
   },
   "page_try_again": {
     "message": "እንደገና ይሞክሩ"
   },
   "page_app_options": {
-    "message": "የDannex Download Managerን አማራጮች ይክፈቱ"
+    "message": "የDDownloaderን አማራጮች ይክፈቱ"
   },
   "page_duplicate_title": {
     "message": "ይህን ቅጂ ያስወግዱ"
@@ -411,10 +411,10 @@
     "message": "የቅጥያዎች ገጽን ይክፈቱ"
   },
   "page_update_app_how": {
-    "message": "በDannex Download Manager ውስጥ ይምረጡ፦ እገዛ → ዝማኔዎችን ይፈትሹ..."
+    "message": "በDDownloader ውስጥ ይምረጡ፦ እገዛ → ዝማኔዎችን ይፈትሹ..."
   },
   "page_behind": {
-    "message": "የዚህ ቅጥያ አዲስ ስሪት ከDannex Download Manager $version$ ጋር መጥቷል።",
+    "message": "የዚህ ቅጥያ አዲስ ስሪት ከDDownloader $version$ ጋር መጥቷል።",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "ለመጠቀም ቅጥያውን እንደገና ይጫኑ።"
   },
   "page_behind_other": {
-    "message": "ይህን እንዳከሉት ሁሉ አዲሱን ከDannex Download Manager አቃፊ ያክሉ።"
+    "message": "ይህን እንዳከሉት ሁሉ አዲሱን ከDDownloader አቃፊ ያክሉ።"
   },
   "page_check_updates": {
     "message": "ዝማኔዎችን ይፈትሹ"

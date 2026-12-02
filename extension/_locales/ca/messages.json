@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Envia els fitxers, enllaços i vídeos que baixeu al navegador a l’aplicació Dannex Download Manager de l’ordinador."
+    "message": "Envia els fitxers, enllaços i vídeos que baixeu al navegador a l’aplicació DDownloader de l’ordinador."
   },
   "menu": {
     "message": "Baixa amb DDM"
@@ -36,7 +36,7 @@
     "message": "Enviat a DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager no està instal·lat o no s'ha iniciat"
+    "message": "DDownloader no està instal·lat o no s'ha iniciat"
   },
   "video_drag": {
     "message": "Arrossegueu per moure'l per la vora del vídeo"
@@ -54,28 +54,28 @@
     "message": "Baixa tots els vídeos i àudios amb DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager no està instal·lat"
+    "message": "DDownloader no està instal·lat"
   },
   "status_installed": {
-    "message": "Dannex Download Manager està instal·lat"
+    "message": "DDownloader està instal·lat"
   },
   "status_forbidden": {
-    "message": "Actualitza Dannex Download Manager"
+    "message": "Actualitza DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager no s’ha iniciat"
+    "message": "DDownloader no s’ha iniciat"
   },
   "status_host_failed": {
-    "message": "Alguna cosa està bloquejant Dannex Download Manager"
+    "message": "Alguna cosa està bloquejant DDownloader"
   },
   "status_too_large": {
-    "message": "L’última baixada no ha pogut anar a Dannex Download Manager"
+    "message": "L’última baixada no ha pogut anar a DDownloader"
   },
   "status_update_app": {
-    "message": "Actualitza Dannex Download Manager per aprofitar tot el que pot fer aquesta extensió."
+    "message": "Actualitza DDownloader per aprofitar tot el que pot fer aquesta extensió."
   },
   "popup_take": {
-    "message": "Envia les baixades a Dannex Download Manager"
+    "message": "Envia les baixades a DDownloader"
   },
   "popup_proxy": {
     "message": "Baixa mitjançant la VPN o el servidor intermediari d’aquest navegador"
@@ -105,28 +105,28 @@
     "message": "L’última baixada s’ha quedat al navegador."
   },
   "declined_file_type": {
-    "message": "El seu tipus de fitxer no és a la llista de Dannex Download Manager (Opcions → Tipus de fitxer)."
+    "message": "El seu tipus de fitxer no és a la llista de DDownloader (Opcions → Tipus de fitxer)."
   },
   "declined_site": {
-    "message": "El seu lloc és a la llista de llocs que Dannex Download Manager deixa passar (Opcions → Tipus de fitxer)."
+    "message": "El seu lloc és a la llista de llocs que DDownloader deixa passar (Opcions → Tipus de fitxer)."
   },
   "declined_address": {
-    "message": "La seva adreça és a la llista d’adreces que Dannex Download Manager deixa passar (Opcions → Tipus de fitxer)."
+    "message": "La seva adreça és a la llista d’adreces que DDownloader deixa passar (Opcions → Tipus de fitxer)."
   },
   "declined_small": {
-    "message": "És més petit que el fitxer mínim que pren Dannex Download Manager (Opcions → Tipus de fitxer)."
+    "message": "És més petit que el fitxer mínim que pren DDownloader (Opcions → Tipus de fitxer)."
   },
   "declined_browser": {
-    "message": "Aquest navegador no està marcat a Opcions → General de Dannex Download Manager."
+    "message": "Aquest navegador no està marcat a Opcions → General de DDownloader."
   },
   "declined_integration_off": {
-    "message": "La integració amb el navegador està desactivada a Opcions → General de Dannex Download Manager."
+    "message": "La integració amb el navegador està desactivada a Opcions → General de DDownloader."
   },
   "declined_site_access": {
     "message": "Aquesta extensió no té permís en aquest lloc."
   },
   "declined_handed_back": {
-    "message": "Has triat «Baixa amb el navegador» per a aquesta baixada a Dannex Download Manager."
+    "message": "Has triat «Baixa amb el navegador» per a aquesta baixada a DDownloader."
   },
   "video_off": {
     "message": "El botó de baixada està desactivat en aquest lloc"
@@ -159,7 +159,7 @@
     "message": "No hi ha cap vídeo per baixar aquí"
   },
   "video_playlist": {
-    "message": "Una llista de vídeos: trieu-los a Dannex Download Manager"
+    "message": "Una llista de vídeos: trieu-los a DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM s’està preparant per als vídeos. Torna-ho a provar d’aquí a un moment."
@@ -168,7 +168,7 @@
     "message": "La cerca ha trigat massa"
   },
   "video_busy": {
-    "message": "Dannex Download Manager està ocupat amb altres vídeos"
+    "message": "DDownloader està ocupat amb altres vídeos"
   },
   "video_queued": {
     "message": "S'ha afegit a la cua"
@@ -225,7 +225,7 @@
     "message": "Aquest ordinador"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager en un altre ordinador"
+    "message": "DDownloader en un altre ordinador"
   },
   "popup_remote_code": {
     "message": "Codi d'empllaçament"
@@ -273,13 +273,13 @@
     "message": "OFF"
   },
   "tip_on": {
-    "message": "Dannex Download Manager està activat."
+    "message": "DDownloader està activat."
   },
   "tip_off": {
-    "message": "Dannex Download Manager està desactivat."
+    "message": "DDownloader està desactivat."
   },
   "tip_remote": {
-    "message": "Les baixades van a Dannex Download Manager a $address$.",
+    "message": "Les baixades van a DDownloader a $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Desactivat a Dannex Download Manager"
+    "message": "Desactivat a DDownloader"
   },
   "status_duplicate": {
     "message": "Hi ha una altra còpia d’aquesta extensió instal·lada"
@@ -318,19 +318,19 @@
     "message": "Més"
   },
   "page_checking": {
-    "message": "Cercant Dannex Download Manager…"
+    "message": "Cercant DDownloader…"
   },
   "page_on_lead": {
-    "message": "Les baixades que iniciïs en aquest navegador van a Dannex Download Manager."
+    "message": "Les baixades que iniciïs en aquest navegador van a DDownloader."
   },
   "page_off_lead": {
     "message": "Està desactivada, de manera que les baixades es queden en aquest navegador."
   },
   "page_remote_title": {
-    "message": "Les baixades van a un altre Dannex Download Manager"
+    "message": "Les baixades van a un altre DDownloader"
   },
   "page_remote_lead": {
-    "message": "Les baixades que iniciïs en aquest navegador van a Dannex Download Manager a $address$.",
+    "message": "Les baixades que iniciïs en aquest navegador van a DDownloader a $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Aquesta extensió necessita l'aplicació gratuïta Dannex Download Manager. Instal·la-la i aquesta pàgina s'actualitzarà sola."
+    "message": "Aquesta extensió necessita l'aplicació gratuïta DDownloader. Instal·la-la i aquesta pàgina s'actualitzarà sola."
   },
   "page_lead_not_running": {
-    "message": "El navegador ha intentat iniciar-lo, però ha trigat massa. Inicia Dannex Download Manager tu mateix i torna-ho a provar."
+    "message": "El navegador ha intentat iniciar-lo, però ha trigat massa. Inicia DDownloader tu mateix i torna-ho a provar."
   },
   "page_lead_host_failed": {
-    "message": "Normalment la causa és el programari de seguretat. Permet Dannex Download Manager al programa antivirus o torna’l a instal·lar."
+    "message": "Normalment la causa és el programari de seguretat. Permet DDownloader al programa antivirus o torna’l a instal·lar."
   },
   "page_lead_forbidden": {
-    "message": "Aquesta versió de Dannex Download Manager és massa antiga per a aquesta extensió. Instal·la l’última."
+    "message": "Aquesta versió de DDownloader és massa antiga per a aquesta extensió. Instal·la l’última."
   },
   "page_lead_too_large": {
     "message": "El lloc ha enviat massa dades d'inici de sessió. Tanca la sessió del lloc, torna a iniciar-la i torna-ho a provar."
   },
   "page_download": {
-    "message": "Baixa Dannex Download Manager"
+    "message": "Baixa DDownloader"
   },
   "page_files_windows": {
     "message": "Per a Windows 10 i 11."
@@ -375,28 +375,28 @@
     "message": "Executa el programa d’instal·lació que has baixat."
   },
   "page_step_macos": {
-    "message": "Obre el .dmg, arrossega Dannex Download Manager a Aplicacions i inicia’l una vegada."
+    "message": "Obre el .dmg, arrossega DDownloader a Aplicacions i inicia’l una vegada."
   },
   "page_step_linux": {
-    "message": "Instal·la el .deb o el .rpm (o executa l’AppImage) i després inicia Dannex Download Manager una vegada."
+    "message": "Instal·la el .deb o el .rpm (o executa l’AppImage) i després inicia DDownloader una vegada."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager funciona en ordinadors amb Windows, Mac i Linux. Instal·la’l en un i afegeix aquesta extensió a un navegador d’aquest ordinador."
+    "message": "DDownloader funciona en ordinadors amb Windows, Mac i Linux. Instal·la’l en un i afegeix aquesta extensió a un navegador d’aquest ordinador."
   },
   "page_step_wait": {
-    "message": "Deixa aquesta pàgina oberta. Canvia sola quan Dannex Download Manager estigui a punt."
+    "message": "Deixa aquesta pàgina oberta. Canvia sola quan DDownloader estigui a punt."
   },
   "page_step_restart": {
     "message": "No passa res al cap d’un minut? Reinicia el navegador."
   },
   "page_step_installed": {
-    "message": "Ja està instal·lat? A Dannex Download Manager, obre Opcions → General → Prova la integració amb el navegador."
+    "message": "Ja està instal·lat? A DDownloader, obre Opcions → General → Prova la integració amb el navegador."
   },
   "page_try_again": {
     "message": "Torna-ho a provar"
   },
   "page_app_options": {
-    "message": "Obre les Opcions de Dannex Download Manager"
+    "message": "Obre les Opcions de DDownloader"
   },
   "page_duplicate_title": {
     "message": "Elimina aquesta còpia"
@@ -411,10 +411,10 @@
     "message": "Obre la pàgina d’extensions"
   },
   "page_update_app_how": {
-    "message": "A Dannex Download Manager, tria Ajuda → Cerca actualitzacions..."
+    "message": "A DDownloader, tria Ajuda → Cerca actualitzacions..."
   },
   "page_behind": {
-    "message": "Dannex Download Manager $version$ ha inclòs una versió més recent d’aquesta extensió.",
+    "message": "DDownloader $version$ ha inclòs una versió més recent d’aquesta extensió.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Torna a carregar l’extensió per fer-la servir."
   },
   "page_behind_other": {
-    "message": "Afegeix la nova des de la carpeta de Dannex Download Manager, com vas afegir aquesta."
+    "message": "Afegeix la nova des de la carpeta de DDownloader, com vas afegir aquesta."
   },
   "page_check_updates": {
     "message": "Cerca actualitzacions"

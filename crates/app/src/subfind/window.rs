@@ -145,7 +145,7 @@ pub fn draw(ctx: &egui::Context, job: &mut Job) -> Option<Act> {
     let out = window(
         ctx,
         "find-subtitles",
-        // i18n: window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the Dannex Player)
+        // i18n: window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the DDownloader Player)
         "Find subtitles",
         [W, H],
         false,

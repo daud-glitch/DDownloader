@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Speed, measured: Dannex Download Manager against IDM and its own past</title>
-  <meta name="description" content="How fast Dannex Download Manager is, by the clock: against IDM 6.42 (5.4× faster on 1 GiB, 106× on small files) and the new engine against the version before it. Every run, the raw data and the method.">
+  <title>Speed, measured: DDownloader against IDM and its own past</title>
+  <meta name="description" content="How fast DDownloader is, by the clock: against IDM 6.42 (5.4× faster on 1 GiB, 106× on small files) and the new engine against the version before it. Every run, the raw data and the method.">
   <meta name="theme-color" content="#111842">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="{{SITE}}/benchmark.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Dannex Download Manager">
-  <meta property="og:title" content="Speed, measured: Dannex Download Manager against IDM">
+  <meta property="og:site_name" content="DDownloader">
+  <meta property="og:title" content="Speed, measured: DDownloader against IDM">
   <meta property="og:description" content="5.4× faster on 1 GiB, 106× on small files, 2 connections instead of 480. Every run, the raw data and the method.">
   <meta property="og:url" content="{{SITE}}/benchmark.html">
   <meta property="og:image" content="{{SITE}}/assets/social.png">
@@ -25,7 +25,7 @@
   <script src="/vendor/echarts.min.js" defer></script>
   <script src="/bench.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{SITE}}/"},{"@type":"ListItem","position":2,"name":"Speed","item":"{{SITE}}/benchmark.html"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"IDM 6.42 vs Dannex Download Manager download benchmark","description":"Seven download scenarios against a local fault-injecting test server, each run at least seven times per app in alternating order; end-to-end and server-side transfer times, connections, requests, CPU and memory.","url":"{{SITE}}/benchmark.html","license":"https://www.gnu.org/licenses/gpl-3.0.html","dateModified":"2026-10-29","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"{{SITE}}/bench/results.json"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"IDM 6.42 vs DDownloader download benchmark","description":"Seven download scenarios against a local fault-injecting test server, each run at least seven times per app in alternating order; end-to-end and server-side transfer times, connections, requests, CPU and memory.","url":"{{SITE}}/benchmark.html","license":"https://www.gnu.org/licenses/gpl-3.0.html","dateModified":"2026-10-29","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"{{SITE}}/bench/results.json"}]}</script>
 </head>
 <body>
   <!--@header-->
@@ -146,7 +146,7 @@
               <tr><th scope="row">Hetzner's speed servers</th><td class="ours">Works</td><td>Failed</td><td>Asked again by DDM's own name when a server hangs up</td></tr>
             </tbody>
           </table>
-          <figcaption>Not every test got faster: on a 1 GiB file the disk, not the network, set the pace, and some tests stayed within their spread. <a href="{{REPO}}/blob/main/docs/bench/speed-2026-11-27.md">The full report</a> has every test, curl's and aria2c's times, and the raw runs.</figcaption>
+          <figcaption>Not every test got faster: on a 1 GiB file the disk, not the network, set the pace, and some tests stayed within their spread. The full report has every test, curl's and aria2c's times, and the raw runs.</figcaption>
         </figure>
       </div>
     </section>
@@ -163,10 +163,7 @@
           <li><b>Limits.</b> A loopback link has no real distance or packet loss; the faults stand in for them. Results are from one machine. Run it yourself: <code>python tools/bench/bench.py</code>, then <code>python tools/bench/report.py</code>.</li>
         </ul>
         <div class="page-tools">
-          <a href="{{REPO}}/tree/main/docs/bench"><svg aria-hidden="true"><use href="#i-code"/></svg>Raw data and server logs</a>
-          <a href="{{REPO}}/tree/main/tools/bench"><svg aria-hidden="true"><use href="#i-code"/></svg>The test harness</a>
           <a href="/bench/results.json"><svg aria-hidden="true"><use href="#i-out"/></svg>results.json</a>
-          <a href="{{REPO}}/issues/new?template=website.yml&title=Benchmark%3A%20&page=https%3A%2F%2Fdannex.kavangi.co.ke%2Fbenchmark.html"><svg aria-hidden="true"><use href="#i-issue"/></svg>Question a number</a>
         </div>
         <div class="cta-band"><p>Time it yourself: it's free.</p><a class="btn btn-go" href="/download.html">Get DDM free</a></div>
       </div>

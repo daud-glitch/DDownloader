@@ -1,4 +1,4 @@
-//! dannexdownloadmanager-mcp: Dannex Download Manager's MCP server. An AI assistant starts it and
+//! ddownloader-mcp: DDownloader's MCP server. An AI assistant starts it and
 //! speaks MCP with it on stdin and stdout; it hands what the assistant asks to the running app
 //! (docs/ai-assistants.md).
 
@@ -10,13 +10,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if let Some(arg) = std::env::args().nth(1) {
         match arg.as_str() {
             "--version" | "-V" => {
-                println!("dannexdownloadmanager-mcp {}", env!("CARGO_PKG_VERSION"))
+                println!("ddownloader-mcp {}", env!("CARGO_PKG_VERSION"))
             }
             _ => println!(
-                "dannexdownloadmanager-mcp: Dannex Download Manager's MCP server, for AI \
+                "ddownloader-mcp: DDownloader's MCP server, for AI \
                  assistants. The assistant starts it (no arguments) and talks to it on stdin and \
                  stdout. Setup: \
-                 https://github.com/Riskraptor/dannexdownloadmanager/blob/main/docs/ai-assistants.md"
+                 https://www.ddownloader.tech/blob/main/docs/ai-assistants.md"
             ),
         }
         return Ok(());

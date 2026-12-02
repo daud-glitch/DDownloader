@@ -150,7 +150,7 @@ id = "browser-offer"
 page = "browser-integration.md"
 under = "Set it up"
 take = "extension"
-alt = "Add Dannex Download Manager to your browser: each browser found, with a button to add the extension to it"
+alt = "Add DDownloader to your browser: each browser found, with a button to add the extension to it"
 caption = "DDM's own window lists each browser it found, with the way to add the extension to it."
 
 [[shot]]
@@ -386,7 +386,7 @@ id = "about-updates"
 page = "troubleshooting.md"
 under = "Updates"
 take = "about"
-alt = "About Dannex Download Manager: its version, licence and links"
+alt = "About DDownloader: its version, licence and links"
 caption = "Help → About: the version you have."
 
 # ---- Options -------------------------------------------------------------------------------------
@@ -617,7 +617,7 @@ ring = ["Test browser integration..."]
 alt = "Options, General with Test browser integration..."
 caption = "Test browser integration... says whether the browser reaches DDM."
 
-# ---- The website (dannex.kavangi.co.ke) ------------------------------------------------------
+# ---- The website (www.ddownloader.tech) ------------------------------------------------------
 # Pictures the site's own pages show (tools/website/build.py), not a help page: `page` names the
 # website file that lists them, where `make.py check` looks for "images/help/<id>.webp".
 

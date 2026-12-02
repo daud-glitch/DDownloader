@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Albanian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Albanian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Po çinstalohet %1.
 TaskBrowser=Konfiguro integrimin e &shfletuesit (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Hap skedarët .&torrent dhe lidhjet magnet me DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Instalo Dannex &Player për të parë video gjatë shkarkimit
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Instalo DDownloader &Player për të parë video gjatë shkarkimit
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Nis DDM kur niset &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Disa zgjedhje
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager mund t’i rregullojë këto për ty.
+ChoicesDesc=DDownloader Download Manager mund t’i rregullojë këto për ty.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Konfigurimi i disa pjesëve do të përfundojë herën tjetër që do të jesh në linjë.
 ;en Launch=Start {#AppName}
-Launch=Nis Dannex Download Manager
+Launch=Nis DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Shto Dannex Download Manager në &shfletuesin tim
+AddExtension=Shto DDownloader Download Manager në &shfletuesin tim
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Të fshihet edhe lista e shkarkimeve dhe cilësimet?%n%nSkedarët tuaj të shkarkuar nuk preken në asnjë mënyrë.

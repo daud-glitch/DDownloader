@@ -1,7 +1,7 @@
 ---
 title: License
-description: Dannex Download Manager is free software under the GNU General Public License, version 3. What that means for you, and the licences of every component it is built from.
-lede: Dannex Download Manager is free software under the GNU General Public License, version 3 (GPL-3.0). Here's what that means, and who else's work it is built on.
+description: DDownloader is free software under the GNU General Public License, version 3. What that means for you, and the licences of every component it is built from.
+lede: DDownloader is free software under the GNU General Public License, version 3 (GPL-3.0). Here's what that means, and who else's work it is built on.
 fine: Applies to version {{VERSION}}
 priority: 0.4
 ---
@@ -12,25 +12,25 @@ priority: 0.4
 
 - **Use it** for anything, at home or at work, on as many computers as you like, for free.
 - **Share it**: give copies to anyone, or put it on your own website.
-- **Study and change it**: the [source code]({{REPO}}) is yours to read and modify.
+- **Study and change it**: the source code is yours to read and modify.
 - **If you distribute a changed version**, you must release your changes under the GPL too, with their source code, so everyone keeps the same freedoms.
 - It comes **without warranty**; see the licence's sections 15 and 16.
 
 </div>
 
-This summary is not the licence. The full text is in the [LICENSE file]({{REPO}}/blob/main/LICENSE) and at [gnu.org/licenses/gpl-3.0](https://www.gnu.org/licenses/gpl-3.0.html).
+This summary is not the licence. The full text is in the LICENSE file that comes with DDM and at [gnu.org/licenses/gpl-3.0](https://www.gnu.org/licenses/gpl-3.0.html).
 
-Copyright © 2026 Riskraptor and contributors. Portions copyright © 2026 Ahmed Nefzaoui, whose GPL code Dannex's started from.
+Copyright © 2026 Muhammad Daud and contributors. Portions copyright © 2026 Ahmed Nefzaoui, whose GPL code DDownloader's started from.
 
-> Dannex Download Manager is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+> DDownloader is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 >
-> Dannex Download Manager is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+> DDownloader is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 ## Artwork and fonts
 
 | Component | By | Licence |
 |---|---|---|
-| The DDM logo and app icon | Dannex Download Manager, drawn by `tools/icon/comet_logo.py` | Part of DDM |
+| The DDM logo and app icon | DDownloader, drawn by `tools/icon/comet_logo.py` | Part of DDM |
 | Lucide icons 1.63 (toolbar, dialogs) | Lucide Icons and contributors | ISC |
 | Tango Icon Theme 0.8.90 (file icons where the system has none) | The Tango Desktop Project | Public domain |
 | flag-icons 7.6 (language flags, and the country flags where a download's server is) | Panayiotis Lipiridis and contributors | MIT |
@@ -43,7 +43,7 @@ Copyright © 2026 Riskraptor and contributors. Portions copyright © 2026 Ahmed 
 |---|---|---|
 | IP to Country Lite (which country a download's server is in, looked up on your computer, never sent anywhere) | [IP Geolocation by DB-IP](https://db-ip.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-The full list, with the files each covers, is in [ATTRIBUTION.md]({{REPO}}/blob/main/ATTRIBUTION.md).
+The full list, with the files each covers, is in the ATTRIBUTION.md file that comes with DDM.
 
 ## Tools DDM downloads when you ask
 

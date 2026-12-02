@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Malay: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Malay: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Menyahpasang %1.
 TaskBrowser=Sediakan penyepaduan &penyemak imbas (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Buka fail .&torrent dan pautan magnet dengan DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Pasang Dannex &Player untuk menonton video semasa ia dimuat turun
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Pasang DDownloader &Player untuk menonton video semasa ia dimuat turun
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Mulakan DDM apabila &Windows bermula
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Beberapa pilihan
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager boleh menyediakan perkara ini untuk anda.
+ChoicesDesc=DDownloader Download Manager boleh menyediakan perkara ini untuk anda.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Sesetengah bahagian akan selesai disediakan pada kali seterusnya anda berada dalam talian.
 ;en Launch=Start {#AppName}
-Launch=Mulakan Dannex Download Manager
+Launch=Mulakan DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Tambah Dannex Download Manager pada &pelayar saya
+AddExtension=Tambah DDownloader Download Manager pada &pelayar saya
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Padam juga senarai muat turun dan tetapan anda?%n%nFail yang dimuat turun tidak akan disentuh walau apa pun.

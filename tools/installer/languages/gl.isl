@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Galician: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Galician: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Desinstalando %1.
 TaskBrowser=Configurar a integración do &navegador (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Abrir ficheiros .&torrent e ligazóns magnet con DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Instalar Dannex &Player para ver vídeos mentres se descargan
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Instalar DDownloader &Player para ver vídeos mentres se descargan
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Iniciar DDM ao iniciar &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Algunhas opcións
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager pode configurar isto por ti.
+ChoicesDesc=DDownloader Download Manager pode configurar isto por ti.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Algunhas partes rematarán de configurarse a próxima vez que esteas en liña.
 ;en Launch=Start {#AppName}
-Launch=Iniciar Dannex Download Manager
+Launch=Iniciar DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Engadir Dannex Download Manager ao meu &navegador
+AddExtension=Engadir DDownloader Download Manager ao meu &navegador
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Queres eliminar tamén a túa lista de descargas e a configuración?%n%nOs teus ficheiros descargados non se tocarán de ningún xeito.

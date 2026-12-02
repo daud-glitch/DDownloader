@@ -62,7 +62,7 @@ pub fn mark_downloaded(path: &Path, url: &str, referrer: Option<&str>) {
         set_xattr(
             path,
             "com.apple.quarantine",
-            &format!("0081;{now:x};Dannex Download Manager;"),
+            &format!("0081;{now:x};DDownloader;"),
         );
         let mut from = vec![url];
         from.extend(referrer.filter(|r| r.starts_with("http")));

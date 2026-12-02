@@ -1,5 +1,5 @@
 //! One video or song of the Library (`Media`): the file, the download it came from, the key the
-//! Dannex Player remembers it by, and what it is (an episode of a show, a film, a track of an
+//! DDownloader Player remembers it by, and what it is (an episode of a show, a film, a track of an
 //! album), read from its name and folders.
 
 use std::path::{Path, PathBuf};
@@ -37,7 +37,7 @@ pub struct Media {
     pub id: u64,
     /// The download it came from.
     pub item: u64,
-    /// What the Dannex Player remembers it by (`player::memory::torrent_key`, `file_key`).
+    /// What the DDownloader Player remembers it by (`player::memory::torrent_key`, `file_key`).
     pub key: String,
     pub path: PathBuf,
     pub video: bool,

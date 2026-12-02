@@ -29,7 +29,7 @@ impl Settings {
             "proxy".into(),
             &|| {
                 format!(
-                    "Dannex Download Manager: {} {}:{}",
+                    "DDownloader: {} {}:{}",
                     // i18n: the proxy's password in the system's keychain (Credential Manager, the keyring): its name there, followed by the proxy's address
                     crate::i18n::t("proxy server"),
                     self.proxy_host,
@@ -41,13 +41,13 @@ impl Settings {
         disk.vt_key = kept(
             "virustotal".into(),
             // A product's name: not translated.
-            &|| "Dannex Download Manager: VirusTotal API key".to_owned(),
+            &|| "DDownloader: VirusTotal API key".to_owned(),
             &self.vt_key,
         );
         for (a, d) in self.debrid_accounts.iter().zip(&mut disk.debrid_accounts) {
             d.secret = kept(
                 format!("debrid/{}", a.id),
-                &|| format!("Dannex Download Manager: {} ({})", a.service.name(), a.user),
+                &|| format!("DDownloader: {} ({})", a.service.name(), a.user),
                 &a.secret,
             );
         }
@@ -60,7 +60,7 @@ impl Settings {
 {user}"
                     ))
                 ),
-                &|| format!("Dannex Download Manager: {site} ({user})"),
+                &|| format!("DDownloader: {site} ({user})"),
                 pw,
             );
         }

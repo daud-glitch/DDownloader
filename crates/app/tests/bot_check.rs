@@ -14,7 +14,7 @@ use std::time::{Duration, Instant};
 
 use mdm_labserver::{Config, Faults, LabServer};
 
-const APP: &str = env!("CARGO_BIN_EXE_dannexdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_ddownloader");
 const CHROME: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
 
 /// The app's log so far (every file of `logs/`).
@@ -40,7 +40,7 @@ fn wait_for(app: &mut Child, data: &Path, what: &str, done: impl Fn() -> bool) {
     }
 }
 
-/// dannexdownloadmanager-cli's command `args`, to the app running on `data`.
+/// ddownloader-cli's command `args`, to the app running on `data`.
 fn cli(data: &Path, args: &[&str]) -> Output {
     Command::new(APP)
         .arg(mdm_cli::FLAG)

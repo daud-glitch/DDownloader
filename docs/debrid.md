@@ -12,7 +12,7 @@ DDM supports four services: **Real-Debrid**, **AllDebrid**, **Premiumize** and *
 > real paid account. AllDebrid's answers were also checked against its real API with the public
 > demo key from its documentation, which answers with sample data, not a real file. If something
 > doesn't work with your account, please
-> [open an issue](https://github.com/Riskraptor/dannexdownloadmanager/issues) (never paste your
+> [open an issue](https://www.ddownloader.tech/issues) (never paste your
 > token or key in it).
 
 ## Add your account
@@ -105,15 +105,15 @@ In the system's keychain, as are Sites Logins' passwords and the proxy's. DDM's 
 only a reference to it. **Options → Accounts** says where they are on your computer.
 
 - **Windows**: in **Windows Credential Manager** (Control Panel → Credential Manager → Windows
-  Credentials), as entries named `Dannex Download Manager/…`, for your Windows account. They
+  Credentials), as entries named `DDownloader/…`, for your Windows account. They
   roam with your profile, as DDM's settings folder does.
 - **Linux**: in the system keyring through the Secret Service (GNOME Keyring, KeePassXC, KDE's
   wallet with its Secret Service on), its default collection, as items labelled
-  `Dannex Download Manager: …`. DDM never unlocks a locked keyring and never asks for its
+  `DDownloader: …`. DDM never unlocks a locked keyring and never asks for its
   password: when the keyring is locked (some desktops that log in on their own leave it
   locked) or there is none (many tiling window managers), the sign-ins stay in DDM's settings,
   in a data folder only you may read (0700), as before.
-- **macOS**: in the login keychain (**Keychain Access**), service `Dannex Download Manager`.
+- **macOS**: in the login keychain (**Keychain Access**), service `DDownloader`.
   macOS may ask once whether DDM may use them, after an update.
 - **A portable copy** writes nothing outside its folder: it keeps them in its own settings
   (Windows: encrypted for your Windows account).
@@ -125,7 +125,7 @@ starts again. A removed account's entry leaves the keychain with it.
 
 **Uninstalling** on Windows with **remove the download list and settings** removes DDM's
 entries from Credential Manager too. Elsewhere, or to remove them yourself:
-`dannexdownloadmanager --forget-sign-ins` (only DDM's own entries).
+`ddownloader --forget-sign-ins` (only DDM's own entries).
 
 DDM never writes the token to its event log, crash reports, the automation API or the
 command line's output.

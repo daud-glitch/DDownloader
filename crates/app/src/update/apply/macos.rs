@@ -12,7 +12,7 @@ use super::super::job::Shared;
 use super::super::{Failure, Next, Phase, TOOL_LIMIT, UPDATED, folder, io_failure};
 use super::admin::{Elevated, elevated};
 use super::run::{Ran, run_bounded};
-use super::{Here, no_return, room, size_of};
+use super::{Here, no_return, renamed_program, room, size_of};
 
 /// The .dmg's app in place of this one, then `open -n` starts it.
 pub(super) fn dmg(file: &Path, here: &Here, sh: &Shared) -> Result<Next, Failure> {
@@ -37,8 +37,12 @@ pub(super) fn dmg(file: &Path, here: &Here, sh: &Shared) -> Result<Next, Failure
         size_of(file).saturating_mul(3),
     )?;
     copy_from_image(file, &base.join("mount"), &name, &staged, sh)?;
-    let program = staged.join("Contents").join("MacOS").join(&here.exe_name);
-    if !program.is_file() {
+    // The app's program: this copy's name, or the one from the rename on (a copy from before
+    // it is updated, and `open` starts the app's new one).
+    let macos = staged.join("Contents").join("MacOS");
+    let present = macos.join(&here.exe_name).is_file()
+        || renamed_program(&here.exe_name).is_some_and(|name| macos.join(name).is_file());
+    if !present {
         let _ = std::fs::remove_dir_all(&staged);
         return Err(Failure::Incomplete(here.exe_name.clone()));
     }

@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Lao: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Lao: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=ກຳລັງຖອນການຕິດຕ
 TaskBrowser=ຕັ້ງຄ່າການເຊື່ອມໂຍງ&ບຣາວເຊີ (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=ເປີດໄຟລ໌ .&torrent ແລະ ລິ້ງແມັກເນັດດ້ວຍ DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=ຕິດຕັ້ງ Dannex &Player ເພື່ອເບິ່ງວິດີໂອໃນຂະນະດາວໂຫຼດ
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=ຕິດຕັ້ງ DDownloader &Player ເພື່ອເບິ່ງວິດີໂອໃນຂະນະດາວໂຫຼດ
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=ເລີ່ມ DDM ເມື່ອ &Windows ເລີ່ມຕົ້ນ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ຕົວເລືອກບາງຢ່າງ
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager ສາມາດຕັ້ງຄ່າສິ່ງເຫຼົ່ານີ້ໃຫ້ທ່ານໄດ້.
+ChoicesDesc=DDownloader Download Manager ສາມາດຕັ້ງຄ່າສິ່ງເຫຼົ່ານີ້ໃຫ້ທ່ານໄດ້.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=ບາງສ່ວນຈະຕິດຕັ້ງສຳເລັດໃນຄັ້ງຕໍ່ໄປທີ່ທ່ານເຊື່ອມຕໍ່ອິນເຕີເນັດ.
 ;en Launch=Start {#AppName}
-Launch=ເລີ່ມ Dannex Download Manager
+Launch=ເລີ່ມ DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=ເພີ່ມ Dannex Download Manager ໃສ່&ບຣາວເຊີຂອງຂ້ອຍ
+AddExtension=ເພີ່ມ DDownloader Download Manager ໃສ່&ບຣາວເຊີຂອງຂ້ອຍ
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=ລຶບລາຍການດາວໂຫຼດ ແລະການຕັ້ງຄ່າຂອງທ່ານນຳບໍ່?%n%nໄຟລ໌ທີ່ດາວໂຫຼດແລ້ວຂອງທ່ານຈະບໍ່ຖືກແຕະຕ້ອງບໍ່ວ່າທາງໃດກໍຕາມ.

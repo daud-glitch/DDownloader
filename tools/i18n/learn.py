@@ -23,7 +23,7 @@ import translate as tr  # noqa: E402
 MODEL = "anthropic/claude-opus-5.5"
 
 PROMPT = """You are a senior software localizer for {english} ({native}). A native speaker reviewed
-machine translations of a Windows download manager's interface (Dannex Download Manager). You get
+machine translations of a Windows download manager's interface (DDownloader). You get
 the rows they corrected: the English, the translator's note when there is one, the machine's
 text and the reviewer's text. Find what their corrections have in common, so the next machine
 translations get it right the first time.
@@ -53,7 +53,7 @@ Output only the JSON object.
 
 
 KNOWLEDGE = """You are a senior software localizer for {english} ({native}). Write the style guide a
-translator needs to localize the interface of a Windows desktop download manager (Dannex Download
+translator needs to localize the interface of a Windows desktop download manager (DDownloader Download
 Manager) into {english} the way Microsoft localizes Windows 11 and its apps in this language (its
 published localization style guide and terminology), so a native reviewer would approve it as is.
 
@@ -174,7 +174,7 @@ def write(code, lang, out, commits):
         rules = [f"- {r['rule'].strip()}" + (f" ({'; '.join(r.get('examples', [])[:2])})"
                                              if r.get("examples") else "")
                  for r in out.get("style", []) if r.get("rule")]
-        every[code] = {"note": f"How {lang['english']} writes Dannex Download Manager. Learned from"
+        every[code] = {"note": f"How {lang['english']} writes DDownloader. Learned from"
                                f" reviews in {', '.join(commits)}; a person checks every rule.",
                        "rules": rules}
         spath.write_text(json.dumps(every, ensure_ascii=False, indent=1) + "\n", encoding="utf-8",

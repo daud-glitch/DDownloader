@@ -1,4 +1,4 @@
-// ---- the test instance of Dannex Download Manager ----------------------------------------------
+// ---- the test instance of DDownloader ----------------------------------------------
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import net from "node:net";
@@ -18,7 +18,7 @@ export const setDownloads = (v) => (downloads = v);
 export const setYtdlp = (v) => (ytdlp = v);
 export const setFfmpeg = (v) => (ffmpeg = v);
 
-export const appExe = exe("dannexdownloadmanager");
+export const appExe = exe("ddownloader");
 
 // One command to the instance over its channel (ipc.json), its one-line answer.
 export function ipc(cmd, dir = data) {
@@ -68,7 +68,7 @@ export function appProcesses() {
     [
       "-NoProfile",
       "-Command",
-      `Get-CimInstance Win32_Process -Filter "Name='dannexdownloadmanager.exe'" | Where-Object { $_.ExecutablePath -eq '${p}' -and $_.CommandLine -notlike '*--headless*' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine -like '*--crash-monitor*')" }`,
+      `Get-CimInstance Win32_Process -Filter "Name='ddownloader.exe'" | Where-Object { $_.ExecutablePath -eq '${p}' -and $_.CommandLine -notlike '*--headless*' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine -like '*--crash-monitor*')" }`,
     ],
     { encoding: "utf8" },
   ).stdout;
@@ -109,7 +109,7 @@ export async function arrived(file, size, sub = "Compressed", ms = 45000) {
   const want = path.join(downloads, sub, file);
   let last = null;
   try {
-    return await until(`${file} in Dannex Download Manager`, ms, async () => {
+    return await until(`${file} in DDownloader`, ms, async () => {
       const item = (await mdmList().catch(() => [])).find((d) => d.file === file);
       last = item || last;
       if (item && item.status === "Error") throw new Error(`${file}: DDM's download failed: ${item.error}`);
@@ -148,11 +148,11 @@ export async function mdmRequests(p) {
   return all.slice(1);
 }
 
-// ---- another Dannex Download Manager (the remote case, #157) -------------------------------------
+// ---- another DDownloader (the remote case, #157) -------------------------------------
 
 // The server the remote case sends downloads to: E2E_REMOTE_URL names one already running (the
 // Docker image: E2E_REMOTE_PAIR is a command printing a pairing code, `docker exec mdm
-// dannexdownloadmanager-cli pair`, and E2E_REMOTE_DOWNLOADS the folder its downloads land in, as
+// ddownloader-cli pair`, and E2E_REMOTE_DOWNLOADS the folder its downloads land in, as
 // seen from here); else target/release's app runs headless here, on 127.0.0.1, with its own data
 // and download folders under target/e2e.
 const REMOTE_PORT = 18463;

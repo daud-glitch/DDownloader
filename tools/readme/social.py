@@ -64,9 +64,9 @@ def main():
     card.paste(shot, (x0, y0), mask)
 
     # The words, upper left.
-    icon = Image.open(ROOT / "art/Dannex Download Manager.png").convert("RGBA").resize((120, 120), Image.LANCZOS)
+    icon = Image.open(ROOT / "art/DDownloader.png").convert("RGBA").resize((120, 120), Image.LANCZOS)
     card.paste(icon, (60, 50), icon)
-    draw.text((196, 58), "Dannex Download Manager", font=font("segoeuib.ttf", 56), fill=WHITE)
+    draw.text((196, 58), "DDownloader", font=font("segoeuib.ttf", 56), fill=WHITE)
     draw.text((198, 132), "Downloads faster than IDM. Free, forever.", font=font("segoeui.ttf", 34), fill=AMBER)
     draw.text((66, 196), "Windows, macOS and Linux  ·  86 languages  ·  no ads, no trial, no sign-up",
               font=font("segoeui.ttf", 24), fill=HAZE)

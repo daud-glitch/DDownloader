@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Lithuanian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Lithuanian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Šalinama %1.
 TaskBrowser=Nustatyti &naršyklės integraciją (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Atidaryti .&torrent failus ir magnetinius saitus naudojant „DDM“
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Įdiegti „Dannex &Player“, kad galėtumėte žiūrėti vaizdo įrašus jau atsisiunčiant
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Įdiegti „DDownloader &Player“, kad galėtumėte žiūrėti vaizdo įrašus jau atsisiunčiant
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Paleisti „DDM“ paleidžiant „&Windows“
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Keletas parinkčių
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=„Dannex Download Manager“ gali jas nustatyti už jus.
+ChoicesDesc=„DDownloader Download Manager“ gali jas nustatyti už jus.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Kai kurių dalių sąranka bus baigta, kai kitą kartą prisijungsite prie interneto.
 ;en Launch=Start {#AppName}
-Launch=Paleisti „Dannex Download Manager“
+Launch=Paleisti „DDownloader Download Manager“
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Pridėti „Dannex Download Manager“ prie mano &naršyklės
+AddExtension=Pridėti „DDownloader Download Manager“ prie mano &naršyklės
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Ar taip pat ištrinti atsisiuntimų sąrašą ir nustatymus?%n%nJūsų atsisiųsti failai nebus paliesti.

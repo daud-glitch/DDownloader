@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Builds the Safari extension (an app extension, "appex") into a Dannex Download Manager.app:
+# Builds the Safari extension (an app extension, "appex") into a DDownloader.app:
 #   tools/safari/build-appex.sh <app> <swift target> <extension folder> <helper> <version> [identity]
 #     <app>               the .app to put it in (Contents/PlugIns/)
 #     <swift target>      arm64-apple-macos14.0 or x86_64-apple-macos14.0
 #     <extension folder>  target/extension/safari (tools/extension/pack.ps1): the web extension,
 #                         the same files as for the other browsers
-#     <helper>            the release dannexdownloadmanager-nmhost for that processor: copied in
+#     <helper>            the release ddownloader-nmhost for that processor: copied in
 #                         and signed to run inside the extension's sandbox (the app's own copy,
 #                         which the other browsers start, must not carry that signature)
 #     [identity]          codesign identity; "-" (ad hoc) when left out
@@ -16,8 +16,8 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 app="$1" target="$2" ext="$3" helper="$4" version="$5" identity="${6:--}"
 min_macos="${target##*macos}"
-bundle_id="io.github.riskraptor.dannexdownloadmanager.safari"
-appex="$app/Contents/PlugIns/Dannex Download Manager.appex"
+bundle_id="tech.ddownloader.app.safari"
+appex="$app/Contents/PlugIns/DDownloader.appex"
 
 # A real identity: the hardened runtime and Apple's timestamp, which notarization asks for.
 opts=()
@@ -28,18 +28,18 @@ mkdir -p "$appex/Contents/MacOS" "$appex/Contents/Resources"
 
 # -e _NSExtensionMain: an app extension starts in the system's extension host, not in main().
 xcrun swiftc -O -parse-as-library -application-extension \
-  -module-name DannexDownloadManagerExtension -target "$target" \
+  -module-name DDownloaderExtension -target "$target" \
   -framework SafariServices -Xlinker -e -Xlinker _NSExtensionMain \
-  -o "$appex/Contents/MacOS/DannexDownloadManagerExtension" \
+  -o "$appex/Contents/MacOS/DDownloaderExtension" \
   "$here/SafariWebExtensionHandler.swift"
 
 sed -e "s|@BUNDLE_ID@|$bundle_id|" -e "s|@VERSION@|$version|" -e "s|@MIN_MACOS@|$min_macos|" \
   "$here/Info.plist.in" > "$appex/Contents/Info.plist"
 cp -R "$ext/." "$appex/Contents/Resources/"
-cp "$helper" "$appex/Contents/MacOS/dannexdownloadmanager-nmhost"
+cp "$helper" "$appex/Contents/MacOS/ddownloader-nmhost"
 
 # Inside the sandbox the extension has: the helper takes it on (com.apple.security.inherit).
 codesign --force --sign "$identity" ${opts[@]+"${opts[@]}"} \
-  --entitlements "$here/helper.entitlements" "$appex/Contents/MacOS/dannexdownloadmanager-nmhost"
+  --entitlements "$here/helper.entitlements" "$appex/Contents/MacOS/ddownloader-nmhost"
 codesign --force --sign "$identity" ${opts[@]+"${opts[@]}"} \
   --entitlements "$here/extension.entitlements" "$appex"

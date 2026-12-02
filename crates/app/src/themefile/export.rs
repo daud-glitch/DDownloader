@@ -25,7 +25,7 @@ pub fn export(t: &Theme, name: &str) -> String {
     let mut out = String::new();
     let _ = writeln!(
         out,
-        "# A Dannex Download Manager theme ({}), every colour written out.",
+        "# A DDownloader theme ({}), every colour written out.",
         t.name
     );
     let _ = writeln!(

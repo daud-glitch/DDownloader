@@ -13,8 +13,8 @@ use super::super::{ADMIN_LIMIT, Failure, Next, Phase, TOOL_LIMIT, folder, io_fai
 use super::admin::{Admin, Elevated, admin_outcome, elevated};
 use super::run::{Ran, run_bounded};
 use super::{
-    Here, drop_stage, fresh_stage, has_program, no_return, on_path, restart, room, size_of,
-    test_hold,
+    Here, drop_stage, fresh_stage, no_return, on_path, program_in, renamed_program, restart, room,
+    size_of, test_hold,
 };
 
 /// The .tar.gz: unpacked beside the programs and swapped in all or nothing; in a folder this
@@ -22,18 +22,19 @@ use super::{
 pub(super) fn tar_gz(file: &Path, here: &Here, sh: &Shared) -> Result<Next, Failure> {
     let dir = &here.dir;
     let need = size_of(file).saturating_mul(3);
-    if tools::writable(dir) {
+    let program = if tools::writable(dir) {
         room(dir, need)?;
         let stage = fresh_stage(dir)?;
         let new = untar(file, &stage, sh)
-            .and_then(|_| has_program(tools::single_folder(&stage), &here.exe_name));
-        let new = new.inspect_err(|_| drop_stage(&stage))?;
+            .and_then(|_| program_in(tools::single_folder(&stage), &here.exe_name));
+        let (new, program) = new.inspect_err(|_| drop_stage(&stage))?;
         test_hold("MDM_TEST_UPDATE_PREPARE_HOLD", sh);
         no_return(sh, Phase::Replacing).inspect_err(|_| drop_stage(&stage))?;
-        let swapped = tools::swap_in(&new, dir, &[], &[&here.exe_name]);
+        let swapped = tools::swap_in(&new, dir, &[], &[&program]);
         drop_stage(&stage);
         swapped.map_err(|e| Failure::from_tools(&e))?;
         tools::remove_former(dir);
+        program
     } else {
         let base = folder().ok_or_else(|| Failure::Other("no data folder".into()))?;
         room(&base, need)?;
@@ -41,7 +42,7 @@ pub(super) fn tar_gz(file: &Path, here: &Here, sh: &Shared) -> Result<Next, Fail
         let _ = std::fs::remove_dir_all(&stage);
         std::fs::create_dir_all(&stage).map_err(|e| io_failure(&e, e.to_string()))?;
         untar(file, &stage, sh)?;
-        let new = has_program(tools::single_folder(&stage), &here.exe_name)?;
+        let (new, program) = program_in(tools::single_folder(&stage), &here.exe_name)?;
         elevated(
             sh,
             &Elevated::Folder {
@@ -50,8 +51,9 @@ pub(super) fn tar_gz(file: &Path, here: &Here, sh: &Shared) -> Result<Next, Fail
                 keep_extra: true,
             },
         )?;
-    }
-    Ok(restart(&here.exe))
+        program
+    };
+    Ok(restart(&here.dir.join(program)))
 }
 
 /// The AppImage: copied beside itself, made runnable, renamed over it (one step); in a folder
@@ -111,7 +113,15 @@ pub(super) fn package(
         let mut cmd = Command::new(pkexec);
         cmd.args(&argv);
         match run_bounded(&mut cmd, ADMIN_LIMIT, &|| false) {
-            Ran::Exited(Some(0), _) => return Ok(restart(&here.exe)),
+            // The package put its programs in place: the one from the rename on when that is
+            // this copy's (a .deb or .rpm from before it), else this copy's own.
+            Ran::Exited(Some(0), _) => {
+                let program = renamed_program(&here.exe_name)
+                    .map(|name| here.dir.join(name))
+                    .filter(|p| p.is_file())
+                    .unwrap_or_else(|| here.exe.clone());
+                return Ok(restart(&program));
+            }
             Ran::Exited(code, err) => match admin_outcome(false, code, &err) {
                 Admin::Declined => return Err(Failure::Declined),
                 other => tracing::warn!(
@@ -212,8 +222,8 @@ mod tests {
     /// the file given whole (apt-get takes a path with a slash as a file).
     #[test]
     fn a_package_is_installed_by_the_systems_own_tool() {
-        let deb = Path::new("/home/u/.local/share/dannexdownloadmanager/updates/d.deb");
-        let rpm = Path::new("/home/u/.local/share/dannexdownloadmanager/updates/d.rpm");
+        let deb = Path::new("/home/u/.local/share/ddownloader/updates/d.deb");
+        let rpm = Path::new("/home/u/.local/share/ddownloader/updates/d.rpm");
         let only = |tools: &'static [&'static str]| {
             move |t: &str| {
                 tools

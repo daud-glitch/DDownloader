@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds dannex.kavangi.co.ke into target/site (GitHub Pages publishes it, .github/workflows/
+"""Builds www.ddownloader.tech into target/site (GitHub Pages publishes it, .github/workflows/
 pages.yml). No framework: website/ holds the hand-written home page, styles, scripts and assets;
 website/content/ the pages written as Markdown (FAQ, legal); the rest comes from the repository
 itself so the site never drifts from it: docs/*.md become the help pages, CHANGELOG.md the news

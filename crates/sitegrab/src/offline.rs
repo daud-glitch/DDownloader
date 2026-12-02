@@ -668,7 +668,7 @@ pub fn start_page(name: &str, address: &str, target: &str) -> String {
     };
     let (name, address, target) = (esc(name), esc(address), esc(target));
     format!(
-        "<!doctype html>\n<!-- Dannex Download Manager: offline copy -->\n<html><head><meta charset=\"utf-8\">\n\
+        "<!doctype html>\n<!-- DDownloader: offline copy -->\n<html><head><meta charset=\"utf-8\">\n\
          <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n<title>{name}</title></head>\n\
          <body><p><a href=\"{target}\">{name}</a></p><p>{address}</p></body></html>\n"
     )
@@ -677,7 +677,7 @@ pub fn start_page(name: &str, address: &str, target: &str) -> String {
 /// Whether `text` is a start page [`start_page`] made (a file of the user's own is never
 /// overwritten).
 pub fn is_start_page(text: &str) -> bool {
-    text.contains("<!-- Dannex Download Manager: offline copy -->")
+    text.contains("<!-- DDownloader: offline copy -->")
 }
 
 #[cfg(test)]

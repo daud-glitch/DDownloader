@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Chinese (Simplified): tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Chinese (Simplified): tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=正在卸载 %1。
 TaskBrowser=设置浏览器集成(&B) (Chrome、Edge、Brave、Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=使用 DDM 打开 .torrent 文件和磁力链接(&T)
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=安装 Dannex Player，边下载边看视频(&P)
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=安装 DDownloader Player，边下载边看视频(&P)
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Windows 启动时运行 DDM(&W)
 ;en ChoicesTitle=A few choices
 ChoicesTitle=几个选项
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager 可以为您设置这些项目。
+ChoicesDesc=DDownloader Download Manager 可以为您设置这些项目。
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=部分组件将在您下次联网时完成设置。
 ;en Launch=Start {#AppName}
-Launch=启动 Dannex Download Manager
+Launch=启动 DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=将 Dannex Download Manager 添加到我的浏览器(&B)
+AddExtension=将 DDownloader Download Manager 添加到我的浏览器(&B)
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=是否同时删除下载列表和设置?%n%n无论如何，您的下载文件都不会被触及。

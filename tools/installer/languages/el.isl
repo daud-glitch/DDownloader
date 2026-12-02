@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Greek: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Greek: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Απεγκατάσταση %1.
 TaskBrowser=Ρύθμιση ενσωμάτωσης &προγράμματος περιήγησης (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Άνοιγμα αρχείων .&torrent και συνδέσμων magnet με το DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Εγκατάσταση του Dannex &Player για παρακολούθηση βίντεο κατά τη λήψη τους
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Εγκατάσταση του DDownloader &Player για παρακολούθηση βίντεο κατά τη λήψη τους
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Εκκίνηση του DDM όταν ξεκινούν τα &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Μερικές επιλογές
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Το Dannex Download Manager μπορεί να τις ρυθμίσει για εσάς.
+ChoicesDesc=Το DDownloader Download Manager μπορεί να τις ρυθμίσει για εσάς.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Η ρύθμιση ορισμένων στοιχείων θα ολοκληρωθεί την επόμενη φορά που θα συνδεθείτε στο διαδίκτυο.
 ;en Launch=Start {#AppName}
-Launch=Εκκίνηση του Dannex Download Manager
+Launch=Εκκίνηση του DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Προσθήκη του Dannex Download Manager στο &πρόγραμμα περιήγησής μου
+AddExtension=Προσθήκη του DDownloader Download Manager στο &πρόγραμμα περιήγησής μου
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Να διαγραφεί επίσης η λίστα λήψεων και οι ρυθμίσεις σας;%n%nΤα αρχεία που έχετε κατεβάσει δεν επηρεάζονται σε καμία περίπτωση.

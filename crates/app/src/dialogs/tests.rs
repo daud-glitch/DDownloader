@@ -352,7 +352,7 @@ fn a_dialog_closed_by_the_window_manager_is_painted_in_its_last_pass() {
                     ui.painter().text(
                         origin + vec2(10.0, 10.0),
                         egui::Align2::LEFT_TOP,
-                        "Dannex Download Manager",
+                        "DDownloader",
                         egui::FontId::proportional(12.0),
                         egui::Color32::BLACK,
                     );

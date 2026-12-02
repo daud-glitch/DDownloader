@@ -1,9 +1,9 @@
 {
   "name": {
-    "message": "Dannex Download Manager"
+    "message": "DDownloader"
   },
   "description": {
-    "message": "Sender de filer, links og videoer, du downloader i browseren, til appen Dannex Download Manager på din computer."
+    "message": "Sender de filer, links og videoer, du downloader i browseren, til appen DDownloader på din computer."
   },
   "menu": {
     "message": "Download med DDM"
@@ -36,7 +36,7 @@
     "message": "Sendt til DDM"
   },
   "video_failed": {
-    "message": "Dannex Download Manager er ikke installeret eller blev ikke startet"
+    "message": "DDownloader er ikke installeret eller blev ikke startet"
   },
   "video_drag": {
     "message": "Træk for at flytte den langs videoens kant"
@@ -54,28 +54,28 @@
     "message": "Download alle videoer og al lyd med DDM"
   },
   "status_not_installed": {
-    "message": "Dannex Download Manager er ikke installeret"
+    "message": "DDownloader er ikke installeret"
   },
   "status_installed": {
-    "message": "Dannex Download Manager er installeret"
+    "message": "DDownloader er installeret"
   },
   "status_forbidden": {
-    "message": "Opdater Dannex Download Manager"
+    "message": "Opdater DDownloader"
   },
   "status_not_running": {
-    "message": "Dannex Download Manager startede ikke"
+    "message": "DDownloader startede ikke"
   },
   "status_host_failed": {
-    "message": "Noget blokerer Dannex Download Manager"
+    "message": "Noget blokerer DDownloader"
   },
   "status_too_large": {
-    "message": "Den sidste download kunne ikke sendes til Dannex Download Manager"
+    "message": "Den sidste download kunne ikke sendes til DDownloader"
   },
   "status_update_app": {
-    "message": "Opdater Dannex Download Manager for at få alt, hvad denne udvidelse kan."
+    "message": "Opdater DDownloader for at få alt, hvad denne udvidelse kan."
   },
   "popup_take": {
-    "message": "Send downloads til Dannex Download Manager"
+    "message": "Send downloads til DDownloader"
   },
   "popup_proxy": {
     "message": "Download via denne browsers VPN eller proxy"
@@ -105,28 +105,28 @@
     "message": "Din sidste download blev i browseren."
   },
   "declined_file_type": {
-    "message": "Dens filtype står ikke på listen i Dannex Download Manager (Indstillinger → Filtyper)."
+    "message": "Dens filtype står ikke på listen i DDownloader (Indstillinger → Filtyper)."
   },
   "declined_site": {
-    "message": "Dens websted står på listen over websteder i Dannex Download Manager, der skal ignoreres (Indstillinger → Filtyper)."
+    "message": "Dens websted står på listen over websteder i DDownloader, der skal ignoreres (Indstillinger → Filtyper)."
   },
   "declined_address": {
-    "message": "Dens adresse står på listen over adresser i Dannex Download Manager, der skal ignoreres (Indstillinger → Filtyper)."
+    "message": "Dens adresse står på listen over adresser i DDownloader, der skal ignoreres (Indstillinger → Filtyper)."
   },
   "declined_small": {
-    "message": "Den er mindre end den mindste fil, som Dannex Download Manager overtager (Indstillinger → Filtyper)."
+    "message": "Den er mindre end den mindste fil, som DDownloader overtager (Indstillinger → Filtyper)."
   },
   "declined_browser": {
-    "message": "Denne browser er ikke afkrydset i Indstillinger → Generelt i Dannex Download Manager."
+    "message": "Denne browser er ikke afkrydset i Indstillinger → Generelt i DDownloader."
   },
   "declined_integration_off": {
-    "message": "Browserintegration er slået fra i Indstillinger → Generelt i Dannex Download Manager."
+    "message": "Browserintegration er slået fra i Indstillinger → Generelt i DDownloader."
   },
   "declined_site_access": {
     "message": "Denne udvidelse er ikke tilladt på det websted."
   },
   "declined_handed_back": {
-    "message": "Du valgte »Download med browseren« til denne download i Dannex Download Manager."
+    "message": "Du valgte »Download med browseren« til denne download i DDownloader."
   },
   "video_off": {
     "message": "Downloadknappen er slået fra på dette websted"
@@ -159,7 +159,7 @@
     "message": "Ingen video at downloade her"
   },
   "video_playlist": {
-    "message": "En liste med videoer: vælg dem i Dannex Download Manager"
+    "message": "En liste med videoer: vælg dem i DDownloader"
   },
   "video_no_ytdlp": {
     "message": "DDM gør klar til videoer. Prøv igen om lidt."
@@ -168,7 +168,7 @@
     "message": "Opslaget tog for lang tid"
   },
   "video_busy": {
-    "message": "Dannex Download Manager er optaget af andre videoer"
+    "message": "DDownloader er optaget af andre videoer"
   },
   "video_queued": {
     "message": "Føjet til køen"
@@ -225,7 +225,7 @@
     "message": "Denne computer"
   },
   "popup_send_remote": {
-    "message": "Dannex Download Manager på en anden computer"
+    "message": "DDownloader på en anden computer"
   },
   "popup_remote_code": {
     "message": "Parringskode"
@@ -273,13 +273,13 @@
     "message": "FRA"
   },
   "tip_on": {
-    "message": "Dannex Download Manager er slået til."
+    "message": "DDownloader er slået til."
   },
   "tip_off": {
-    "message": "Dannex Download Manager er slået fra."
+    "message": "DDownloader er slået fra."
   },
   "tip_remote": {
-    "message": "Downloads sendes til Dannex Download Manager på $address$.",
+    "message": "Downloads sendes til DDownloader på $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -288,7 +288,7 @@
     }
   },
   "status_off_in_app": {
-    "message": "Slået fra i Dannex Download Manager"
+    "message": "Slået fra i DDownloader"
   },
   "status_duplicate": {
     "message": "En anden kopi af denne udvidelse er installeret"
@@ -318,19 +318,19 @@
     "message": "Mere"
   },
   "page_checking": {
-    "message": "Leder efter Dannex Download Manager…"
+    "message": "Leder efter DDownloader…"
   },
   "page_on_lead": {
-    "message": "Downloads, du starter i denne browser, går til Dannex Download Manager."
+    "message": "Downloads, du starter i denne browser, går til DDownloader."
   },
   "page_off_lead": {
     "message": "Den er slået fra, så downloads bliver i denne browser."
   },
   "page_remote_title": {
-    "message": "Downloads går til en anden Dannex Download Manager"
+    "message": "Downloads går til en anden DDownloader"
   },
   "page_remote_lead": {
-    "message": "Downloads, du starter i denne browser, går til Dannex Download Manager på $address$.",
+    "message": "Downloads, du starter i denne browser, går til DDownloader på $address$.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -339,22 +339,22 @@
     }
   },
   "page_lead_not_installed": {
-    "message": "Denne udvidelse kræver den gratis app Dannex Download Manager. Installer den, så opdateres denne side af sig selv."
+    "message": "Denne udvidelse kræver den gratis app DDownloader. Installer den, så opdateres denne side af sig selv."
   },
   "page_lead_not_running": {
-    "message": "Browseren forsøgte at starte det, men det tog for lang tid. Start Dannex Download Manager selv, og prøv igen."
+    "message": "Browseren forsøgte at starte det, men det tog for lang tid. Start DDownloader selv, og prøv igen."
   },
   "page_lead_host_failed": {
-    "message": "Sikkerhedssoftware er den sædvanlige årsag. Tillad Dannex Download Manager i dit antivirusprogram, eller installer det igen."
+    "message": "Sikkerhedssoftware er den sædvanlige årsag. Tillad DDownloader i dit antivirusprogram, eller installer det igen."
   },
   "page_lead_forbidden": {
-    "message": "Denne version af Dannex Download Manager er for gammel til denne udvidelse. Installer den nyeste."
+    "message": "Denne version af DDownloader er for gammel til denne udvidelse. Installer den nyeste."
   },
   "page_lead_too_large": {
     "message": "Webstedet sendte for mange logindata. Log ud af webstedet og ind igen, og prøv så igen."
   },
   "page_download": {
-    "message": "Download Dannex Download Manager"
+    "message": "Download DDownloader"
   },
   "page_files_windows": {
     "message": "Til Windows 10 og 11."
@@ -375,28 +375,28 @@
     "message": "Kør den installationsfil, du downloadede."
   },
   "page_step_macos": {
-    "message": "Åbn .dmg-filen, træk Dannex Download Manager til Programmer, og start det én gang."
+    "message": "Åbn .dmg-filen, træk DDownloader til Programmer, og start det én gang."
   },
   "page_step_linux": {
-    "message": "Installer .deb- eller .rpm-filen (eller kør AppImage), og start derefter Dannex Download Manager én gang."
+    "message": "Installer .deb- eller .rpm-filen (eller kør AppImage), og start derefter DDownloader én gang."
   },
   "page_step_other": {
-    "message": "Dannex Download Manager kører på Windows-, Mac- og Linux-computere. Installer det på en, og tilføj denne udvidelse til en browser dér."
+    "message": "DDownloader kører på Windows-, Mac- og Linux-computere. Installer det på en, og tilføj denne udvidelse til en browser dér."
   },
   "page_step_wait": {
-    "message": "Lad denne side stå åben. Den ændres af sig selv, når Dannex Download Manager er klar."
+    "message": "Lad denne side stå åben. Den ændres af sig selv, når DDownloader er klar."
   },
   "page_step_restart": {
     "message": "Sker der intet efter et minut? Genstart browseren."
   },
   "page_step_installed": {
-    "message": "Allerede installeret? Åbn Indstillinger → Generelt → Test browserintegration i Dannex Download Manager."
+    "message": "Allerede installeret? Åbn Indstillinger → Generelt → Test browserintegration i DDownloader."
   },
   "page_try_again": {
     "message": "Prøv igen"
   },
   "page_app_options": {
-    "message": "Åbn Indstillinger i Dannex Download Manager"
+    "message": "Åbn Indstillinger i DDownloader"
   },
   "page_duplicate_title": {
     "message": "Fjern denne kopi"
@@ -411,10 +411,10 @@
     "message": "Åbn siden med udvidelser"
   },
   "page_update_app_how": {
-    "message": "I Dannex Download Manager: Vælg Hjælp → Søg efter opdateringer..."
+    "message": "I DDownloader: Vælg Hjælp → Søg efter opdateringer..."
   },
   "page_behind": {
-    "message": "En nyere version af denne udvidelse fulgte med Dannex Download Manager $version$.",
+    "message": "En nyere version af denne udvidelse fulgte med DDownloader $version$.",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -429,7 +429,7 @@
     "message": "Genindlæs udvidelsen for at bruge den."
   },
   "page_behind_other": {
-    "message": "Tilføj den nye fra mappen i Dannex Download Manager, som du tilføjede denne."
+    "message": "Tilføj den nye fra mappen i DDownloader, som du tilføjede denne."
   },
   "page_check_updates": {
     "message": "Søg efter opdateringer"

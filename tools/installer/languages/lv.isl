@@ -1,4 +1,4 @@
-﻿; Dannex Download Manager's installer in Latvian: tools/installer/languages.py
+﻿; DDownloader Download Manager's installer in Latvian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -294,19 +294,19 @@ ShutdownBlockReasonUninstallingApp=Atinstalē %1.
 TaskBrowser=Iestatīt &pārlūkprogrammas integrāciju (Chrome, Edge, Brave, Firefox)
 ;en TaskTorrents=Open .&torrent files and magnet links with DDM
 TaskTorrents=Atvērt .&torrent failus un magnētsaites ar DDM
-;en TaskPlayer=Install Dannex &Player to watch videos as they download
-TaskPlayer=Instalēt Dannex &Player, lai skatītos videoklipus lejupielādes laikā
+;en TaskPlayer=Install DDownloader &Player to watch videos as they download
+TaskPlayer=Instalēt DDownloader &Player, lai skatītos videoklipus lejupielādes laikā
 ;en TaskStartup=Start DDM when &Windows starts
 TaskStartup=Palaist DDM, startējot &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Dažas iespējas
 ;en ChoicesDesc={#AppName} can set these up for you.
-ChoicesDesc=Dannex Download Manager var tās iestatīt jūsu vietā.
+ChoicesDesc=DDownloader Download Manager var tās iestatīt jūsu vietā.
 ;en ToolsLater=Some parts will finish setting up the next time you're online.
 ToolsLater=Dažu daļu iestatīšana tiks pabeigta nākamreiz, kad būsiet tiešsaistē.
 ;en Launch=Start {#AppName}
-Launch=Palaist Dannex Download Manager
+Launch=Palaist DDownloader Download Manager
 ;en AddExtension=Add {#AppName} to my &browser
-AddExtension=Pievienot Dannex Download Manager manai &pārlūkprogrammai
+AddExtension=Pievienot DDownloader Download Manager manai &pārlūkprogrammai
 ;en KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 KeepData=Vai dzēst arī lejupielāžu sarakstu un iestatījumus?%n%nJūsu lejupielādētie faili netiek skarti.

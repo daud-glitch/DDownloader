@@ -144,6 +144,6 @@ fn the_launcher_flag_starts_the_command_line() {
     assert!(launched(args(&["mdm", "--cli=x"])).is_none());
     assert!(launched(args(&["mdm", "--client"])).is_none());
     // A link named as the launcher (Linux and macOS).
-    let named = launched(args(&["/usr/bin/dannexdownloadmanager-cli", "status"]));
+    let named = launched(args(&["/usr/bin/ddownloader-cli", "status"]));
     assert_eq!(named.is_some(), cfg!(unix));
 }

@@ -84,7 +84,7 @@ impl Talk<'_> {
         Some(if stats.down_speed > 1.0 {
             let secs = ((need - have) as f64 / stats.down_speed).ceil();
             crate::i18n::fmt(
-                // i18n: on the Dannex Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
+                // i18n: on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
                 crate::i18n::t("Starting... {percent} · {wait}"),
                 &[
                     ("percent", &percent),
@@ -93,12 +93,12 @@ impl Talk<'_> {
             )
         } else if have > 0 {
             crate::i18n::fmt(
-                // i18n: on the Dannex Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
+                // i18n: on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
                 crate::i18n::t("Starting... {percent}"),
                 &[("percent", &percent)],
             )
         } else {
-            // i18n: on the Dannex Player's picture while a torrent's video waits for its first pieces from the peers
+            // i18n: on the DDownloader Player's picture while a torrent's video waits for its first pieces from the peers
             crate::i18n::t("Starting...").to_owned()
         })
     }
@@ -250,7 +250,7 @@ impl Talk<'_> {
         ];
         if self.plan.watch {
             out.push(ipc::show_text(
-                // i18n: shown briefly on the Dannex Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
+                // i18n: shown briefly on the DDownloader Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
                 crate::i18n::t("Not saved. Press K to keep it."),
                 6000,
             ));
@@ -502,11 +502,11 @@ impl Talk<'_> {
 fn buffering_note(state: Option<f64>) -> String {
     match state {
         Some(p) => crate::i18n::fmt(
-            // i18n: on the Dannex Player's picture while it waits for data in the middle of a video: {percent} of the wait done
+            // i18n: on the DDownloader Player's picture while it waits for data in the middle of a video: {percent} of the wait done
             crate::i18n::t("Buffering... {percent}"),
             &[("percent", &crate::i18n::percent(p / 100.0, 0))],
         ),
-        // i18n: on the Dannex Player's picture while it waits for data in the middle of a video
+        // i18n: on the DDownloader Player's picture while it waits for data in the middle of a video
         None => crate::i18n::t("Buffering...").to_owned(),
     }
 }
@@ -521,7 +521,7 @@ pub(super) fn now() -> i64 {
 /// What the player shows once a torrent watched without saving is kept.
 fn kept_note() -> String {
     ipc::show_text(
-        // i18n: shown on the Dannex Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
+        // i18n: shown on the DDownloader Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
         crate::i18n::t("Kept in your downloads"),
         4000,
     )

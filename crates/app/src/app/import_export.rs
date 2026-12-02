@@ -306,7 +306,7 @@ impl App {
             } else {
                 // A file DDM can't download or import (a picture, a program).
                 self.notice = Some((
-                    crate::i18n::mark("Dannex Download Manager"),
+                    crate::i18n::mark("DDownloader"),
                     crate::i18n::fmt(
                         crate::i18n::t(
                             "Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).",
