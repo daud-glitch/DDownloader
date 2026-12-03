@@ -394,8 +394,8 @@ var
   ClosingPage: TOutputMarqueeProgressWizardPage;
 
 { The startup value of the name before the rename starts a program this setup removes: it is
-  taken away, so a start with Windows doesn't run the old copy (today's value is written by
-  [Registry] for the task the person chose). }
+  taken away, so a start with Windows doesn't run the old copy (today's value is written by the
+  Registry entry for the task the person chose). }
 procedure MigrateFormerRunValue;
 var
   Value: String;
