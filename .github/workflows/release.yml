@@ -87,7 +87,9 @@ jobs:
       # The tagged commit was tested by CI on main (Windows, Linux, macOS): running every test
       # again here cost about 10 minutes of every release. A commit whose CI failed isn't
       # released; one CI skipped (a change to the website or docs alone) builds as before.
+      # A run by hand builds the artifacts whatever CI says: it is how a build is tried out.
       - name: CI passed for this commit
+        if: startsWith(github.ref, 'refs/tags/')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
