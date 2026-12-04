@@ -339,7 +339,9 @@ mod tests {
     fn grabber_joins_a_list_saved_before_it_at_the_end_shown() {
         let first = arrange(&[]);
         let at = first.iter().position(|(i, _)| *i == Icon::Grabber).unwrap();
-        assert_eq!(first[at - 1].0, Icon::StopQueue);
+        // After the queues: Language's button joined them in 1.0, just before Grabber.
+        assert_eq!(first[at - 1].0, Icon::Language);
+        assert!(first[..at].iter().any(|(i, _)| *i == Icon::StopQueue));
         assert_eq!(label(Icon::Grabber), "Grabber");
         let old = saved(&[
             ("stop-queue", true),
