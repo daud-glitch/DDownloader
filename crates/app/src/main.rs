@@ -108,7 +108,7 @@ mod winui;
 mod xdgicons;
 
 /// The main window's title (dialogs find their owner by it).
-pub const MAIN_TITLE: &str = concat!("DDownloader ", env!("CARGO_PKG_VERSION"));
+pub const MAIN_TITLE: &str = "DDownload by Muhammad Daud";
 
 /// The app icon (art/, drawn by tools/icon/ddownloader_logo.py), for windows that
 /// show one as IDM's do: the 256 px size, which the system scales down for the title bar, the

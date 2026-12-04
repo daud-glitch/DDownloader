@@ -101,6 +101,7 @@ static THREE_D: &[(&str, [&[u8]; 7])] = three_d!(
     "tb-scheduler",
     "tb-start-queue",
     "tb-stop-queue",
+    "tb-language",
     "tb-grabber",
 );
 
@@ -149,6 +150,8 @@ pub enum Icon {
     Scheduler,
     StartQueue,
     StopQueue,
+    /// Language (ours): the interface language, View → Language... Lucide "languages".
+    Language,
     /// Grabber (ours): the site grabber, Tasks → Run site grabber. DDM's own globe and arrow.
     Grabber,
     /// Download complete's drag handle: drag the file out (IDM's hand-and-arrows grip). Windows
@@ -218,6 +221,11 @@ impl Icon {
                 r#"<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>"#,
                 r#"<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>"#,
                 r#"<rect width="6" height="6" x="12" y="12" rx="1"/>"#,
+            ),
+            // Lucide "languages": an A beside its translation, and a second pair of glyphs.
+            Icon::Language => concat!(
+                r#"<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/>"#,
+                r#"<path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>"#,
             ),
             // Ours, in Lucide's manner: a globe (a web site) with an arrow down beside it.
             Icon::Grabber => concat!(
@@ -306,6 +314,8 @@ impl Icon {
             Icon::Scheduler => ("#f59e0b", "#f97316"),
             Icon::StartQueue => ("#10b981", "#22c55e"),
             Icon::StopQueue => ("#ef4444", "#f97316"),
+            // Teal to sky: the world's languages, in their own colours.
+            Icon::Language => ("#14b8a6", "#0ea5e9"),
             // Cyan to violet: the web, searched.
             Icon::Grabber => ("#06b6d4", "#8b5cf6"),
             // Ours: IDM's grip has orange arrows.
@@ -335,6 +345,7 @@ impl Icon {
             Icon::Scheduler => "scheduler",
             Icon::StartQueue => "start-queue",
             Icon::StopQueue => "stop-queue",
+            Icon::Language => "language",
             Icon::Grabber => "grabber",
             Icon::DragOut => "drag-out",
             Icon::PageGeneral => "page-general",
@@ -395,6 +406,7 @@ impl Icon {
             Icon::Scheduler => "tb-scheduler",
             Icon::StartQueue => "tb-start-queue",
             Icon::StopQueue => "tb-stop-queue",
+            Icon::Language => "tb-language",
             Icon::Grabber => "tb-grabber",
             _ => return None,
         })

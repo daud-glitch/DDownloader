@@ -2,7 +2,7 @@
 
 use egui::{pos2, vec2};
 
-use super::{COMMIT, SITE, VERSION, home, open_page, sponsor};
+use super::{COMMIT, VERSION, home, open_page, sponsor};
 use crate::dialogs::{Outcome, window};
 use crate::winui::{self, ButtonKind, r};
 
@@ -43,7 +43,7 @@ impl About {
                     o.x + 80.0,
                     o.y + 72.0,
                     crate::i18n::t(
-                        "Fast downloads with powerful control, automatic resume and browser integration. Free and open source under the GNU GPL, version 3 or later.",
+                        "Fast downloads with powerful control, automatic resume and browser integration. Free to use, with no account and no advertising.",
                     ),
                     ink,
                     o.x + 404.0,
@@ -61,10 +61,9 @@ impl About {
                     x += w + 18.0;
                     at
                 };
-                let (home, guide, credits, give) = (
+                let (home, guide, give) = (
                     place("Home page"),
                     place("User guide"),
-                    place("Licenses and credits"),
                     // i18n: About: link to DDownloader's website (the download and support page); keep the short name DDM as it is
                     place("Support DDM"),
                 );
@@ -74,22 +73,11 @@ impl About {
                 if winui::link(ui, &p, guide.0, guide.1, "User guide", "guide") {
                     open_page("README.md");
                 }
-                if winui::link(
-                    ui,
-                    &p,
-                    credits.0,
-                    credits.1,
-                    "Licenses and credits",
-                    "credits",
-                ) {
-                    crate::launch::open(format!("{SITE}/license.html"));
-                }
                 if winui::link(ui, &p, give.0, give.1, "Support DDM", "sponsor") {
                     sponsor();
                 }
                 // Its own row under them: the copyright notice (the GPL's "Appropriate Legal
-                // Notices": the notice, the licence above, and Licenses and credits, which lists
-                // every copyright in the code).
+                // Notices": the notice and the licence the program ships with).
                 // It wraps under the links, as wide as the paragraph above (a long name or
                 // translation goes to a second line, never past the window's edge).
                 y += 22.0;

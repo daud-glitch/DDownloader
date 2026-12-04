@@ -2,6 +2,10 @@
 
 use super::*;
 
+/// A tree row's height in points: a little more than the icon, so neighbouring categories do not
+/// run into each other (16 was IDM's cramped spacing).
+const ROW_H: f32 = 20.0;
+
 // ---- Categories pane -----------------------------------------------------------------------
 
 #[derive(Clone)]
@@ -101,7 +105,7 @@ pub fn categories(
 
     // Scroll bars (notes/ui-spec/scrollbars.md "Categories tree"): by rows vertically, by
     // pixels horizontally; each shows when the content overflows (Win32 rule).
-    let content_h = rows.len() as f32 * 16.0;
+    let content_h = rows.len() as f32 * ROW_H;
     let content_w = rows
         .iter()
         .map(|r| {
@@ -134,29 +138,29 @@ pub fn categories(
         .ctx()
         .data(|d| d.get_temp::<(f32, f32, winui::WheelGlide, Option<usize>)>(scroll_id))
         .unwrap_or_default();
-    let page_rows = (area.height() / 16.0).floor().max(1.0);
-    let max_v = (rows.len() as f32 - page_rows).max(0.0) * 16.0;
+    let page_rows = (area.height() / ROW_H).floor().max(1.0);
+    let max_v = (rows.len() as f32 - page_rows).max(0.0) * ROW_H;
     // As the download list: the wheel glides the tree a pixel at a time to where its notches
     // take it (a touchpad's travel at once); the scroll bar still moves it by whole rows.
     let (wheel, direct) = if ui.rect_contains_pointer(winui::rect(tree)) {
         hpos -= ui.input(|i| i.smooth_scroll_delta.x);
-        winui::wheel_travel(ui, 16.0, page_rows)
+        winui::wheel_travel(ui, ROW_H, page_rows)
     } else {
         (0.0, 0.0)
     };
-    vpx += direct * 16.0;
-    glide.step(ui.ctx(), &mut vpx, wheel * 16.0, max_v);
+    vpx += direct * ROW_H;
+    glide.step(ui.ctx(), &mut vpx, wheel * ROW_H, max_v);
     // A newly selected row (the keys, a click on one cut off at an edge) is scrolled wholly into
     // view, as a Win32 tree view does.
     let selected = rows.iter().position(|r| r.selected);
     if let Some(k) = selected
         && selected != last_selected
     {
-        let top = k as f32 * 16.0;
+        let top = k as f32 * ROW_H;
         if top < vpx {
             vpx = top;
-        } else if top + 16.0 > vpx + page_rows * 16.0 {
-            vpx = top + 16.0 - page_rows * 16.0;
+        } else if top + ROW_H > vpx + page_rows * ROW_H {
+            vpx = top + ROW_H - page_rows * ROW_H;
         }
         glide.stop(vpx.clamp(0.0, max_v));
     }
@@ -168,7 +172,7 @@ pub fn categories(
     // Everything below is laid out from a horizontally scrolled origin.
     let o = pos2(o.x - hpos, o.y);
     let tp = p.with_clip_rect(winui::rect(area));
-    let row_top = |k: usize| area.top() + 16.0 * k as f32 - shown_v;
+    let row_top = |k: usize| area.top() + ROW_H * k as f32 - shown_v;
     // Blank space (registered first, so the rows sit above it): the selected node's menu, at
     // the pointer (IDM places it beside the node; user decision: at the pointer).
     let blank = ui.interact(
@@ -200,7 +204,7 @@ pub fn categories(
     if let (Some(&first), Some(&last)) = (roots.first(), roots.last()) {
         // Every other pixel counted from the tree's first row, so the dots move with the rows.
         let mut y = row_top(first);
-        while y <= row_top(last) + 8.0 {
+        while y <= row_top(last) + ROW_H / 2.0 {
             if (y - row_top(0)).round() as i32 % 2 == 0 {
                 winui::px_l(&tp, o.x + 19.0, y, TREE_LINES());
             }
@@ -209,7 +213,7 @@ pub fn categories(
         for &k in &roots {
             let mut x = o.x + 19.0;
             while x <= o.x + 29.0 {
-                winui::px_l(&tp, x, row_top(k) + 8.0, TREE_LINES());
+                winui::px_l(&tp, x, row_top(k) + ROW_H / 2.0, TREE_LINES());
                 x += 2.0;
             }
         }
@@ -218,15 +222,15 @@ pub fn categories(
         if r.level == 1 {
             let mut x = o.x + 38.0;
             while x <= o.x + 48.0 {
-                winui::px_l(&tp, x, row_top(k) + 8.0, TREE_LINES());
+                winui::px_l(&tp, x, row_top(k) + ROW_H / 2.0, TREE_LINES());
                 x += 2.0;
             }
             let is_last = rows.get(k + 1).is_none_or(|n| n.level == 0);
             let start = row_top(k);
             let end = if is_last {
-                row_top(k) + 8.0
+                row_top(k) + ROW_H / 2.0
             } else {
-                row_top(k) + 15.0
+                row_top(k) + ROW_H - 1.0
             };
             let mut y = start;
             while y <= end {
@@ -242,7 +246,7 @@ pub fn categories(
         let top = row_top(k);
         // Rows wholly outside the viewport; one cut off at an edge (while the wheel glides) is
         // drawn, clipped by `tp`.
-        if top + 16.0 <= area.top() || top >= area.bottom() {
+        if top + ROW_H <= area.top() || top >= area.bottom() {
             continue;
         }
         let icon_x = o.x + if r.level == 0 { 30.0 } else { 49.0 };
@@ -258,7 +262,7 @@ pub fn categories(
                 text_x - 2.0,
                 top,
                 text_x + ext + 1.0,
-                top + 15.0,
+                top + ROW_H - 1.0,
                 if keys {
                     winui::ROW_SELECTED()
                 } else {
@@ -268,18 +272,25 @@ pub fn categories(
         }
         if let Some(open) = r.expander {
             if crate::theme::colors().tree_chevrons {
-                winui::fill_l(&tp, o.x + 11.0, top, o.x + 26.0, top + 15.0, TREE_BG());
-                chevron(&tp, o.x, top, open, r.selected);
+                winui::fill_l(
+                    &tp,
+                    o.x + 11.0,
+                    top,
+                    o.x + 26.0,
+                    top + ROW_H - 1.0,
+                    TREE_BG(),
+                );
+                chevron(&tp, o.x, top + 2.0, open, r.selected);
             } else {
                 // Classic box; nothing opaque around it, so connectors run up to it.
-                expander_box(&tp, o.x, top, open);
+                expander_box(&tp, o.x, top + 2.0, open);
             }
         }
         // Icons placed, not mirrored.
-        icons.paint_in(ui, &tp, r.icon.clone(), pos2(icon_x, top));
+        icons.paint_in(ui, &tp, r.icon.clone(), pos2(icon_x, top + 2.0));
         if let Some(name) = r.badge {
             let rc = winui::rect(Rect::from_min_size(
-                pos2(icon_x + 7.0, top + 7.0),
+                pos2(icon_x + 7.0, top + 9.0),
                 vec2(9.0, 9.0),
             ));
             // The check badge from the theme's icon set, where it has one.
@@ -293,7 +304,7 @@ pub fn categories(
             &tp,
             winui::tahoma(),
             text_x,
-            top + 11.0,
+            top + 13.0,
             crate::i18n::t(&r.label),
             TEXT(),
         );
@@ -302,7 +313,7 @@ pub fn categories(
                 &tp,
                 winui::rect(Rect::from_min_max(
                     pos2(text_x - 3.0, top),
-                    pos2(text_x + ext + 3.0, top + 16.0),
+                    pos2(text_x + ext + 3.0, top + ROW_H),
                 )),
             );
         }
@@ -312,14 +323,14 @@ pub fn categories(
                 &tp,
                 winui::tahoma(),
                 text_x + ext + 5.0,
-                top + 11.0,
+                top + 13.0,
                 &count,
                 winui::MUTED(),
             );
         }
 
         let row = winui::rect(
-            Rect::from_min_size(pos2(area.left(), top), vec2(area.width(), 16.0)).intersect(area),
+            Rect::from_min_size(pos2(area.left(), top), vec2(area.width(), ROW_H)).intersect(area),
         );
         let resp = rows_ui.interact(
             row,
@@ -410,7 +421,7 @@ pub fn categories(
             pos2(tree.right(), area.bottom()),
         ));
         let total = rows.len() as f32;
-        let mut vpos = vpx / 16.0;
+        let mut vpos = vpx / ROW_H;
         if scrollbar::bar(
             ui,
             scroll_id.with("v"),
@@ -421,7 +432,7 @@ pub fn categories(
             1.0,
             &mut vpos,
         ) {
-            vpx = (vpos.round() * 16.0).clamp(0.0, max_v);
+            vpx = (vpos.round() * ROW_H).clamp(0.0, max_v);
             glide.stop(vpx);
             ui.ctx().request_repaint();
         }

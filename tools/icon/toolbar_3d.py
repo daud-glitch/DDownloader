@@ -441,6 +441,21 @@ def grabber(c):
           "glyph", gloss=0, sunk=b)
 
 
+def language(c):
+    # Two speech bubbles, one green and one blue, one behind the other: the world's languages.
+    back = c.rrect(4, 5, 30, 27, 5)
+    back = ImageChops.lighter(back, c.poly([(9, 26), (9, 34), (18, 27)]))
+    c.add(back, "green", gloss_h=0.5, shade=0.25)
+    front = c.rrect(17, 16, 44, 39, 5)
+    front = ImageChops.lighter(front, c.poly([(37, 38), (37, 45), (28, 39)]))
+    f = c.add(front, "blue", gloss_h=0.5, gap=1.4, shade=0.25)
+    if not c.small:
+        marks = c.new()
+        marks = ImageChops.lighter(marks, c.capsule(22.5, 24, 33, 24, 2.2))
+        marks = ImageChops.lighter(marks, c.capsule(22.5, 30.5, 28.5, 30.5, 2.2))
+        c.add(marks, "glyph", gloss=0, shade=0, sunk=f)
+
+
 ICONS = {
     "tb-add-url": add_url,
     "tb-add-torrent": add_torrent,
@@ -453,6 +468,7 @@ ICONS = {
     "tb-scheduler": scheduler,
     "tb-start-queue": start_queue,
     "tb-stop-queue": stop_queue,
+    "tb-language": language,
     "tb-grabber": grabber,
 }
 

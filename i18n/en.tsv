@@ -2038,7 +2038,7 @@
 #. a country's name (where a download's server is)
 	Faroe Islands	Faroe Islands
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	Fast downloads with powerful control, automatic resume and browser integration. Free and open source under the GNU GPL, version 3 or later.	Fast downloads with powerful control, automatic resume and browser integration. Free and open source under the GNU GPL, version 3 or later.
+	Fast downloads with powerful control, automatic resume and browser integration. Free to use, with no account and no advertising.	Fast downloads with powerful control, automatic resume and browser integration. Free to use, with no account and no advertising.
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 	February	February
 #. text in rssdlg.rs
@@ -2902,8 +2902,6 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Libya	Libya
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	Licenses and credits	Licenses and credits
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Liechtenstein	Liechtenstein
@@ -7910,6 +7908,9 @@ toolbar	Delete Completed	Delete Completed
 #. toolbar button in the toolbar and its Customize toolbar window (View → Toolbar)
 #. noun: opens the site grabber (Tasks → Run site grabber), which explores a web site and downloads its files
 toolbar	Grabber	Grabber
+#. toolbar button in the toolbar and its Customize toolbar window (View → Toolbar)
+#. noun: opens the window that picks the interface language (View → Language...)
+toolbar	Language	Language
 #. toolbar button in the toolbar and its Customize toolbar window (View → Toolbar)
 #. plural noun: opens the Options window (settings)
 toolbar	Options	Options

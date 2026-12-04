@@ -443,6 +443,8 @@ impl App {
                 self.queues.first().is_some_and(|q| q.running),
                 Cmd::StopQueue(0),
             ),
+            // View → Language...: the picker for the interface language.
+            Icon::Language => (true, Cmd::ChooseLanguage),
             // Tasks → Run site grabber...: while a grab runs, its window is brought forward.
             Icon::Grabber => (true, Cmd::SiteGrabber),
             _ => (false, Cmd::None),
