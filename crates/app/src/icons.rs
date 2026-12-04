@@ -1,6 +1,7 @@
 //! Toolbar icons: Lucide outlines (ISC licence, assets/icons/lucide/, v1.63.0) composed into
-//! IDM 6.42's toolbar roles, stroked with the two-tone diagonal gradients measured from IDM's
-//! "Neon" toolbar (tools/pixel/gradients.py). IDM's own images are never used (D-001).
+//! DDownloader's toolbar roles, each stroked with its own vivid two-tone diagonal gradient
+//! ([`Icon::gradient`]) so that no two neighbouring buttons share a hue. IDM's own images and
+//! palette are never used (D-001).
 //!
 //! View → Toolbar → 3D style draws the toolbar's buttons with DDM's own glossy pictures instead
 //! (assets/icons/toolbar3d, drawn by tools/icon/toolbar_3d.py), at the size each is shown at.
@@ -284,20 +285,29 @@ impl Icon {
         }
     }
 
-    /// The enabled gradient, top-left → bottom-right (measured from IDM 6.42).
+    /// The enabled gradient, top-left → bottom-right: saturated colours of our own, one family
+    /// per action (green to add, blue to resume, warm to stop, pink to delete, violet to set up)
+    /// so that the toolbar reads at a glance and does not borrow another manager's palette.
     fn gradient(self) -> (&'static str, &'static str) {
         match self {
-            Icon::AddUrl => ("#9ad9b0", "#7fb4c0"),
-            // The Torrent pill's purple.
-            Icon::AddTorrent => ("#b07ad9", "#7d5fd0"),
-            Icon::Resume | Icon::Stop | Icon::StopAll | Icon::Delete => ("#e2e2e2", "#b4b4b4"),
-            Icon::DeleteCompleted => ("#df6a9c", "#8180c0"),
-            Icon::Options => ("#7883c2", "#9b84d0"),
-            Icon::Scheduler => ("#a986d2", "#c0957a"),
-            Icon::StartQueue => ("#93b6f2", "#90c6b6"),
-            Icon::StopQueue => ("#a2c2f2", "#c4688f"),
-            // Ours: the queues' blue to Add URL's green.
-            Icon::Grabber => ("#8fb8f2", "#8fd0a8"),
+            // Green: something new arrives.
+            Icon::AddUrl => ("#22c55e", "#0e9f8a"),
+            Icon::AddTorrent => ("#a855f7", "#4f46e5"),
+            // Blue: move on with what is queued.
+            Icon::Resume => ("#38bdf8", "#2563eb"),
+            // Warm: stop, and only stop.
+            Icon::Stop => ("#fb923c", "#ef4444"),
+            Icon::StopAll => ("#ef4444", "#b91c1c"),
+            // Pink: things leave the list.
+            Icon::Delete => ("#f43f5e", "#be123c"),
+            Icon::DeleteCompleted => ("#f59e0b", "#ec4899"),
+            // Violet: settings and the clock that runs them.
+            Icon::Options => ("#6366f1", "#8b5cf6"),
+            Icon::Scheduler => ("#f59e0b", "#f97316"),
+            Icon::StartQueue => ("#10b981", "#22c55e"),
+            Icon::StopQueue => ("#ef4444", "#f97316"),
+            // Cyan to violet: the web, searched.
+            Icon::Grabber => ("#06b6d4", "#8b5cf6"),
             // Ours: IDM's grip has orange arrows.
             Icon::DragOut => ("#f5a623", "#d9661c"),
             Icon::PageGeneral | Icon::PageConnection => ("#3d8ee6", "#2bb3a3"),

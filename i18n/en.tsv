@@ -1341,8 +1341,8 @@
 #. crash report window button: copy the report's text
 	Copy report	Copy report
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. About: the copyright notice; keep the name Muhammad Daud as it is (the owner's name)
-	Copyright © 2026 Muhammad Daud	Copyright © 2026 Muhammad Daud
+#. About: the copyright notice; the project's contributors hold it, so keep the name as it is
+	Copyright © 2026 DDownloader contributors	Copyright © 2026 DDownloader contributors
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Costa Rica	Costa Rica

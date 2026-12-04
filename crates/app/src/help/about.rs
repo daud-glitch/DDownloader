@@ -28,7 +28,7 @@ impl About {
                     &p,
                     o.x + 80.0,
                     o.y + 28.0,
-                    "DDownloader by Muhammad Daud",
+                    "DDownloader by its contributors",
                     ink,
                 );
                 let version = crate::i18n::fmt(
@@ -98,8 +98,8 @@ impl About {
                     o.x + 80.0,
                     y,
                     crate::i18n::t(
-                        // i18n: About: the copyright notice; keep the name Muhammad Daud as it is (the owner's name)
-                        "Copyright © 2026 Muhammad Daud",
+                        // i18n: About: the copyright notice; the project's contributors hold it, so keep the name as it is
+                        "Copyright © 2026 DDownloader contributors",
                     ),
                     winui::MUTED(),
                     o.x + 404.0,
