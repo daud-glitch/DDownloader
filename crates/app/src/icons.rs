@@ -299,25 +299,25 @@ impl Icon {
     fn gradient(self) -> (&'static str, &'static str) {
         match self {
             // Green: something new arrives.
-            Icon::AddUrl => ("#22c55e", "#0e9f8a"),
-            Icon::AddTorrent => ("#a855f7", "#4f46e5"),
+            Icon::AddUrl => ("#16a34a", "#047857"),
+            Icon::AddTorrent => ("#9333ea", "#4338ca"),
             // Blue: move on with what is queued.
-            Icon::Resume => ("#38bdf8", "#2563eb"),
+            Icon::Resume => ("#0ea5e9", "#1d4ed8"),
             // Warm: stop, and only stop.
-            Icon::Stop => ("#fb923c", "#ef4444"),
-            Icon::StopAll => ("#ef4444", "#b91c1c"),
+            Icon::Stop => ("#f97316", "#dc2626"),
+            Icon::StopAll => ("#dc2626", "#991b1b"),
             // Pink: things leave the list.
-            Icon::Delete => ("#f43f5e", "#be123c"),
-            Icon::DeleteCompleted => ("#f59e0b", "#ec4899"),
+            Icon::Delete => ("#e11d48", "#9f1239"),
+            Icon::DeleteCompleted => ("#b45309", "#db2777"),
             // Violet: settings and the clock that runs them.
-            Icon::Options => ("#6366f1", "#8b5cf6"),
-            Icon::Scheduler => ("#f59e0b", "#f97316"),
-            Icon::StartQueue => ("#10b981", "#22c55e"),
-            Icon::StopQueue => ("#ef4444", "#f97316"),
+            Icon::Options => ("#4f46e5", "#7c3aed"),
+            Icon::Scheduler => ("#b45309", "#ea580c"),
+            Icon::StartQueue => ("#059669", "#16a34a"),
+            Icon::StopQueue => ("#dc2626", "#ea580c"),
             // Teal to sky: the world's languages, in their own colours.
-            Icon::Language => ("#14b8a6", "#0ea5e9"),
+            Icon::Language => ("#0d9488", "#0284c7"),
             // Cyan to violet: the web, searched.
-            Icon::Grabber => ("#06b6d4", "#8b5cf6"),
+            Icon::Grabber => ("#0891b2", "#7c3aed"),
             // Ours: IDM's grip has orange arrows.
             Icon::DragOut => ("#f5a623", "#d9661c"),
             Icon::PageGeneral | Icon::PageConnection => ("#3d8ee6", "#2bb3a3"),
@@ -383,7 +383,7 @@ impl Icon {
     /// The SVG for this icon, inked from `a` to `b`.
     fn svg(self, a: &str, b: &str) -> String {
         format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>{}</svg>"#,
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>{}</svg>"#,
             self.body()
         )
     }
