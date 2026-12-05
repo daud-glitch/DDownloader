@@ -2,7 +2,7 @@
 
 use egui::{pos2, vec2};
 
-use super::{COMMIT, VERSION, home, open_page, sponsor};
+use super::{VERSION, home, open_page, sponsor};
 use crate::dialogs::{Outcome, window};
 use crate::winui::{self, ButtonKind, r};
 
@@ -28,13 +28,12 @@ impl About {
                     &p,
                     o.x + 80.0,
                     o.y + 28.0,
-                    "DDownloader by its contributors",
+                    "DDownloader by Muhammad Daud",
                     ink,
                 );
-                let version = crate::i18n::fmt(
-                    crate::i18n::t("Version {version} ({commit})"),
-                    &[("version", VERSION), ("commit", COMMIT)],
-                );
+                // The version alone: the commit a build came from is in its crash reports.
+                let version =
+                    crate::i18n::fmt(crate::i18n::t("Version {version}"), &[("version", VERSION)]);
                 // Copyable: bug reports ask for it.
                 let rect = winui::text(&p, o.x + 80.0, o.y + 46.0, &version, winui::MUTED());
                 winui::copyable(ui, rect, "about-version", &version, false);
@@ -86,8 +85,8 @@ impl About {
                     o.x + 80.0,
                     y,
                     crate::i18n::t(
-                        // i18n: About: the copyright notice; the project's contributors hold it, so keep the name as it is
-                        "Copyright © 2026 DDownloader contributors",
+                        // i18n: About: the copyright notice; its author holds it, so keep the name as it is
+                        "Copyright © 2026 Muhammad Daud",
                     ),
                     winui::MUTED(),
                     o.x + 404.0,

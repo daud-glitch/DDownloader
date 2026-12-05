@@ -85,7 +85,7 @@ AppId={#AppIdValue}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=DDownloader contributors
+AppPublisher=Muhammad Daud
 AppPublisherURL=https://www.ddownloader.tech
 AppSupportURL=https://www.ddownloader.tech/help/
 AppUpdatesURL=https://www.ddownloader.tech/download.html
@@ -102,10 +102,10 @@ MinVersion=10.0
 ; The choices page goes straight to Install: the Ready page only repeated them.
 DisableReadyPage=yes
 #if Ver >= EncodeVer(6, 6, 0)
-; The wizard follows Windows' light or dark mode, with DDownloader's own panels: the night sky and its
-; comet beside the Welcome and Finished pages, the icon in the header. One of each per screen
-; scale from 100 to 250%, Setup picks the nearest (tools/icon/build_icon.py draws them). No
-; words in them: the wizard's text is translated.
+; The wizard follows Windows' light or dark mode, with DDownloader's own panels: the mark and the
+; name beside the Welcome and Finished pages, the app's icon in the header. One of each per screen
+; scale from 100 to 250%, Setup picks the nearest (tools/icon/ddownloader_logo.py draws them).
+; No words beyond the name: the wizard's text is translated.
 WizardStyle=modern {#WizardMode}
 ; The Welcome page (off by default since Inno Setup 6) shows the panel first.
 DisableWelcomePage=no

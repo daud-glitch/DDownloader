@@ -1341,8 +1341,8 @@
 #. crash report window button: copy the report's text
 	Copy report	Copy report
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. About: the copyright notice; the project's contributors hold it, so keep the name as it is
-	Copyright © 2026 DDownloader contributors	Copyright © 2026 DDownloader contributors
+#. About: the copyright notice; its author holds it, so keep the name as it is
+	Copyright © 2026 Muhammad Daud	Copyright © 2026 Muhammad Daud
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Costa Rica	Costa Rica
@@ -6032,13 +6032,10 @@
 #. text in the download list (sizes, speeds, status)
 #. the trailing ... means it is still going on: keep it
 	Verifying...	Verifying...
-#. text in the What's new note a new version shows once after an update
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the What's new note a new version shows once after an update
 #. heading over one version's notes when What's new shows several versions; {version} like "2.0.1"
 #. {version} = a version number (keep the braces as they are)
 	Version {version}	Version {version}
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. {version} = a version number (keep the braces as they are)
-	Version {version} ({commit})	Version {version} ({commit})
 #. text in the What's new note a new version shows once after an update
 #. heading over one version's notes when What's new shows several versions; {version} like "2.0.1", {date} its release date like "2026-11-28"
 #. {version} = a version number (keep the braces as they are)
