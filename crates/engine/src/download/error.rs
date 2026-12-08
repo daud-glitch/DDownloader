@@ -208,6 +208,13 @@ impl From<io::Error> for Error {
         {
             return Error::DriveGone;
         }
+        // ERROR_SHARING_VIOLATION (32), ERROR_LOCK_VIOLATION (33): another program holds the
+        // file (the antivirus, usually). Windows leaves them uncategorized, so `kind()` alone
+        // would read them as a disk fault; the code is what tells them apart.
+        #[cfg(windows)]
+        if matches!(e.raw_os_error(), Some(32 | 33)) {
+            return Error::FileInUse;
+        }
         match e.kind() {
             io::ErrorKind::StorageFull | io::ErrorKind::QuotaExceeded => Error::DiskFull,
             // ERROR_SHARING_VIOLATION (32), ERROR_LOCK_VIOLATION (33): another program holds it.
