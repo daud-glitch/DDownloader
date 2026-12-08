@@ -3448,6 +3448,8 @@
 #. text in errors.rs
 	no permission to change {folder}	no permission to change {folder}
 #. text in errors.rs
+	no permission to write the file in {folder}: Windows refused access. Choose another folder, or let this app past the antivirus	no permission to write the file in {folder}: Windows refused access. Choose another folder, or let this app past the antivirus
+#. text in errors.rs
 #. why a download failed: Windows refused to write its file in the save folder (the folder's permissions, or an antivirus); the disk is fine
 	no permission to write the file: Windows refused access. Choose another folder, or let this app past the antivirus	no permission to write the file: Windows refused access. Choose another folder, or let this app past the antivirus
 #. text in the Options window

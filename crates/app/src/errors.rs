@@ -3,19 +3,36 @@
 //! event log. Every engine error is named here, so a new one can't reach the list untranslated.
 //! Data inside a message (status codes, paths, sizes) goes in as isolates (crate::i18n::fmt).
 
+use std::path::Path;
+
 use mdm_engine::{Error, NetKind, Refusal};
 
 use crate::i18n::{fmt, ltr, t};
 
 /// The sentence the list, the progress window and Properties show for a download's own failure
 /// `e`: [`describe`]'s, pointing at what the window offers for it where it offers something.
-pub fn describe_download(e: &Error) -> String {
+/// `folder` is the download's save folder: a refusal names it, so the user knows which folder to
+/// change ("choose another folder" alone doesn't say which one).
+pub fn describe_download(e: &Error, folder: Option<&Path>) -> String {
     match e {
         // A row the bot check refused offers "Download with the browser" (crate::handback).
         Error::BotCheck => {
             // i18n: why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs; "Download with the browser" is the name of the button in the download's progress window and of the item in its right-click menu that opens it in the browser (translate it as they are)
             t("this site lets only browsers through; use \"Download with the browser\"").to_owned()
         }
+        // i18n: why a download failed: Windows refused to write its file in the save folder (the folder's permissions, or an antivirus); the disk is fine. {folder} is the folder's full path
+        Error::AccessDenied => match folder {
+            Some(folder) => {
+                let path = ltr(&folder.display().to_string());
+                fmt(
+                    t(
+                        "no permission to write the file in {folder}: Windows refused access. Choose another folder, or let this app past the antivirus",
+                    ),
+                    &[("folder", &path)],
+                )
+            }
+            None => describe(e),
+        },
         e => describe(e),
     }
 }
@@ -389,13 +406,31 @@ mod tests {
     /// is offered (Download File Info's look, the Link grabber), the Alt+click hint stays.
     #[test]
     fn a_bot_check_points_at_what_is_offered() {
-        let row = describe_download(&Error::BotCheck);
+        let row = describe_download(&Error::BotCheck, None);
         assert!(row.contains("Download with the browser"), "{row}");
         assert!(!row.contains("Alt"), "{row}");
         assert!(describe(&Error::BotCheck).contains("Alt+click"));
         assert_eq!(
-            describe_download(&Error::DiskFull),
+            describe_download(&Error::DiskFull, None),
             describe(&Error::DiskFull)
+        );
+    }
+
+    /// A refusal names the save folder, so "choose another folder" says which one; without one
+    /// (nothing to name) the sentence stays as it was.
+    #[test]
+    fn a_refused_folder_is_named() {
+        let folder = Path::new("C:\\Users\\Daud\\Downloads\\Compressed");
+        let text = describe_download(&Error::AccessDenied, Some(folder));
+        assert!(text.contains("no permission to write the file"), "{text}");
+        assert!(
+            text.contains("C:\\Users\\Daud\\Downloads\\Compressed"),
+            "{text}"
+        );
+        assert!(text.contains("Choose another folder"), "{text}");
+        assert_eq!(
+            describe_download(&Error::AccessDenied, None),
+            describe(&Error::AccessDenied)
         );
     }
 

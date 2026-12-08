@@ -184,7 +184,8 @@ impl Item {
                 self.error = s
                     .failure
                     .as_ref()
-                    .map(crate::errors::describe_download)
+                    // The save folder is named in a refusal (which folder to change).
+                    .map(|e| crate::errors::describe_download(e, self.dest.parent()))
                     .or(s.error);
                 // The site's bot check (#376): "Download with the browser" is offered. A stop
                 // leaves the mark as it was (it shows only on a failed row anyway).
