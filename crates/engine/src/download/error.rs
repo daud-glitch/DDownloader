@@ -59,6 +59,16 @@ pub enum Error {
     /// A web page (a sign-in wall, an expired link's notice) came instead of the file.
     #[error("the server sent a web page instead of the file (sign-in needed or the link expired?)")]
     GotWebPage,
+    /// Windows refused the file: its folder's permissions, an antivirus holding it, or another
+    /// program that has it open. Said as what to do about it, not as a disk fault.
+    #[error(
+        "no permission to write it (the folder's, an antivirus, or another program has it open)"
+    )]
+    AccessDenied,
+    /// Another program has the file open (ERROR_SHARING_VIOLATION): usually antivirus, and it
+    /// lasts seconds.
+    #[error("another program has the file open")]
+    FileInUse,
     /// A full answer to a range request for the same, unchanged file: the server (or one CDN
     /// edge) didn't serve the range this time. Retried; the file did not change.
     #[error("the server did not send the requested part")]
@@ -137,6 +147,8 @@ impl Error {
                 | Error::NoRanges
                 | Error::BadState(_)
                 | Error::Io(_)
+                | Error::AccessDenied
+                | Error::FileInUse
                 | Error::NoSpace { .. }
                 | Error::DiskFull
                 | Error::TooBigForDrive { .. }
@@ -198,6 +210,15 @@ impl From<io::Error> for Error {
         }
         match e.kind() {
             io::ErrorKind::StorageFull | io::ErrorKind::QuotaExceeded => Error::DiskFull,
+            // ERROR_SHARING_VIOLATION (32), ERROR_LOCK_VIOLATION (33): another program holds it.
+            io::ErrorKind::ResourceBusy => Error::FileInUse,
+            // The same errors where the standard library still calls them permission denied.
+            io::ErrorKind::PermissionDenied if matches!(e.raw_os_error(), Some(32 | 33)) => {
+                Error::FileInUse
+            }
+            // ERROR_ACCESS_DENIED (5), ERROR_WRITE_PROTECT (19) and `EACCES`, `EPERM`, `EROFS`:
+            // the folder's permissions or an antivirus, never the drive.
+            io::ErrorKind::PermissionDenied => Error::AccessDenied,
             _ => Error::Io(Arc::new(e)),
         }
     }
@@ -284,4 +305,23 @@ pub(crate) fn strip_os_error_code(s: &str) -> String {
         _ => s,
     };
     s.trim().trim_end_matches('.').to_owned()
+}
+
+#[cfg(all(test, windows))]
+mod tests {
+    use super::*;
+
+    /// Windows' refusals reach the list as what to do about them, never as a disk fault:
+    /// ERROR_ACCESS_DENIED (5) and the sharing violations (32, 33) are what an antivirus, a
+    /// folder's permissions or another program holding the file give (errors.rs words them).
+    #[test]
+    fn a_windows_refusal_is_not_a_disk_fault() {
+        let denied = Error::from(io::Error::from_raw_os_error(5));
+        assert!(matches!(denied, Error::AccessDenied), "{denied}");
+        assert!(!denied.to_string().contains("disk"), "{denied}");
+        for code in [32, 33] {
+            let busy = Error::from(io::Error::from_raw_os_error(code));
+            assert!(matches!(busy, Error::FileInUse), "{busy}");
+        }
+    }
 }

@@ -188,11 +188,24 @@ pub(super) async fn run_resume(
     // them as it went).
     headers = refreshed_headers.unwrap_or_else(|| scoped_headers(&headers, &saved.url, &url));
     let post = post_for(&opts, final_get, &mut headers);
-    let file = std::fs::OpenOptions::new()
+    // Windows' refusals (the folder's permissions, an antivirus, another program holding the
+    // part) are said as what to do about them, as a fresh start says them; anything else keeps
+    // the part file's name.
+    let file = match std::fs::OpenOptions::new()
         .read(true)
         .write(true)
         .open(&part)
-        .map_err(|e| bad(&format!("part file: {e}")))?;
+    {
+        Ok(file) => file,
+        Err(e) => {
+            let text = e.to_string();
+            let refused = Error::from(e);
+            return Err(match refused {
+                Error::AccessDenied | Error::FileInUse => refused,
+                _ => bad(&format!("part file: {text}")),
+            });
+        }
+    };
     if file.metadata()?.len() != saved.size {
         return Err(bad("part file has the wrong size"));
     }

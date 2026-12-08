@@ -45,6 +45,16 @@ pub fn describe(e: &Error) -> String {
             t("the server can't send parts of the file, so it can't be resumed").to_owned()
         }
         Error::BadState(what) => fmt(t("cannot resume: {detail}"), &[("detail", &ltr(what))]),
+        // i18n: why a download failed: Windows refused to write its file in the save folder (the folder's permissions, or an antivirus); the disk is fine
+        Error::AccessDenied => t(
+            "no permission to write the file: Windows refused access. Choose another folder, or let this app past the antivirus"
+        )
+        .to_owned(),
+        // i18n: why a download failed: another program (usually the antivirus) has the file open
+        Error::FileInUse => t(
+            "another program has the file open (an antivirus, or the file's own program): close it or try again"
+        )
+        .to_owned(),
         Error::Io(io) => fmt(
             t("disk error: {error}"),
             &[("error", &os_text(&io.to_string()))],
@@ -386,6 +396,24 @@ mod tests {
         assert_eq!(
             describe_download(&Error::DiskFull),
             describe(&Error::DiskFull)
+        );
+    }
+
+    /// Windows' refusals read differently: access denied names the folder and the antivirus,
+    /// a sharing violation the program holding the file, a removed drive the drive.
+    #[test]
+    fn windows_refusals_say_what_to_do() {
+        let denied = describe(&Error::from(std::io::Error::from_raw_os_error(5)));
+        assert!(denied.contains("no permission"), "{denied}");
+        assert!(denied.contains("folder"), "{denied}");
+        assert!(!denied.contains("disk error"), "{denied}");
+        for code in [32, 33] {
+            let busy = describe(&Error::from(std::io::Error::from_raw_os_error(code)));
+            assert!(busy.contains("another program"), "{busy}");
+        }
+        assert_eq!(
+            describe(&Error::from(std::io::Error::from_raw_os_error(53))),
+            describe(&Error::DriveGone)
         );
     }
 }

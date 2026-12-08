@@ -645,6 +645,9 @@
 #. the Scheduler, under "Wake the computer to run this queue" (Linux): the computer's one wake alarm is already set by something else
 	Another program has set the computer's wake alarm	Another program has set the computer's wake alarm
 #. text in errors.rs
+#. why a download failed: another program (usually the antivirus) has the file open
+	another program has the file open (an antivirus, or the file's own program): close it or try again	another program has the file open (an antivirus, or the file's own program): close it or try again
+#. text in errors.rs
 	another program is using {file}	another program is using {file}
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: Start or Continue while another project explores its site
@@ -3444,6 +3447,9 @@
 	No peers yet. Few people may share this torrent, or a firewall, a VPN or the network may be blocking BitTorrent.	No peers yet. Few people may share this torrent, or a firewall, a VPN or the network may be blocking BitTorrent.
 #. text in errors.rs
 	no permission to change {folder}	no permission to change {folder}
+#. text in errors.rs
+#. why a download failed: Windows refused to write its file in the save folder (the folder's permissions, or an antivirus); the disk is fine
+	no permission to write the file: Windows refused access. Choose another folder, or let this app past the antivirus	no permission to write the file: Windows refused access. Choose another folder, or let this app past the antivirus
 #. text in the Options window
 	No proxy	No proxy
 #. text in the Add torrent window
@@ -6751,7 +6757,7 @@ extension	Audio only {type}	Audio only {type}
 #. a row in the menu of qualities under the download button over a video, shown at once from what the page itself says, before the app's own list: only the sound, the site's own file as it is (not converted); the same words as the app's "Audio only, original {type}"
 extension	Audio only, original {type}	Audio only, original {type}
 #. text in the browser extension
-#. the name this browser gets in the other DDM's list of paired devices
+#. the name this browser gets in the other DDownloader's list of paired devices
 extension	Browser extension	Browser extension
 #. text in the browser extension
 #. why a download stayed with the browser: the app's setting 'Use advanced browser integration' is off; keep the setting's name as the app shows it
@@ -6776,11 +6782,8 @@ extension	Close	Close
 #. in the menu under the download button over a video: finding the video's qualities failed; the app's own explanation follows on the next line
 extension	Could not look it up	Could not look it up
 #. text in the browser extension
-#. pairing failed: the other DDM didn't answer
+#. pairing failed: the other DDownloader didn't answer
 extension	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.
-#. text in the browser extension
-#. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
-extension	DDM is getting ready for videos. Try again in a moment.	DDM is getting ready for videos. Try again in a moment.
 #. text in the browser extension
 #. the extension's name in the browser's list of extensions and on its toolbar button; keep DDownloader as it is (the extension has the app's name)
 extension	DDownloader	DDownloader
@@ -6790,6 +6793,9 @@ extension	DDownloader didn't start	DDownloader didn't start
 #. text in the browser extension
 #. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name DDownloader as it is
 extension	DDownloader is busy with other videos	DDownloader is busy with other videos
+#. text in the browser extension
+#. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
+extension	DDownloader is getting ready for videos. Try again in a moment.	DDownloader is getting ready for videos. Try again in a moment.
 #. text in the browser extension
 #. headline of the extension's status page when everything works; keep the name DDownloader as it is
 extension	DDownloader is installed	DDownloader is installed
@@ -6816,16 +6822,16 @@ extension	DDownloader runs on Windows, Mac and Linux computers. Install it on on
 extension	Don't take downloads from this site	Don't take downloads from this site
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
-extension	Download all images with DDM	Download all images with DDM
+extension	Download all images with DDownloader	Download all images with DDownloader
 #. text in the browser extension
 #. a button in the extension's toolbar panel: sends every link in the current tab to DDownloader's link grabber
 extension	Download all links from this page	Download all links from this page
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the links of the whole page; keep the name DDownloader as it is
-extension	Download all links with DDM	Download all links with DDM
+extension	Download all links with DDownloader	Download all links with DDownloader
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
-extension	Download all videos and audio with DDM	Download all videos and audio with DDM
+extension	Download all videos and audio with DDownloader	Download all videos and audio with DDownloader
 #. text in the browser extension
 #. the label of the download button shown on a music site's, a podcast's or a radio's player bar (a sound playing with no video to point at); keep it short, like 'Download video'
 extension	Download audio	Download audio
@@ -6834,7 +6840,7 @@ extension	Download audio	Download audio
 extension	Download DDownloader	Download DDownloader
 #. text in the browser extension
 #. command in the browser's right-click menu on selected text: download the links in the selection; keep the name DDownloader as it is
-extension	Download selected links with DDM	Download selected links with DDM
+extension	Download selected links with DDownloader	Download selected links with DDownloader
 #. text in the browser extension
 #. label of a switch on the extension's options page, under More: the app downloads through the same proxy as this browser (one a VPN or proxy extension set)
 extension	Download through this browser's VPN or proxy	Download through this browser's VPN or proxy
@@ -6846,7 +6852,7 @@ extension	Download video	Download video
 extension	Download video from this page	Download video from this page
 #. text in the browser extension
 #. command in the browser's right-click menu on a link, picture, video or sound; keep the name DDownloader as it is
-extension	Download with DDM	Download with DDM
+extension	Download with DDownloader	Download with DDownloader
 #. text in the browser extension
 #. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the browser doesn't run the extension in private (incognito) windows
 extension	Downloads from private windows stay in the browser, because this extension isn't allowed there.	Downloads from private windows stay in the browser, because this extension isn't allowed there.
@@ -6857,7 +6863,7 @@ extension	Downloads go to another DDownloader	Downloads go to another DDownloade
 #. tooltip of the extension's toolbar button while downloads go to another computer's DDownloader; $address$ is its web address; keep the name DDownloader as it is
 extension	Downloads go to the DDownloader at {address}.	Downloads go to the DDownloader at {address}.
 #. text in the browser extension
-#. the toolbar button's status while downloads go to another DDM
+#. the toolbar button's status while downloads go to another DDownloader
 extension	Downloads go to {address}	Downloads go to {address}
 #. text in the browser extension
 #. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): connected and on; keep the name DDownloader as it is
@@ -6970,9 +6976,9 @@ extension	OFF	OFF
 extension	Open DDownloader's Options	Open DDownloader's Options
 #. text in the browser extension
 #. last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name DDownloader as it is
-extension	Open in DDM…	Open in DDM…
+extension	Open in DDownloader…	Open in DDownloader…
 #. text in the browser extension
-#. button: open the other DDM's address in a tab (to accept its certificate once)
+#. button: open the other DDownloader's address in a tab (to accept its certificate once)
 extension	Open it	Open it
 #. text in the browser extension
 #. note on the extension's options page, for sending downloads to another computer's DDownloader: the browser warns about its own certificate once; Options, Remote and Pair a device are names in that app
@@ -6996,10 +7002,10 @@ extension	Open the video's own page and try there	Open the video's own page and 
 #. a row in the Audio tab of the menu of qualities under the download button over a video (the tab already says it is sound only): the site's own sound file as it is (not converted)
 extension	Original {type}	Original {type}
 #. text in the browser extension
-#. button: pair this browser with the other DDM using the code
+#. button: pair this browser with the other DDownloader using the code
 extension	Pair	Pair
 #. text in the browser extension
-#. placeholder of the box for the 8-digit code the other DDM shows
+#. placeholder of the box for the 8-digit code the other DDownloader shows
 extension	Pairing code	Pairing code
 #. text in the browser extension
 #. the label of the download button over a video or a sound player whose media is copy-protected (DRM): it can't be downloaded, and a click says so; one short word
@@ -7041,19 +7047,19 @@ extension	Send downloads to DDownloader	Send downloads to DDownloader
 extension	Sends the files, links and videos you download in your browser to the DDownloader app on your computer.	Sends the files, links and videos you download in your browser to the DDownloader app on your computer.
 #. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name DDownloader as it is
-extension	Sent to DDM	Sent to DDM
+extension	Sent to DDownloader	Sent to DDownloader
 #. text in the browser extension
 #. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name DDownloader as it is
 extension	Something is blocking DDownloader	Something is blocking DDownloader
 #. text in the browser extension
-#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDM as it is
-extension	Starting as soon as DDM is ready…	Starting as soon as DDM is ready…
+#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDownloader as it is
+extension	Starting as soon as DDownloader is ready…	Starting as soon as DDownloader is ready…
 #. text in the browser extension
 #. a button in the extension's toolbar panel: opens the extension's status page
 extension	Status and help	Status and help
 #. text in the browser extension
-#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of DDownloader)
-extension	Support DDM	Support DDM
+#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDownloader as it is (the short name of DDownloader)
+extension	Support DDownloader	Support DDownloader
 #. text in the browser extension
 #. in the menu of qualities under the download button over a video: the user picked a quality from the list the page gave, and the app's own look-up of the video doesn't offer it, so nothing was downloaded; the app's list is shown under it
 extension	That quality isn't available: choose another	That quality isn't available: choose another
@@ -7076,7 +7082,7 @@ extension	The last download couldn't go to DDownloader	The last download couldn'
 #. on the extension's status page under its headline: a download carried too many cookies to hand over; keep the name DDownloader as it is
 extension	The site sent too much sign-in data. Sign out of the site and back in, then try again.	The site sent too much sign-in data. Sign out of the site and back in, then try again.
 #. text in the browser extension
-#. pairing failed: the other DDM shows no pairing code; Pair a device is its button
+#. pairing failed: the other DDownloader shows no pairing code; Pair a device is its button
 extension	There's no code to enter yet: click Pair a device there first.	There's no code to enter yet: click Pair a device there first.
 #. text in the browser extension
 #. why a download stayed with the browser: the app's Options don't capture downloads from this browser (its box is unticked in the list of browsers)
@@ -7136,7 +7142,7 @@ extension	Wait a moment, then try again.	Wait a moment, then try again.
 #. note under the on/off switch on the extension's options page: a click on the extension's toolbar button turns it off and on too
 extension	When it's off, downloads stay in the browser. The extension's button has the same switch.	When it's off, downloads stay in the browser. The extension's button has the same switch.
 #. text in the browser extension
-#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDM…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
+#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDownloader…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
 extension	Whole playlist…	Whole playlist…
 #. text in the browser extension
 #. pairing failed: the code was wrong
