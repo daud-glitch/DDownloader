@@ -36,6 +36,10 @@ function systemOf(nav) {
   return "other";
 }
 const SYSTEM = systemOf(navigator);
+// The download page's sections (ddownloader-site/pages/download.php): #windows is the
+// installer panel. #macos and #linux are the "being prepared" rows in its platform list - the
+// page has no Mac or Linux download yet, so those links land where the page says so, instead
+// of pointing at a file that is not there.
 const DOWNLOAD = { windows: `${DOWNLOADS}#windows`, macos: `${DOWNLOADS}#macos`, linux: `${DOWNLOADS}#linux`, other: DOWNLOADS };
 
 const PROBLEMS = ["not-installed", "not-running", "host-failed", "forbidden", "too-large"];
