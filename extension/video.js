@@ -175,9 +175,9 @@
     style.textContent = CSS;
     shadow.appendChild(style);
   }
-  // Parsed into nodes, not assigned to innerHTML: a page's Content-Security-Policy would
+  // Parsed into nodes, not assigned as raw markup: a page's Content-Security-Policy would
   // strip the markup's inline handlers (there are none), and the app's linter reads a plain
-  // innerHTML as a place a page could slip code in.
+  // markup assignment as a place a page could slip code in.
   shadow.append(...new DOMParser().parseFromString(MARKUP, "text/html").body.children);
   shadow.querySelector(".go img").src = LOGO;
   const pill = shadow.querySelector(".pill");

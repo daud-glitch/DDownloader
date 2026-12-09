@@ -287,8 +287,8 @@ import { H, res } from "./helpers.mjs";
     assert.equal(en[key], undefined, `${key} is gone`);
   }
   assert.ok(!/open-app|open-panel|keys-hint|media-title-name|"downloads"|add-url/.test(scripts + html), "nothing of the old window, Open DDM, media names or the keys hint");
-  assert.ok(read("pages.js").includes('const SUPPORT = "https://www.ddownloader.tech";'), "Support DDM: the owner's GitHub Sponsors page");
-  assert.equal(en.page_support.message, "Support DDM");
+  assert.ok(read("pages.js").includes('const SUPPORT = "https://www.ddownloader.tech";'), "Support DDownloader: the owner's site page");
+  assert.equal(en.page_support.message, "Support DDownloader");
   assert.equal((scripts + html).match(/github\.com\/sponsors/gi)?.length ?? 0, 0, "no GitHub Sponsors link: no badge or nag");
   assert.ok(!/innerHTML|insertAdjacentHTML|outerHTML|eval\(|new Function/.test(scripts), "built as text, no code from data");
   assert.ok(!/\bfetch\(|XMLHttpRequest/.test(scripts), "the pages fetch nothing (links only)");

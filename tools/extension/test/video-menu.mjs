@@ -242,7 +242,7 @@ assert.equal(rowText({ label: "720p", size: 187500000, approx: "yes" }, "en").si
   const keys = source.slice(keysAt, source.indexOf("\n    });", keysAt));
   assert.equal(keys.match(/e\.stopPropagation\(\)/g).length, 5, "Escape, Enter and Space, the tabs' arrows, between tabs and rows, the rows' arrows: not the page's too");
   assert.ok(fn("spot").includes("if (ctx.menuOpen && ctx.auto.v === ctx.video && ctx.auto.at) return ctx.auto.at;"), "spot: still while its menu is open");
-  assert.equal(source.match(/innerHTML/g).length, 1, "markup only for the fixed parts");
+  assert.equal((source.match(/innerHTML/g) || []).length, 0, "no raw markup assignment: fixed parts are parsed into nodes");
   assert.ok(!/insertAdjacentHTML|outerHTML|setInterval/.test(source));
   assert.ok(/send\(\{ type: "video-pick", token: j\.token, choice: i \}\)/.test(fn("sendPick")), "a pick: the token and the app's place");
   assert.ok(/if \(row\.choice < 0\) return wantRow\(j, row\.key\);/.test(fn("pick")), "a row of the page's own list waits for the app's");
