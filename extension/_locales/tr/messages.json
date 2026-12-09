@@ -6,7 +6,7 @@
     "message": "Tarayıcınızda indirdiğiniz dosyaları, bağlantıları ve videoları bilgisayarınızdaki DDownloader uygulamasına gönderir."
   },
   "menu": {
-    "message": "DDM ile İndir"
+    "message": "DDownloader ile İndir"
   },
   "video_download": {
     "message": "Videoyu indir"
@@ -33,7 +33,7 @@
     "message": "Düğme ayarları..."
   },
   "video_sent": {
-    "message": "DDM uygulamasına gönderildi"
+    "message": "DDownloader uygulamasına gönderildi"
   },
   "video_failed": {
     "message": "DDownloader yüklü değil veya başlatılamadı"
@@ -42,16 +42,16 @@
     "message": "Videonun kenarı boyunca taşımak için sürükleyin"
   },
   "menu_selected": {
-    "message": "Seçili bağlantıları DDM ile indir"
+    "message": "Seçili bağlantıları DDownloader ile indir"
   },
   "menu_all": {
-    "message": "Tüm bağlantıları DDM ile indir"
+    "message": "Tüm bağlantıları DDownloader ile indir"
   },
   "menu_images": {
-    "message": "Tüm resimleri DDM ile indir"
+    "message": "Tüm resimleri DDownloader ile indir"
   },
   "menu_media": {
-    "message": "Tüm videoları ve sesleri DDM ile indir"
+    "message": "Tüm videoları ve sesleri DDownloader ile indir"
   },
   "status_not_installed": {
     "message": "DDownloader yüklü değil"
@@ -90,7 +90,7 @@
     "message": "Yardım"
   },
   "page_support": {
-    "message": "DDM'ı destekle"
+    "message": "DDownloader'ı destekle"
   },
   "popup_declined": {
     "message": "Son indirme tarayıcıda kaldı: $name$",
@@ -150,7 +150,7 @@
     "message": "Kaliteler aranıyor…"
   },
   "video_open_mdm": {
-    "message": "DDM uygulamasında aç…"
+    "message": "DDownloader uygulamasında aç…"
   },
   "video_whole_list": {
     "message": "Tüm oynatma listesi…"
@@ -162,7 +162,7 @@
     "message": "Bir video listesi: videoları DDownloader uygulamasında seçin"
   },
   "video_no_ytdlp": {
-    "message": "DDM videolara hazırlanıyor. Birazdan yeniden deneyin."
+    "message": "DDownloader videolara hazırlanıyor. Birazdan yeniden deneyin."
   },
   "video_too_long": {
     "message": "Arama çok uzun sürdü"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "DDM hazır olur olmaz başlıyor…"
+    "message": "DDownloader hazır olur olmaz başlıyor…"
   },
   "video_pick_gone": {
     "message": "Bu kalite kullanılamıyor: başka birini seçin"

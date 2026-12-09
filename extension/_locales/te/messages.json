@@ -6,7 +6,7 @@
     "message": "మీరు బ్రౌజర్‌లో డౌన్‌లోడ్ చేసే ఫైల్‌లు, లింక్‌లు, వీడియోలను మీ కంప్యూటర్‌లోని DDownloader యాప్‌కు పంపుతుంది."
   },
   "menu": {
-    "message": "DDMతో డౌన్‌లోడ్ చేయండి"
+    "message": "DDownloaderతో డౌన్‌లోడ్ చేయండి"
   },
   "video_download": {
     "message": "వీడియోను డౌన్‌లోడ్ చేయండి"
@@ -33,7 +33,7 @@
     "message": "బటన్ సెట్టింగ్‌లు..."
   },
   "video_sent": {
-    "message": "DDMకు పంపబడింది"
+    "message": "DDownloaderకు పంపబడింది"
   },
   "video_failed": {
     "message": "DDownloader ఇన్‌స్టాల్ చేయబడలేదు లేదా ప్రారంభం కాలేదు"
@@ -42,16 +42,16 @@
     "message": "వీడియో అంచున తరలించడానికి లాగండి"
   },
   "menu_selected": {
-    "message": "DDMతో ఎంచుకున్న లింక్‌లను డౌన్‌లోడ్ చేయండి"
+    "message": "DDownloaderతో ఎంచుకున్న లింక్‌లను డౌన్‌లోడ్ చేయండి"
   },
   "menu_all": {
-    "message": "DDMతో అన్ని లింక్‌లను డౌన్‌లోడ్ చేయండి"
+    "message": "DDownloaderతో అన్ని లింక్‌లను డౌన్‌లోడ్ చేయండి"
   },
   "menu_images": {
-    "message": "DDMతో అన్ని చిత్రాలను డౌన్‌లోడ్ చేయండి"
+    "message": "DDownloaderతో అన్ని చిత్రాలను డౌన్‌లోడ్ చేయండి"
   },
   "menu_media": {
-    "message": "DDMతో అన్ని వీడియోలు, ఆడియోను డౌన్‌లోడ్ చేయండి"
+    "message": "DDownloaderతో అన్ని వీడియోలు, ఆడియోను డౌన్‌లోడ్ చేయండి"
   },
   "status_not_installed": {
     "message": "DDownloader ఇన్స్టాల్ చేయబడలేదు"
@@ -90,7 +90,7 @@
     "message": "సహాయం"
   },
   "page_support": {
-    "message": "DDMకు మద్దతు ఇవ్వండి"
+    "message": "DDownloaderకు మద్దతు ఇవ్వండి"
   },
   "popup_declined": {
     "message": "మీ చివరి డౌన్లోడ్ బ్రౌజర్లోనే ఉండిపోయింది: $name$",
@@ -150,7 +150,7 @@
     "message": "నాణ్యతలను వెతుకుతోంది…"
   },
   "video_open_mdm": {
-    "message": "DDMలో తెరువు…"
+    "message": "DDownloaderలో తెరువు…"
   },
   "video_whole_list": {
     "message": "మొత్తం ప్లేలిస్ట్…"
@@ -162,7 +162,7 @@
     "message": "వీడియోల జాబితా: వాటిని DDownloaderలో ఎంచుకోండి"
   },
   "video_no_ytdlp": {
-    "message": "వీడియోల కోసం DDM సిద్ధమవుతోంది. కొద్దిసేపట్లో మళ్లీ ప్రయత్నించండి."
+    "message": "వీడియోల కోసం DDownloader సిద్ధమవుతోంది. కొద్దిసేపట్లో మళ్లీ ప్రయత్నించండి."
   },
   "video_too_long": {
     "message": "వెతకడానికి చాలా సమయం పట్టింది"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "DDM సిద్ధమైన వెంటనే ప్రారంభమవుతుంది…"
+    "message": "DDownloader సిద్ధమైన వెంటనే ప్రారంభమవుతుంది…"
   },
   "video_pick_gone": {
     "message": "ఆ నాణ్యత అందుబాటులో లేదు: మరొకటి ఎంచుకోండి"

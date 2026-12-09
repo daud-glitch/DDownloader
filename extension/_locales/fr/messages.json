@@ -6,7 +6,7 @@
     "message": "Envoie les fichiers, liens et vidéos que vous téléchargez dans votre navigateur à l’application DDownloader sur votre ordinateur."
   },
   "menu": {
-    "message": "Télécharger avec DDM"
+    "message": "Télécharger avec DDownloader"
   },
   "video_download": {
     "message": "Télécharger la vidéo"
@@ -33,7 +33,7 @@
     "message": "Paramètres du bouton..."
   },
   "video_sent": {
-    "message": "Envoyé à DDM"
+    "message": "Envoyé à DDownloader"
   },
   "video_failed": {
     "message": "DDownloader n’est pas installé ou n’a pas démarré"
@@ -42,16 +42,16 @@
     "message": "Faites glisser pour le déplacer le long du bord de la vidéo"
   },
   "menu_selected": {
-    "message": "Télécharger les liens sélectionnés avec DDM"
+    "message": "Télécharger les liens sélectionnés avec DDownloader"
   },
   "menu_all": {
-    "message": "Télécharger tous les liens avec DDM"
+    "message": "Télécharger tous les liens avec DDownloader"
   },
   "menu_images": {
-    "message": "Télécharger toutes les images avec DDM"
+    "message": "Télécharger toutes les images avec DDownloader"
   },
   "menu_media": {
-    "message": "Télécharger toutes les vidéos et l’audio avec DDM"
+    "message": "Télécharger toutes les vidéos et l’audio avec DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader n’est pas installé"
@@ -90,7 +90,7 @@
     "message": "Aide"
   },
   "page_support": {
-    "message": "Soutenir DDM"
+    "message": "Soutenir DDownloader"
   },
   "popup_declined": {
     "message": "Votre dernier téléchargement est resté dans le navigateur : $name$",
@@ -150,7 +150,7 @@
     "message": "Recherche des qualités…"
   },
   "video_open_mdm": {
-    "message": "Ouvrir dans DDM…"
+    "message": "Ouvrir dans DDownloader…"
   },
   "video_whole_list": {
     "message": "Liste de lecture entière…"
@@ -162,7 +162,7 @@
     "message": "Une liste de vidéos : choisissez-les dans DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM se prépare pour les vidéos. Réessayez dans un instant."
+    "message": "DDownloader se prépare pour les vidéos. Réessayez dans un instant."
   },
   "video_too_long": {
     "message": "La recherche a pris trop de temps"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Démarrage dès que DDM est prêt…"
+    "message": "Démarrage dès que DDownloader est prêt…"
   },
   "video_pick_gone": {
     "message": "Cette qualité n’est pas disponible : choisissez-en une autre"

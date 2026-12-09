@@ -6,7 +6,7 @@
     "message": "Στέλνει τα αρχεία, τους συνδέσμους και τα βίντεο που κατεβάζετε στο πρόγραμμα περιήγησης στην εφαρμογή DDownloader του υπολογιστή σας."
   },
   "menu": {
-    "message": "Λήψη με το DDM"
+    "message": "Λήψη με το DDownloader"
   },
   "video_download": {
     "message": "Λήψη βίντεο"
@@ -33,7 +33,7 @@
     "message": "Ρυθμίσεις κουμπιού..."
   },
   "video_sent": {
-    "message": "Στάλθηκε στο DDM"
+    "message": "Στάλθηκε στο DDownloader"
   },
   "video_failed": {
     "message": "Το DDownloader δεν είναι εγκατεστημένο ή δεν ξεκίνησε"
@@ -42,16 +42,16 @@
     "message": "Σύρετε για να το μετακινήσετε κατά μήκος της άκρης του βίντεο"
   },
   "menu_selected": {
-    "message": "Λήψη επιλεγμένων συνδέσμων με το DDM"
+    "message": "Λήψη επιλεγμένων συνδέσμων με το DDownloader"
   },
   "menu_all": {
-    "message": "Λήψη όλων των συνδέσμων με το DDM"
+    "message": "Λήψη όλων των συνδέσμων με το DDownloader"
   },
   "menu_images": {
-    "message": "Λήψη όλων των εικόνων με το DDM"
+    "message": "Λήψη όλων των εικόνων με το DDownloader"
   },
   "menu_media": {
-    "message": "Λήψη όλων των βίντεο και του ήχου με το DDM"
+    "message": "Λήψη όλων των βίντεο και του ήχου με το DDownloader"
   },
   "status_not_installed": {
     "message": "Το DDownloader δεν είναι εγκατεστημένο"
@@ -90,7 +90,7 @@
     "message": "Βοήθεια"
   },
   "page_support": {
-    "message": "Υποστήριξη του DDM"
+    "message": "Υποστήριξη του DDownloader"
   },
   "popup_declined": {
     "message": "Η τελευταία σας λήψη παρέμεινε στο πρόγραμμα περιήγησης: $name$",
@@ -150,7 +150,7 @@
     "message": "Αναζήτηση ποιοτήτων…"
   },
   "video_open_mdm": {
-    "message": "Άνοιγμα στο DDM…"
+    "message": "Άνοιγμα στο DDownloader…"
   },
   "video_whole_list": {
     "message": "Ολόκληρη η λίστα αναπαραγωγής…"
@@ -162,7 +162,7 @@
     "message": "Μια λίστα βίντεο: επιλέξτε τα στο DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "Το DDM προετοιμάζεται για βίντεο. Δοκιμάστε ξανά σε λίγο."
+    "message": "Το DDownloader προετοιμάζεται για βίντεο. Δοκιμάστε ξανά σε λίγο."
   },
   "video_too_long": {
     "message": "Η αναζήτηση άργησε υπερβολικά"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Έναρξη μόλις είναι έτοιμο το DDM…"
+    "message": "Έναρξη μόλις είναι έτοιμο το DDownloader…"
   },
   "video_pick_gone": {
     "message": "Αυτή η ποιότητα δεν είναι διαθέσιμη: επιλέξτε άλλη"

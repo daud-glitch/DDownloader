@@ -6,7 +6,7 @@
     "message": "Sender filene, lenkene og videoene du laster ned i nettleseren, til appen DDownloader på datamaskinen din."
   },
   "menu": {
-    "message": "Last ned med DDM"
+    "message": "Last ned med DDownloader"
   },
   "video_download": {
     "message": "Last ned video"
@@ -33,7 +33,7 @@
     "message": "Knappeinnstillinger ..."
   },
   "video_sent": {
-    "message": "Sendt til DDM"
+    "message": "Sendt til DDownloader"
   },
   "video_failed": {
     "message": "DDownloader er ikke installert eller startet ikke"
@@ -42,16 +42,16 @@
     "message": "Dra for å flytte den langs videokanten"
   },
   "menu_selected": {
-    "message": "Last ned valgte koblinger med DDM"
+    "message": "Last ned valgte koblinger med DDownloader"
   },
   "menu_all": {
-    "message": "Last ned alle koblinger med DDM"
+    "message": "Last ned alle koblinger med DDownloader"
   },
   "menu_images": {
-    "message": "Last ned alle bilder med DDM"
+    "message": "Last ned alle bilder med DDownloader"
   },
   "menu_media": {
-    "message": "Last ned alle videoer og all lyd med DDM"
+    "message": "Last ned alle videoer og all lyd med DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader er ikke installert"
@@ -90,7 +90,7 @@
     "message": "Hjelp"
   },
   "page_support": {
-    "message": "Støtt DDM"
+    "message": "Støtt DDownloader"
   },
   "popup_declined": {
     "message": "Den siste nedlastingen din ble i nettleseren: $name$",
@@ -150,7 +150,7 @@
     "message": "Finner kvalitetene…"
   },
   "video_open_mdm": {
-    "message": "Åpne i DDM…"
+    "message": "Åpne i DDownloader…"
   },
   "video_whole_list": {
     "message": "Hele spillelisten…"
@@ -162,7 +162,7 @@
     "message": "En liste med videoer: velg dem i DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM gjør seg klar for videoer. Prøv igjen om et øyeblikk."
+    "message": "DDownloader gjør seg klar for videoer. Prøv igjen om et øyeblikk."
   },
   "video_too_long": {
     "message": "Oppslaget tok for lang tid"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Starter så snart DDM er klar…"
+    "message": "Starter så snart DDownloader er klar…"
   },
   "video_pick_gone": {
     "message": "Den kvaliteten er ikke tilgjengelig: Velg en annen"

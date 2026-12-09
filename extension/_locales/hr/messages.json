@@ -6,7 +6,7 @@
     "message": "Šalje datoteke, poveznice i videozapise koje preuzimate u pregledniku aplikaciji DDownloader na vašem računalu."
   },
   "menu": {
-    "message": "Preuzmi pomoću DDM"
+    "message": "Preuzmi pomoću DDownloader"
   },
   "video_download": {
     "message": "Preuzmi videozapis"
@@ -33,7 +33,7 @@
     "message": "Postavke gumba..."
   },
   "video_sent": {
-    "message": "Poslano aplikaciji DDM"
+    "message": "Poslano aplikaciji DDownloader"
   },
   "video_failed": {
     "message": "DDownloader nije instaliran ili se nije pokrenuo"
@@ -42,16 +42,16 @@
     "message": "Povucite za pomicanje uz rub videozapisa"
   },
   "menu_selected": {
-    "message": "Preuzmi odabrane veze s DDM"
+    "message": "Preuzmi odabrane veze s DDownloader"
   },
   "menu_all": {
-    "message": "Preuzmi sve veze s DDM"
+    "message": "Preuzmi sve veze s DDownloader"
   },
   "menu_images": {
-    "message": "Preuzmi sve slike pomoću DDM-a"
+    "message": "Preuzmi sve slike pomoću DDownloader-a"
   },
   "menu_media": {
-    "message": "Preuzmi sve videozapise i zvuk pomoću DDM-a"
+    "message": "Preuzmi sve videozapise i zvuk pomoću DDownloader-a"
   },
   "status_not_installed": {
     "message": "DDownloader nije instaliran"
@@ -90,7 +90,7 @@
     "message": "Pomoć"
   },
   "page_support": {
-    "message": "Podržite DDM"
+    "message": "Podržite DDownloader"
   },
   "popup_declined": {
     "message": "Vaše zadnje preuzimanje ostalo je u pregledniku: $name$",
@@ -150,7 +150,7 @@
     "message": "Traženje kvaliteta…"
   },
   "video_open_mdm": {
-    "message": "Otvori u DDM…"
+    "message": "Otvori u DDownloader…"
   },
   "video_whole_list": {
     "message": "Cijeli popis za reprodukciju…"
@@ -162,7 +162,7 @@
     "message": "Popis videozapisa: odaberite ih u DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM se priprema za videozapise. Pokušajte ponovno za trenutak."
+    "message": "DDownloader se priprema za videozapise. Pokušajte ponovno za trenutak."
   },
   "video_too_long": {
     "message": "Traženje je trajalo predugo"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Počinje čim DDM bude spreman…"
+    "message": "Počinje čim DDownloader bude spreman…"
   },
   "video_pick_gone": {
     "message": "Ta kvaliteta nije dostupna: odaberite drugu"

@@ -6,7 +6,7 @@
     "message": "Sender de filer, links og videoer, du downloader i browseren, til appen DDownloader på din computer."
   },
   "menu": {
-    "message": "Download med DDM"
+    "message": "Download med DDownloader"
   },
   "video_download": {
     "message": "Download video"
@@ -33,7 +33,7 @@
     "message": "Knapindstillinger..."
   },
   "video_sent": {
-    "message": "Sendt til DDM"
+    "message": "Sendt til DDownloader"
   },
   "video_failed": {
     "message": "DDownloader er ikke installeret eller blev ikke startet"
@@ -42,16 +42,16 @@
     "message": "Træk for at flytte den langs videoens kant"
   },
   "menu_selected": {
-    "message": "Download valgte links med DDM"
+    "message": "Download valgte links med DDownloader"
   },
   "menu_all": {
-    "message": "Download alle links med DDM"
+    "message": "Download alle links med DDownloader"
   },
   "menu_images": {
-    "message": "Download alle billeder med DDM"
+    "message": "Download alle billeder med DDownloader"
   },
   "menu_media": {
-    "message": "Download alle videoer og al lyd med DDM"
+    "message": "Download alle videoer og al lyd med DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader er ikke installeret"
@@ -90,7 +90,7 @@
     "message": "Hjælp"
   },
   "page_support": {
-    "message": "Støt DDM"
+    "message": "Støt DDownloader"
   },
   "popup_declined": {
     "message": "Din sidste download blev i browseren: $name$",
@@ -150,7 +150,7 @@
     "message": "Finder kvaliteterne…"
   },
   "video_open_mdm": {
-    "message": "Åbn i DDM…"
+    "message": "Åbn i DDownloader…"
   },
   "video_whole_list": {
     "message": "Hele afspilningslisten…"
@@ -162,7 +162,7 @@
     "message": "En liste med videoer: vælg dem i DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM gør klar til videoer. Prøv igen om lidt."
+    "message": "DDownloader gør klar til videoer. Prøv igen om lidt."
   },
   "video_too_long": {
     "message": "Opslaget tog for lang tid"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Starter, så snart DDM er klar…"
+    "message": "Starter, så snart DDownloader er klar…"
   },
   "video_pick_gone": {
     "message": "Den kvalitet er ikke tilgængelig: Vælg en anden"

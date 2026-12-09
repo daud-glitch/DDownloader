@@ -6,7 +6,7 @@
     "message": "Datoteke, povezave in videoposnetke, ki jih prenesete v brskalniku, pošlje aplikaciji DDownloader v vašem računalniku."
   },
   "menu": {
-    "message": "Prenesi z DDM"
+    "message": "Prenesi z DDownloader"
   },
   "video_download": {
     "message": "Prenesi video"
@@ -33,7 +33,7 @@
     "message": "Nastavitve gumba..."
   },
   "video_sent": {
-    "message": "Poslano v DDM"
+    "message": "Poslano v DDownloader"
   },
   "video_failed": {
     "message": "DDownloader ni nameščen ali se ni zagnal"
@@ -42,16 +42,16 @@
     "message": "Povlecite za premikanje ob robu videoposnetka"
   },
   "menu_selected": {
-    "message": "Prenesi izbrane povezave z DDM"
+    "message": "Prenesi izbrane povezave z DDownloader"
   },
   "menu_all": {
-    "message": "Prenesi vse povezave z DDM"
+    "message": "Prenesi vse povezave z DDownloader"
   },
   "menu_images": {
-    "message": "Prenesi vse slike z DDM"
+    "message": "Prenesi vse slike z DDownloader"
   },
   "menu_media": {
-    "message": "Prenesi vse videoposnetke in zvok z DDM"
+    "message": "Prenesi vse videoposnetke in zvok z DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader ni nameščen"
@@ -90,7 +90,7 @@
     "message": "Pomoč"
   },
   "page_support": {
-    "message": "Podprite DDM"
+    "message": "Podprite DDownloader"
   },
   "popup_declined": {
     "message": "Vaš zadnji prenos je ostal v brskalniku: $name$",
@@ -150,7 +150,7 @@
     "message": "Iskanje kakovosti…"
   },
   "video_open_mdm": {
-    "message": "Odpri v programu DDM…"
+    "message": "Odpri v programu DDownloader…"
   },
   "video_whole_list": {
     "message": "Celoten seznam predvajanja…"
@@ -162,7 +162,7 @@
     "message": "Seznam videoposnetkov: izberite jih v programu DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM se pripravlja na videe. Poskusite znova čez trenutek."
+    "message": "DDownloader se pripravlja na videe. Poskusite znova čez trenutek."
   },
   "video_too_long": {
     "message": "Iskanje je trajalo predolgo"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Začne se takoj, ko bo DDM pripravljen…"
+    "message": "Začne se takoj, ko bo DDownloader pripravljen…"
   },
   "video_pick_gone": {
     "message": "Ta kakovost ni na voljo: izberite drugo"

@@ -6,7 +6,7 @@
     "message": "Lähettää selaimessa lataamasi tiedostot, linkit ja videot tietokoneesi DDownloader-sovellukseen."
   },
   "menu": {
-    "message": "Lataa DDMilla"
+    "message": "Lataa DDownloaderilla"
   },
   "video_download": {
     "message": "Lataa video"
@@ -33,7 +33,7 @@
     "message": "Painikkeen asetukset..."
   },
   "video_sent": {
-    "message": "Lähetetty DDM:lle"
+    "message": "Lähetetty DDownloader:lle"
   },
   "video_failed": {
     "message": "DDownloader ei ole asennettu tai sitä ei käynnistetty"
@@ -42,16 +42,16 @@
     "message": "Vedä siirtääksesi sitä videon reunaa pitkin"
   },
   "menu_selected": {
-    "message": "Lataa valitut linkit sovelluksella DDM"
+    "message": "Lataa valitut linkit sovelluksella DDownloader"
   },
   "menu_all": {
-    "message": "Lataa kaikki linkit sovelluksella DDM"
+    "message": "Lataa kaikki linkit sovelluksella DDownloader"
   },
   "menu_images": {
-    "message": "Lataa kaikki kuvat sovelluksella DDM"
+    "message": "Lataa kaikki kuvat sovelluksella DDownloader"
   },
   "menu_media": {
-    "message": "Lataa kaikki videot ja äänet sovelluksella DDM"
+    "message": "Lataa kaikki videot ja äänet sovelluksella DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader ei ole asennettu"
@@ -90,7 +90,7 @@
     "message": "Ohje"
   },
   "page_support": {
-    "message": "Tue DDM:ää"
+    "message": "Tue DDownloader:ää"
   },
   "popup_declined": {
     "message": "Viimeisin latauksesi jäi selaimeen: $name$",
@@ -150,7 +150,7 @@
     "message": "Haetaan laatuvaihtoehtoja…"
   },
   "video_open_mdm": {
-    "message": "Avaa sovelluksessa DDM…"
+    "message": "Avaa sovelluksessa DDownloader…"
   },
   "video_whole_list": {
     "message": "Koko soittolista…"
@@ -162,7 +162,7 @@
     "message": "Videoluettelo: valitse videot sovelluksessa DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM valmistautuu videoita varten. Yritä hetken kuluttua uudelleen."
+    "message": "DDownloader valmistautuu videoita varten. Yritä hetken kuluttua uudelleen."
   },
   "video_too_long": {
     "message": "Haku kesti liian kauan"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Aloitetaan heti, kun DDM on valmis…"
+    "message": "Aloitetaan heti, kun DDownloader on valmis…"
   },
   "video_pick_gone": {
     "message": "Tämä laatu ei ole saatavilla: valitse toinen"

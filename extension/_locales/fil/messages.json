@@ -6,7 +6,7 @@
     "message": "Ipinapadala ang mga file, link at video na dina-download mo sa browser sa DDownloader app sa iyong computer."
   },
   "menu": {
-    "message": "I-download gamit ang DDM"
+    "message": "I-download gamit ang DDownloader"
   },
   "video_download": {
     "message": "I-download ang video"
@@ -33,7 +33,7 @@
     "message": "Mga setting ng button..."
   },
   "video_sent": {
-    "message": "Ipinadala sa DDM"
+    "message": "Ipinadala sa DDownloader"
   },
   "video_failed": {
     "message": "Hindi naka-install ang DDownloader o hindi nagsimula"
@@ -42,16 +42,16 @@
     "message": "I-drag para ilipat ito sa gilid ng video"
   },
   "menu_selected": {
-    "message": "I-download ang mga napiling link gamit ang DDM"
+    "message": "I-download ang mga napiling link gamit ang DDownloader"
   },
   "menu_all": {
-    "message": "I-download ang lahat ng link gamit ang DDM"
+    "message": "I-download ang lahat ng link gamit ang DDownloader"
   },
   "menu_images": {
-    "message": "I-download ang lahat ng larawan gamit ang DDM"
+    "message": "I-download ang lahat ng larawan gamit ang DDownloader"
   },
   "menu_media": {
-    "message": "I-download ang lahat ng video at audio gamit ang DDM"
+    "message": "I-download ang lahat ng video at audio gamit ang DDownloader"
   },
   "status_not_installed": {
     "message": "Hindi naka-install ang DDownloader"
@@ -90,7 +90,7 @@
     "message": "Tulong"
   },
   "page_support": {
-    "message": "Suportahan ang DDM"
+    "message": "Suportahan ang DDownloader"
   },
   "popup_declined": {
     "message": "Nanatili sa browser ang huli mong download: $name$",
@@ -150,7 +150,7 @@
     "message": "Hinahanap ang mga kalidad…"
   },
   "video_open_mdm": {
-    "message": "Buksan sa DDM…"
+    "message": "Buksan sa DDownloader…"
   },
   "video_whole_list": {
     "message": "Buong playlist…"
@@ -162,7 +162,7 @@
     "message": "Listahan ng mga video: piliin ang mga ito sa DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "Naghahanda ang DDM para sa mga video. Subukang muli sa ilang sandali."
+    "message": "Naghahanda ang DDownloader para sa mga video. Subukang muli sa ilang sandali."
   },
   "video_too_long": {
     "message": "Masyadong natagalan ang paghahanap"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Magsisimula sa sandaling handa na ang DDM…"
+    "message": "Magsisimula sa sandaling handa na ang DDownloader…"
   },
   "video_pick_gone": {
     "message": "Hindi available ang kalidad na iyon: pumili ng iba"

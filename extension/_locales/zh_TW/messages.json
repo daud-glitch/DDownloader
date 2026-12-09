@@ -6,7 +6,7 @@
     "message": "將你在瀏覽器中下載的檔案、連結和影片傳送到電腦上的 DDownloader 應用程式。"
   },
   "menu": {
-    "message": "使用 DDM 下載"
+    "message": "使用 DDownloader 下載"
   },
   "video_download": {
     "message": "下載影片"
@@ -33,7 +33,7 @@
     "message": "按鈕設定..."
   },
   "video_sent": {
-    "message": "已傳送至 DDM"
+    "message": "已傳送至 DDownloader"
   },
   "video_failed": {
     "message": "DDownloader 未安裝或未啟動"
@@ -42,16 +42,16 @@
     "message": "拖曳以沿著影片邊緣移動"
   },
   "menu_selected": {
-    "message": "使用 DDM 下載選取的連結"
+    "message": "使用 DDownloader 下載選取的連結"
   },
   "menu_all": {
-    "message": "使用 DDM 下載所有連結"
+    "message": "使用 DDownloader 下載所有連結"
   },
   "menu_images": {
-    "message": "使用 DDM 下載所有影像"
+    "message": "使用 DDownloader 下載所有影像"
   },
   "menu_media": {
-    "message": "使用 DDM 下載所有影片和音訊"
+    "message": "使用 DDownloader 下載所有影片和音訊"
   },
   "status_not_installed": {
     "message": "未安裝 DDownloader"
@@ -90,7 +90,7 @@
     "message": "說明"
   },
   "page_support": {
-    "message": "支持 DDM"
+    "message": "支持 DDownloader"
   },
   "popup_declined": {
     "message": "您的上一個下載留在瀏覽器中：$name$",
@@ -150,7 +150,7 @@
     "message": "正在尋找畫質…"
   },
   "video_open_mdm": {
-    "message": "在 DDM 中開啟…"
+    "message": "在 DDownloader 中開啟…"
   },
   "video_whole_list": {
     "message": "整個播放清單…"
@@ -162,7 +162,7 @@
     "message": "影片清單：請在 DDownloader 中選擇"
   },
   "video_no_ytdlp": {
-    "message": "DDM 正在為影片做準備。請稍後再試。"
+    "message": "DDownloader 正在為影片做準備。請稍後再試。"
   },
   "video_too_long": {
     "message": "尋找耗時過久"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "DDM 就緒後會立即開始…"
+    "message": "DDownloader 就緒後會立即開始…"
   },
   "video_pick_gone": {
     "message": "沒有此畫質：請選擇其他畫質"

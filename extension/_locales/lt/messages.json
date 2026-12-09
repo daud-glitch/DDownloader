@@ -6,7 +6,7 @@
     "message": "Naršyklėje atsisiunčiamus failus, nuorodas ir vaizdo įrašus siunčia į jūsų kompiuteryje esančią programą DDownloader."
   },
   "menu": {
-    "message": "Atsisiųsti naudojant „DDM“"
+    "message": "Atsisiųsti naudojant „DDownloader“"
   },
   "video_download": {
     "message": "Atsisiųsti vaizdo įrašą"
@@ -33,7 +33,7 @@
     "message": "Mygtuko parametrai..."
   },
   "video_sent": {
-    "message": "Išsiųsta į DDM"
+    "message": "Išsiųsta į DDownloader"
   },
   "video_failed": {
     "message": "DDownloader neįdiegta arba nepasileido"
@@ -42,16 +42,16 @@
     "message": "Vilkite, kad perkeltumėte jį palei vaizdo įrašo kraštą"
   },
   "menu_selected": {
-    "message": "Atsisiųsti pasirinktas nuorodas su DDM"
+    "message": "Atsisiųsti pasirinktas nuorodas su DDownloader"
   },
   "menu_all": {
-    "message": "Atsisiųsti visas nuorodas su DDM"
+    "message": "Atsisiųsti visas nuorodas su DDownloader"
   },
   "menu_images": {
-    "message": "Atsisiųsti visus paveikslėlius su DDM"
+    "message": "Atsisiųsti visus paveikslėlius su DDownloader"
   },
   "menu_media": {
-    "message": "Atsisiųsti visus vaizdo ir garso įrašus su DDM"
+    "message": "Atsisiųsti visus vaizdo ir garso įrašus su DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader neįdiegta"
@@ -90,7 +90,7 @@
     "message": "Žinynas"
   },
   "page_support": {
-    "message": "Paremti DDM"
+    "message": "Paremti DDownloader"
   },
   "popup_declined": {
     "message": "Jūsų paskutinis atsisiuntimas liko naršyklėje: $name$",
@@ -150,7 +150,7 @@
     "message": "Ieškoma kokybių…"
   },
   "video_open_mdm": {
-    "message": "Atidaryti programoje DDM…"
+    "message": "Atidaryti programoje DDownloader…"
   },
   "video_whole_list": {
     "message": "Visas grojaraštis…"
@@ -162,7 +162,7 @@
     "message": "Vaizdo įrašų sąrašas: pasirinkite juos programoje DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM ruošiasi vaizdo įrašams. Netrukus bandykite dar kartą."
+    "message": "DDownloader ruošiasi vaizdo įrašams. Netrukus bandykite dar kartą."
   },
   "video_too_long": {
     "message": "Paieška užtruko per ilgai"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Prasidės, kai tik DDM bus paruoštas…"
+    "message": "Prasidės, kai tik DDownloader bus paruoštas…"
   },
   "video_pick_gone": {
     "message": "Ši kokybė nepasiekiama: pasirinkite kitą"

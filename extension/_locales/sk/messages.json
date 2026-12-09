@@ -6,7 +6,7 @@
     "message": "Posiela súbory, odkazy a videá, ktoré sťahujete v prehliadači, do aplikácie DDownloader vo vašom počítači."
   },
   "menu": {
-    "message": "Stiahnuť pomocou DDM"
+    "message": "Stiahnuť pomocou DDownloader"
   },
   "video_download": {
     "message": "Stiahnuť video"
@@ -33,7 +33,7 @@
     "message": "Nastavenia tlačidla..."
   },
   "video_sent": {
-    "message": "Odoslané do DDM"
+    "message": "Odoslané do DDownloader"
   },
   "video_failed": {
     "message": "DDownloader nie je nainštalovaný alebo sa nespustil"
@@ -42,16 +42,16 @@
     "message": "Potiahnutím ho presuniete pozdĺž okraja videa"
   },
   "menu_selected": {
-    "message": "Stiahnuť vybrané odkazy pomocou DDM"
+    "message": "Stiahnuť vybrané odkazy pomocou DDownloader"
   },
   "menu_all": {
-    "message": "Stiahnuť všetky odkazy pomocou DDM"
+    "message": "Stiahnuť všetky odkazy pomocou DDownloader"
   },
   "menu_images": {
-    "message": "Stiahnuť všetky obrázky pomocou DDM"
+    "message": "Stiahnuť všetky obrázky pomocou DDownloader"
   },
   "menu_media": {
-    "message": "Stiahnuť všetky videá a zvuk pomocou DDM"
+    "message": "Stiahnuť všetky videá a zvuk pomocou DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader nie je nainštalovaný"
@@ -90,7 +90,7 @@
     "message": "Pomocník"
   },
   "page_support": {
-    "message": "Podporiť DDM"
+    "message": "Podporiť DDownloader"
   },
   "popup_declined": {
     "message": "Vaše posledné sťahovanie zostalo v prehliadači: $name$",
@@ -150,7 +150,7 @@
     "message": "Vyhľadávanie kvalít…"
   },
   "video_open_mdm": {
-    "message": "Otvoriť v DDM…"
+    "message": "Otvoriť v DDownloader…"
   },
   "video_whole_list": {
     "message": "Celý zoznam videí…"
@@ -162,7 +162,7 @@
     "message": "Zoznam videí: vyberte ich v DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM sa pripravuje na videá. Skúste to o chvíľu znova."
+    "message": "DDownloader sa pripravuje na videá. Skúste to o chvíľu znova."
   },
   "video_too_long": {
     "message": "Vyhľadávanie trvalo príliš dlho"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Spustí sa hneď, ako bude DDM pripravený…"
+    "message": "Spustí sa hneď, ako bude DDownloader pripravený…"
   },
   "video_pick_gone": {
     "message": "Táto kvalita nie je k dispozícii: vyberte inú"

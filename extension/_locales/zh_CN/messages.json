@@ -6,7 +6,7 @@
     "message": "将你在浏览器中下载的文件、链接和视频发送到电脑上的 DDownloader 应用。"
   },
   "menu": {
-    "message": "使用 DDM 下载"
+    "message": "使用 DDownloader 下载"
   },
   "video_download": {
     "message": "下载视频"
@@ -33,7 +33,7 @@
     "message": "按钮设置..."
   },
   "video_sent": {
-    "message": "已发送到 DDM"
+    "message": "已发送到 DDownloader"
   },
   "video_failed": {
     "message": "DDownloader 未安装或未启动"
@@ -42,16 +42,16 @@
     "message": "拖动以沿视频边缘移动"
   },
   "menu_selected": {
-    "message": "使用 DDM 下载选定链接"
+    "message": "使用 DDownloader 下载选定链接"
   },
   "menu_all": {
-    "message": "使用 DDM 下载所有链接"
+    "message": "使用 DDownloader 下载所有链接"
   },
   "menu_images": {
-    "message": "使用 DDM 下载所有图像"
+    "message": "使用 DDownloader 下载所有图像"
   },
   "menu_media": {
-    "message": "使用 DDM 下载所有视频和音频"
+    "message": "使用 DDownloader 下载所有视频和音频"
   },
   "status_not_installed": {
     "message": "DDownloader 未安装"
@@ -90,7 +90,7 @@
     "message": "帮助"
   },
   "page_support": {
-    "message": "支持 DDM"
+    "message": "支持 DDownloader"
   },
   "popup_declined": {
     "message": "您的上一个下载保留在了浏览器中：$name$",
@@ -150,7 +150,7 @@
     "message": "正在查找画质…"
   },
   "video_open_mdm": {
-    "message": "在 DDM 中打开…"
+    "message": "在 DDownloader 中打开…"
   },
   "video_whole_list": {
     "message": "整个播放列表…"
@@ -162,7 +162,7 @@
     "message": "视频列表：请在 DDownloader 中选择"
   },
   "video_no_ytdlp": {
-    "message": "DDM 正在为视频做准备。请稍后重试。"
+    "message": "DDownloader 正在为视频做准备。请稍后重试。"
   },
   "video_too_long": {
     "message": "查找耗时过长"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "DDM 就绪后立即开始…"
+    "message": "DDownloader 就绪后立即开始…"
   },
   "video_pick_gone": {
     "message": "该画质不可用：请选择其他画质"

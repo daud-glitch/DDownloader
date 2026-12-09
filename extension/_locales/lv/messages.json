@@ -6,7 +6,7 @@
     "message": "Nosūta pārlūkā lejupielādētos failus, saites un videoklipus uz lietotni DDownloader jūsu datorā."
   },
   "menu": {
-    "message": "Lejupielādēt ar DDM"
+    "message": "Lejupielādēt ar DDownloader"
   },
   "video_download": {
     "message": "Lejupielādēt video"
@@ -33,7 +33,7 @@
     "message": "Pogas iestatījumi..."
   },
   "video_sent": {
-    "message": "Nosūtīts uz DDM"
+    "message": "Nosūtīts uz DDownloader"
   },
   "video_failed": {
     "message": "DDownloader nav instalēts vai nav palaists"
@@ -42,16 +42,16 @@
     "message": "Velciet, lai pārvietotu to gar video malu"
   },
   "menu_selected": {
-    "message": "Lejupielādēt atlasītās saites ar DDM"
+    "message": "Lejupielādēt atlasītās saites ar DDownloader"
   },
   "menu_all": {
-    "message": "Lejupielādēt visas saites ar DDM"
+    "message": "Lejupielādēt visas saites ar DDownloader"
   },
   "menu_images": {
-    "message": "Lejupielādēt visus attēlus ar DDM"
+    "message": "Lejupielādēt visus attēlus ar DDownloader"
   },
   "menu_media": {
-    "message": "Lejupielādēt visus video un audio ar DDM"
+    "message": "Lejupielādēt visus video un audio ar DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader nav instalēta"
@@ -90,7 +90,7 @@
     "message": "Palīdzība"
   },
   "page_support": {
-    "message": "Atbalstīt DDM"
+    "message": "Atbalstīt DDownloader"
   },
   "popup_declined": {
     "message": "Jūsu pēdējā lejupielāde palika pārlūkprogrammā: $name$",
@@ -150,7 +150,7 @@
     "message": "Meklē kvalitātes…"
   },
   "video_open_mdm": {
-    "message": "Atvērt programmā DDM…"
+    "message": "Atvērt programmā DDownloader…"
   },
   "video_whole_list": {
     "message": "Viss atskaņošanas saraksts…"
@@ -162,7 +162,7 @@
     "message": "Video saraksts: izvēlieties tos programmā DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM gatavojas video apstrādei. Mēģiniet vēlreiz pēc brīža."
+    "message": "DDownloader gatavojas video apstrādei. Mēģiniet vēlreiz pēc brīža."
   },
   "video_too_long": {
     "message": "Meklēšana ilga pārāk ilgi"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Sāksies, tiklīdz DDM būs gatavs…"
+    "message": "Sāksies, tiklīdz DDownloader būs gatavs…"
   },
   "video_pick_gone": {
     "message": "Šī kvalitāte nav pieejama: izvēlieties citu"

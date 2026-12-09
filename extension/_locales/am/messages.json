@@ -6,7 +6,7 @@
     "message": "በአሳሽዎ ውስጥ የሚያወርዷቸውን ፋይሎች፣ አገናኞች እና ቪዲዮዎች በኮምፒውተርዎ ላይ ወዳለው DDownloader መተግበሪያ ይልካል።"
   },
   "menu": {
-    "message": "በDDM ያውርዱ"
+    "message": "በDDownloader ያውርዱ"
   },
   "video_download": {
     "message": "ቪዲዮ አውርድ"
@@ -33,7 +33,7 @@
     "message": "የአዝራር ቅንብሮች..."
   },
   "video_sent": {
-    "message": "ወደ DDM ተልኳል"
+    "message": "ወደ DDownloader ተልኳል"
   },
   "video_failed": {
     "message": "DDownloader አልተጫነም ወይም አልጀመረም"
@@ -42,16 +42,16 @@
     "message": "በቪዲዮው ጠርዝ ላይ ለማንቀሳቀስ ይጎትቱ"
   },
   "menu_selected": {
-    "message": "የተመረጡ አገናኞችን በDDM ያውርዱ"
+    "message": "የተመረጡ አገናኞችን በDDownloader ያውርዱ"
   },
   "menu_all": {
-    "message": "ሁሉንም አገናኞች በDDM ያውርዱ"
+    "message": "ሁሉንም አገናኞች በDDownloader ያውርዱ"
   },
   "menu_images": {
-    "message": "ሁሉንም ምስሎች በDDM ያውርዱ"
+    "message": "ሁሉንም ምስሎች በDDownloader ያውርዱ"
   },
   "menu_media": {
-    "message": "ሁሉንም ቪዲዮዎች እና ኦዲዮ በDDM ያውርዱ"
+    "message": "ሁሉንም ቪዲዮዎች እና ኦዲዮ በDDownloader ያውርዱ"
   },
   "status_not_installed": {
     "message": "DDownloader አልተጫነም"
@@ -90,7 +90,7 @@
     "message": "እርዳታ"
   },
   "page_support": {
-    "message": "DDMን ይደግፉ"
+    "message": "DDownloaderን ይደግፉ"
   },
   "popup_declined": {
     "message": "የመጨረሻው ማውረድዎ በአሳሹ ውስጥ ቀርቷል፦ $name$",
@@ -150,7 +150,7 @@
     "message": "ጥራቶችን በመፈለግ ላይ…"
   },
   "video_open_mdm": {
-    "message": "በDDM ውስጥ ክፈት…"
+    "message": "በDDownloader ውስጥ ክፈት…"
   },
   "video_whole_list": {
     "message": "ሙሉ የአጫዋች ዝርዝር…"
@@ -162,7 +162,7 @@
     "message": "የቪዲዮዎች ዝርዝር፦ በDDownloader ውስጥ ይምረጧቸው"
   },
   "video_no_ytdlp": {
-    "message": "DDM ለቪዲዮዎች በመዘጋጀት ላይ ነው። ትንሽ ቆይተው እንደገና ይሞክሩ።"
+    "message": "DDownloader ለቪዲዮዎች በመዘጋጀት ላይ ነው። ትንሽ ቆይተው እንደገና ይሞክሩ።"
   },
   "video_too_long": {
     "message": "መፈለጉ በጣም ረጅም ጊዜ ወሰደ"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "DDM ዝግጁ እንደሆነ ይጀምራል…"
+    "message": "DDownloader ዝግጁ እንደሆነ ይጀምራል…"
   },
   "video_pick_gone": {
     "message": "ያ ጥራት አይገኝም፦ ሌላ ይምረጡ"

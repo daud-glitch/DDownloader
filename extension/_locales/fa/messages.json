@@ -6,7 +6,7 @@
     "message": "فایل‌ها، پیوندها و ویدیوهایی را که در مرورگر بارگیری می‌کنید به برنامه DDownloader روی رایانه‌تان می‌فرستد."
   },
   "menu": {
-    "message": "دانلود با DDM"
+    "message": "دانلود با DDownloader"
   },
   "video_download": {
     "message": "دانلود ویدیو"
@@ -33,7 +33,7 @@
     "message": "تنظیمات دکمه..."
   },
   "video_sent": {
-    "message": "به DDM ارسال شد"
+    "message": "به DDownloader ارسال شد"
   },
   "video_failed": {
     "message": "DDownloader نصب نشده است یا اجرا نشد"
@@ -42,16 +42,16 @@
     "message": "برای جابجایی در لبه ویدیو بکشید"
   },
   "menu_selected": {
-    "message": "پیوندهای انتخاب شده را با DDM بارگیری کن"
+    "message": "پیوندهای انتخاب شده را با DDownloader بارگیری کن"
   },
   "menu_all": {
-    "message": "همه پیوندها را با DDM بارگیری کن"
+    "message": "همه پیوندها را با DDownloader بارگیری کن"
   },
   "menu_images": {
-    "message": "بارگیری همه تصاویر با DDM"
+    "message": "بارگیری همه تصاویر با DDownloader"
   },
   "menu_media": {
-    "message": "بارگیری همه ویدیوها و صداها با DDM"
+    "message": "بارگیری همه ویدیوها و صداها با DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader نصب نشده است"
@@ -90,7 +90,7 @@
     "message": "راهنما"
   },
   "page_support": {
-    "message": "حمایت از DDM"
+    "message": "حمایت از DDownloader"
   },
   "popup_declined": {
     "message": "آخرین بارگیری شما در مرورگر ماند: $name$",
@@ -150,7 +150,7 @@
     "message": "در حال جست‌وجوی کیفیت‌ها…"
   },
   "video_open_mdm": {
-    "message": "باز کردن در DDM…"
+    "message": "باز کردن در DDownloader…"
   },
   "video_whole_list": {
     "message": "کل فهرست پخش…"
@@ -162,7 +162,7 @@
     "message": "فهرستی از ویدیوها: آن‌ها را در DDownloader انتخاب کنید"
   },
   "video_no_ytdlp": {
-    "message": "DDM در حال آماده شدن برای ویدیوهاست. کمی بعد دوباره امتحان کنید."
+    "message": "DDownloader در حال آماده شدن برای ویدیوهاست. کمی بعد دوباره امتحان کنید."
   },
   "video_too_long": {
     "message": "جست‌وجو بیش از حد طول کشید"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "به‌محض آماده شدن DDM شروع می‌شود…"
+    "message": "به‌محض آماده شدن DDownloader شروع می‌شود…"
   },
   "video_pick_gone": {
     "message": "این کیفیت در دسترس نیست: کیفیت دیگری انتخاب کنید"

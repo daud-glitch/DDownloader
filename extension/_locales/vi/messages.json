@@ -6,7 +6,7 @@
     "message": "Gửi các tệp, liên kết và video bạn tải xuống trong trình duyệt tới ứng dụng DDownloader trên máy tính của bạn."
   },
   "menu": {
-    "message": "Tải xuống bằng DDM"
+    "message": "Tải xuống bằng DDownloader"
   },
   "video_download": {
     "message": "Tải xuống video"
@@ -33,7 +33,7 @@
     "message": "Cài đặt nút..."
   },
   "video_sent": {
-    "message": "Đã gửi đến DDM"
+    "message": "Đã gửi đến DDownloader"
   },
   "video_failed": {
     "message": "DDownloader chưa được cài đặt hoặc chưa khởi động"
@@ -42,16 +42,16 @@
     "message": "Kéo để di chuyển dọc theo cạnh video"
   },
   "menu_selected": {
-    "message": "Tải xuống các liên kết đã chọn bằng DDM"
+    "message": "Tải xuống các liên kết đã chọn bằng DDownloader"
   },
   "menu_all": {
-    "message": "Tải xuống tất cả liên kết bằng DDM"
+    "message": "Tải xuống tất cả liên kết bằng DDownloader"
   },
   "menu_images": {
-    "message": "Tải xuống tất cả hình ảnh bằng DDM"
+    "message": "Tải xuống tất cả hình ảnh bằng DDownloader"
   },
   "menu_media": {
-    "message": "Tải xuống tất cả video và âm thanh bằng DDM"
+    "message": "Tải xuống tất cả video và âm thanh bằng DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader chưa được cài đặt"
@@ -90,7 +90,7 @@
     "message": "Trợ giúp"
   },
   "page_support": {
-    "message": "Ủng hộ DDM"
+    "message": "Ủng hộ DDownloader"
   },
   "popup_declined": {
     "message": "Bản tải xuống gần nhất của bạn đã ở lại trình duyệt: $name$",
@@ -150,7 +150,7 @@
     "message": "Đang tìm các chất lượng…"
   },
   "video_open_mdm": {
-    "message": "Mở trong DDM…"
+    "message": "Mở trong DDownloader…"
   },
   "video_whole_list": {
     "message": "Toàn bộ danh sách phát…"
@@ -162,7 +162,7 @@
     "message": "Danh sách video: hãy chọn chúng trong DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM đang chuẩn bị cho video. Hãy thử lại sau giây lát."
+    "message": "DDownloader đang chuẩn bị cho video. Hãy thử lại sau giây lát."
   },
   "video_too_long": {
     "message": "Việc tìm kiếm mất quá nhiều thời gian"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Sẽ bắt đầu ngay khi DDM sẵn sàng…"
+    "message": "Sẽ bắt đầu ngay khi DDownloader sẵn sàng…"
   },
   "video_pick_gone": {
     "message": "Chất lượng đó không có sẵn: hãy chọn chất lượng khác"

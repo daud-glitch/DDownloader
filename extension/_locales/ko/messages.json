@@ -6,7 +6,7 @@
     "message": "브라우저에서 다운로드하는 파일, 링크, 동영상을 컴퓨터의 DDownloader 앱으로 보냅니다."
   },
   "menu": {
-    "message": "DDM으로 다운로드"
+    "message": "DDownloader으로 다운로드"
   },
   "video_download": {
     "message": "비디오 다운로드"
@@ -33,7 +33,7 @@
     "message": "단추 설정..."
   },
   "video_sent": {
-    "message": "DDM으로 보냄"
+    "message": "DDownloader으로 보냄"
   },
   "video_failed": {
     "message": "DDownloader이(가) 설치되지 않았거나 시작되지 않았습니다."
@@ -42,16 +42,16 @@
     "message": "비디오 가장자리를 따라 이동하려면 드래그하세요."
   },
   "menu_selected": {
-    "message": "DDM으로 선택한 링크 다운로드"
+    "message": "DDownloader으로 선택한 링크 다운로드"
   },
   "menu_all": {
-    "message": "DDM으로 모든 링크 다운로드"
+    "message": "DDownloader으로 모든 링크 다운로드"
   },
   "menu_images": {
-    "message": "DDM으로 모든 이미지 다운로드"
+    "message": "DDownloader으로 모든 이미지 다운로드"
   },
   "menu_media": {
-    "message": "DDM으로 모든 비디오 및 오디오 다운로드"
+    "message": "DDownloader으로 모든 비디오 및 오디오 다운로드"
   },
   "status_not_installed": {
     "message": "DDownloader 설치되지 않음"
@@ -90,7 +90,7 @@
     "message": "도움말"
   },
   "page_support": {
-    "message": "DDM 후원"
+    "message": "DDownloader 후원"
   },
   "popup_declined": {
     "message": "마지막 다운로드가 브라우저에 남았습니다: $name$",
@@ -150,7 +150,7 @@
     "message": "화질을 찾는 중…"
   },
   "video_open_mdm": {
-    "message": "DDM에서 열기…"
+    "message": "DDownloader에서 열기…"
   },
   "video_whole_list": {
     "message": "전체 재생 목록…"
@@ -162,7 +162,7 @@
     "message": "비디오 목록: DDownloader에서 선택하세요"
   },
   "video_no_ytdlp": {
-    "message": "DDM이 동영상을 준비하고 있습니다. 잠시 후 다시 시도하세요."
+    "message": "DDownloader이 동영상을 준비하고 있습니다. 잠시 후 다시 시도하세요."
   },
   "video_too_long": {
     "message": "찾는 데 시간이 너무 오래 걸렸습니다"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "DDM이 준비되는 대로 시작합니다…"
+    "message": "DDownloader이 준비되는 대로 시작합니다…"
   },
   "video_pick_gone": {
     "message": "해당 화질을 사용할 수 없습니다. 다른 화질을 선택하세요"

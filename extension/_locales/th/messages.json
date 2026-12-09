@@ -6,7 +6,7 @@
     "message": "ส่งไฟล์ ลิงก์ และวิดีโอที่คุณดาวน์โหลดในเบราว์เซอร์ไปยังแอป DDownloader บนคอมพิวเตอร์ของคุณ"
   },
   "menu": {
-    "message": "ดาวน์โหลดด้วย DDM"
+    "message": "ดาวน์โหลดด้วย DDownloader"
   },
   "video_download": {
     "message": "ดาวน์โหลดวิดีโอ"
@@ -33,7 +33,7 @@
     "message": "การตั้งค่าปุ่ม..."
   },
   "video_sent": {
-    "message": "ส่งไปยัง DDM"
+    "message": "ส่งไปยัง DDownloader"
   },
   "video_failed": {
     "message": "DDownloader ไม่ได้ติดตั้งหรือไม่ได้เริ่มทำงาน"
@@ -42,16 +42,16 @@
     "message": "ลากเพื่อย้ายไปตามขอบวิดีโอ"
   },
   "menu_selected": {
-    "message": "ดาวน์โหลดลิงก์ที่เลือกด้วย DDM"
+    "message": "ดาวน์โหลดลิงก์ที่เลือกด้วย DDownloader"
   },
   "menu_all": {
-    "message": "ดาวน์โหลดลิงก์ทั้งหมดด้วย DDM"
+    "message": "ดาวน์โหลดลิงก์ทั้งหมดด้วย DDownloader"
   },
   "menu_images": {
-    "message": "ดาวน์โหลดรูปภาพทั้งหมดด้วย DDM"
+    "message": "ดาวน์โหลดรูปภาพทั้งหมดด้วย DDownloader"
   },
   "menu_media": {
-    "message": "ดาวน์โหลดวิดีโอและเสียงทั้งหมดด้วย DDM"
+    "message": "ดาวน์โหลดวิดีโอและเสียงทั้งหมดด้วย DDownloader"
   },
   "status_not_installed": {
     "message": "ไม่ได้ติดตั้ง DDownloader"
@@ -90,7 +90,7 @@
     "message": "วิธีใช้"
   },
   "page_support": {
-    "message": "สนับสนุน DDM"
+    "message": "สนับสนุน DDownloader"
   },
   "popup_declined": {
     "message": "การดาวน์โหลดล่าสุดอยู่ในเบราว์เซอร์: $name$",
@@ -150,7 +150,7 @@
     "message": "กำลังค้นหาคุณภาพ…"
   },
   "video_open_mdm": {
-    "message": "เปิดใน DDM…"
+    "message": "เปิดใน DDownloader…"
   },
   "video_whole_list": {
     "message": "เพลย์ลิสต์ทั้งหมด…"
@@ -162,7 +162,7 @@
     "message": "รายการวิดีโอ: เลือกใน DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM กำลังเตรียมพร้อมสำหรับวิดีโอ ลองอีกครั้งในอีกสักครู่"
+    "message": "DDownloader กำลังเตรียมพร้อมสำหรับวิดีโอ ลองอีกครั้งในอีกสักครู่"
   },
   "video_too_long": {
     "message": "การค้นหาใช้เวลานานเกินไป"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "จะเริ่มทันทีที่ DDM พร้อม…"
+    "message": "จะเริ่มทันทีที่ DDownloader พร้อม…"
   },
   "video_pick_gone": {
     "message": "ไม่มีคุณภาพนั้น: เลือกคุณภาพอื่น"

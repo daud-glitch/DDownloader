@@ -6,7 +6,7 @@
     "message": "Invia i file, i link e i video che scarichi nel browser all’app DDownloader sul tuo computer."
   },
   "menu": {
-    "message": "Scarica con DDM"
+    "message": "Scarica con DDownloader"
   },
   "video_download": {
     "message": "Scarica video"
@@ -33,7 +33,7 @@
     "message": "Impostazioni pulsante..."
   },
   "video_sent": {
-    "message": "Inviato a DDM"
+    "message": "Inviato a DDownloader"
   },
   "video_failed": {
     "message": "DDownloader non è installato o non si è avviato"
@@ -42,16 +42,16 @@
     "message": "Trascina per spostarlo lungo il bordo del video"
   },
   "menu_selected": {
-    "message": "Scarica i collegamenti selezionati con DDM"
+    "message": "Scarica i collegamenti selezionati con DDownloader"
   },
   "menu_all": {
-    "message": "Scarica tutti i collegamenti con DDM"
+    "message": "Scarica tutti i collegamenti con DDownloader"
   },
   "menu_images": {
-    "message": "Scarica tutte le immagini con DDM"
+    "message": "Scarica tutte le immagini con DDownloader"
   },
   "menu_media": {
-    "message": "Scarica tutti i video e l'audio con DDM"
+    "message": "Scarica tutti i video e l'audio con DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader non è installato"
@@ -90,7 +90,7 @@
     "message": "Guida"
   },
   "page_support": {
-    "message": "Supporta DDM"
+    "message": "Supporta DDownloader"
   },
   "popup_declined": {
     "message": "L'ultimo download è rimasto nel browser: $name$",
@@ -150,7 +150,7 @@
     "message": "Ricerca delle qualità…"
   },
   "video_open_mdm": {
-    "message": "Apri in DDM…"
+    "message": "Apri in DDownloader…"
   },
   "video_whole_list": {
     "message": "Intera playlist…"
@@ -162,7 +162,7 @@
     "message": "Un elenco di video: sceglili in DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM si sta preparando per i video. Riprova tra un attimo."
+    "message": "DDownloader si sta preparando per i video. Riprova tra un attimo."
   },
   "video_too_long": {
     "message": "La ricerca ha richiesto troppo tempo"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Avvio non appena DDM è pronto…"
+    "message": "Avvio non appena DDownloader è pronto…"
   },
   "video_pick_gone": {
     "message": "Questa qualità non è disponibile: scegline un'altra"

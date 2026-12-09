@@ -6,7 +6,7 @@
     "message": "आप ब्राउज़र में जो फ़ाइलें, लिंक और वीडियो डाउनलोड करते हैं, उन्हें आपके कंप्यूटर पर DDownloader ऐप को भेजता है।"
   },
   "menu": {
-    "message": "DDM से डाउनलोड करें"
+    "message": "DDownloader से डाउनलोड करें"
   },
   "video_download": {
     "message": "वीडियो डाउनलोड करें"
@@ -33,7 +33,7 @@
     "message": "बटन सेटिंग्स..."
   },
   "video_sent": {
-    "message": "DDM को भेजा गया"
+    "message": "DDownloader को भेजा गया"
   },
   "video_failed": {
     "message": "DDownloader स्थापित नहीं है या शुरू नहीं हुआ"
@@ -42,16 +42,16 @@
     "message": "इसे वीडियो के किनारे पर ले जाने के लिए खींचें"
   },
   "menu_selected": {
-    "message": "DDM के साथ चयनित लिंक डाउनलोड करें"
+    "message": "DDownloader के साथ चयनित लिंक डाउनलोड करें"
   },
   "menu_all": {
-    "message": "DDM के साथ सभी लिंक डाउनलोड करें"
+    "message": "DDownloader के साथ सभी लिंक डाउनलोड करें"
   },
   "menu_images": {
-    "message": "DDM के साथ सभी छवियाँ डाउनलोड करें"
+    "message": "DDownloader के साथ सभी छवियाँ डाउनलोड करें"
   },
   "menu_media": {
-    "message": "DDM के साथ सभी वीडियो और ऑडियो डाउनलोड करें"
+    "message": "DDownloader के साथ सभी वीडियो और ऑडियो डाउनलोड करें"
   },
   "status_not_installed": {
     "message": "DDownloader इंस्टॉल नहीं है"
@@ -90,7 +90,7 @@
     "message": "सहायता"
   },
   "page_support": {
-    "message": "DDM का समर्थन करें"
+    "message": "DDownloader का समर्थन करें"
   },
   "popup_declined": {
     "message": "आपका पिछला डाउनलोड ब्राउज़र में ही रहा: $name$",
@@ -150,7 +150,7 @@
     "message": "क्वालिटी खोजी जा रही हैं…"
   },
   "video_open_mdm": {
-    "message": "DDM में खोलें…"
+    "message": "DDownloader में खोलें…"
   },
   "video_whole_list": {
     "message": "पूरी प्लेलिस्ट…"
@@ -162,7 +162,7 @@
     "message": "वीडियो की सूची: उन्हें DDownloader में चुनें"
   },
   "video_no_ytdlp": {
-    "message": "DDM वीडियो के लिए तैयार हो रहा है। थोड़ी देर में फिर कोशिश करें।"
+    "message": "DDownloader वीडियो के लिए तैयार हो रहा है। थोड़ी देर में फिर कोशिश करें।"
   },
   "video_too_long": {
     "message": "खोजने में बहुत समय लगा"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "DDM के तैयार होते ही शुरू हो रहा है…"
+    "message": "DDownloader के तैयार होते ही शुरू हो रहा है…"
   },
   "video_pick_gone": {
     "message": "वह गुणवत्ता उपलब्ध नहीं है: कोई और चुनें"

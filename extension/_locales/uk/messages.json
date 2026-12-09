@@ -6,7 +6,7 @@
     "message": "Передає файли, посилання й відео, які ви завантажуєте в браузері, до програми DDownloader на вашому комп’ютері."
   },
   "menu": {
-    "message": "Завантажити за допомогою DDM"
+    "message": "Завантажити за допомогою DDownloader"
   },
   "video_download": {
     "message": "Завантажити відео"
@@ -33,7 +33,7 @@
     "message": "Налаштування кнопки..."
   },
   "video_sent": {
-    "message": "Надіслано до DDM"
+    "message": "Надіслано до DDownloader"
   },
   "video_failed": {
     "message": "DDownloader не встановлено або не запущено"
@@ -42,16 +42,16 @@
     "message": "Перетягніть, щоб перемістити вздовж краю відео"
   },
   "menu_selected": {
-    "message": "Завантажити вибрані посилання за допомогою DDM"
+    "message": "Завантажити вибрані посилання за допомогою DDownloader"
   },
   "menu_all": {
-    "message": "Завантажити всі посилання за допомогою DDM"
+    "message": "Завантажити всі посилання за допомогою DDownloader"
   },
   "menu_images": {
-    "message": "Завантажити всі зображення за допомогою DDM"
+    "message": "Завантажити всі зображення за допомогою DDownloader"
   },
   "menu_media": {
-    "message": "Завантажити всі відео та аудіо за допомогою DDM"
+    "message": "Завантажити всі відео та аудіо за допомогою DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader не встановлено"
@@ -90,7 +90,7 @@
     "message": "Довідка"
   },
   "page_support": {
-    "message": "Підтримати DDM"
+    "message": "Підтримати DDownloader"
   },
   "popup_declined": {
     "message": "Останнє завантаження залишилося в браузері: $name$",
@@ -150,7 +150,7 @@
     "message": "Пошук доступних якостей…"
   },
   "video_open_mdm": {
-    "message": "Відкрити в DDM…"
+    "message": "Відкрити в DDownloader…"
   },
   "video_whole_list": {
     "message": "Весь список відтворення…"
@@ -162,7 +162,7 @@
     "message": "Список відео: виберіть їх у DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM готується до відео. Спробуйте за мить."
+    "message": "DDownloader готується до відео. Спробуйте за мить."
   },
   "video_too_long": {
     "message": "Пошук тривав надто довго"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Завантаження розпочнеться, щойно DDM буде готовий…"
+    "message": "Завантаження розпочнеться, щойно DDownloader буде готовий…"
   },
   "video_pick_gone": {
     "message": "Ця якість недоступна: виберіть іншу"

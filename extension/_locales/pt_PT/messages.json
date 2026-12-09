@@ -6,7 +6,7 @@
     "message": "Envia os ficheiros, ligações e vídeos que transfere no navegador para a aplicação DDownloader no seu computador."
   },
   "menu": {
-    "message": "Transferir com o DDM"
+    "message": "Transferir com o DDownloader"
   },
   "video_download": {
     "message": "Transferir vídeo"
@@ -33,7 +33,7 @@
     "message": "Definições do botão..."
   },
   "video_sent": {
-    "message": "Enviado para DDM"
+    "message": "Enviado para DDownloader"
   },
   "video_failed": {
     "message": "DDownloader não está instalado ou não iniciou"
@@ -42,16 +42,16 @@
     "message": "Arraste para o mover ao longo do limite do vídeo"
   },
   "menu_selected": {
-    "message": "Descarregar links selecionados com DDM"
+    "message": "Descarregar links selecionados com DDownloader"
   },
   "menu_all": {
-    "message": "Descarregar todos os links com DDM"
+    "message": "Descarregar todos os links com DDownloader"
   },
   "menu_images": {
-    "message": "Transferir todas as imagens com o DDM"
+    "message": "Transferir todas as imagens com o DDownloader"
   },
   "menu_media": {
-    "message": "Transferir todos os vídeos e áudio com o DDM"
+    "message": "Transferir todos os vídeos e áudio com o DDownloader"
   },
   "status_not_installed": {
     "message": "O DDownloader não está instalado"
@@ -90,7 +90,7 @@
     "message": "Ajuda"
   },
   "page_support": {
-    "message": "Apoiar o DDM"
+    "message": "Apoiar o DDownloader"
   },
   "popup_declined": {
     "message": "A última transferência ficou no navegador: $name$",
@@ -150,7 +150,7 @@
     "message": "A procurar as qualidades…"
   },
   "video_open_mdm": {
-    "message": "Abrir no DDM…"
+    "message": "Abrir no DDownloader…"
   },
   "video_whole_list": {
     "message": "Lista de reprodução completa…"
@@ -162,7 +162,7 @@
     "message": "Uma lista de vídeos: escolha-os no DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "O DDM está a preparar-se para vídeos. Tente novamente dentro de instantes."
+    "message": "O DDownloader está a preparar-se para vídeos. Tente novamente dentro de instantes."
   },
   "video_too_long": {
     "message": "A pesquisa demorou demasiado"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "A iniciar assim que o DDM estiver pronto…"
+    "message": "A iniciar assim que o DDownloader estiver pronto…"
   },
   "video_pick_gone": {
     "message": "Essa qualidade não está disponível: escolha outra"

@@ -6,7 +6,7 @@
     "message": "Шаље датотеке, везе и видео-снимке које преузимате у прегледачу апликацији DDownloader на вашем рачунару."
   },
   "menu": {
-    "message": "Преузми помоћу DDM"
+    "message": "Преузми помоћу DDownloader"
   },
   "video_download": {
     "message": "Преузми видео"
@@ -33,7 +33,7 @@
     "message": "Подешавања дугмета..."
   },
   "video_sent": {
-    "message": "Послато апликацији DDM"
+    "message": "Послато апликацији DDownloader"
   },
   "video_failed": {
     "message": "DDownloader није инсталиран или није покренут"
@@ -42,16 +42,16 @@
     "message": "Превуците да бисте га померили дуж ивице видео снимка"
   },
   "menu_selected": {
-    "message": "Преузми изабране везе помоћу DDM"
+    "message": "Преузми изабране везе помоћу DDownloader"
   },
   "menu_all": {
-    "message": "Преузми све везе помоћу DDM"
+    "message": "Преузми све везе помоћу DDownloader"
   },
   "menu_images": {
-    "message": "Преузми све слике помоћу DDM"
+    "message": "Преузми све слике помоћу DDownloader"
   },
   "menu_media": {
-    "message": "Преузми све видео и аудио записе помоћу DDM"
+    "message": "Преузми све видео и аудио записе помоћу DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader није инсталиран"
@@ -90,7 +90,7 @@
     "message": "Помоћ"
   },
   "page_support": {
-    "message": "Подржите DDM"
+    "message": "Подржите DDownloader"
   },
   "popup_declined": {
     "message": "Ваше последње преузимање остало је у прегледачу: $name$",
@@ -150,7 +150,7 @@
     "message": "Тражење квалитета…"
   },
   "video_open_mdm": {
-    "message": "Отвори у DDM…"
+    "message": "Отвори у DDownloader…"
   },
   "video_whole_list": {
     "message": "Цела плејлиста…"
@@ -162,7 +162,7 @@
     "message": "Листа видео снимака: изаберите их у DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM се припрема за видео снимке. Покушајте поново за тренутак."
+    "message": "DDownloader се припрема за видео снимке. Покушајте поново за тренутак."
   },
   "video_too_long": {
     "message": "Тражење је трајало предуго"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Почиње чим DDM буде спреман…"
+    "message": "Почиње чим DDownloader буде спреман…"
   },
   "video_pick_gone": {
     "message": "Тај квалитет није доступан: изаберите други"

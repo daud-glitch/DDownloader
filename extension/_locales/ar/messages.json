@@ -6,7 +6,7 @@
     "message": "يرسل الملفات والروابط والفيديوهات التي تنزلها في المستعرض إلى تطبيق DDownloader على الكمبيوتر."
   },
   "menu": {
-    "message": "تنزيل باستخدام DDM"
+    "message": "تنزيل باستخدام DDownloader"
   },
   "video_download": {
     "message": "تنزيل الفيديو"
@@ -33,7 +33,7 @@
     "message": "إعدادات الزر..."
   },
   "video_sent": {
-    "message": "تم الإرسال إلى DDM"
+    "message": "تم الإرسال إلى DDownloader"
   },
   "video_failed": {
     "message": "لم يتم تثبيت DDownloader أو لم يبدأ"
@@ -42,16 +42,16 @@
     "message": "اسحب لتحريكه على طول حافة الفيديو"
   },
   "menu_selected": {
-    "message": "تنزيل الروابط المحددة باستخدام DDM"
+    "message": "تنزيل الروابط المحددة باستخدام DDownloader"
   },
   "menu_all": {
-    "message": "تنزيل جميع الروابط باستخدام DDM"
+    "message": "تنزيل جميع الروابط باستخدام DDownloader"
   },
   "menu_images": {
-    "message": "تنزيل جميع الصور باستخدام DDM"
+    "message": "تنزيل جميع الصور باستخدام DDownloader"
   },
   "menu_media": {
-    "message": "تنزيل جميع مقاطع الفيديو والصوت باستخدام DDM"
+    "message": "تنزيل جميع مقاطع الفيديو والصوت باستخدام DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader غير مثبت"
@@ -90,7 +90,7 @@
     "message": "تعليمات"
   },
   "page_support": {
-    "message": "دعم DDM"
+    "message": "دعم DDownloader"
   },
   "popup_declined": {
     "message": "بقي آخر تنزيل لك في المستعرض: $name$",
@@ -150,7 +150,7 @@
     "message": "يجري البحث عن الجودات…"
   },
   "video_open_mdm": {
-    "message": "فتح في DDM…"
+    "message": "فتح في DDownloader…"
   },
   "video_whole_list": {
     "message": "قائمة التشغيل كاملة…"
@@ -162,7 +162,7 @@
     "message": "قائمة فيديوهات: اختر منها في DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "يستعد DDM للفيديوهات. حاول مرة أخرى بعد قليل."
+    "message": "يستعد DDownloader للفيديوهات. حاول مرة أخرى بعد قليل."
   },
   "video_too_long": {
     "message": "استغرق البحث وقتا طويلا"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "سيبدأ فور جاهزية DDM…"
+    "message": "سيبدأ فور جاهزية DDownloader…"
   },
   "video_pick_gone": {
     "message": "هذه الجودة غير متاحة: اختر أخرى"

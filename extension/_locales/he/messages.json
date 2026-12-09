@@ -6,7 +6,7 @@
     "message": "שולח את הקבצים, הקישורים והסרטונים שאתם מורידים בדפדפן אל היישום DDownloader במחשב שלכם."
   },
   "menu": {
-    "message": "הורד באמצעות DDM"
+    "message": "הורד באמצעות DDownloader"
   },
   "video_download": {
     "message": "הורד סרטון"
@@ -33,7 +33,7 @@
     "message": "הגדרות לחצן..."
   },
   "video_sent": {
-    "message": "נשלח אל DDM"
+    "message": "נשלח אל DDownloader"
   },
   "video_failed": {
     "message": "DDownloader אינו מותקן או לא הופעל"
@@ -42,16 +42,16 @@
     "message": "גרור כדי להזיז אותו לאורך קצה הסרטון"
   },
   "menu_selected": {
-    "message": "הורד את הקישורים שנבחרו באמצעות DDM"
+    "message": "הורד את הקישורים שנבחרו באמצעות DDownloader"
   },
   "menu_all": {
-    "message": "הורד את כל הקישורים באמצעות DDM"
+    "message": "הורד את כל הקישורים באמצעות DDownloader"
   },
   "menu_images": {
-    "message": "הורד את כל התמונות באמצעות DDM"
+    "message": "הורד את כל התמונות באמצעות DDownloader"
   },
   "menu_media": {
-    "message": "הורד את כל הסרטונים והשמע באמצעות DDM"
+    "message": "הורד את כל הסרטונים והשמע באמצעות DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader לא מותקן"
@@ -90,7 +90,7 @@
     "message": "עזרה"
   },
   "page_support": {
-    "message": "תמוך ב-DDM"
+    "message": "תמוך ב-DDownloader"
   },
   "popup_declined": {
     "message": "ההורדה האחרונה שלך נשארה בדפדפן: $name$",
@@ -150,7 +150,7 @@
     "message": "מחפש את האיכויות…"
   },
   "video_open_mdm": {
-    "message": "פתח ב-DDM…"
+    "message": "פתח ב-DDownloader…"
   },
   "video_whole_list": {
     "message": "רשימת ההשמעה כולה…"
@@ -162,7 +162,7 @@
     "message": "רשימת סרטונים: בחר אותם ב-DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM מתכונן לסרטונים. נסה שוב בעוד רגע."
+    "message": "DDownloader מתכונן לסרטונים. נסה שוב בעוד רגע."
   },
   "video_too_long": {
     "message": "החיפוש ארך זמן רב מדי"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "מתחיל ברגע ש-DDM מוכן…"
+    "message": "מתחיל ברגע ש-DDownloader מוכן…"
   },
   "video_pick_gone": {
     "message": "האיכות הזו אינה זמינה: בחר אחרת"

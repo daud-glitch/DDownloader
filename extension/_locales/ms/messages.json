@@ -6,7 +6,7 @@
     "message": "Menghantar fail, pautan dan video yang anda muat turun dalam pelayar kepada aplikasi DDownloader pada komputer anda."
   },
   "menu": {
-    "message": "Muat turun dengan DDM"
+    "message": "Muat turun dengan DDownloader"
   },
   "video_download": {
     "message": "Muat turun video"
@@ -33,7 +33,7 @@
     "message": "Tetapan butang..."
   },
   "video_sent": {
-    "message": "Dihantar ke DDM"
+    "message": "Dihantar ke DDownloader"
   },
   "video_failed": {
     "message": "DDownloader tidak dipasang atau tidak bermula"
@@ -42,16 +42,16 @@
     "message": "Seret untuk mengalihkannya di sepanjang tepi video"
   },
   "menu_selected": {
-    "message": "Muat turun pautan terpilih dengan DDM"
+    "message": "Muat turun pautan terpilih dengan DDownloader"
   },
   "menu_all": {
-    "message": "Muat turun semua pautan dengan DDM"
+    "message": "Muat turun semua pautan dengan DDownloader"
   },
   "menu_images": {
-    "message": "Muat turun semua imej dengan DDM"
+    "message": "Muat turun semua imej dengan DDownloader"
   },
   "menu_media": {
-    "message": "Muat turun semua video dan audio dengan DDM"
+    "message": "Muat turun semua video dan audio dengan DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader tidak dipasang"
@@ -90,7 +90,7 @@
     "message": "Bantuan"
   },
   "page_support": {
-    "message": "Sokong DDM"
+    "message": "Sokong DDownloader"
   },
   "popup_declined": {
     "message": "Muat turun terakhir anda kekal dalam pelayar: $name$",
@@ -150,7 +150,7 @@
     "message": "Mencari kualiti…"
   },
   "video_open_mdm": {
-    "message": "Buka dalam DDM…"
+    "message": "Buka dalam DDownloader…"
   },
   "video_whole_list": {
     "message": "Seluruh senarai main…"
@@ -162,7 +162,7 @@
     "message": "Senarai video: pilih video dalam DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM sedang bersiap untuk video. Cuba lagi sebentar lagi."
+    "message": "DDownloader sedang bersiap untuk video. Cuba lagi sebentar lagi."
   },
   "video_too_long": {
     "message": "Pencarian mengambil masa terlalu lama"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Bermula sebaik sahaja DDM sedia…"
+    "message": "Bermula sebaik sahaja DDownloader sedia…"
   },
   "video_pick_gone": {
     "message": "Kualiti itu tidak tersedia: pilih yang lain"

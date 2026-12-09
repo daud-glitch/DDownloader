@@ -6,7 +6,7 @@
     "message": "Изпраща файловете, връзките и видеоклиповете, които изтегляте в браузъра, към приложението DDownloader на компютъра ви."
   },
   "menu": {
-    "message": "Изтеглете с DDM"
+    "message": "Изтеглете с DDownloader"
   },
   "video_download": {
     "message": "Изтеглете видео"
@@ -33,7 +33,7 @@
     "message": "Настройки на бутона..."
   },
   "video_sent": {
-    "message": "Изпратено до DDM"
+    "message": "Изпратено до DDownloader"
   },
   "video_failed": {
     "message": "DDownloader не е инсталиран или не е стартиран"
@@ -42,16 +42,16 @@
     "message": "Плъзнете, за да го преместите по ръба на видеоклипа"
   },
   "menu_selected": {
-    "message": "Изтеглете избрани връзки с DDM"
+    "message": "Изтеглете избрани връзки с DDownloader"
   },
   "menu_all": {
-    "message": "Изтеглете всички връзки с DDM"
+    "message": "Изтеглете всички връзки с DDownloader"
   },
   "menu_images": {
-    "message": "Изтеглете всички изображения с DDM"
+    "message": "Изтеглете всички изображения с DDownloader"
   },
   "menu_media": {
-    "message": "Изтеглете всички видеоклипове и аудио с DDM"
+    "message": "Изтеглете всички видеоклипове и аудио с DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader не е инсталиран"
@@ -90,7 +90,7 @@
     "message": "Помощ"
   },
   "page_support": {
-    "message": "Подкрепете DDM"
+    "message": "Подкрепете DDownloader"
   },
   "popup_declined": {
     "message": "Последното Ви изтегляне остана в браузъра: $name$",
@@ -150,7 +150,7 @@
     "message": "Търсене на качествата…"
   },
   "video_open_mdm": {
-    "message": "Отваряне в DDM…"
+    "message": "Отваряне в DDownloader…"
   },
   "video_whole_list": {
     "message": "Целият плейлист…"
@@ -162,7 +162,7 @@
     "message": "Списък с видеоклипове: изберете ги в DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM се подготвя за видеа. Опитайте отново след малко."
+    "message": "DDownloader се подготвя за видеа. Опитайте отново след малко."
   },
   "video_too_long": {
     "message": "Търсенето отне твърде много време"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Стартира веднага щом DDM е готов…"
+    "message": "Стартира веднага щом DDownloader е готов…"
   },
   "video_pick_gone": {
     "message": "Това качество не е налично: изберете друго"

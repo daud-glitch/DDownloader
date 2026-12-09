@@ -6,7 +6,7 @@
     "message": "A böngészőben letöltött fájlokat, hivatkozásokat és videókat a számítógépén lévő DDownloader alkalmazásnak küldi."
   },
   "menu": {
-    "message": "Letöltés a(z) DDM alkalmazással"
+    "message": "Letöltés a(z) DDownloader alkalmazással"
   },
   "video_download": {
     "message": "Videó letöltése"
@@ -33,7 +33,7 @@
     "message": "Gombbeállítások..."
   },
   "video_sent": {
-    "message": "Elküldve a következőnek: DDM"
+    "message": "Elküldve a következőnek: DDownloader"
   },
   "video_failed": {
     "message": "Az DDownloader nincs telepítve, vagy nem indult el"
@@ -42,16 +42,16 @@
     "message": "Húzza a videó szélére a mozgatáshoz"
   },
   "menu_selected": {
-    "message": "Kijelölt hivatkozások letöltése az DDM alkalmazással"
+    "message": "Kijelölt hivatkozások letöltése az DDownloader alkalmazással"
   },
   "menu_all": {
-    "message": "Összes hivatkozás letöltése az DDM alkalmazással"
+    "message": "Összes hivatkozás letöltése az DDownloader alkalmazással"
   },
   "menu_images": {
-    "message": "Összes kép letöltése a DDM alkalmazással"
+    "message": "Összes kép letöltése a DDownloader alkalmazással"
   },
   "menu_media": {
-    "message": "Összes videó és hang letöltése a DDM alkalmazással"
+    "message": "Összes videó és hang letöltése a DDownloader alkalmazással"
   },
   "status_not_installed": {
     "message": "A(z) DDownloader nincs telepítve"
@@ -90,7 +90,7 @@
     "message": "Súgó"
   },
   "page_support": {
-    "message": "A DDM támogatása"
+    "message": "A DDownloader támogatása"
   },
   "popup_declined": {
     "message": "Az utolsó letöltése a böngészőnél maradt: $name$",
@@ -150,7 +150,7 @@
     "message": "Minőségek keresése…"
   },
   "video_open_mdm": {
-    "message": "Megnyitás a DDM alkalmazásban…"
+    "message": "Megnyitás a DDownloader alkalmazásban…"
   },
   "video_whole_list": {
     "message": "Teljes lejátszási lista…"
@@ -162,7 +162,7 @@
     "message": "Videók listája: válassza ki őket a DDownloader alkalmazásban"
   },
   "video_no_ytdlp": {
-    "message": "A DDM felkészül a videókra. Próbálja újra egy pillanat múlva."
+    "message": "A DDownloader felkészül a videókra. Próbálja újra egy pillanat múlva."
   },
   "video_too_long": {
     "message": "A keresés túl sokáig tartott"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Indítás, amint a DDM készen áll…"
+    "message": "Indítás, amint a DDownloader készen áll…"
   },
   "video_pick_gone": {
     "message": "Ez a minőség nem érhető el: válasszon másikat"

@@ -6,7 +6,7 @@
     "message": "Передаёт файлы, ссылки и видео, которые вы скачиваете в браузере, в приложение DDownloader на вашем компьютере."
   },
   "menu": {
-    "message": "Загрузить с помощью DDM"
+    "message": "Загрузить с помощью DDownloader"
   },
   "video_download": {
     "message": "Скачать видео"
@@ -33,7 +33,7 @@
     "message": "Настройки кнопки..."
   },
   "video_sent": {
-    "message": "Отправлено в DDM"
+    "message": "Отправлено в DDownloader"
   },
   "video_failed": {
     "message": "DDownloader не установлен или не запустился"
@@ -42,16 +42,16 @@
     "message": "Перетащите, чтобы переместить по краю видео"
   },
   "menu_selected": {
-    "message": "Загрузить выбранные ссылки с DDM"
+    "message": "Загрузить выбранные ссылки с DDownloader"
   },
   "menu_all": {
-    "message": "Загрузить все ссылки с DDM"
+    "message": "Загрузить все ссылки с DDownloader"
   },
   "menu_images": {
-    "message": "Загрузить все изображения с DDM"
+    "message": "Загрузить все изображения с DDownloader"
   },
   "menu_media": {
-    "message": "Загрузить все видео и аудио с DDM"
+    "message": "Загрузить все видео и аудио с DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader не установлен"
@@ -90,7 +90,7 @@
     "message": "Справка"
   },
   "page_support": {
-    "message": "Поддержать DDM"
+    "message": "Поддержать DDownloader"
   },
   "popup_declined": {
     "message": "Последняя загрузка осталась в браузере: $name$",
@@ -150,7 +150,7 @@
     "message": "Поиск доступных качеств…"
   },
   "video_open_mdm": {
-    "message": "Открыть в DDM…"
+    "message": "Открыть в DDownloader…"
   },
   "video_whole_list": {
     "message": "Весь плейлист…"
@@ -162,7 +162,7 @@
     "message": "Список видео: выберите их в DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM готовится к работе с видео. Повторите через мгновение."
+    "message": "DDownloader готовится к работе с видео. Повторите через мгновение."
   },
   "video_too_long": {
     "message": "Поиск занял слишком много времени"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Загрузка начнётся, как только DDM будет готов…"
+    "message": "Загрузка начнётся, как только DDownloader будет готов…"
   },
   "video_pick_gone": {
     "message": "Это качество недоступно: выберите другое"

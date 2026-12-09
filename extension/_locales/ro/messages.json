@@ -6,7 +6,7 @@
     "message": "Trimite fișierele, linkurile și videoclipurile pe care le descărcați în browser către aplicația DDownloader de pe computer."
   },
   "menu": {
-    "message": "Descărcați cu DDM"
+    "message": "Descărcați cu DDownloader"
   },
   "video_download": {
     "message": "Descărcați videoclipul"
@@ -33,7 +33,7 @@
     "message": "Setări buton..."
   },
   "video_sent": {
-    "message": "Trimis la DDM"
+    "message": "Trimis la DDownloader"
   },
   "video_failed": {
     "message": "DDownloader nu este instalat sau nu a pornit"
@@ -42,16 +42,16 @@
     "message": "Trageți pentru a-l muta de-a lungul marginii videoclipului"
   },
   "menu_selected": {
-    "message": "Descărcați linkurile selectate cu DDM"
+    "message": "Descărcați linkurile selectate cu DDownloader"
   },
   "menu_all": {
-    "message": "Descărcați toate linkurile cu DDM"
+    "message": "Descărcați toate linkurile cu DDownloader"
   },
   "menu_images": {
-    "message": "Descărcați toate imaginile cu DDM"
+    "message": "Descărcați toate imaginile cu DDownloader"
   },
   "menu_media": {
-    "message": "Descărcați toate videoclipurile și fișierele audio cu DDM"
+    "message": "Descărcați toate videoclipurile și fișierele audio cu DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader nu este instalat"
@@ -90,7 +90,7 @@
     "message": "Ajutor"
   },
   "page_support": {
-    "message": "Susțineți DDM"
+    "message": "Susțineți DDownloader"
   },
   "popup_declined": {
     "message": "Ultima dvs. descărcare a rămas în browser: $name$",
@@ -150,7 +150,7 @@
     "message": "Se caută calitățile…"
   },
   "video_open_mdm": {
-    "message": "Deschideți în DDM…"
+    "message": "Deschideți în DDownloader…"
   },
   "video_whole_list": {
     "message": "Toată lista de redare…"
@@ -162,7 +162,7 @@
     "message": "O listă de videoclipuri: alegeți-le în DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM se pregătește pentru videoclipuri. Încercați din nou într-un moment."
+    "message": "DDownloader se pregătește pentru videoclipuri. Încercați din nou într-un moment."
   },
   "video_too_long": {
     "message": "Căutarea a durat prea mult"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Pornește imediat ce DDM este gata…"
+    "message": "Pornește imediat ce DDownloader este gata…"
   },
   "video_pick_gone": {
     "message": "Calitatea aceasta nu este disponibilă: alegeți alta"

@@ -6,7 +6,7 @@
     "message": "Stuurt de bestanden, links en video’s die je in je browser downloadt naar de app DDownloader op je computer."
   },
   "menu": {
-    "message": "Downloaden met DDM"
+    "message": "Downloaden met DDownloader"
   },
   "video_download": {
     "message": "Video downloaden"
@@ -33,7 +33,7 @@
     "message": "Knopinstellingen..."
   },
   "video_sent": {
-    "message": "Verzonden naar DDM"
+    "message": "Verzonden naar DDownloader"
   },
   "video_failed": {
     "message": "DDownloader is niet geïnstalleerd of is niet gestart"
@@ -42,16 +42,16 @@
     "message": "Sleep om de knop langs de rand van de video te verplaatsen"
   },
   "menu_selected": {
-    "message": "Geselecteerde koppelingen downloaden met DDM"
+    "message": "Geselecteerde koppelingen downloaden met DDownloader"
   },
   "menu_all": {
-    "message": "Alle koppelingen downloaden met DDM"
+    "message": "Alle koppelingen downloaden met DDownloader"
   },
   "menu_images": {
-    "message": "Alle afbeeldingen downloaden met DDM"
+    "message": "Alle afbeeldingen downloaden met DDownloader"
   },
   "menu_media": {
-    "message": "Alle video's en audio downloaden met DDM"
+    "message": "Alle video's en audio downloaden met DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader is niet geïnstalleerd"
@@ -90,7 +90,7 @@
     "message": "Help"
   },
   "page_support": {
-    "message": "DDM steunen"
+    "message": "DDownloader steunen"
   },
   "popup_declined": {
     "message": "Uw laatste download is in de browser gebleven: $name$",
@@ -150,7 +150,7 @@
     "message": "Kwaliteiten opzoeken…"
   },
   "video_open_mdm": {
-    "message": "Openen in DDM…"
+    "message": "Openen in DDownloader…"
   },
   "video_whole_list": {
     "message": "Hele afspeellijst…"
@@ -162,7 +162,7 @@
     "message": "Een lijst met video's: kies ze in DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM maakt zich klaar voor video's. Probeer het zo opnieuw."
+    "message": "DDownloader maakt zich klaar voor video's. Probeer het zo opnieuw."
   },
   "video_too_long": {
     "message": "Opzoeken duurde te lang"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Start zodra DDM klaar is…"
+    "message": "Start zodra DDownloader klaar is…"
   },
   "video_pick_gone": {
     "message": "Die kwaliteit is niet beschikbaar: kies een andere"

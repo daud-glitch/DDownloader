@@ -6,7 +6,7 @@
     "message": "Saadab brauseris allalaaditavad failid, lingid ja videod teie arvutis olevale rakendusele DDownloader."
   },
   "menu": {
-    "message": "Laadi alla rakendusega DDM"
+    "message": "Laadi alla rakendusega DDownloader"
   },
   "video_download": {
     "message": "Laadi video alla"
@@ -33,7 +33,7 @@
     "message": "Nupu sätted..."
   },
   "video_sent": {
-    "message": "Saadetud rakendusse DDM"
+    "message": "Saadetud rakendusse DDownloader"
   },
   "video_failed": {
     "message": "DDownloader pole installitud või ei käivitunud"
@@ -42,16 +42,16 @@
     "message": "Lohista video serva mööda, et seda liigutada"
   },
   "menu_selected": {
-    "message": "Laadi valitud lingid alla rakendusega DDM"
+    "message": "Laadi valitud lingid alla rakendusega DDownloader"
   },
   "menu_all": {
-    "message": "Laadi kõik lingid alla rakendusega DDM"
+    "message": "Laadi kõik lingid alla rakendusega DDownloader"
   },
   "menu_images": {
-    "message": "Laadi kõik pildid alla rakendusega DDM"
+    "message": "Laadi kõik pildid alla rakendusega DDownloader"
   },
   "menu_media": {
-    "message": "Laadi kõik videod ja heli alla rakendusega DDM"
+    "message": "Laadi kõik videod ja heli alla rakendusega DDownloader"
   },
   "status_not_installed": {
     "message": "DDownloader pole installitud"
@@ -90,7 +90,7 @@
     "message": "Abi"
   },
   "page_support": {
-    "message": "Toeta DDM-i"
+    "message": "Toeta DDownloader-i"
   },
   "popup_declined": {
     "message": "Sinu viimane allalaadimine jäi brauserisse: $name$",
@@ -150,7 +150,7 @@
     "message": "Kvaliteetide otsimine…"
   },
   "video_open_mdm": {
-    "message": "Ava rakenduses DDM…"
+    "message": "Ava rakenduses DDownloader…"
   },
   "video_whole_list": {
     "message": "Terve esitusloend…"
@@ -162,7 +162,7 @@
     "message": "Videode loend: valige need rakenduses DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM valmistub videotega töötamiseks. Proovi hetke pärast uuesti."
+    "message": "DDownloader valmistub videotega töötamiseks. Proovi hetke pärast uuesti."
   },
   "video_too_long": {
     "message": "Otsimine võttis liiga kaua aega"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Alustan niipea, kui DDM on valmis…"
+    "message": "Alustan niipea, kui DDownloader on valmis…"
   },
   "video_pick_gone": {
     "message": "See kvaliteet pole saadaval: vali mõni muu"

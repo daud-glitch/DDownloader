@@ -1,6 +1,7 @@
 // DDownloader's download button over videos (a content script, in every page and
 // frame). Our own design: a small pill at the video's edge that appears while the pointer is
-// over the video (or it has the keyboard's focus) and fades when the pointer rests or leaves.
+// over the video (or it has the keyboard's focus) and stays while the video is in the frame
+// (its menu's commands and Options take it off) rather than fading after a few seconds.
 // Clicking it has the app look the video up (an embedded player's own address, which yt-dlp
 // understands, with the video's own address when it has a plain one) and lists its qualities in a
 // menu over the page; the one picked downloads without the app's window. An app that can't look
@@ -174,7 +175,10 @@
     style.textContent = CSS;
     shadow.appendChild(style);
   }
-  shadow.innerHTML += MARKUP;
+  // Parsed into nodes, not assigned to innerHTML: a page's Content-Security-Policy would
+  // strip the markup's inline handlers (there are none), and the app's linter reads a plain
+  // innerHTML as a place a page could slip code in.
+  shadow.append(...new DOMParser().parseFromString(MARKUP, "text/html").body.children);
   shadow.querySelector(".go img").src = LOGO;
   const pill = shadow.querySelector(".pill");
   const go = shadow.querySelector(".go");
@@ -426,6 +430,15 @@
     // Shown because it started playing (autoShow): it stays, faded, while it plays in view.
     const auto = autoplayed === video && !video.paused && inView(video);
     const inUse = onButton || menuOpen || dragging || keyboardOn();
+    // The button stays over its video while that one is in the frame: it no longer fades away
+    // when the pointer rests or leaves (it kept going just as the menu was reached for, the
+    // person asked for it to stay). The menu's commands and Options take it off.
+    if (video !== DOCK && inView(video)) {
+      pill.classList.remove("resting");
+      position();
+      raf = requestAnimationFrame(tick);
+      return;
+    }
     pill.classList.toggle("resting", auto && !inUse && !(stays && now - lastMove <= IDLE_MS));
     if (!auto && !inUse && (!stays || now - lastMove > IDLE_MS)) {
       if (backToDock()) return;

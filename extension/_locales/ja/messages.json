@@ -6,7 +6,7 @@
     "message": "ブラウザーでダウンロードするファイル、リンク、動画をコンピューター上の DDownloader アプリに送ります。"
   },
   "menu": {
-    "message": "DDM でダウンロード"
+    "message": "DDownloader でダウンロード"
   },
   "video_download": {
     "message": "動画をダウンロード"
@@ -33,7 +33,7 @@
     "message": "ボタンの設定..."
   },
   "video_sent": {
-    "message": "DDM に送信済み"
+    "message": "DDownloader に送信済み"
   },
   "video_failed": {
     "message": "DDownloader がインストールされていないか、起動していません"
@@ -42,16 +42,16 @@
     "message": "ドラッグして動画の端に沿って移動"
   },
   "menu_selected": {
-    "message": "DDM で選択したリンクをダウンロード"
+    "message": "DDownloader で選択したリンクをダウンロード"
   },
   "menu_all": {
-    "message": "DDM で全リンクをダウンロード"
+    "message": "DDownloader で全リンクをダウンロード"
   },
   "menu_images": {
-    "message": "DDM ですべての画像をダウンロード"
+    "message": "DDownloader ですべての画像をダウンロード"
   },
   "menu_media": {
-    "message": "DDM ですべての動画とオーディオをダウンロード"
+    "message": "DDownloader ですべての動画とオーディオをダウンロード"
   },
   "status_not_installed": {
     "message": "DDownloader がインストールされていません"
@@ -90,7 +90,7 @@
     "message": "ヘルプ"
   },
   "page_support": {
-    "message": "DDM を支援する"
+    "message": "DDownloader を支援する"
   },
   "popup_declined": {
     "message": "直前のダウンロードはブラウザーに残りました: $name$",
@@ -150,7 +150,7 @@
     "message": "画質を検索しています…"
   },
   "video_open_mdm": {
-    "message": "DDM で開く…"
+    "message": "DDownloader で開く…"
   },
   "video_whole_list": {
     "message": "再生リスト全体…"
@@ -162,7 +162,7 @@
     "message": "動画の一覧: DDownloader で選択してください"
   },
   "video_no_ytdlp": {
-    "message": "DDM は動画の準備をしています。しばらくしてからもう一度お試しください。"
+    "message": "DDownloader は動画の準備をしています。しばらくしてからもう一度お試しください。"
   },
   "video_too_long": {
     "message": "検索に時間がかかりすぎました"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "DDM の準備ができ次第、開始します…"
+    "message": "DDownloader の準備ができ次第、開始します…"
   },
   "video_pick_gone": {
     "message": "その画質は利用できません: 別の画質を選んでください"

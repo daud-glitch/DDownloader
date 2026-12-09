@@ -6,7 +6,7 @@
     "message": "Przekazuje pliki, linki i filmy pobierane w przeglądarce do aplikacji DDownloader na komputerze."
   },
   "menu": {
-    "message": "Pobierz za pomocą DDM"
+    "message": "Pobierz za pomocą DDownloader"
   },
   "video_download": {
     "message": "Pobierz wideo"
@@ -33,7 +33,7 @@
     "message": "Ustawienia przycisku..."
   },
   "video_sent": {
-    "message": "Wysłano do DDM"
+    "message": "Wysłano do DDownloader"
   },
   "video_failed": {
     "message": "DDownloader nie jest zainstalowany lub nie uruchomił się"
@@ -42,16 +42,16 @@
     "message": "Przeciągnij, aby przesunąć wzdłuż krawędzi wideo"
   },
   "menu_selected": {
-    "message": "Pobierz wybrane łącza za pomocą DDM"
+    "message": "Pobierz wybrane łącza za pomocą DDownloader"
   },
   "menu_all": {
-    "message": "Pobierz wszystkie łącza za pomocą DDM"
+    "message": "Pobierz wszystkie łącza za pomocą DDownloader"
   },
   "menu_images": {
-    "message": "Pobierz wszystkie obrazy za pomocą DDM"
+    "message": "Pobierz wszystkie obrazy za pomocą DDownloader"
   },
   "menu_media": {
-    "message": "Pobierz wszystkie filmy i dźwięki za pomocą DDM"
+    "message": "Pobierz wszystkie filmy i dźwięki za pomocą DDownloader"
   },
   "status_not_installed": {
     "message": "Program DDownloader nie jest zainstalowany"
@@ -90,7 +90,7 @@
     "message": "Pomoc"
   },
   "page_support": {
-    "message": "Wesprzyj DDM"
+    "message": "Wesprzyj DDownloader"
   },
   "popup_declined": {
     "message": "Ostatnie pobieranie pozostało w przeglądarce: $name$",
@@ -150,7 +150,7 @@
     "message": "Wyszukiwanie jakości…"
   },
   "video_open_mdm": {
-    "message": "Otwórz w DDM…"
+    "message": "Otwórz w DDownloader…"
   },
   "video_whole_list": {
     "message": "Cała lista odtwarzania…"
@@ -162,7 +162,7 @@
     "message": "Lista wideo: wybierz je w DDownloader"
   },
   "video_no_ytdlp": {
-    "message": "DDM przygotowuje się do obsługi filmów. Spróbuj ponownie za chwilę."
+    "message": "DDownloader przygotowuje się do obsługi filmów. Spróbuj ponownie za chwilę."
   },
   "video_too_long": {
     "message": "Wyszukiwanie trwało zbyt długo"
@@ -213,7 +213,7 @@
     }
   },
   "video_pick_waiting": {
-    "message": "Pobieranie rozpocznie się, gdy tylko DDM będzie gotowy…"
+    "message": "Pobieranie rozpocznie się, gdy tylko DDownloader będzie gotowy…"
   },
   "video_pick_gone": {
     "message": "Ta jakość jest niedostępna: wybierz inną"
