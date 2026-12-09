@@ -215,9 +215,9 @@ to be here were deleted, so this repository no longer builds or publishes the si
   0.6.0 and 0.6.1 still open it from their Help menu (0.6.2 and later open GitHub, then this
   site). Registering it some day and forwarding it to the site would catch those clicks.
 
-The old site translation tool (`tools/website/translate_site.py`) was deleted with the builder.
-Site texts now live only in the `ddownloader-site` folder. The `i18n/site/` catalogs in this
-repository are left over from the old builder and are no longer used by any code here.
+Site texts live only in the `ddownloader-site` folder (English only). The old site
+translation tool and its `i18n/site/` catalogs were deleted with the old builder; nothing
+in this repository reads them.
 
 ## 4b. Security reports
 

@@ -23,7 +23,6 @@ How DDownloader's pieces fit together.
 | `crates/labserver` | `mdm-labserver` | An HTTP Range server with a request log and fault injection, Metalink documents of its files (`/metalink/`), mirrors as MirrorBrain and mirrorbits serve them (`/mirrorbrain/`, `dup=`, `digest=`), and an FTP/FTPS server with its own faults, for tests and benchmarks |
 | `extension/` | — | The Chromium (MV3) and Firefox extension |
 | `docs/` | — | The user guide and tutorials, this file, the benchmark data; the separate `ddownloader-site` folder makes the guide its help pages, which Help opens |
-| `i18n/site/` | — | Leftover site translation catalogs from the deleted `tools/website/` builder; no code in this repository uses them now |
 
 Dependencies point inward: `app`, `cli`, `mcp`, `nmhost` and `remote` use `engine` and `ipc`; the engine knows
 nothing of the UI. The app sees the engine only through its events (progress, segment table
@@ -385,8 +384,8 @@ Every text the UI shows goes through `crate::i18n` (craft-i18n catalogs, `i18n/<
 each text (what it is, where it shows, its placeholders). `tools/i18n/translate.py` fills what
 the other catalogs lack (rows marked `#, machine`), following each language's style guide
 (`i18n/style.json`) and the glossary; a row a person reviewed is never replaced, and CI
-(`reviewed_guard.py`) fails a change that drops one. The old website had its own catalogs
-(`i18n/site/`); the builder that used them was deleted, so no code here uses them now.
+(`reviewed_guard.py`) fails a change that drops one. The website is English only, in the
+separate `ddownloader-site` folder; the old site catalogs were deleted with its builder.
 
 ## Pictures
 

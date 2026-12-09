@@ -1,5 +1,6 @@
 //! The Help menu (D-020): the user guide and the home page on the website (docs/ made into
-//! pages, in the interface language), problem reports on the website ([`report_problem`]),
+//! pages by the separate ddownloader-site folder, English only), problem reports on the
+//! website ([`report_problem`]),
 //! update checks against the website's release feed ([`check`]: on demand, at every start and
 //! once a day while running) and their window ([`panel`]), About, Keyboard shortcuts and Tell a
 //! friend ([`about`]).
@@ -28,33 +29,17 @@ pub const CHECK_AFTER_START: std::time::Duration = std::time::Duration::from_sec
 /// the separate ddownloader-site folder), the downloads, problem reports and the licence.
 pub const SITE: &str = "https://www.ddownloader.tech";
 
-/// The website's languages besides English, its folders (`/de/help/`): the site's
-/// translation catalogs (`i18n/site/<code>.json` in this repository), one file per
-/// language. `the_site_languages_are_the_websites` keeps this list equal to them.
-/// English is at the root and has no catalog.
-const SITE_LANGS: &[&str] = &[
-    "es", "pt-br", "pt", "fr", "de", "ru", "ar", "zh-hans", "ja", "ko", "tr", "it", "id", "vi",
-    "hi", "fa", "pl", "uk", "nl", "th", "bn",
-];
+/// The website's help pages (English only: the separate ddownloader-site folder has no
+/// `/de/`, `/fr/` … folders, so a language folder in the address gave a 404).
+/// [`site_url`] maps a docs/ file to one of these, or to the manual index (`/help`)
+/// when the site has no page for it yet.
 
-/// The website's folder for the interface language `code` (a catalog's code: `de`, `pt-br`,
-/// `es-mx`…): the language itself, else its base language (`es-mx` reads `/es/`, `fr-ca`
-/// `/fr/`), else none, English. `zh-hant` stays English: the site has Simplified Chinese only.
-fn site_lang(code: &str) -> Option<&'static str> {
-    let code = code.to_ascii_lowercase();
-    let base = code.split(['-', '_']).next().unwrap_or_default();
-    SITE_LANGS
-        .iter()
-        .find(|l| **l == code)
-        .or_else(|| SITE_LANGS.iter().find(|l| **l == base))
-        .copied()
-}
-
-/// Where a user guide page opens, in the language `lang` (an interface language code): the
-/// website's page ([`site_url`]). `doc` is the page's file in docs/ with an optional section
+/// Where a user guide page opens: the website's English page ([`site_url`]), whatever the
+/// interface language. `doc` is the page's file in docs/ with an optional section
 /// (`"video.md"`, `"README.md#tutorials"`; the guide's contents are README.md), `""` the home page.
-pub fn page_url(doc: &str, lang: &str) -> String {
-    site_url(doc, lang)
+/// `lang` is kept for the callers that pass the interface language; the site is English only.
+pub fn page_url(doc: &str, _lang: &str) -> String {
+    site_url(doc)
 }
 
 /// The home page: the website.
@@ -62,24 +47,52 @@ pub fn home() -> &'static str {
     SITE
 }
 
-/// The website's address of a user guide page in the language `lang`. The mapping is
-/// the site's: docs/README.md is /help/, docs/<page>.md /help/<page>.html.
-pub fn site_url(doc: &str, lang: &str) -> String {
+/// The website's address of a user guide page. The mapping is the site's (English only, no
+/// language folder): docs/README.md is /help, and the four docs pages the site has are
+/// /help/<page> (video, queues-and-scheduler, guide-catch-browser-downloads,
+/// guide-download-overnight); any other docs page goes to /help, which exists. A section
+/// anchor is kept only when the page it lands on has that heading id (`SITE_ANCHORS`,
+/// from the site's pages.json heading texts); otherwise it is dropped, so the link does
+/// not point at a section that is not there.
+pub fn site_url(doc: &str) -> String {
     let (file, anchor) = match doc.split_once('#') {
-        Some((file, anchor)) => (file, format!("#{anchor}")),
-        None => (doc, String::new()),
+        Some((file, anchor)) => (file, anchor),
+        None => (doc, ""),
     };
     let path = match file {
-        "" => "/".to_owned(),
-        "README.md" => "/help/".to_owned(),
-        page => format!("/help/{}.html", page.strip_suffix(".md").unwrap_or(page)),
+        "" => "/",
+        "README.md" => "/help",
+        "video.md" => "/help/video",
+        "queues-and-scheduler.md" => "/help/queues-and-scheduler",
+        "guide-catch-browser-downloads.md" => "/help/guide-catch-browser-downloads",
+        "guide-download-overnight.md" => "/help/guide-download-overnight",
+        // No site page for this docs file yet: the manual index, which exists.
+        _ => "/help",
     };
-    let folder = site_lang(lang).map(|l| format!("/{l}")).unwrap_or_default();
-    format!("{SITE}{folder}{path}{anchor}")
+    let keep = !anchor.is_empty()
+        && SITE_ANCHORS
+            .iter()
+            .any(|(page, anchors)| *page == path && anchors.contains(&anchor));
+    if keep {
+        format!("{SITE}{path}#{anchor}")
+    } else {
+        format!("{SITE}{path}")
+    }
 }
 
-/// Open a page of the user guide on the website, in the interface language when the site has
-/// it (`doc` as page_url takes it: `"video.md"`, `"README.md#tutorials"`, `""` the home page).
+/// The section ids the site's help pages actually have, for the pages the app links to
+/// with a section. The site makes an id from a heading's text (lower case, each run of
+/// non-letters to `-`), or takes the block's own `id` when it has one
+/// (ddownloader-site/inc/blocks.php). Update this when pages.json headings change.
+const SITE_ANCHORS: &[(&str, &[&str])] = &[
+    ("/help", &["tutorials"]),
+    ("/help/queues-and-scheduler", &["the-scheduler-window"]),
+    ("/help/video", &["start-a-video-download"]),
+];
+
+/// Open a page of the user guide on the website (`doc` as page_url takes it:
+/// `"video.md"`, `"README.md#tutorials"`, `""` the home page). The site is English only,
+/// so the interface language does not change the address.
 /// Never in an off-screen test run (MDM_OFFSCREEN), whose clicks come from scripts, not from a
 /// person at the browser.
 pub fn open_page(doc: &str) {
@@ -108,48 +121,48 @@ mod tests {
 
     #[test]
     fn help_pages_open_on_the_website() {
-        assert_eq!(page_url("video.md", "de"), site_url("video.md", "de"));
-        assert_eq!(page_url("", "de"), site_url("", "de"));
+        assert_eq!(page_url("video.md", "de"), site_url("video.md"));
+        assert_eq!(page_url("", "de"), site_url(""));
         assert_eq!(home(), SITE);
         assert_eq!(page_url("", "en"), format!("{SITE}/"));
     }
 
     #[test]
     fn help_pages_are_the_websites_in_the_interface_language() {
-        let at = |doc, lang| site_url(doc, lang);
-        assert_eq!(at("README.md", "en"), "https://www.ddownloader.tech/help/");
-        assert_eq!(
-            at("README.md#tutorials", "en"),
-            "https://www.ddownloader.tech/help/#tutorials"
-        );
-        assert_eq!(
-            at("video.md", "de"),
-            "https://www.ddownloader.tech/de/help/video.html"
-        );
-        assert_eq!(
-            at("queues-and-scheduler.md#the-scheduler-window", "ar"),
-            "https://www.ddownloader.tech/ar/help/queues-and-scheduler.html#the-scheduler-window"
-        );
-        assert_eq!(at("", "fr"), "https://www.ddownloader.tech/fr/");
-        assert_eq!(at("", "en"), "https://www.ddownloader.tech/");
-        // The site's folders: its own codes, a region read as its language, else English.
-        for (lang, folder) in [
-            ("pt-br", "/pt-br"),
-            ("pt", "/pt"),
-            ("zh-hans", "/zh-hans"),
-            ("es-mx", "/es"),
-            ("fr-ca", "/fr"),
-            ("zh-hant", ""),
-            ("sv", ""),
-            ("ca-es-valencia", ""),
-            ("he", ""),
-            ("", ""),
-        ] {
+        // The site is English only (no /de/, /fr/ … folders): every interface
+        // language gets the same English address, and a docs page with no site
+        // page yet goes to /help, which exists.
+        for lang in ["de", "fr", "ar", "pt-br", "es-mx", "zh-hans", "en", ""] {
             assert_eq!(
-                at("options.md", lang),
-                format!("https://www.ddownloader.tech{folder}/help/options.html"),
+                page_url("video.md", lang),
+                "https://www.ddownloader.tech/help/video",
                 "{lang}"
             );
+        }
+        let at = site_url;
+        assert_eq!(at("README.md"), "https://www.ddownloader.tech/help");
+        assert_eq!(
+            at("README.md#tutorials"),
+            "https://www.ddownloader.tech/help#tutorials"
+        );
+        assert_eq!(at("video.md"), "https://www.ddownloader.tech/help/video");
+        assert_eq!(
+            at("queues-and-scheduler.md#the-scheduler-window"),
+            "https://www.ddownloader.tech/help/queues-and-scheduler#the-scheduler-window"
+        );
+        assert_eq!(
+            at("guide-catch-browser-downloads.md"),
+            "https://www.ddownloader.tech/help/guide-catch-browser-downloads"
+        );
+        assert_eq!(at(""), "https://www.ddownloader.tech/");
+        // Docs pages with no site page yet: the manual index, and no dead section.
+        for doc in [
+            "options.md",
+            "browser-help.md#options",
+            "browser-help.md#not-installed",
+            "getting-started.md",
+        ] {
+            assert_eq!(at(doc), "https://www.ddownloader.tech/help", "{doc}");
         }
     }
 
@@ -159,29 +172,24 @@ mod tests {
     }
 
     #[test]
-    fn the_site_languages_are_the_websites() {
-        // The site's languages besides English: one translation catalog per language
-        // in i18n/site/<code>.json. This list must equal those codes, so adding or
-        // removing a language there fails here until SITE_LANGS is updated to match.
-        let dir = root().join("i18n").join("site");
-        let mut codes: Vec<String> = Vec::new();
-        for e in std::fs::read_dir(&dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())) {
-            let path = e.unwrap().path();
-            if path.extension().is_some_and(|x| x == "json") {
-                codes.push(path.file_stem().unwrap().to_str().unwrap().to_owned());
-            }
+    fn help_links_have_no_language_folder() {
+        // The live site is English only (no /de/, /fr/ … folders), so no
+        // interface language may be put in a help address. The old i18n/site/
+        // catalogs and the SITE_LANGS list behind them were deleted with the
+        // old website builder. If the site gets language pages later, restore
+        // a language list here and check it against the site's folders.
+        for lang in ["de", "fr", "ar", "pt-br", "es-mx", "zh-hans", "zh-hant"] {
+            let url = page_url("video.md", lang);
+            assert!(
+                !url.contains("/de/") && !url.contains("/fr/"),
+                "{lang}: {url}"
+            );
+            assert_eq!(url, "https://www.ddownloader.tech/help/video", "{lang}");
         }
-        codes.sort();
-        let mut langs: Vec<String> = SITE_LANGS.iter().map(|s| s.to_string()).collect();
-        langs.sort();
-        assert_eq!(
-            langs, codes,
-            "SITE_LANGS (help/mod.rs) != i18n/site/*.json codes"
-        );
-        assert!(
-            !SITE_LANGS.contains(&"en"),
-            "English is at the root, with no catalog"
-        );
+        for doc in ["", "README.md", "queues-and-scheduler.md", "options.md"] {
+            let url = page_url(doc, "de");
+            assert!(!url.contains("/de/"), "{doc}: {url}");
+        }
     }
 
     /// Every user guide page the program links to (`doc` as page_url takes it): the literal
@@ -278,7 +286,7 @@ mod tests {
     fn linked_help_pages_are_on_the_built_site() {
         let out = std::path::PathBuf::from(std::env::var("MDM_SITE_DIR").expect("MDM_SITE_DIR"));
         for doc in linked_docs() {
-            let url = site_url(&doc, "en");
+            let url = site_url(&doc);
             let path = url.strip_prefix(SITE).unwrap();
             let (path, anchor) = path.split_once('#').unwrap_or((path, ""));
             let mut file = out.join(path.trim_start_matches('/'));

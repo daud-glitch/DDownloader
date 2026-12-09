@@ -72,10 +72,9 @@ that drops it or marks it `#, machine` again.
 another one is listed there. See [Languages](docs/languages.md)
 for how the language list, the installer and the right-to-left layout fit together.
 
-The website is in 21 languages too, also machine-translated. Its texts were in
-`i18n/site/<code>.json`, one row per sentence. The tool that translated them
-(`tools/website/translate_site.py`) was deleted with the old website builder, so those catalogs
-are no longer used. Site texts now live in the separate `ddownloader-site` folder.
+The website is English only. Its texts live in the separate `ddownloader-site` folder.
+The old `i18n/site/<code>.json` catalogs and their translator were deleted with the old
+website builder.
 
 ## Reporting problems
 
