@@ -435,7 +435,9 @@ mod tests {
     }
 
     /// Windows' refusals read differently: access denied names the folder and the antivirus,
-    /// a sharing violation the program holding the file, a removed drive the drive.
+    /// a sharing violation the program holding the file, a removed drive the drive. The codes
+    /// are Windows' own, so the test runs there only.
+    #[cfg(windows)]
     #[test]
     fn windows_refusals_say_what_to_do() {
         let denied = describe(&Error::from(std::io::Error::from_raw_os_error(5)));
