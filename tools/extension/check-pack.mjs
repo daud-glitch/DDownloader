@@ -1,6 +1,7 @@
 // Checks what tools/extension/pack.ps1 built (target/extension) before it is uploaded:
-//   node tools/extension/check-pack.mjs
-// Each package carries the app's version and every file its manifest names; the unpacked copy's
+//   node tools/extension/check-pack.mjs [--pack-version]
+// With --pack-version the packages must carry that version instead of Cargo.toml's (pack.ps1's
+// -Version, for a rebuild of an older shipped set). Each package carries the app's version and every file its manifest names; the unpacked copy's
 // key gives the ID the native host serves (crates/ipc/src/extension.rs); the Chrome Web Store's
 // copy has no key; Firefox's has its add-on ID; Safari's (a folder, tools/safari builds it into the
 // app) asks for nothing Safari lacks.
@@ -11,7 +12,13 @@ import assert from "node:assert/strict";
 const root = new URL("../../", import.meta.url);
 const out = new URL("target/extension/", root);
 const cargo = readFileSync(new URL("Cargo.toml", root), "utf8");
-const version = cargo.match(/^version\s*=\s*"([^"]+)"/m)[1];
+const cargoVersion = cargo.match(/^version\s*=\s*"([^"]+)"/m)[1];
+const pv = process.argv.indexOf("--pack-version");
+const version = pv >= 0 ? process.argv[pv + 1] : cargoVersion;
+if (!version) throw new Error("--pack-version needs a version");
+if (version !== cargoVersion) {
+  console.log(`checking packs at version ${version} (Cargo.toml says ${cargoVersion})`);
+}
 const ipc = readFileSync(new URL("crates/ipc/src/extension.rs", root), "utf8");
 const unpackedId = ipc.match(/UNPACKED_ID: &str = "([a-p]{32})"/)[1];
 const firefoxId = ipc.match(/FIREFOX_ID: &str = "([^"]+)"/)[1];

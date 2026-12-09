@@ -10,16 +10,58 @@
 #                                       to install for good; about:debugging loads it unsigned)
 #   target/extension/ddm-chrome-store.zip - what is uploaded to the Chrome Web Store (see below)
 # Both manifests get the app's version (Cargo.toml), so an extension and its app always match.
+# Version rules (so a rebuild cannot silently make packs for the wrong shipped set):
+#   -Version X packs version X instead of Cargo.toml's version. It warns when X differs.
+#   If a shipped set sits beside this repository (latest-build/ downloads and
+#   ddownloader-site's FILE_VERSION), its version is read first. Packing any other version
+#   then fails, unless -AllowVersionMismatch is given (which warns). To bump the whole set:
+#   rebuild the app downloads at the new version into latest-build/, set FILE_VERSION in
+#   ddownloader-site/inc/config.php to it, refresh SHA256SUMS.txt, then pack.
+param([string]$Version, [switch]$AllowVersionMismatch)
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $src = Join-Path $root "extension"
 # Joined part by part: .NET (the zips below) takes a backslash literally on Linux and macOS.
 $out = Join-Path (Join-Path $root "target") "extension"
 $cargo = Get-Content (Join-Path $root "Cargo.toml") -Raw
-$version = [regex]::Match($cargo, '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
-if (-not $version) { throw "no version in Cargo.toml" }
+$cargoVersion = [regex]::Match($cargo, '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+if (-not $cargoVersion) { throw "no version in Cargo.toml" }
 # The stores take one to four dot-separated numbers only (no "-rc.1").
+if ($cargoVersion -notmatch '^\d+(\.\d+){0,3}$') { throw "version ${cargoVersion}: browsers take only numbers like 1.2.3" }
+$version = if ($Version) { $Version } else { $cargoVersion }
 if ($version -notmatch '^\d+(\.\d+){0,3}$') { throw "version ${version}: browsers take only numbers like 1.2.3" }
+if (-not $Version) { $Version = $cargoVersion }
+if ($version -ne $cargoVersion) {
+  Write-Warning "packing version $version, but Cargo.toml says $cargoVersion (asked for with -Version)"
+}
+# The shipped set beside this repository, when there is one: the site's FILE_VERSION and the
+# app downloads in latest-build/ must agree, and the packs must carry that same version.
+# Without such a set (CI, another checkout) there is nothing to match, and packs follow
+# Cargo.toml as before.
+$shipRoot = Split-Path -Parent $root
+$shipped = $null
+$siteConfig = Join-Path $shipRoot "ddownloader-site\inc\config.php"
+if (Test-Path -LiteralPath $siteConfig) {
+  $m = [regex]::Match((Get-Content -LiteralPath $siteConfig -Raw), "const FILE_VERSION\s*=\s*'([^']+)'")
+  if ($m.Success) { $shipped = $m.Groups[1].Value }
+}
+$latestBuild = Join-Path $shipRoot "latest-build"
+if (Test-Path -LiteralPath $latestBuild) {
+  $setup = Get-ChildItem -LiteralPath $latestBuild -Filter "DDownloader-*-setup.exe" -File | Select-Object -First 1
+  if ($setup) {
+    $setVersion = [regex]::Match($setup.Name, '^DDownloader-(.+)-setup\.exe$').Groups[1].Value
+    if ($shipped -and $shipped -ne $setVersion) {
+      throw "the shipped set disagrees with itself: ddownloader-site FILE_VERSION is $shipped but latest-build holds $($setup.Name). Fix the set first."
+    }
+    $shipped = $setVersion
+  }
+}
+if ($shipped -and $shipped -ne $version) {
+  if (-not $AllowVersionMismatch) {
+    throw "refusing to pack version ${version} - the shipped set beside this repository is $shipped (latest-build/ and ddownloader-site FILE_VERSION). Bump the whole set first (rebuild the app downloads at $version into latest-build/, set FILE_VERSION to $version, refresh SHA256SUMS.txt), or pack the shipped version with -Version $shipped, or pass -AllowVersionMismatch to pack $version anyway."
+  }
+  Write-Warning "packing version $version while the shipped set beside this repository is $shipped (-AllowVersionMismatch)"
+}
 foreach ($kind in "chromium", "firefox", "safari") {
   $dir = Join-Path $out $kind
   if (Test-Path $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
@@ -61,6 +103,12 @@ $manifest = Get-Content (Join-Path $store "manifest.json") -Raw | ConvertFrom-Js
 $manifest.PSObject.Properties.Remove("key")
 $json = $manifest | ConvertTo-Json -Depth 10
 [IO.File]::WriteAllText((Join-Path $store "manifest.json"), $json, (New-Object Text.UTF8Encoding $false))
+# Every folder's manifest must carry the packed version before anything is zipped: a pack
+# with another version (a hand-edited manifest, a stale folder) fails here, not at upload.
+foreach ($kind in "chromium", "chrome-store", "firefox", "safari") {
+  $packed = (Get-Content (Join-Path (Join-Path $out $kind) "manifest.json") -Raw | ConvertFrom-Json).version
+  if ($packed -ne $version) { throw "$kind`: manifest version is $packed, packing $version" }
+}
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 # Their former names (DDownloader up to 0.6.5: mdm-*.zip, mdm-firefox.xpi) go, so no script or package
 # picks up a stale one.

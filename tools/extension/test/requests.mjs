@@ -217,6 +217,6 @@ import { fakeApi, load, settle, natives, notices, ok } from "./harness.mjs";
   load(large.api, false);
   await large.listeners.menu({ menuItemId: "mdm-link", linkUrl: "https://x/a.zip", pageUrl: "https://x/" }, {});
   await settle();
-  assert.ok(large.calls.some((c) => c[0] === "openTab" && c[1].endsWith("browser-help.html#too-large")));
+  assert.ok(large.calls.some((c) => c[0] === "openTab" && c[1].endsWith("/extension#trouble")));
   ok("context menus: explicit links, a page's links, failures explained");
 }
