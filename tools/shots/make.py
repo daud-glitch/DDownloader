@@ -45,14 +45,15 @@ machine where that folder is free).
 `build` crops, annotates (drawn 4x larger, then scaled down: smooth edges) and writes lossless
 WebP at 1x: `cwebp -lossless -z 9 -metadata none` when cwebp is on PATH, Pillow's lossless WebP
 (method 6) otherwise, the same pixels either way. <id>.webp is the light picture, <id>-dark.webp
-the dark one. The site (tools/website/build.py) turns them into a <picture> that follows the
+the dark one. The separate ddownloader-site folder turns them into a <picture> that follows the
 visitor's theme; on GitHub the Markdown shows the light one.
 
 `check` fails when a page lacks one of its pictures, an alt text or caption differs from the
 list, a file is left over, or a picture is over 300 KB (#186's budget). It keeps every picture in
-docs/images and the site's website/assets/screens, browser and win within the budget too: none
-over 300 KB, no PNG where lossless WebP belongs (only the social card, the logo and the README's
-icons stay PNG), and none that nothing shows. CI runs it (.github/workflows/help-pictures.yml).
+docs/images within the budget too: none over 300 KB, no PNG where lossless WebP belongs (only
+the social card, the logo and the README's icons stay PNG), and none that nothing shows. CI runs
+it (.github/workflows/help-pictures.yml). (The old website/assets budget ended with the
+deleted website folder.)
 
 The main window's title shows the version: take the pictures again once the version is the
 release's.
@@ -86,7 +87,6 @@ root (PowerShell):
 
     gh run download <run id> -n docs-shots -D target\docs-shots-run
     python tools/shots/make.py docs target\docs-shots-run                  # docs/images/*.webp
-    python -I tools/website/screens.py target\docs-shots-run\site-dark --light target\docs-shots-run\docs
     Copy-Item -Recurse -Force target\docs-shots-run\help-raw\* target\shots\raw\
     python tools/shots/make.py build                                        # docs/images/help/*.webp
     python tools/shots/make.py check
@@ -103,7 +103,8 @@ Adding a picture
 2. `python tools/shots/make.py --only <id>`, then look at docs/images/help/<id>.webp.
 3. `python tools/shots/make.py snippet <id>` prints its Markdown; paste it into the page under
    its heading.
-4. `python tools/website/translate_site.py --all` translates its alt text and caption.
+4. (Site translations were made by the deleted tools/website/translate_site.py; the live
+   site's texts now live in the separate ddownloader-site folder.)
 
 
 In the Markdown
@@ -124,10 +125,10 @@ numbered list of a picture and its caption each):
        *What to do next.*
 
 `<!-- pictures -->` before a bulleted list does the same without numbers (pictures side by side
-that aren't steps, such as the themes). The site (tools/website/build.py) makes each a figure
-with its caption, with the picture's width and height (no layout shift), lazy loading after a
-page's first picture, and the night version beside it, shown with the site's dark theme (the
-visitor's system choice, or the header's switch). Clicking a picture opens it larger.
+that aren't steps, such as the themes). The separate ddownloader-site folder makes each a
+figure with its caption, with the picture's width and height (no layout shift), lazy loading
+after a page's first picture, and the night version beside it, shown with the site's dark theme
+(the visitor's system choice, or the header's switch). Clicking a picture opens it larger.
 
 
 Linux
@@ -135,9 +136,9 @@ Linux
 The list's pictures are Windows'. Linux differs where the desktop takes part (the tray, the file
 chooser, the window frames), and those can't be taken on a virtual screen: the WSL2 lab's Xvfb
 has no tray host and no desktop portal (tools/lab/wsl/setup.sh's header). The Linux pictures
-(docs/images/*-linux.webp, the site's website/assets/screens/*-linux-*.webp) are taken on a real
-desktop in the lab's virtual machines instead: tools/lab/linux-vm/docs-shots-host.ps1 (its
-header says how), GNOME for the whole list, KDE Plasma, Cinnamon and Xfce for their main window.
+(docs/images/*-linux.webp) are taken on a real desktop in the lab's virtual machines instead:
+tools/lab/linux-vm/docs-shots-host.ps1 (its header says how), GNOME for the whole list, KDE
+Plasma, Cinnamon and Xfce for their main window.
 """
 from __future__ import annotations
 
@@ -438,13 +439,12 @@ def docs(run: Path | None, extra: list[Path]) -> None:
         print(f"  {dst.relative_to(ROOT).as_posix():44} {img.size[0]}x{img.size[1]}  {dst.stat().st_size // 1024} KB")
 
 
-# ---- the budget: every picture in docs/images and website/assets ---------------------------------
+# ---- the budget: every picture in docs/images --------------------------------------------------
 
 # Pictures that stay PNG: the social card (og:image: some sites don't read WebP), the logo and
 # the icons the README shows.
 PNG_OK = {"docs/images/social-preview.png", "docs/images/logo.png"}
 PNG_DIRS = ("docs/images/icons/",)
-SCREEN_DIRS = ("website/assets/screens/", "website/assets/browser/", "website/assets/win/")
 TEXT = (".md", ".html", ".py", ".ps1", ".mjs", ".js", ".css", ".toml", ".yml", ".json", ".sh", ".rs", ".txt")
 
 
@@ -453,7 +453,7 @@ def budget() -> list[str]:
     files = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT,
                            capture_output=True, text=True, check=True).stdout.splitlines()
     pics = [f for f in files
-            if (f.startswith("docs/images/") and not f.startswith("docs/images/help/") or f.startswith(SCREEN_DIRS))
+            if f.startswith("docs/images/") and not f.startswith("docs/images/help/")
             and f.rsplit(".", 1)[-1].lower() in ("png", "webp", "jpg", "jpeg", "gif") and (ROOT / f).is_file()]
     corpus = []
     for f in files:
@@ -485,17 +485,6 @@ def check(shots: list[dict]) -> int:
     bad = []
     ids = {s["id"] for s in shots}
     for s in shots:
-        # A picture of the website's own (its Themes page, its feature pages): the file that
-        # lists it, which the site builds its alt text and caption from.
-        if s["page"].startswith("website/"):
-            site = ROOT / s["page"]
-            if not site.is_file():
-                bad.append(f"{s['id']}: no {s['page']}")
-            elif f"images/help/{s['id']}.webp" not in site.read_text("utf-8"):
-                bad.append(f"{s['id']}: not in {s['page']}")
-            if not (OUT / f"{s['id']}.webp").is_file():
-                bad.append(f"{s['id']}: {(OUT / (s['id'] + '.webp')).relative_to(ROOT)} missing")
-            continue
         page = DOCS / s["page"]
         if not page.is_file():
             bad.append(f"{s['id']}: no page {s['page']}")

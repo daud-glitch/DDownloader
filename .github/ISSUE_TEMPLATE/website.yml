@@ -1,5 +1,5 @@
 # Problems with www.ddownloader.tech. Each page's "Report a problem with this page" opens it
-# with the page filled in (tools/website/build.py: the id `page` is the URL's parameter).
+# with the page filled in (the id `page` is the URL's parameter).
 name: Website problem
 description: A mistake, a broken link or something hard to read on www.ddownloader.tech.
 labels: [website]

@@ -22,8 +22,8 @@ How DDownloader's pieces fit together.
 | `crates/torrent` | `mdm-torrent` | BitTorrent and magnet links through librqbit; web seeds (BEP 19 `url-list`, which librqbit 9.1 doesn't read) served to it as a peer of DDM's own on 127.0.0.1 that fetches the pieces asked for by HTTP ranges, librqbit checking each (`webseed.rs`) |
 | `crates/labserver` | `mdm-labserver` | An HTTP Range server with a request log and fault injection, Metalink documents of its files (`/metalink/`), mirrors as MirrorBrain and mirrorbits serve them (`/mirrorbrain/`, `dup=`, `digest=`), and an FTP/FTPS server with its own faults, for tests and benchmarks |
 | `extension/` | — | The Chromium (MV3) and Firefox extension |
-| `docs/` | — | The user guide and tutorials, this file, the benchmark data; the website makes the guide its help pages, which Help opens |
-| `website/` | — | www.ddownloader.tech's own pages (home, download, features, themes, FAQ); `tools/website/build.py` adds the help from `docs/` and the news from the CHANGELOG, in 22 languages, and GitHub Pages publishes it |
+| `docs/` | — | The user guide and tutorials, this file, the benchmark data; the separate `ddownloader-site` folder makes the guide its help pages, which Help opens |
+| `i18n/site/` | — | Leftover site translation catalogs from the deleted `tools/website/` builder; no code in this repository uses them now |
 
 Dependencies point inward: `app`, `cli`, `mcp`, `nmhost` and `remote` use `engine` and `ipc`; the engine knows
 nothing of the UI. The app sees the engine only through its events (progress, segment table
@@ -200,8 +200,6 @@ text's note says where it shows wherever its code sits.
 | `extension/video.js` (the button over videos) | its parts in `extension/video/`, which the three manifests load before it, in order: `address`, `qualities`, `look` (plain code and data), then `dock`, `place`, `ahead`, `picks`, each made once by video.js with its context (`ctx`: its state through accessors). Each part is a closure of its own, so a copy injected again into an open page declares nothing twice |
 | `tools/extension/test.mjs` (the extension's logic checks) | one module per area in `tools/extension/test/`, each running its checks as it is imported, in the runner's order: `parts`, `capture`, `toolbar`, `copies`, `requests`, `players`, `video-messages`, `tab-media`, `video-page`, `video-menu`, `proxy`, `refusals`, `page-scripts`, `options-general`, `status-page`; `harness` (the fake browser, its servers, set with `serve()`) and `helpers` are what they share |
 | `tools/extension/e2e.mjs` (the extension in real browsers) | its notes, the helpers other scripts import (re-exported), and the start; the run in `tools/extension/e2e/`: `base`, `chromium`, `firefox`, `app` (the test instance, another DDM), `windows`, `button`, `feeds`, `options`, `sites`, `proxy`, `cases/` (`downloads`, `players`, `media`, `extension`, joined in order by `run`), `host`, `run`. What `run()` learns as it starts is set through setters (`setData`…), as a module can't assign another's binding |
-| `tools/website/build.py` (the website's build) | the start (`main`); the build in `tools/website/sitebuild/`: `config` (paths, the release's facts, what the pages collect), `frame` (what every page shares), `people`, `help`, `pages`, `features`, `themes`, `finish` |
-| `website/styles.css` (the site's one stylesheet) | its parts in `website/styles/`, which `sitebuild/finish.py` joins in order (`STYLES`) into the one `/styles.css` pages ask for: `tokens`, `base`, `home`, `inner`, `download`, `features`, `narrow` |
 
 ### Themes
 
@@ -387,8 +385,8 @@ Every text the UI shows goes through `crate::i18n` (craft-i18n catalogs, `i18n/<
 each text (what it is, where it shows, its placeholders). `tools/i18n/translate.py` fills what
 the other catalogs lack (rows marked `#, machine`), following each language's style guide
 (`i18n/style.json`) and the glossary; a row a person reviewed is never replaced, and CI
-(`reviewed_guard.py`) fails a change that drops one. The website has its own catalogs
-(`i18n/site/`, `tools/website/translate_site.py`).
+(`reviewed_guard.py`) fails a change that drops one. The old website had its own catalogs
+(`i18n/site/`); the builder that used them was deleted, so no code here uses them now.
 
 ## Pictures
 
@@ -423,8 +421,8 @@ published ones are taken on GitHub's Windows runner (`docs-shots.yml`).
 
 `tools/contributors.py` reads who opened pull requests and issues, and who commented, from
 GitHub's public API (the maintainer, Claude and bots left out) for every place that thanks them:
-the website's home page, `/contributors.html` and each release on the News page (`build.py`, on
-every build), each release's notes (`release.yml`, the people active since the release before)
+the website's home page, `/contributors.html` and each release on the News page (the old
+`build.py`, on every build; that builder is deleted now, so the site side no longer runs), each release's notes (`release.yml`, the people active since the release before)
 and the README (`python tools/contributors.py readme` at each release's preparation: its round
 photos are committed in `art/contributors/`, since GitHub can't round a picture in a README).
 

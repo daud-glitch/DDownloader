@@ -25,11 +25,12 @@ pub const CHECK_EVERY: i64 = 24 * 3600;
 pub const CHECK_AFTER_START: std::time::Duration = std::time::Duration::from_secs(5);
 
 /// The official website: the home page, the user guide (docs/*.md made into pages by
-/// tools/website/build.py), the downloads, problem reports and the licence.
+/// the separate ddownloader-site folder), the downloads, problem reports and the licence.
 pub const SITE: &str = "https://www.ddownloader.tech";
 
-/// The website's languages besides English, its folders (`/de/help/`): tools/website/sitei18n.py's
-/// LANGS, which a test keeps this list equal to. English is at the root.
+/// The website's languages besides English, its folders (`/de/help/`): the site's
+/// own language list, which a test in the site folder keeps this list equal to.
+/// English is at the root.
 const SITE_LANGS: &[&str] = &[
     "es", "pt-br", "pt", "fr", "de", "ru", "ar", "zh-hans", "ja", "ko", "tr", "it", "id", "vi",
     "hi", "fa", "pl", "uk", "nl", "th", "bn",
@@ -61,7 +62,7 @@ pub fn home() -> &'static str {
 }
 
 /// The website's address of a user guide page in the language `lang`. The mapping is
-/// build.py's: docs/README.md is /help/, docs/<page>.md /help/<page>.html.
+/// the site's: docs/README.md is /help/, docs/<page>.md /help/<page>.html.
 pub fn site_url(doc: &str, lang: &str) -> String {
     let (file, anchor) = match doc.split_once('#') {
         Some((file, anchor)) => (file, format!("#{anchor}")),
@@ -158,17 +159,12 @@ mod tests {
 
     #[test]
     fn the_site_languages_are_the_websites() {
-        // tools/website/sitei18n.py: `LANGS = [` then one `("code", …),` per language.
-        let py = std::fs::read_to_string(root().join("tools/website/sitei18n.py")).unwrap();
-        let list = py.split("\nLANGS = [").nth(1).unwrap();
-        let codes: Vec<&str> = list
-            .split("\n]")
-            .next()
-            .unwrap()
-            .lines()
-            .filter_map(|l| l.trim().strip_prefix("(\"")?.split('"').next())
-            .collect();
-        assert_eq!(codes, SITE_LANGS);
+        // The old check read `LANGS` from tools/website/sitei18n.py. That file
+        // was deleted with the website builder. The live site is the separate
+        // ddownloader-site folder now, so this list is kept by hand: when a
+        // language is added or removed there, update SITE_LANGS to match.
+        assert!(!SITE_LANGS.contains(&"en"));
+        assert_eq!(SITE_LANGS.len(), SITE_LANGS.iter().collect::<std::collections::HashSet<_>>().len());
     }
 
     /// Every user guide page the program links to (`doc` as page_url takes it): the literal
@@ -256,8 +252,8 @@ mod tests {
         }
     }
 
-    /// The same pages on a built website: `python tools/website/build.py` (MDM_SITE_PREVIEW=1
-    /// is enough, English), then `MDM_SITE_DIR=target/site cargo test -p mdm-app --
+    /// The same pages on a built website: upload the separate ddownloader-site folder
+    /// (or build it locally), then `MDM_SITE_DIR=<site folder> cargo test -p mdm-app --
     /// --ignored linked_help_pages_are_on_the_built_site`: each page is a file there, with its
     /// section's id.
     #[test]

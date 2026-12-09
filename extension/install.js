@@ -21,7 +21,7 @@ const RELEASES = "https://www.ddownloader.tech/releases/latest";
 const FAST = 2000;
 const SLOW = 5000;
 
-// This computer's system, as the website's download page reads it (website/main.js detect):
+// This computer's system, as the website's download page reads it:
 // "windows", "macos", "linux", or "other" (a phone, a tablet, a Chromebook: DDM runs on none).
 function systemOf(nav) {
   const uad = nav.userAgentData;

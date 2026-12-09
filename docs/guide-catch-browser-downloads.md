@@ -8,7 +8,7 @@ Set up the extension once, and every download link you click in Firefox, Chrome,
 
 On Windows, DDM must be installed with the setup, with **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. It is ticked by default. If you're not sure, run the setup again. A portable copy can't do this. On Linux and macOS, start DDM once: it sets browser integration up itself.
 
-DDM's **Add DDownloader to your browser** window, which opens at each start until a browser's extension has reached DDM (and from the setup's last page), walks you through the steps below. Chrome, Edge, Brave, Opera, Vivaldi and Helium add the extension from the Chrome Web Store; it also comes with DDM, in its folder, for Firefox and for a browser that can't use its store.
+DDM's **Add DDownloader to your browser** window, which opens at each start until a browser's extension has reached DDM (and from the setup's last page), walks you through the steps below. Chrome, Edge, Brave, Opera, Vivaldi and Helium add the extension from the Chrome Web Store, and Firefox, Zen and LibreWolf from Firefox Add-ons; it also comes with DDM, in its folder, for a browser that can't use its store.
 
 Once it is set up, a download link goes like this:
 
@@ -44,7 +44,11 @@ That copy updates with DDM: a new DDM replaces its files, and the browser uses t
 
 ## In Firefox
 
-Firefox installs only add-ons signed by Mozilla, and DDownloader's add-on isn't listed on addons.mozilla.org yet. Until it is:
+1. In DDM's **Add DDownloader to your browser** window, click **Add the extension** beside Firefox. It opens [the add-on's page](https://addons.mozilla.org/firefox/addon/ddownloader/) in Firefox; you can also open that page yourself. Zen and LibreWolf install it from the same page.
+2. Click **Add to Firefox**, then **Add**. Firefox keeps it installed and updates it by itself.
+3. DDM's window says **Connected**.
+
+If Firefox won't install it (a version older than 140, or a browser your workplace manages), add the file that comes with DDM:
 
 - **Firefox Developer Edition, Nightly or ESR:** open `about:config`, set `xpinstall.signatures.required` to `false`, then open `about:addons`, click the gear, **Install Add-on From File…**, and choose `extension\ddm-firefox.xpi` in DDM's folder.
 - **Any Firefox, until it closes:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose the same `extension\ddm-firefox.xpi`.

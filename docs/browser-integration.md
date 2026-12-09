@@ -13,19 +13,21 @@ Browsers built on them work too: Chromium and Helium take the extension as Chrom
 Browser integration has two parts: a small helper program that the browser talks to, and the extension itself.
 
 1. Install DDM with the setup and keep **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. This registers the helper. (The portable copy can't do this; see [Portable mode](portable.md).) On Linux and macOS DDM registers it itself, each time it starts, for the browsers installed then.
-2. Add the extension to each browser you use, as below. Chrome, Edge, Brave, Opera and Vivaldi take it from the Chrome Web Store. For Firefox (until addons.mozilla.org lists it) and for a browser that can't use its store, it also comes with DDM, in the `extension` folder where DDM is installed, and as its own download with every release. Until a browser's extension has reached DDM, DDM's **Add DDownloader to your browser** window opens at each start (and from the setup's last page, **Add DDownloader to my browser**): it lists the browsers it found, and **Add the extension** opens its page in the store (Firefox: **Show me how** opens these steps). **Don't ask again** stops the window.
+2. Add the extension to each browser you use, as below. Chrome, Edge, Brave, Opera and Vivaldi take it from the Chrome Web Store, and Firefox, Zen and LibreWolf from Firefox Add-ons. For a browser that can't use its store, it also comes with DDM, in the `extension` folder where DDM is installed, and as its own download with every release. Until a browser's extension has reached DDM, DDM's **Add DDownloader to your browser** window opens at each start (and from the setup's last page, **Add DDownloader to my browser**): it lists the browsers it found, and **Add the extension** opens its page in the store. **Don't ask again** stops the window.
 
 ![Add DDownloader to your browser: each browser found, with a button to add the extension to it](images/help/browser-offer.webp)
 *DDM's own window lists each browser it found, with the way to add the extension to it.*
 
 ### Firefox
 
-Firefox 140 or later is needed. Firefox installs only add-ons Mozilla has signed, and DDownloader's add-on isn't on addons.mozilla.org yet. Until it is, its file is `extension\ddm-firefox.xpi` in DDM's folder (and `...-extension-firefox.xpi` with every release):
+Firefox 140 or later is needed. Add it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/ddownloader/): **Add to Firefox** installs it, and Firefox keeps it up to date. DDM's **Add DDownloader to your browser** window opens that page in each browser of Firefox's family it finds (**Add the extension** beside the browser). Zen and LibreWolf install it from the same page.
+
+If Firefox won't install it (a version older than 140, or a browser your workplace manages), its file is `extension\ddm-firefox.xpi` in DDM's folder (and `...-extension-firefox.xpi` with every release):
 
 - **Firefox Developer Edition, Nightly or ESR:** open `about:config`, set `xpinstall.signatures.required` to `false`, then open `about:addons`, click the gear, **Install Add-on From File…**, and choose the file.
 - **Any Firefox, until it closes:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose the same file.
 
-Once it is listed on addons.mozilla.org, **Add to Firefox** on its page installs it for good, and Firefox keeps it updated; Zen and LibreWolf install it from the same page.
+Keep one copy only: if you added the file by hand and then the store's, remove the one you added by hand.
 
 ### Chrome, Edge, Brave, Opera and Vivaldi
 

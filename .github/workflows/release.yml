@@ -418,6 +418,5 @@ jobs:
             Set-Content -Encoding utf8 notes.md ($invite + $thanks.Trim())
             gh release create "${{ github.ref_name }}" --latest --title $title --notes-file notes.md --generate-notes $all
           }
-          # The website links to the latest published release: rebuild it now that the files are
-          # there (a release made with this token starts no workflow by itself).
-          gh workflow run pages.yml --ref main
+          # The website lives in the separate ddownloader-site folder now. It is uploaded
+          # by hand, so no rebuild is started here (the old pages.yml workflow is deleted).

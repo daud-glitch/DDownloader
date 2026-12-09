@@ -1,12 +1,13 @@
-# The README's, docs/' and the site's screenshots (tools/lab/docs-shots.ps1), taken on GitHub's
+# The README's and docs/' screenshots (tools/lab/docs-shots.ps1), taken on GitHub's
 # Windows runner: a stock Windows, so the file icons in them are Windows' own, not those of
 # programs someone installed. Run by hand (Actions → Docs screenshots → Run workflow) or by a
 # push to a docs-shots/** branch. Never on other pushes or pull requests. The PNGs come back as
 # the "docs-shots" artifact, with what the runner had (screen, DPI, fonts, file associations).
 # A person makes the pictures of them (tools/shots/make.py's docstring says how):
-# `python tools/shots/make.py docs <artifact>` (docs/images/*.webp), `python
-# tools/website/screens.py <artifact>/site-dark --light <artifact>/docs` (the site's), and the
+# `python tools/shots/make.py docs <artifact>` (docs/images/*.webp), and the
 # help pages' from help-raw/ (into target/shots/raw, then `python tools/shots/make.py build`).
+# The site's own screenshots were made with the deleted tools/website/screens.py; the site now
+# lives in the separate ddownloader-site folder.
 name: Docs screenshots
 
 on:

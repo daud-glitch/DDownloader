@@ -5,8 +5,9 @@ rendered by resvg; our own pictures, nothing taken from any other program.
 
     python tools/readme/icons.py
 
-Writes docs/images/icons/<name>.png (256 px, the README) and website/assets/icons/<name>.webp
-(192 px), and keeps each SVG in tools/readme/icons/.
+Writes docs/images/icons/<name>.png (256 px, the README), and keeps each SVG in
+tools/readme/icons/. (The old website/assets/icons WebP copy ended with the deleted
+website folder.)
 """
 
 import sys
@@ -146,7 +147,6 @@ def main():
         svg = cl.svg_doc(256, body, defs)
         im = cl.rasterise(svg, 256, keep=SRC / f"{name}.svg")
         im.save(ROOT / "docs" / "images" / "icons" / f"{name}.png", optimize=True)
-        cl.rasterise(svg, 192).save(ROOT / "website" / "assets" / "icons" / f"{name}.webp", lossless=True, method=6)
         print(f"wrote {name}")
 
 

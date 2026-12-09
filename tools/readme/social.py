@@ -1,5 +1,5 @@
 """The repository's social preview (GitHub → Settings → Social preview; 1280×640), also the
-website's og:image (tools/website/build.py copies it to assets/social.png): the app icon, the
+website's og:image (the separate ddownloader-site folder now serves this picture): the app icon, the
 name, the one-line promise and the main window, on the icon's night sky. Built from the repo's
 own files:
 

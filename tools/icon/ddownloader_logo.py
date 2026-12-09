@@ -7,8 +7,7 @@ Reads and writes:
 - crates/app/assets/icons/app/mdm-<size>.png, mark-<size>.png and mdm.ico (the app's own)
 - extension/icons/icon-<size>.png and icon-off-<size>.png
 - art/DDownloader.png (the 1024 px master), art/DDownloader (macOS).png and art/icon-preview.png
-- website/assets/logo-256.webp, logo-640.png, logo-64.png, apple-touch-icon.png, favicon-32.png
-  and favicon.ico
+- (the old website/assets logo copies ended with the deleted website folder)
 - tools/installer/wizard/side-<w>x<h>.png and small-<n>.png (the Setup wizard's panels)
 """
 
@@ -20,7 +19,6 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "crates" / "app" / "assets" / "icons" / "app"
 EXT = ROOT / "extension" / "icons"
-WEB = ROOT / "website" / "assets"
 ART = ROOT / "art"
 WIZ = ROOT / "tools" / "installer" / "wizard"
 
@@ -235,7 +233,7 @@ def preview(sides) -> Image.Image:
 
 
 def main() -> None:
-    for d in (APP, EXT, WEB, ART, WIZ):
+    for d in (APP, EXT, ART, WIZ):
         d.mkdir(parents=True, exist_ok=True)
 
     app_sides = [16, 20, 24, 32, 40, 48, 64, 128, 256]
@@ -258,18 +256,6 @@ def main() -> None:
     tile(1024).save(ART / "DDownloader.png")
     square(1024).save(ART / "DDownloader (macOS).png")
     preview(app_sides).save(ART / "icon-preview.png")
-
-    tile(256).save(WEB / "logo-256.webp", lossless=True)
-    tile(640).save(WEB / "logo-640.png")
-    tile(64).save(WEB / "logo-64.png")
-    square(180).save(WEB / "apple-touch-icon.png")
-    tile(32).save(WEB / "favicon-32.png")
-    ico = [tile(s) for s in [16, 32, 48, 64]]
-    ico[-1].save(
-        WEB / "favicon.ico",
-        sizes=[(s, s) for s in [16, 32, 48, 64]],
-        append_images=ico[:-1],
-    )
 
     write_wizard()
     print("icons written")

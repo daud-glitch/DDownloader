@@ -1,4 +1,4 @@
-"""Turn a bench.py run into statistics: website/bench/results.json and a Markdown report.
+"""Turn a bench.py run into statistics: a Markdown report (and docs/bench/<run>/ with --publish).
 
     python tools/bench/report.py .study/bench/<run> [--publish]
 
@@ -12,7 +12,8 @@ deviation, min, max and a bootstrap 95% confidence interval of the median; betwe
 ratio of medians (IDM / DDM) with a bootstrap 95% interval and a two-sided Mann-Whitney U test.
 Warm-up runs are excluded; failed runs are counted and reported, never dropped silently.
 
-The report is <run>/REPORT.md; --publish copies the run to website/bench/ and docs/bench/<run>/.
+The report is <run>/REPORT.md; --publish copies the run to docs/bench/<run>/ (the old
+website/bench/ copy ended with the deleted website folder).
 When a run is published as part of a dated speed write-up (docs/bench/speed-<date>.md), its
 report is folded into that write-up instead of kept as a REPORT.md of its own; only the run the
 site's benchmark page reads (docs/bench/run5/REPORT.md) stays a file.
@@ -72,7 +73,7 @@ def describe(x):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run")
-    ap.add_argument("--publish", action="store_true", help="copy results into website/bench and docs/bench")
+    ap.add_argument("--publish", action="store_true", help="copy results into docs/bench")
     ap.add_argument("--status", choices=("final", "preliminary"), default="final",
                     help="preliminary: the site says a full re-run is coming")
     ap.add_argument("--provisional", action="append", default=[], metavar="SCENARIO=NOTE",
@@ -165,14 +166,11 @@ def main():
     print("\n".join(lines))
 
     if args.publish:
-        site = ROOT / "website" / "bench"
-        site.mkdir(parents=True, exist_ok=True)
-        shutil.copy(run / "results.json", site / "results.json")
         docs = ROOT / "docs" / "bench" / run.name
         docs.mkdir(parents=True, exist_ok=True)
         for f in ("results.json", "REPORT.md", "environment.json", "runs.json", "server.jsonl"):
             shutil.copy(run / f, docs / f)
-        print(f"published to {site} and {docs}")
+        print(f"published to {docs}")
 
 
 if __name__ == "__main__":

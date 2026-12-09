@@ -9,8 +9,9 @@ do (accounts, store forms, payments). Secrets are named here, never written here
 | Signed releases, DDM updating itself | on from 0.6.2 (the `MDM_RELEASE_KEY` secret) | automatic |
 | Browser extension in each release's files | automatic | Release workflow |
 | Extension in the Chrome Web Store | listed (submitted 2026-11-22) | done: `STORE_LISTED = true` |
-| Extension in Edge Add-ons / Firefox add-ons | not listed yet | you: one form per store (Edge also installs from the Chrome Web Store) |
-| Website (https://www.ddownloader.tech) | online: GitHub Pages, DNS in Vercel | automatic |
+| Extension on addons.mozilla.org (Firefox add-ons) | listed (Dec 2026) | done: `FIREFOX_PAGE` in `crates/ipc/src/extension.rs` |
+| Extension in Edge Add-ons | not listed yet | you: one form per store (Edge also installs from the Chrome Web Store) |
+| Website (https://www.ddownloader.tech) | online in the separate `ddownloader-site` folder, outside this repository | by hand: upload that folder |
 | Windows code signing (no SmartScreen warning) | not set up | optional, a certificate |
 | Private vulnerability reporting, Dependabot alerts | on (since 2026-11-22) | done |
 
@@ -34,6 +35,45 @@ do (accounts, store forms, payments). Secrets are named here, never written here
 Check a release by hand: download `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`, then
 `gpg --import ddownloader-release-public.asc` and `gpg --verify SHA256SUMS.txt.sig SHA256SUMS.txt`
 (must say *Good signature from "DDownloader Releases"*).
+
+## 1b. Building the Windows installer on this computer
+
+A release does not have to wait for GitHub Actions. The same installer can be built here.
+
+**What the computer needs** (once):
+
+- **Visual Studio 2022 Build Tools** at `D:\VSBuildTools`, with the **Desktop development with
+  C++** workload (VCTools) and the **Windows 11 SDK**. Its `cl.exe` and `link.exe` are in
+  `D:\VSBuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\`. To install or repair it, run
+  `tmp\vs_BuildTools.exe` as administrator with:
+  ```
+  --quiet --norestart --nocache --installPath "D:\VSBuildTools"
+  --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended
+  ```
+  The Windows SDK goes to `C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0`; the build
+  fails until that folder has `um` and `ucrt` in it.
+- **Inno Setup 6**, found at `%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe`.
+- Rust's MSVC toolchain: `rustup default stable-x86_64-pc-windows-msvc`.
+
+**Check the toolchain** with one small crate (a few minutes):
+```
+cargo build --release -p mdm-nmhost
+```
+If it says `link: extra operand`, cargo used Git's `link.exe` instead of Microsoft's. Run the
+build from a **x64 Native Tools Command Prompt for VS 2022** (or put the MSVC `bin` folder first
+on `PATH`).
+
+**Build the installer** (about 10 minutes):
+```
+powershell -NoProfile -File tools/installer/build.ps1
+```
+It writes to `target/dist/`: `DDownloader-<version>-setup.exe`, the portable and plain zips, and
+`SHA256SUMS.txt`. The version comes from `Cargo.toml`, so set it first (step 2 above).
+`-NoBuild` uses programs that are already built.
+
+These files are unsigned, so Windows SmartScreen warns until code signing is set up
+(section 5). The GitHub release is still the place people download from: upload these files to
+the release, or let the workflow build them.
 
 ## 2. The release key
 
@@ -92,7 +132,7 @@ ask for: https://www.ddownloader.tech/privacy.html
    `STORE_ID` in `crates/ipc/src/extension.rs` (so the native host serves the store's copy the
    moment it is published) and the repository variable `CWS_EXTENSION_ID`. **Listed:**
    `STORE_LISTED = true` in `crates/ipc/src/extension.rs`, so the website's Add to Chrome
-   buttons and wording follow it (the Website workflow), DDM's window offers the store's copy,
+   buttons and wording follow it, DDM's window offers the store's copy,
    Chrome is offered it at its next start, and the user guide gives the store's steps first
    (Load unpacked only for a browser that can't use its store).
 7. Automatic uploads with each release (optional): in Google Cloud, a project with the **Chrome
@@ -130,10 +170,13 @@ ask for: https://www.ddownloader.tech/privacy.html
    Management*), license (*GPL-3.0-or-later*), support and homepage links, the privacy policy,
    screenshots, and the notes for the reviewer: all in [Store listing texts](#store-listing-texts).
    Submit.
-5. Once approved, its page (`https://addons.mozilla.org/firefox/addon/<its-slug>/`) goes into
-   `crates/ipc/src/extension.rs` as `FIREFOX_PAGE`, then release (DDM's Firefox setup then opens
-   it; the website follows it by itself; the guide's Firefox steps, in the same files as for the
-   Chrome Web Store and `docs/browser-help.md`, go back to **Add to Firefox**). The add-on's ID is already fixed in the package: `integration@ddownloader.tech`.
+5. **Done:** the add-on is listed at https://addons.mozilla.org/firefox/addon/ddownloader/ (its
+   ID, `integration@ddownloader.tech`, is fixed in the package). Its page is `FIREFOX_PAGE` in
+   `crates/ipc/src/extension.rs`, so DDM's Firefox setup opens it, and the website's Add to
+   Firefox buttons follow it. New versions: upload the new
+   `.xpi` on the add-on's **Manage versions** page (or automatically, with the secrets below).
+   The listing's licence must say GNU GPL v3.0 or later (it says *All Rights Reserved* until it
+   is set in the developer hub).
 6. Automatic submissions with each release (optional): Developer Hub → **Tools → Manage API
    Keys** → generate; save them yourself:
    ```
@@ -149,17 +192,14 @@ with the Chrome Web Store zip; its ID goes into `OTHER_STORE_IDS` in place of
 
 ## 4. The website
 
-The site is at **https://www.ddownloader.tech**, a subdomain of the maintainer's own domain
-kavangi.co.ke. The **Website** workflow builds it on every change to `website/`, `docs/` or the
-changelog, and once a day, and GitHub Pages publishes it.
+The site is at **https://www.ddownloader.tech**. Its code is not in this repository. It lives in
+the separate `ddownloader-site` folder next to this repository, and the maintainer uploads that
+folder to the server by hand. The `website/` folder and the `tools/website/` builder that used
+to be here were deleted, so this repository no longer builds or publishes the site.
 
-- **DNS:** kavangi.co.ke's DNS is in Vercel (the team "DANIEL MWENDWA's projects"). One record
-  makes the subdomain: `ddownloader` CNAME `riskraptor.github.io`. It is more specific than the
-  domain's wildcard, so it wins over it; the domain's CAA records already allow Let's Encrypt,
-  which GitHub uses for the certificate.
-- **GitHub Pages:** Settings → Pages: Source **GitHub Actions**, custom domain
-  `www.ddownloader.tech`, **Enforce HTTPS**. The site is made for that address (`SITE` in
-  `tools/website/build.py` and `crates/app/src/help/mod.rs`; the `CNAME` file `build.py` writes).
+- **DNS:** kavangi.co.ke's DNS is in Vercel (the team "DANIEL MWENDWA's projects"). The host
+  serves the uploaded `ddownloader-site` folder at `www.ddownloader.tech`.
+- **Address:** the site is made for that address (`SITE` in `crates/app/src/help/mod.rs`).
 - **Google Search Console:** kavangi.co.ke is a verified Domain property of the Google account
   that owns the Chrome Web Store listing (a `google-site-verification` TXT record in Vercel: keep
   it), with the site's `sitemap.xml` submitted. That verification is what the Web Store's
@@ -169,18 +209,15 @@ changelog, and once a day, and GitHub Pages publishes it.
 - **The app and the extension** link to it (`SITE_LIVE` in `crates/app/src/help/mod.rs`, the
   extension's `HELP` in `extension/background/core.js` and `popup.js`, `homepage_url` in its
   manifests).
-- **Visit counts** (optional): off. With a Statcounter project of your own, set the repository
-  variables `STATCOUNTER_PROJECT` and `STATCOUNTER_SECURITY`, and give
-  `website/content/privacy.md`'s "This website" section its paragraph about it again.
+- **Visit counts** (optional): off. If you add one, add it in the `ddownloader-site` folder,
+  not in this repository.
 - **ddownloader.com**, the address the original plan named, is not registered: DDM
   0.6.0 and 0.6.1 still open it from their Help menu (0.6.2 and later open GitHub, then this
   site). Registering it some day and forwarding it to the site would catch those clicks.
 
-New or changed English on the site is translated with `python tools/website/translate_site.py
---all` (`--status` shows what each language lacks); until then those sentences show in English.
-Without an OpenRouter key: `--all --export DIR` writes what each language lacks, translators write
-`DIR/out/<code>.out.json`, and `--all --import DIR` checks and keeps their answers, as the app's
-`tools/i18n/translate.py` does.
+The old site translation tool (`tools/website/translate_site.py`) was deleted with the builder.
+Site texts now live only in the `ddownloader-site` folder. The `i18n/site/` catalogs in this
+repository are left over from the old builder and are no longer used by any code here.
 
 ## 4b. Security reports
 
@@ -193,9 +230,9 @@ Secret scanning and push protection were on already.
 ## 4c. Donations (optional)
 
 DDownloader has no donation page yet, so the site shows no Sponsor button and the repository none.
-With one of your own (GitHub Sponsors, for example): set the repository variable
-`SPONSORS_URL` to its address (the site's header, footer and home page then show it), and add
-`.github/FUNDING.yml` (`github: <your login>`) for the repository's Sponsor button.
+With one of your own (GitHub Sponsors, for example): add the link in the `ddownloader-site`
+folder for the site, and add `.github/FUNDING.yml` (`github: <your login>`) for the repository's
+Sponsor button.
 
 ## 5. Windows code signing (optional)
 

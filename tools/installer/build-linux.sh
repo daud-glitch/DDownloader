@@ -5,8 +5,9 @@
 #   DDownloader-<version>-linux-x86_64.tar.gz          the plain programs
 #   DDownloader-<version>-linux-x86_64.deb             Debian, Ubuntu, Mint
 #   DDownloader-<version>-linux-x86_64.rpm             Fedora, RHEL, openSUSE
-# Update now (crates/tools/src/update/mod.rs), the website (tools/website/build.py) and the docs
-# look for these names, and still for the "-experimental" ones of older releases.
+# Update now (crates/tools/src/update/mod.rs) and the docs
+# look for these names, and still for the "-experimental" ones of older releases. (The website
+# now lives in the separate ddownloader-site folder.)
 # Needs: cargo, pwsh (the extension), python3 with Pillow (the icon), dpkg-deb, rpmbuild, network access (appimagetool is fetched),
 # and zsyncmake if the appimagetool fetched doesn't write the .zsync itself.
 # Build on the oldest Ubuntu you want to support: the programs need its glibc or newer.
