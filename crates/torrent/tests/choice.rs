@@ -200,11 +200,17 @@ async fn only_the_ticked_files_reach_the_folder() {
     .await;
     assert_eq!(s.total, size(e2) + size(e3));
     let (_, chosen, _) = leecher.files(&hash).unwrap();
-    assert_eq!(chosen, Some(vec![ix(e2), ix(e3)]));
+    assert_eq!(
+        chosen.map(|v| v.into_iter().collect::<HashSet<_>>()),
+        Some(set(&[ix(e2), ix(e3)]))
+    );
     // Add trackers (added again, its pieces kept): the same.
     leecher.readd(&hash, &pack.torrent, false).await.unwrap();
     let (_, chosen, _) = leecher.files(&hash).unwrap();
-    assert_eq!(chosen, Some(vec![ix(e2), ix(e3)]));
+    assert_eq!(
+        chosen.map(|v| v.into_iter().collect::<HashSet<_>>()),
+        Some(set(&[ix(e2), ix(e3)]))
+    );
     for n in [e1, sample, nfo] {
         assert!(!out.join(n).exists(), "{n} still isn't in the folder");
     }
