@@ -29,8 +29,9 @@ pub const CHECK_AFTER_START: std::time::Duration = std::time::Duration::from_sec
 pub const SITE: &str = "https://www.ddownloader.tech";
 
 /// The website's languages besides English, its folders (`/de/help/`): the site's
-/// own language list, which a test in the site folder keeps this list equal to.
-/// English is at the root.
+/// translation catalogs (`i18n/site/<code>.json` in this repository), one file per
+/// language. `the_site_languages_are_the_websites` keeps this list equal to them.
+/// English is at the root and has no catalog.
 const SITE_LANGS: &[&str] = &[
     "es", "pt-br", "pt", "fr", "de", "ru", "ar", "zh-hans", "ja", "ko", "tr", "it", "id", "vi",
     "hi", "fa", "pl", "uk", "nl", "th", "bn",
@@ -159,12 +160,28 @@ mod tests {
 
     #[test]
     fn the_site_languages_are_the_websites() {
-        // The old check read `LANGS` from tools/website/sitei18n.py. That file
-        // was deleted with the website builder. The live site is the separate
-        // ddownloader-site folder now, so this list is kept by hand: when a
-        // language is added or removed there, update SITE_LANGS to match.
-        assert!(!SITE_LANGS.contains(&"en"));
-        assert_eq!(SITE_LANGS.len(), SITE_LANGS.iter().collect::<std::collections::HashSet<_>>().len());
+        // The site's languages besides English: one translation catalog per language
+        // in i18n/site/<code>.json. This list must equal those codes, so adding or
+        // removing a language there fails here until SITE_LANGS is updated to match.
+        let dir = root().join("i18n").join("site");
+        let mut codes: Vec<String> = Vec::new();
+        for e in std::fs::read_dir(&dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())) {
+            let path = e.unwrap().path();
+            if path.extension().is_some_and(|x| x == "json") {
+                codes.push(path.file_stem().unwrap().to_str().unwrap().to_owned());
+            }
+        }
+        codes.sort();
+        let mut langs: Vec<String> = SITE_LANGS.iter().map(|s| s.to_string()).collect();
+        langs.sort();
+        assert_eq!(
+            langs, codes,
+            "SITE_LANGS (help/mod.rs) != i18n/site/*.json codes"
+        );
+        assert!(
+            !SITE_LANGS.contains(&"en"),
+            "English is at the root, with no catalog"
+        );
     }
 
     /// Every user guide page the program links to (`doc` as page_url takes it): the literal
