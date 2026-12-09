@@ -133,10 +133,11 @@ pub fn own_taskbar_group(hwnd: isize, id: &str) {
         }
         std::ptr::copy_nonoverlapping(wide.as_ptr(), mem, wide.len());
         let mut pv = PROPVARIANT::default();
-        let vt = std::ptr::addr_of_mut!(pv.Anonymous).cast::<u16>();
-        std::ptr::write(vt, VT_LPWSTR.0);
-        let pwsz = std::ptr::addr_of_mut!(pv.Anonymous.Anonymous.Anonymous.pwszVal);
-        std::ptr::write(pwsz, PWSTR(mem));
+        // The variant body starts at the first field. VT_LPWSTR is at offset 0; pwszVal is
+        // after vt and the three reserved u16s, at offset 8.
+        let body = std::ptr::addr_of_mut!(pv.Anonymous).cast::<u8>();
+        std::ptr::write(body.cast::<u16>(), VT_LPWSTR.0);
+        std::ptr::write(body.add(8).cast::<PWSTR>(), PWSTR(mem));
         let key = APP_ID;
         let _ = store.SetValue(&key, &pv);
         let _ = store.Commit();
