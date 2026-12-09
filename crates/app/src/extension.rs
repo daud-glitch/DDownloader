@@ -318,7 +318,7 @@ impl Extension {
         let y = h - 36.0;
         // The fallback, when a store can't be used (a managed browser, a store turned off): the
         // tutorial, which adds it by hand.
-        if store.is_some()
+        if (store.is_some() || mdm_ipc::extension::firefox_page().is_some())
             && winui::link(
                 ui,
                 &p,

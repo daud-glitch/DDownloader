@@ -3,6 +3,15 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
+## [1.0.1] - 2026-12-09
+
+### Browser integration
+
+- **Firefox's add-on is on addons.mozilla.org:** DDM's **Add DDownloader to your browser** window
+  opens its page in Firefox, Zen and LibreWolf, where **Add to Firefox** installs it and keeps it
+  up to date. The website's Add to Firefox and its help pages say the same. A Firefox that won't
+  use the store still takes the `.xpi` that comes with DDM.
+
 ## [2.1.0] - 2026-11-29
 
 ### Watch

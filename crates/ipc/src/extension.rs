@@ -18,8 +18,9 @@ pub const STORE_LISTED: bool = true;
 /// listed there, never served then (`valid_id`).
 pub const OTHER_STORE_IDS: [&str; 2] = ["EDGE_ADDONS_ID_PENDING", "OPERA_ADDONS_ID_PENDING"];
 /// The Firefox add-on's page on addons.mozilla.org, once it is listed there (Firefox then installs
-/// and updates it from there); empty until then, and [`firefox_page`] is `None`.
-pub const FIREFOX_PAGE: &str = "";
+/// and updates it from there); empty until then, and [`firefox_page`] is `None`. Listed on
+/// 2026-12-05: the app's Firefox rows, and the website's Add to Firefox, open it.
+pub const FIREFOX_PAGE: &str = "https://addons.mozilla.org/firefox/addon/ddownloader/";
 
 /// The Firefox add-on's page, once listed.
 pub fn firefox_page() -> Option<&'static str> {
