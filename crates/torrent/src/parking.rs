@@ -8,7 +8,7 @@
 //! made and what was kept goes into it; unticked once nothing but what its neighbours share is
 //! in it (none of its own pieces downloaded), a file DDM made leaves the folder again. An
 //! unticked file already there with something in it (an earlier choice's download, or the
-//! person's own file Add torrent asked about) is opened as before; an empty one (DDM 2.0 made
+//! person's own file Add torrent asked about) is left untouched; an empty one (DDM 2.0 made
 //! them) is taken away.
 //!
 //! What is kept of a file: its first piece's part ("head", from its start to the end of the piece
@@ -516,9 +516,9 @@ impl TorrentStorage for Storage {
                     continue;
                 }
                 kind[i] = match there {
-                    // Unticked, with something in it: an earlier choice's download, or a file
-                    // that was there and the person chose to use (Add torrent asks): kept open.
-                    Some(m) if m.len() > 0 => Route::Real,
+                    // Unticked, nonempty: preserve the existing file. Shared piece bytes
+                    // go to private storage, not into the existing file.
+                    Some(m) if m.len() > 0 => Route::Parked,
                     // Empty: what librqbit made of an unticked file before (DDM 2.0): taken away.
                     Some(_) => {
                         if std::fs::remove_file(&path).is_ok() {
