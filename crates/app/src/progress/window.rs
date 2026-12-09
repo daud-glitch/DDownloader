@@ -237,6 +237,10 @@ impl Progress {
                 && let Some(h) =
                     crate::win32::thin_frame(&title_now, shown, scale, want.2.as_deref())
             {
+                // A button of its own on the taskbar, beside DDM's: minimized, the download's
+                // window is not only one more thumbnail of the main window's button (the
+                // person found it gone from the taskbar).
+                crate::win32::own_taskbar_group(h, "MuhammadDaud.DDownloader.Download");
                 ctx.data_mut(|d| {
                     d.insert_temp(key.with("framed"), want);
                     d.insert_temp(key.with("hwnd"), h);

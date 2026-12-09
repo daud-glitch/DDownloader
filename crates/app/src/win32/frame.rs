@@ -482,6 +482,15 @@ pub fn thin_frame(
         } else {
             SetWindowSubclass(hwnd, Some(thin_frame_proc), 0x1d6, 0);
         }
+        // Its own taskbar button, kept while it is minimized: framed without a caption style it
+        // is a popup, and the taskbar gives such a window none unless it says it is an
+        // application window (the person reported Minimize losing it). Its × stays on the
+        // taskbar's own list, in the button's menu.
+        {
+            use windows_sys::Win32::UI::WindowsAndMessaging::{GWL_EXSTYLE, WS_EX_APPWINDOW};
+            let ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE) as u32 | WS_EX_APPWINDOW;
+            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ex as isize);
+        }
         let menu = GetSystemMenu(hwnd, 0);
         if !menu.is_null() {
             DeleteMenu(menu, SC_HIDE_TO_TRAY as u32, MF_BYCOMMAND);

@@ -96,3 +96,47 @@ pub fn taskbar_progress(title: &str, progress: Option<f64>) {
         tb.shown = Some(value);
     });
 }
+
+/// Its own button on the taskbar, beside the main window's: the taskbar groups windows by their
+/// AppUserModelID, and a progress window that shares DDM's is only one more thumbnail of DDM's
+/// button (the person reported Minimize "losing" the download's window: the button it went to
+/// brought back the main window). A window with an id of its own is a button of its own, there
+/// whether the window is shown or minimized. Set while the window is still hidden, before it is
+/// shown.
+pub fn own_taskbar_group(hwnd: isize, id: &str) {
+    use windows::Win32::Foundation::{HWND, PROPERTYKEY};
+    use windows::Win32::System::Com::CoTaskMemAlloc;
+    use windows::Win32::System::Com::StructuredStorage::{PROPVARIANT, PropVariantClear};
+    use windows::Win32::System::Variant::VT_LPWSTR;
+    use windows::Win32::UI::Shell::PropertiesSystem::{
+        IPropertyStore, SHGetPropertyStoreForWindow,
+    };
+    use windows::core::{GUID, PWSTR};
+    // PKEY_AppUserModel_ID (propkey.h): {9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3}, 5.
+    const APP_ID: PROPERTYKEY = PROPERTYKEY {
+        fmtid: GUID::from_u128(0x9f4c_2855_9f79_4b39_a8d0_e1d4_2de1_d5f3),
+        pid: 5,
+    };
+    // The id where a PROPVARIANT's VT_LPWSTR keeps it, on the COM heap, freed by PropVariantClear
+    // below.
+    let wide: Vec<u16> = id.encode_utf16().chain(std::iter::once(0)).collect();
+    // SAFETY: our own window, hidden until its theme is set. The store and the variant are
+    // COM's; the string is allocated below and freed by PropVariantClear.
+    unsafe {
+        let Ok(store) = SHGetPropertyStoreForWindow::<IPropertyStore>(HWND(hwnd as *mut c_void))
+        else {
+            return;
+        };
+        let mem = CoTaskMemAlloc(wide.len() * 2) as *mut u16;
+        if mem.is_null() {
+            return;
+        }
+        std::ptr::copy_nonoverlapping(wide.as_ptr(), mem, wide.len());
+        let mut pv = PROPVARIANT::default();
+        pv.Anonymous.Anonymous.vt = VT_LPWSTR;
+        pv.Anonymous.Anonymous.Anonymous.pwszVal = PWSTR(mem);
+        let _ = store.SetValue(&raw const APP_ID, &raw const pv);
+        let _ = store.Commit();
+        let _ = PropVariantClear(&mut pv);
+    }
+}
