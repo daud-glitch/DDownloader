@@ -72,6 +72,18 @@ pub(super) fn host_names(host: &str) -> Vec<String> {
     }
 }
 
+/// The file a host's manifest is written to: today's name, or for the host from before the
+/// rename a name in today's letters (`tech.ddownloader.host.legacy`). The manifest still names
+/// the old host inside, which is what an extension from then asks its browser for; a browser
+/// goes by that name, not by the file's, so no file shows the old brand.
+pub(super) fn manifest_stem(name: &str) -> String {
+    if name == LEGACY_HOST_NAME {
+        format!("{HOST_NAME}.legacy")
+    } else {
+        name.to_owned()
+    }
+}
+
 pub(super) fn write_json(path: &std::path::Path, value: &serde_json::Value) -> Result<(), String> {
     std::fs::write(
         path,
@@ -100,7 +112,8 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
     let host = host_name();
     let program = this_program()?;
     for name in host_names(&host) {
-        let path = exe_dir()?.join(format!("{name}.json"));
+        let stem = manifest_stem(&name);
+        let path = exe_dir()?.join(format!("{stem}.json"));
         write_json(&path, &chromium_manifest(&program, &name))?;
         for key in REGISTRY_KEYS {
             reg(&[
@@ -114,7 +127,7 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
                 "/f",
             ])?;
         }
-        let ff_path = exe_dir()?.join(format!("{name}.firefox.json"));
+        let ff_path = exe_dir()?.join(format!("{stem}.firefox.json"));
         write_json(&ff_path, &firefox_manifest(&program, &name))?;
         reg(&[
             "add",
@@ -160,8 +173,14 @@ pub(super) fn unregister(all_users: bool) -> Result<(), String> {
         for key in REGISTRY_KEYS.into_iter().chain([FIREFOX_KEY]) {
             let _ = reg(&["delete", &format!(r"{root}\{key}\{name}"), "/f"]);
         }
-        let _ = std::fs::remove_file(exe_dir()?.join(format!("{name}.json")));
-        let _ = std::fs::remove_file(exe_dir()?.join(format!("{name}.firefox.json")));
+        let stem = manifest_stem(&name);
+        let _ = std::fs::remove_file(exe_dir()?.join(format!("{stem}.json")));
+        let _ = std::fs::remove_file(exe_dir()?.join(format!("{stem}.firefox.json")));
+        // A manifest written under the old name's own letters (before they were rebound).
+        if stem != name {
+            let _ = std::fs::remove_file(exe_dir()?.join(format!("{name}.json")));
+            let _ = std::fs::remove_file(exe_dir()?.join(format!("{name}.firefox.json")));
+        }
     }
     if host == HOST_NAME {
         let _ = reg(&[
@@ -256,12 +275,14 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
             }
             covered += 1;
             for name in [HOST_NAME, LEGACY_HOST_NAME] {
-                let manifest = dir.join(format!("{name}.json"));
-                if std::fs::remove_file(&manifest).is_ok() {
-                    println!(
-                        "removed {} (the browser reads the one for everyone)",
-                        manifest.display()
-                    );
+                for stem in [manifest_stem(name), name.to_owned()] {
+                    let manifest = dir.join(format!("{stem}.json"));
+                    if std::fs::remove_file(&manifest).is_ok() {
+                        println!(
+                            "removed {} (the browser reads the one for everyone)",
+                            manifest.display()
+                        );
+                    }
                 }
             }
         }
@@ -284,7 +305,10 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
                     } else {
                         chromium_manifest(&program, name)
                     };
-                    write_json(&dir.join(format!("{name}.json")), &manifest)?;
+                    write_json(
+                        &dir.join(format!("{}.json", manifest_stem(name))),
+                        &manifest,
+                    )?;
                 }
                 Ok(())
             });
@@ -322,7 +346,9 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
 pub(super) fn unregister(all_users: bool) -> Result<(), String> {
     for (dir, _) in host_dirs(all_users, None) {
         for name in [HOST_NAME, LEGACY_HOST_NAME] {
-            let _ = std::fs::remove_file(dir.join(format!("{name}.json")));
+            for stem in [manifest_stem(name), name.to_owned()] {
+                let _ = std::fs::remove_file(dir.join(format!("{stem}.json")));
+            }
         }
     }
     for (dir, _) in external_dirs(all_users) {
@@ -348,7 +374,7 @@ pub(super) fn package_manifests(root: Option<&str>) -> Result<(), String> {
                 mdm_ipc::browsers::Family::Chromium => chromium_manifest(program, name),
                 mdm_ipc::browsers::Family::Gecko => firefox_manifest(program, name),
             };
-            let path = dir.join(format!("{name}.json"));
+            let path = dir.join(format!("{}.json", manifest_stem(name)));
             write_json(&path, &manifest)?;
             println!("{}", path.display());
         }

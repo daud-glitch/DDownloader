@@ -73,9 +73,10 @@ use self::wire::*;
 const HOST_NAME: &str = "tech.ddownloader.host";
 
 /// The host's name before the program was renamed (`com.dannexdownloadmanager.host`): the
-/// manifests are written under it too, for one release, so an extension installed from then (its
-/// copy asks its browser for that name) still reaches DDM. `--unregister` takes it away with
-/// today's, and so does the installer's uninstaller.
+/// manifests are written for it too, for one release, so an extension installed from then (its
+/// copy asks its browser for that name) still reaches DDM. The files are named in today's
+/// letters (`tech.ddownloader.host.legacy*.json`): a browser goes by the manifest's name, not
+/// the file's. `--unregister` takes it away with today's, and so does the installer's uninstaller.
 const LEGACY_HOST_NAME: &str = "com.dannexdownloadmanager.host";
 
 /// The name the browsers know the host by: [`HOST_NAME`]. On Windows a test of the setup (its
@@ -157,6 +158,14 @@ mod host_name_tests {
         if std::env::var_os("MDM_TEST_HOST_NAME").is_none() {
             assert_eq!(host_name(), HOST_NAME);
         }
+
+        // The old host's manifest is a file of today's letters; only its content names the old
+        // host, which the browser looks up.
+        assert_eq!(manifest_stem(HOST_NAME), "tech.ddownloader.host");
+        assert_eq!(
+            manifest_stem(LEGACY_HOST_NAME),
+            "tech.ddownloader.host.legacy"
+        );
     }
 
     /// The manifests go under today's name and the one before the rename; a test's run writes

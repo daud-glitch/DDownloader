@@ -197,6 +197,9 @@ Type: files; Name: "{app}\dannexdownloadmanager-mcp.exe"
 Type: files; Name: "{autoprograms}\Dannex Download Manager\*"
 Type: dirifempty; Name: "{autoprograms}\Dannex Download Manager"
 Type: files; Name: "{autodesktop}\Dannex Download Manager.lnk"
+; The browser host's manifests under the name from before the rename: today's are
+; tech.ddownloader.host.legacy*.json (the old extension still reaches DDM through them).
+Type: files; Name: "{app}\com.dannexdownloadmanager.host*.json"
 
 [Icons]
 Name: "{#ProgramsDir}\{#AppName}"; Filename: "{app}\{#AppExe}"
