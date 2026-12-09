@@ -86,7 +86,7 @@ jobs:
 
       # The tagged commit was tested by CI on main (Windows, Linux, macOS): running every test
       # again here cost about 10 minutes of every release. A commit whose CI failed isn't
-      # released; one CI skipped (a change to the website or docs alone) builds as before.
+      # released; a successful CI run for the exact tagged commit is required.
       # A run by hand builds the artifacts whatever CI says: it is how a build is tried out.
       - name: CI passed for this commit
         if: startsWith(github.ref, 'refs/tags/')
@@ -95,8 +95,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $runs = gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}" --jq '.workflow_runs[] | .conclusion' 2>$null
-          if ($runs -contains "failure") { throw "CI failed for ${{ github.sha }}: fix it before releasing" }
-          if ($runs) { "CI for this commit: $($runs -join ', ')" } else { "No CI run for this commit (docs or website only)." }
+          if ($LASTEXITCODE -ne 0) { throw "Unable to verify CI for this commit" }
+          if ($runs -contains "failure" -or $runs -notcontains "success") { throw "A successful CI run for ${{ github.sha }} is required before publishing" }
+          "CI for this commit: $($runs -join ', ')"
 
       - name: Inno Setup
         shell: pwsh
@@ -119,7 +120,10 @@ jobs:
           PFX: ${{ secrets.CODESIGN_PFX_BASE64 }}
           PASSWORD: ${{ secrets.CODESIGN_PASSWORD }}
         run: |
-          if (-not $env:PFX) { "No certificate: building unsigned."; exit 0 }
+          if (-not $env:PFX) {
+            if ("${{ github.ref }}" -like "refs/tags/*") { throw "Configure the Windows signing certificate before publishing a release" }
+            "No certificate: building unsigned test artifacts."; exit 0
+          }
           $pfx = Join-Path $env:RUNNER_TEMP "codesign.pfx"
           [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX))
           $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
