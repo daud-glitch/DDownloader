@@ -117,11 +117,11 @@ pub fn own_taskbar_group(hwnd: isize, id: &str) {
         fmtid: GUID::from_u128(0x9f4c_2855_9f79_4b39_a8d0_e1d4_2de1_d5f3),
         pid: 5,
     };
-    // The id where a PROPVARIANT's VT_LPWSTR keeps it, on the COM heap, freed by PropVariantClear
-    // below.
     let wide: Vec<u16> = id.encode_utf16().chain(std::iter::once(0)).collect();
-    // SAFETY: our own window, hidden until its theme is set. The store and the variant are
-    // COM's; the string is allocated below and freed by PropVariantClear.
+    // SAFETY: our own window, hidden until its theme is set. The variant is zeroed, then its
+    // fields are written through raw pointers (the union cannot be written by place). The
+    // string lives on the COM heap; PropVariantClear frees it after the store copies the
+    // value. The key is a named local, so its address is stable for the call.
     unsafe {
         let Ok(store) = SHGetPropertyStoreForWindow::<IPropertyStore>(HWND(hwnd as *mut c_void))
         else {
@@ -133,9 +133,12 @@ pub fn own_taskbar_group(hwnd: isize, id: &str) {
         }
         std::ptr::copy_nonoverlapping(wide.as_ptr(), mem, wide.len());
         let mut pv = PROPVARIANT::default();
-        pv.Anonymous.Anonymous.vt = VT_LPWSTR;
-        pv.Anonymous.Anonymous.Anonymous.pwszVal = PWSTR(mem);
-        let _ = store.SetValue(&raw const APP_ID, &raw const pv);
+        let vt = std::ptr::addr_of_mut!(pv.Anonymous).cast::<u16>();
+        std::ptr::write(vt, VT_LPWSTR.0);
+        let pwsz = std::ptr::addr_of_mut!(pv.Anonymous.Anonymous.Anonymous.pwszVal);
+        std::ptr::write(pwsz, PWSTR(mem));
+        let key = APP_ID;
+        let _ = store.SetValue(&key, &pv);
         let _ = store.Commit();
         let _ = PropVariantClear(&mut pv);
     }
