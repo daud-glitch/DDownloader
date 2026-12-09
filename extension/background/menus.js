@@ -198,17 +198,19 @@ function pageLinks(selectedOnly) {
 }
 
 // When the user asked and it couldn't be done: DDM not reached opens the status page (live: it
-// says what is missing and turns green once DDM answers); anything else, the help page's section
-// (a link DDM refused has none of its own: the connection's).
+// says what is missing and turns green once DDM answers); anything else, the extension page's
+// "If it does not work" section (a link DDM refused has none of its own: the connection's).
+// The site page has only these sections (ddownloader-site/pages/extension.php), so a reason
+// with no section there opens the page top, not a dead #anchor.
 const CONNECTION = ["not-installed", "forbidden", "not-running", "host-failed"];
-const SECTIONS = [...CONNECTION, "too-large", "update-app", "options"];
+const SECTIONS = { "too-large": "trouble", "update-app": "trouble", options: "trouble" };
 function explain(why) {
   if (!why || CONNECTION.includes(why)) {
     openStatusPage().catch(() => {});
     return;
   }
-  const at = SECTIONS.includes(why) ? why : "host-failed";
-  Promise.resolve(ext.tabs.create({ url: `${HELP}#${at}` })).catch(() => {});
+  const at = SECTIONS[why];
+  Promise.resolve(ext.tabs.create({ url: at ? `${HELP}#${at}` : HELP })).catch(() => {});
 }
 
 // The site of a tab, for Never take downloads from this site: a web page's host, else "".

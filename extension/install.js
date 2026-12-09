@@ -16,7 +16,7 @@ $("support").href = SUPPORT;
 // Where DDM is downloaded: the website's download page, at this system's files (it always has
 // the latest release's, and picks the file as its own buttons do); GitHub's latest release beside
 // it. Links only: the extension itself fetches nothing.
-const DOWNLOADS = "https://www.ddownloader.tech/download.html";
+const DOWNLOADS = "https://www.ddownloader.tech/download";
 const RELEASES = "https://www.ddownloader.tech/releases/latest";
 const FAST = 2000;
 const SLOW = 5000;
@@ -52,8 +52,10 @@ function stateOf(s) {
 
 // The three steps to get DDM (on a system DDM doesn't run on, the one that says so).
 const STEPS = SYSTEM === "other" ? ["page_step_other"] : [`page_step_${SYSTEM}`, "page_step_wait", "page_step_restart"];
-// The help page's section for each state.
-const SECTION = { "not-installed": "not-installed", "not-running": "not-running", "host-failed": "host-failed", forbidden: "forbidden", "too-large": "too-large", "off-in-app": "options", duplicate: "two-copies" };
+// The extension page's section for each state. The site page (ddownloader-site/pages/
+// extension.php) has only these ids, so each state maps to one of them or to the page top;
+// there is no per-reason section as docs/browser-help.md had.
+const SECTION = { "not-installed": "trouble", "not-running": "trouble", "host-failed": "trouble", forbidden: "trouble", "too-large": "trouble", "off-in-app": "trouble", duplicate: "trouble" };
 const key = (s) => String(s).replace(/-/g, "_");
 
 // A list rebuilt only when what it holds changed (a button keeps its focus while the page asks
@@ -103,14 +105,14 @@ function notesOf(s, state) {
   if (s.store) {
     out.push({ kind: "offer", text: [t("page_store")], buttons: [["page_open_store", () => ext.tabs.create({ url: s.store }), true], ["page_remove", () => removeThisCopy()]] });
   }
-  if (s.temporary) out.push({ kind: "warn", text: [t("page_temporary")], link: ["page_learn_more", `${HELP}#firefox-temporary`] });
+  if (s.temporary) out.push({ kind: "warn", text: [t("page_temporary")], link: ["page_learn_more", `${HELP}#firefox-file`] });
   if (s.allSites === false) {
     out.push({
       kind: "warn",
       text: [t("page_site_access")],
       // Asked for in the click itself (the browser allows it from a user's action only).
       buttons: [["page_allow_sites", () => Promise.resolve(ext.permissions.request({ origins: ["<all_urls>"] })).catch(() => false).then(() => tick(true))]],
-      link: ["page_learn_more", `${HELP}#site-access`],
+      link: ["page_learn_more", `${HELP}#trouble`],
     });
   }
   if (s.incognito === false && s.browser !== "safari") {
@@ -127,7 +129,7 @@ function notesOf(s, state) {
   const d = s.declined;
   const why = d && d.why ? t(`declined_${key(d.why)}`) : "";
   if (state !== "off-in-app" && why && why !== `declined_${key(d.why)}`) {
-    out.push({ kind: "info", text: [d.name ? t("popup_declined", d.name) : t("popup_declined_unnamed"), why], link: ["page_learn_more", `${HELP}#options`] });
+    out.push({ kind: "info", text: [d.name ? t("popup_declined", d.name) : t("popup_declined_unnamed"), why], link: ["page_learn_more", `${HELP}#trouble`] });
   }
   return out;
 }

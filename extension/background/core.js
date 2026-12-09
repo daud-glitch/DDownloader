@@ -5,7 +5,9 @@
 const ext = globalThis.browser ?? globalThis.chrome;
 const HOST = "tech.ddownloader.host";
 const VERSION = ext.runtime.getManifest().version;
-const HELP = "https://www.ddownloader.tech/help/browser-help.html";
+// The extension help page on the website (English only): /extension, whose "If it does not
+// work" table answers the common failures. There is no /help/browser-help page on the site.
+const HELP = "https://www.ddownloader.tech/extension";
 const action = ext.action ?? ext.browserAction;
 // The extension's own page that says how things stand: what the toolbar button opens when DDM
 // can't be reached, and its right-click menu's Help.
