@@ -440,8 +440,16 @@ impl OptionsDialog {
                     o.x + 346.0,
                     14.0,
                 );
+                // A native phone can pin the exact PC certificate directly from the
+                // QR shown on this trusted screen. The web page still reads #pair= as before.
                 let link = match &shown {
-                    Some((code, _)) => format!("{url}#pair={code}"),
+                    Some((code, _)) => match remote.fingerprint() {
+                        Some(fp) => {
+                            let pin = fp.replace(':', "").to_ascii_lowercase();
+                            format!("{url}?ddm_pin={pin}#pair={code}")
+                        }
+                        None => format!("{url}#pair={code}"),
+                    },
                     None => url.clone(),
                 };
                 crate::remote::paint_qr(&p, r(o, 90.0, 56.0, 180.0, 180.0), &link);
