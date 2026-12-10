@@ -111,11 +111,17 @@ impl Registry {
     /// Files unticked now: each one DDM made that holds nothing but what its ticked neighbours
     /// share (`have`: the torrent's pieces there) leaves the folder, what they share kept aside.
     /// Returns the files taken out.
-    pub(crate) fn park(&self, hash: &str, files: &[usize], have: &[bool]) -> Vec<usize> {
+    pub(crate) fn park(
+        &self,
+        hash: &str,
+        files: &[usize],
+        have: &[bool],
+        before_progress: &[u64],
+    ) -> Vec<usize> {
         let (Some(s), Some(w)) = (self.opened(hash), self.wanted(hash)) else {
             return Vec::new();
         };
-        s.park(files, have, &w.folder)
+        s.park(files, have, before_progress, &w.folder)
     }
 }
 
@@ -247,6 +253,17 @@ impl Span {
             }
         }
         out
+    }
+
+    /// All pieces overlapping a nonempty file are verified, including shared boundary pieces.
+    fn complete_in(&self, piece: u64, have: &[bool]) -> bool {
+        if self.len == 0 || piece == 0 {
+            return false;
+        }
+        let first = (self.offset / piece) as usize;
+        let last = ((self.offset + self.len - 1) / piece) as usize;
+        have.get(first..=last)
+            .is_some_and(|bits| bits.iter().all(|bit| *bit))
     }
 
     /// The pieces wholly inside it, outside its first and last (only its own data is there).
@@ -414,7 +431,13 @@ impl Shared {
         Ok(())
     }
 
-    fn park(&self, files: &[usize], have: &[bool], folder: &Path) -> Vec<usize> {
+    fn park(
+        &self,
+        files: &[usize],
+        have: &[bool],
+        before_progress: &[u64],
+        folder: &Path,
+    ) -> Vec<usize> {
         let mut out = Vec::new();
         let made = lock(&self.made).clone();
         let mut routes = self.routes_mut();
@@ -423,6 +446,17 @@ impl Shared {
                 continue;
             };
             if !made.contains(&i) || !matches!(routes.kind.get(i), Some(Route::Real | Route::Extra))
+            {
+                continue;
+            }
+            // A short file can be complete without a single wholly internal piece.
+            // Selection changes may clear its reported progress, so use the snapshot
+            // taken before deselection as well as the current piece bitmap.
+            if before_progress
+                .get(i)
+                .is_none_or(|done| span.len > 0 && *done >= span.len)
+                || have.is_empty()
+                || span.complete_in(self.piece, have)
             {
                 continue;
             }

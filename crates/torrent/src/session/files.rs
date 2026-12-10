@@ -127,6 +127,7 @@ impl Torrents {
                 .map_err(engine)?;
             unparked?;
         }
+        let before_progress = h.stats().file_progress;
         self.session
             .update_only_files(&h, files)
             .await
@@ -137,7 +138,7 @@ impl Torrents {
             .collect();
         if !unticked.is_empty() {
             let have = pieces_of(&self.api, id(hash)?);
-            let gone = self.parking.park(hash, &unticked, &have);
+            let gone = self.parking.park(hash, &unticked, &have, &before_progress);
             if !gone.is_empty() {
                 tracing::info!(
                     "torrents: {} unticked files taken out of the torrent's folder (nothing of \

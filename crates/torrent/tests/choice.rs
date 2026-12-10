@@ -236,6 +236,45 @@ async fn only_the_ticked_files_reach_the_folder() {
     pack.seeder.stop().await;
 }
 
+/// A selected file shorter than one piece must survive deselection once downloaded.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn a_complete_short_file_survives_deselection() {
+    let pack = pack().await;
+    let tmp = tempfile::tempdir().unwrap();
+    let leecher = session(tmp.path().join("s2")).await;
+    let meta = leecher
+        .metadata(
+            &Source::File(pack.torrent.clone()),
+            Duration::from_secs(10),
+            None,
+        )
+        .await
+        .unwrap();
+    let out = meta.folder_in(&tmp.path().join("got"));
+    let short = index(&meta, "Show.nfo");
+    let e2 = index(&meta, "Season 1/Show.S01E02.mkv");
+    let hash = leecher
+        .add(
+            &pack.torrent,
+            &out,
+            Some(vec![short, e2]),
+            vec![pack.seeder_at],
+            false,
+        )
+        .await
+        .unwrap();
+    wait(&leecher, &hash, "both files", |s| s.phase == Phase::Finished).await;
+    assert!(whole(&out, &pack, "Show.nfo"));
+    leecher.choose(&hash, &set(&[e2])).await.unwrap();
+    wait(&leecher, &hash, "episode only", |s| {
+        s.total == size("Season 1/Show.S01E02.mkv")
+    })
+    .await;
+    assert!(whole(&out, &pack, "Show.nfo"), "completed short file stays");
+    leecher.stop().await;
+    pack.seeder.stop().await;
+}
+
 /// Every file ticked, then most unticked before anything came (the Files tab of a paused
 /// torrent, while it still checks): the files DDM made leave the folder, and only the one
 /// still ticked downloads.
