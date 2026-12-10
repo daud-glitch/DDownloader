@@ -176,7 +176,7 @@ mod startup_tests {
         assert!(startup_outdated(&format!("\"{EXE}\""), exe));
         // Written by hand: unquoted, in another case, with other slashes.
         assert!(startup_outdated(
-            r"c:\program files\ddownloader\DANNEXDOWNLOADMANAGER.EXE",
+            r"c:\program files\ddownloader\DDOWNLOADER.EXE",
             exe
         ));
         assert!(startup_outdated(
