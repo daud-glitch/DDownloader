@@ -473,3 +473,29 @@ jobs:
           # The website links to the latest published release: rebuild it now that the files are
           # there (a release made with this token starts no workflow by itself).
           gh workflow run pages.yml --ref main
+
+  hosting-update:
+    # Private repositories use this artifact; nothing needs to be public on GitHub.
+    needs: [windows, extension, linux, macos]
+    if: >-
+      success() && (startsWith(github.ref, 'refs/tags/') ||
+      (github.event_name == 'workflow_dispatch' && inputs.require_windows_signing == true))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: dist
+          pattern: "{windows,extension,linux,macos-arm64,macos-x86_64}"
+          merge-multiple: true
+      - name: Create official signed hosting update
+        env:
+          MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+        run: python3 tools/release/hosting_feed.py dist hosting-update
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DDownloader-Desktop-Hosting-Update
+          path: hosting-update/
+          if-no-files-found: error
