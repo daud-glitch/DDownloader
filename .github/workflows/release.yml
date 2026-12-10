@@ -13,6 +13,11 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      require_windows_signing:
+        description: Require trusted Authenticode signing for Windows packages
+        type: boolean
+        default: true
 
 # Read-only for every job; a job that needs more says so in its own block (publish).
 permissions:
@@ -110,25 +115,74 @@ jobs:
           if (-not $v -or $v -lt [version]"6.6") { Write-Output "::warning::Inno Setup ${v}: the setup gets the stock look" }
           else { Write-Output "Inno Setup $v" }
 
-      - name: Code-signing certificate
-        id: cert
+      - name: Build and verify Windows packages
         shell: pwsh
         env:
           PFX: ${{ secrets.CODESIGN_PFX_BASE64 }}
           PASSWORD: ${{ secrets.CODESIGN_PASSWORD }}
+          REQUIRE_SIGNING: ${{ startsWith(github.ref, 'refs/tags/') || inputs.require_windows_signing == true }}
         run: |
-          if (-not $env:PFX) { "No certificate: building unsigned."; exit 0 }
-          $pfx = Join-Path $env:RUNNER_TEMP "codesign.pfx"
-          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX))
-          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
-            Sort-Object FullName -Descending | Select-Object -First 1
-          "command=`"$($signtool.FullName)`" sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /f `"$pfx`" /p `"$env:PASSWORD`" `$f" >> $env:GITHUB_OUTPUT
-
-      - name: Installer and portable zip
-        shell: pwsh
-        env:
-          MDM_SIGN_COMMAND: ${{ steps.cert.outputs.command }}
-        run: ./tools/installer/build.ps1
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:PFX) {
+            if ($env:REQUIRE_SIGNING -eq 'true') { throw "Configure CODESIGN_PFX_BASE64 and CODESIGN_PASSWORD before signing." }
+            Write-Output "::warning::Unsigned preview build only."
+            ./tools/installer/build.ps1
+            exit 0
+          }
+          if (-not $env:PASSWORD) { throw "CODESIGN_PASSWORD is missing." }
+          $pfx = Join-Path $env:RUNNER_TEMP "ddownloader-codesign.pfx"
+          $cert = $null
+          try {
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX))
+            $password = ConvertTo-SecureString $env:PASSWORD -AsPlainText -Force
+            $imported = @(Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password)
+            $candidates = @($imported | Where-Object {
+              $_.HasPrivateKey -and $_.NotBefore -le (Get-Date) -and $_.NotAfter -gt (Get-Date) -and
+              ($_.EnhancedKeyUsageList.ObjectId -contains '1.3.6.1.5.5.7.3.3')
+            })
+            if ($candidates.Count -ne 1) { throw "Expected one valid code-signing certificate with a private key." }
+            $cert = $candidates[0]
+            $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
+              Sort-Object FullName -Descending | Select-Object -First 1
+            if (-not $signtool) { throw "Windows SDK SignTool not found." }
+            Remove-Item Env:PFX, Env:PASSWORD -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $pfx -Force
+            $env:MDM_SIGN_COMMAND = ('"{0}" sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /s My /sha1 {1} $f' -f $signtool.FullName,$cert.Thumbprint)
+            ./tools/installer/build.ps1
+            $setup = @(Get-ChildItem target/dist -File -Filter 'DDownloader-*-setup.exe')
+            if ($setup.Count -lt 1) { throw "Windows setup executable missing." }
+            $binaries = @('ddownloader.exe','ddownloader-nmhost.exe','ddownloader-cli.exe','ddownloader-mcp.exe') |
+              ForEach-Object { Get-Item (Join-Path 'target/release' $_) }
+            foreach ($file in @($setup) + @($binaries)) {
+              & $signtool.FullName verify /pa /all /tw $file.FullName
+              if ($LASTEXITCODE -ne 0) { throw "Signature or trusted timestamp verification failed: $($file.Name)" }
+              $signature = Get-AuthenticodeSignature -LiteralPath $file.FullName
+              if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Thumbprint -ne $cert.Thumbprint -or -not $signature.TimeStamperCertificate) {
+                throw "Publisher certificate or timestamp mismatch: $($file.Name)"
+              }
+            }
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $zips = @(Get-ChildItem target/dist -File | Where-Object { $_.Name -match '^DDownloader-.*-(portable|x64)\.zip$' })
+            if ($zips.Count -lt 2) { throw "Missing portable or x64 archive." }
+            foreach ($zip in $zips) {
+              $archive = [IO.Compression.ZipFile]::OpenRead($zip.FullName)
+              try {
+                foreach ($binary in $binaries) {
+                  $entry = @($archive.Entries | Where-Object { $_.Name -eq $binary.Name })
+                  if ($entry.Count -ne 1) { throw "Missing or duplicate executable in $($zip.Name): $($binary.Name)" }
+                  $stream = $entry[0].Open()
+                  try { $hash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash }
+                  finally { $stream.Dispose() }
+                  if ($hash -ne (Get-FileHash -LiteralPath $binary.FullName -Algorithm SHA256).Hash) { throw "Packaged executable mismatch: $($binary.Name)" }
+                }
+              } finally { $archive.Dispose() }
+            }
+            "Verified trusted Authenticode signatures and timestamps; publisher: $($cert.Subject)"
+          } finally {
+            Remove-Item Env:MDM_SIGN_COMMAND, Env:PFX, Env:PASSWORD -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $pfx -Force -ErrorAction SilentlyContinue
+            if ($cert) { Remove-Item -LiteralPath ("Cert:\CurrentUser\My\" + $cert.Thumbprint) -Force -ErrorAction SilentlyContinue }
+          }
 
       # Crash reports: the release's symbols (dump_syms reads each program's .pdb beside it; no
       # download includes the .pdb files themselves).
