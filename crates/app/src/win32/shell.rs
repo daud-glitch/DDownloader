@@ -18,7 +18,6 @@ pub fn play_sound(file: &str) {
     }
 }
 
-
 /// Ask Windows for administrator approval to allow this executable's Remote Connect
 /// listener on private local networks only. The firewall and all other rules stay on.
 /// Call from a worker thread: returns only after the elevated operation completes.
@@ -30,7 +29,9 @@ pub fn repair_remote_firewall(port: u16) -> Result<(), String> {
         COINIT_APARTMENTTHREADED, COINIT_DISABLE_OLE1DDE, CoInitializeEx, CoUninitialize,
     };
     use windows_sys::Win32::System::SystemInformation::GetSystemDirectoryW;
-    use windows_sys::Win32::System::Threading::{GetExitCodeProcess, INFINITE, WaitForSingleObject};
+    use windows_sys::Win32::System::Threading::{
+        GetExitCodeProcess, INFINITE, WaitForSingleObject,
+    };
     use windows_sys::Win32::UI::Shell::{
         SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW,
     };
