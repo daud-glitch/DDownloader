@@ -1,0 +1,27 @@
+name: Release signing key check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "crates/tools/keys/mdm-release.asc"
+      - "tools/release/hosting_feed.py"
+      - ".github/workflows/release-key-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify release signing secrets against pinned public key
+        env:
+          MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+          MDM_RELEASE_PASSPHRASE: ${{ secrets.MDM_RELEASE_PASSPHRASE }}
+        run: python3 tools/release/hosting_feed.py --check-key

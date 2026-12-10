@@ -423,6 +423,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+          MDM_RELEASE_PASSPHRASE: ${{ secrets.MDM_RELEASE_PASSPHRASE }}
         shell: pwsh
         run: |
           # One SHA256SUMS.txt for every file (each build wrote its own).
@@ -430,31 +431,9 @@ jobs:
           $files = Get-ChildItem dist -File | Sort-Object Name
           $sums = $files | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
           Set-Content -Encoding ascii dist/SHA256SUMS.txt $sums
-          # Signed with DDownloader's release key (fingerprint
-          # 72A43319B2A706C5BF9C435A37D0745C2ABFA010, since 0.6.2), whose public half the app
-          # carries: DDM updates itself only from a list it signed
-          # (crates/tools/src/update/download.rs; the public key is crates/tools/keys/mdm-release.asc).
-          if ($env:MDM_RELEASE_KEY) {
-            $key = Join-Path $env:RUNNER_TEMP "mdm-release.asc"
-            Set-Content -Encoding ascii $key $env:MDM_RELEASE_KEY
-            gpg --batch --quiet --import $key
-            Remove-Item $key
-            $pinnedKey = "crates/tools/keys/mdm-release.asc"
-            $fingerprint = (gpg --batch --with-colons --show-keys $pinnedKey | Where-Object { $_ -like "fpr:*" } | Select-Object -First 1).Split(":")[9]
-            if ($LASTEXITCODE -or -not $fingerprint) { throw "Cannot read pinned release key" }
-            gpg --batch --yes --detach-sign --local-user $fingerprint `
-              --output dist/SHA256SUMS.txt.sig dist/SHA256SUMS.txt
-            if ($LASTEXITCODE) { throw "signing SHA256SUMS.txt failed" }
-            $verifyHome = Join-Path $env:RUNNER_TEMP "ddm-release-verify"
-            New-Item -ItemType Directory -Force $verifyHome | Out-Null
-            chmod 700 $verifyHome
-            gpg --batch --homedir $verifyHome --import $pinnedKey
-            if ($LASTEXITCODE) { throw "Cannot import pinned release key" }
-            gpg --batch --homedir $verifyHome --verify dist/SHA256SUMS.txt.sig dist/SHA256SUMS.txt
-            if ($LASTEXITCODE) { throw "the signature of SHA256SUMS.txt doesn't verify" }
-          } else {
-            throw "Configure the desktop release signing key before publishing."
-          }
+          # Sign with the pinned release key, then verify in an independent keyring.
+          python3 tools/release/hosting_feed.py --sign-file dist/SHA256SUMS.txt
+          if ($LASTEXITCODE) { throw "Release checksum signing failed" }
           # Notes: the version's section of CHANGELOG.md ("## [X.Y.Z]" up to the next "## "),
           # else GitHub's list of changes since the last tag; first, the invitation to try the
           # macOS builds when they are there (Linux's files are no longer "-experimental").
@@ -514,6 +493,7 @@ jobs:
       - name: Create official signed hosting update
         env:
           MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+          MDM_RELEASE_PASSPHRASE: ${{ secrets.MDM_RELEASE_PASSPHRASE }}
         run: python3 tools/release/hosting_feed.py dist hosting-update
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

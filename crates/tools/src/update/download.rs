@@ -172,6 +172,18 @@ pub async fn fetch_with(
     progress: &Progress,
     on: &(dyn Fn(Try) + Sync),
 ) -> Result<PathBuf, Error> {
+    fetch_with_verifier(assets, name, dir, net, progress, on, signed_by_mdm).await
+}
+
+async fn fetch_with_verifier(
+    assets: &[(String, String)],
+    name: &str,
+    dir: &Path,
+    net: &mdm_engine::Options,
+    progress: &Progress,
+    on: &(dyn Fn(Try) + Sync),
+    verify: fn(&[u8], &[u8]) -> bool,
+) -> Result<PathBuf, Error> {
     let url = |file: &str| {
         assets
             .iter()
@@ -185,7 +197,7 @@ pub async fn fetch_with(
     // network that needs one never got the update).
     let client = crate::release_client(net, &sums_url)?;
     let sums = with_tries(TRIES, on, || async {
-        let list = crate::signed_list(&client, &sums_url, &sig_url, signed_by_mdm);
+        let list = crate::signed_list(&client, &sums_url, &sig_url, verify);
         tokio::time::timeout(LIST_TIMEOUT, list)
             .await
             .map_err(|_| {
@@ -229,6 +241,24 @@ pub async fn fetch_with(
 mod tests {
     use super::*;
     use crate::update::{single_folder, unzip};
+
+    // The historical signed files are test fixtures, not trusted production updates.
+    async fn fetch_fixture(
+        assets: &[(String, String)],
+        name: &str,
+        dir: &Path,
+        net: &mdm_engine::Options,
+        progress: &Progress,
+    ) -> Result<PathBuf, Error> {
+        fetch_with_verifier(assets, name, dir, net, progress, &|_| {}, |data, sig| {
+            crate::signed_by(
+                include_str!("../../tests/fixtures/legacy-release-test.asc"),
+                data,
+                sig,
+            )
+        })
+        .await
+    }
 
     /// A server for `files` (published name → fixture file), one answer per connection.
     fn serve(files: Vec<(&'static str, &'static str)>) -> String {
@@ -280,7 +310,7 @@ Connection: close
 
     #[tokio::test]
     async fn a_release_file_is_taken_only_from_a_list_signed_by_mdm() {
-        // A list signed by DDownloader's release key (tests/fixtures; a file is taken only as the
+        // A list signed by the historical fixture key (a file is taken only as the
         // signed list names it).
         let zip = "DannexDownloadManager-9.9.9-x64.zip";
         let setup = "DannexDownloadManager-9.9.9-setup.exe";
@@ -301,7 +331,7 @@ Connection: close
         // Through DDM's own engine, as the app fetches it.
         let net = crate::net(mdm_engine::Proxy::None);
         let progress = Progress::default();
-        let file = fetch(&assets(&base), zip, dir.path(), &net, &progress)
+        let file = fetch_fixture(&assets(&base), zip, dir.path(), &net, &progress)
             .await
             .unwrap();
         let len = std::fs::metadata(&file).unwrap().len();
@@ -314,7 +344,7 @@ Connection: close
             b"new program"
         );
         // A file that isn't the one the signed list names is refused, and not kept.
-        let err = fetch(
+        let err = fetch_fixture(
             &assets(&base),
             setup,
             dir.path(),
@@ -338,7 +368,7 @@ Connection: close
             ("SHA256SUMS.txt.sig", "SHA2-256SUMS.sig"),
             (zip, zip),
         ]);
-        let err = fetch(&assets(&base), zip, dir.path(), &net, &Progress::default()).await;
+        let err = fetch_fixture(&assets(&base), zip, dir.path(), &net, &Progress::default()).await;
         assert!(matches!(err, Err(Error::BadSignature)), "{err:?}");
     }
 
@@ -363,14 +393,14 @@ Connection: close
         ]);
         let net = crate::net(mdm_engine::Proxy::None);
         let progress = Progress::default();
-        let file = fetch(&assets(&base), zip, dir.path(), &net, &progress)
+        let file = fetch_fixture(&assets(&base), zip, dir.path(), &net, &progress)
             .await
             .unwrap();
         assert_eq!(file, dir.path().join(zip));
         assert_eq!(progress.fraction(), Some(1.0));
         // Not the signed one: downloaded again (here: refused, the server has no file).
         std::fs::write(dir.path().join(zip), "tampered").unwrap();
-        let err = fetch(&assets(&base), zip, dir.path(), &net, &Progress::default()).await;
+        let err = fetch_fixture(&assets(&base), zip, dir.path(), &net, &Progress::default()).await;
         assert!(err.is_err(), "{err:?}");
     }
 

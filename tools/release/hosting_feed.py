@@ -3,6 +3,7 @@
 Run only after signed installers are built. The supplied OpenPGP key must match
 the application's pinned update key. Never include private keys in the bundle.
 """
+from contextlib import contextmanager
 import datetime
 import hashlib
 import html
@@ -20,10 +21,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://www.ddownloader.tech"
 
 
-def gpg(home, *args, capture=False):
+def gpg(home, *args, capture=False, stdin=None):
     return subprocess.run(
         ["gpg", "--batch", "--homedir", str(home), *map(str, args)],
-        check=True, text=True, capture_output=capture
+        check=True, text=True, capture_output=capture, input=stdin, encoding="utf-8"
     )
 
 
@@ -32,7 +33,54 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+@contextmanager
+def release_signer():
+    pin = ROOT / "crates/tools/keys/mdm-release.asc"
+    private = os.environ.pop("MDM_RELEASE_KEY", "")
+    passphrase = os.environ.pop("MDM_RELEASE_PASSPHRASE", "")
+    if not private or not passphrase:
+        raise SystemExit("Configure MDM_RELEASE_KEY and MDM_RELEASE_PASSPHRASE")
+    if "\n" in passphrase or "\r" in passphrase:
+        raise SystemExit("Signing passphrase must be a single line")
+    with tempfile.TemporaryDirectory() as tmp:
+        home = Path(tmp) / "gnupg"
+        verify_home = Path(tmp) / "verify"
+        home.mkdir(mode=0o700)
+        verify_home.mkdir(mode=0o700)
+        gpg(verify_home, "--import", pin)
+        public = gpg(verify_home, "--with-colons", "--list-keys", capture=True).stdout
+        fingerprints = [line.split(":")[9] for line in public.splitlines()
+                        if line.startswith("fpr:")]
+        if not fingerprints:
+            raise SystemExit("Cannot read pinned public key")
+        fingerprint = fingerprints[0]
+        gpg(home, "--import", pin)
+        gpg(home, "--import", stdin=private)
+        def sign(file):
+            signature = Path(str(file) + ".sig")
+            gpg(home, "--yes", "--pinentry-mode", "loopback", "--passphrase-fd", "0",
+                "--local-user", fingerprint, "--output", signature,
+                "--detach-sign", file, stdin=passphrase + "\n")
+            gpg(verify_home, "--verify", signature, file)
+        try:
+            yield sign
+        finally:
+            subprocess.run(["gpgconf", "--homedir", str(home), "--kill", "gpg-agent"],
+                           check=False, capture_output=True)
+
 def main():
+    if sys.argv[1:] == ["--check-key"]:
+        with tempfile.TemporaryDirectory() as tmp:
+            challenge = Path(tmp) / "challenge.txt"
+            challenge.write_text("DDownloader release signing key validation\n", encoding="ascii")
+            with release_signer() as sign:
+                sign(challenge)
+        print("Release key and passphrase verified against pinned public key.")
+        return
+    if len(sys.argv) == 3 and sys.argv[1] == "--sign-file":
+        with release_signer() as sign:
+            sign(Path(sys.argv[2]).resolve())
+        return
     if len(sys.argv) != 3:
         raise SystemExit("usage: hosting_feed.py DIST OUTPUT")
     dist, output = (Path(v).resolve() for v in sys.argv[1:])
@@ -40,10 +88,6 @@ def main():
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise SystemExit("Only stable numeric releases can be published")
     tag = "v" + version
-    pin = ROOT / "crates/tools/keys/mdm-release.asc"
-    private = os.environ.get("MDM_RELEASE_KEY")
-    if not private:
-        raise SystemExit("Configure the desktop release signing key")
     target = output / "files" / tag
     target.mkdir(parents=True, exist_ok=False)
     for f in sorted(dist.iterdir()):
@@ -79,21 +123,7 @@ def main():
     feed_dir.mkdir(parents=True, exist_ok=True)
     feed = feed_dir / "latest.json"
     page_url = f"{SITE}/releases/tag/{tag}/"
-    with tempfile.TemporaryDirectory() as tmp:
-        home = Path(tmp) / "gnupg"
-        home.mkdir(mode=0o700)
-        gpg(home, "--import", pin)
-        public = gpg(home, "--with-colons", "--list-keys", capture=True).stdout
-        fingerprint = next(l.split(":")[9] for l in public.splitlines() if l.startswith("fpr:"))
-        secret_path = Path(tmp) / "secret.asc"
-        secret_path.write_text(private, encoding="ascii")
-        secret_path.chmod(0o600)
-        gpg(home, "--import", secret_path)
-        secret_path.unlink()
-        def sign(file):
-            gpg(home, "--yes", "--local-user", fingerprint, "--output",
-                str(file) + ".sig", "--detach-sign", file)
-            gpg(home, "--verify", str(file) + ".sig", file)
+    with release_signer() as sign:
         sign(sums)
         listed = assets + [sums, Path(str(sums) + ".sig")]
         feed.write_text(json.dumps({
@@ -103,12 +133,6 @@ def main():
                  "size": f.stat().st_size} for f in listed]
         }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         sign(feed)
-        # Verify in a separate keyring that contains only the application's pinned public key.
-        verify_home = Path(tmp) / "verify"
-        verify_home.mkdir(mode=0o700)
-        gpg(verify_home, "--import", pin)
-        for file in (sums, feed):
-            gpg(verify_home, "--verify", str(file) + ".sig", file)
     shutil.copy2(ROOT / "CHANGELOG.md", target / "CHANGELOG.md")
     page = output / "releases" / "tag" / tag
     page.mkdir(parents=True, exist_ok=True)
