@@ -176,7 +176,10 @@ async fn ask(net: &mdm_engine::Options, feed: &str) -> Result<Found, CheckError>
     if !(200..300).contains(&status) {
         return Err(CheckError::from_status(status));
     }
-    let raw = answer.bytes().await.map_err(|e| CheckError::from_http(&e))?;
+    let raw = answer
+        .bytes()
+        .await
+        .map_err(|e| CheckError::from_http(&e))?;
     if ours {
         // The release feed itself is signed, not just its downloadable files.
         let sig_url = format!("{feed}.sig");
@@ -191,7 +194,9 @@ async fn ask(net: &mdm_engine::Options, feed: &str) -> Result<Found, CheckError>
             .await
             .map_err(|e| CheckError::from_http(&e))?;
         if !mdm_tools::signed_by_mdm(&raw, &sig) {
-            return Err(CheckError::BadAnswer("invalid release feed signature".into()));
+            return Err(CheckError::BadAnswer(
+                "invalid release feed signature".into(),
+            ));
         }
     }
     let text = std::str::from_utf8(&raw).map_err(|e| CheckError::BadAnswer(e.to_string()))?;
@@ -210,11 +215,15 @@ async fn ask(net: &mdm_engine::Options, feed: &str) -> Result<Found, CheckError>
         .and_then(|u| u.join("CHANGELOG.md"))
         .map(String::from)
         .unwrap_or_default();
-    if let Some(log) = changelog_of(net, &changelog).await
-        && let Some(notes) =
+    if let Some(log) = changelog_of(net, &changelog).await {
+        if rel.date.is_empty() {
+            rel.date = crate::notes::section_date(&log, &rel.version).unwrap_or_default();
+        }
+        if let Some(notes) =
             crate::notes::joined_notes(&crate::notes::sections_between(&log, VERSION, &rel.version))
-    {
-        rel.notes = notes;
+        {
+            rel.notes = notes;
+        }
     }
     Ok(Found::Newer(rel))
 }
