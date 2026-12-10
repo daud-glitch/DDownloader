@@ -263,7 +263,10 @@ async fn a_complete_short_file_survives_deselection() {
         )
         .await
         .unwrap();
-    wait(&leecher, &hash, "both files", |s| s.phase == Phase::Finished).await;
+    wait(&leecher, &hash, "both files", |s| {
+        s.phase == Phase::Finished
+    })
+    .await;
     assert!(whole(&out, &pack, "Show.nfo"));
     leecher.choose(&hash, &set(&[e2])).await.unwrap();
     wait(&leecher, &hash, "episode only", |s| {
