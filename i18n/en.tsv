@@ -335,8 +335,8 @@
 #. Options → Downloads → Customize "Download progress" dialog: a note under the choices
 	A queue's downloads start with theirs hidden. Show progress in a download's right-click menu, or the tray icon's Downloads in progress, opens one.	A queue's downloads start with theirs hidden. Show progress in a download's right-click menu, or the tray icon's Downloads in progress, opens one.
 #. text in crashui.rs
-#. crash report window: what the report is and what Send does
-	A report was saved. Sending it to the developers on GitHub helps them fix this; you can read everything it holds below first. Nothing is sent by itself: Send opens the report form in your browser, filled in, for you to check and submit.	A report was saved. Sending it to the developers on GitHub helps them fix this; you can read everything it holds below first. Nothing is sent by itself: Send opens the report form in your browser, filled in, for you to check and submit.
+#. crash report window: what the report is and what Report the problem does
+	A report was saved. You can read everything it holds below first. Nothing is sent by itself: Report the problem copies it to your clipboard and opens the help page, which says how to send it.	A report was saved. You can read everything it holds below first. Nothing is sent by itself: Report the problem copies it to your clipboard and opens the help page, which says how to send it.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: shown when there are no rules yet
 	A rule adds the new articles whose titles it matches, as they come.	A rule adds the new articles whose titles it matches, as they come.
@@ -590,12 +590,6 @@
 	Almost ready: this finishes by itself once you're online.	Almost ready: this finishes by itself once you're online.
 #. text in errors.rs
 	already being downloaded: {path}	already being downloaded: {path}
-#. text in crashui.rs
-#. crash report window: the same problem has an issue on GitHub already; {number} and {title} are the issue's
-	Already reported as issue #{number}: {title}	Already reported as issue #{number}: {title}
-#. checkbox in crashui.rs
-#. crash report window: checkbox; the .dmp file holds what DDM had in memory
-	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords
 #. text in a dialog box
 	Also delete the file from disk	Also delete the file from disk
 #. checkbox in the Options window
@@ -1434,49 +1428,6 @@
 	Daily cap	Daily cap
 #. text in the Add torrent window
 	Danish	Danish
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	DDownloader	DDownloader
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-	DDownloader can't open its window: this system lacks {libraries}.	DDownloader can't open its window: this system lacks {libraries}.
-#. text in crashui.rs
-#. crash report window heading: DDM crashed and is gone
-	DDownloader closed unexpectedly	DDownloader closed unexpectedly
-#. text in crashui.rs
-	DDownloader crash report	DDownloader crash report
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
-	DDownloader downloads this file in order while you watch or listen.	DDownloader downloads this file in order while you watch or listen.
-#. text in crashui.rs
-#. crash report window heading: an internal error, DDM still running
-	DDownloader hit an internal error	DDownloader hit an internal error
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-	DDownloader is running the queue "{queue}"	DDownloader is running the queue "{queue}"
-#. text in crashui.rs
-#. crash report window heading: DDM's window doesn't answer (frozen)
-	DDownloader stopped responding	DDownloader stopped responding
-#. text in crashui.rs
-	DDownloader stopped responding for a while	DDownloader stopped responding for a while
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: headline when a new version is out; {version} like "2.0.2"
-#. {version} = a version number (keep the braces as they are)
-	DDownloader {version} is available	DDownloader {version} is available
-#. text in helpers.rs
-#. Video helpers: {version} = the version of DDM's own copy
-#. {version} = a version number (keep the braces as they are)
-	DDownloader's own copy, version {version}	DDownloader's own copy, version {version}
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.
-#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Archives: group box title: DDM's own video and sound player
-	DDownloader Player	DDownloader Player
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. the DDownloader Player window when it couldn't be installed, with the reason
-#. {error} = an error message (keep the braces as they are)
-	DDownloader Player couldn't be installed: {error}	DDownloader Player couldn't be installed: {error}
 #. text in the theme picker (View → Theme → Choose a theme...)
 #. theme picker: the theme's dark side
 	Dark	Dark
@@ -1564,6 +1515,49 @@
 #. text in the Options window
 #. Options → General: label before Edit...: DDM's download button over videos and sound players in web pages
 	DDM's download button over videos in browsers	DDM's download button over videos in browsers
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+	DDownloader	DDownloader
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+	DDownloader can't open its window: this system lacks {libraries}.	DDownloader can't open its window: this system lacks {libraries}.
+#. text in crashui.rs
+#. crash report window heading: DDM crashed and is gone
+	DDownloader closed unexpectedly	DDownloader closed unexpectedly
+#. text in crashui.rs
+	DDownloader crash report	DDownloader crash report
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
+	DDownloader downloads this file in order while you watch or listen.	DDownloader downloads this file in order while you watch or listen.
+#. text in crashui.rs
+#. crash report window heading: an internal error, DDM still running
+	DDownloader hit an internal error	DDownloader hit an internal error
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+	DDownloader is running the queue "{queue}"	DDownloader is running the queue "{queue}"
+#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. Options → Archives: group box title: DDM's own video and sound player
+	DDownloader Player	DDownloader Player
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window when it couldn't be installed, with the reason
+#. {error} = an error message (keep the braces as they are)
+	DDownloader Player couldn't be installed: {error}	DDownloader Player couldn't be installed: {error}
+#. text in crashui.rs
+#. crash report window heading: DDM's window doesn't answer (frozen)
+	DDownloader stopped responding	DDownloader stopped responding
+#. text in crashui.rs
+	DDownloader stopped responding for a while	DDownloader stopped responding for a while
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates: headline when a new version is out; {version} like "2.0.2"
+#. {version} = a version number (keep the braces as they are)
+	DDownloader {version} is available	DDownloader {version} is available
+#. text in helpers.rs
+#. Video helpers: {version} = the version of DDM's own copy
+#. {version} = a version number (keep the braces as they are)
+	DDownloader's own copy, version {version}	DDownloader's own copy, version {version}
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.
 #. page title in the Options window
 	Debrid service accounts	Debrid service accounts
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
@@ -2193,7 +2187,7 @@
 #. text in remote.rs
 #. remote control page (on an Android phone): before the steps installing DDM's certificate
 	First, let this phone trust your DDM (once):	First, let this phone trust your DDM (once):
-#. button in remote.rs
+#. button in the Options window
 	Fix Connection	Fix Connection
 #. text in the Download video window
 #. a note in Download video while FLAC is chosen: FLAC keeps the site's (already lossy) sound exactly, it can't make it better, the file is only bigger
@@ -2360,9 +2354,6 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Gibraltar	Gibraltar
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: GitHub (where DDM's releases are) refuses too many checks from one network for a while
-	The update server is limiting checks right now. Try again in an hour.	The update server is limiting checks right now. Try again in an hour.
 #. checkbox in the Options window
 #. Options → Save to: checkbox; a finished file gets the date the server gives for it
 	Give files the server's date	Give files the server's date
@@ -2576,15 +2567,15 @@
 #. checkbox in the Options window
 #. Options → Archives → DDownloader Player: checkbox; DDM installs its player by itself and keeps it up to date
 	Install and keep up to date	Install and keep up to date
+#. text in remote.rs
+#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
+	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.
 #. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
 	Install DDownloader Player to play this.	Install DDownloader Player to play this.
 #. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
 	Install DDownloader Player to play this. Your system asks for your password.	Install DDownloader Player to play this. Your system asks for your password.
-#. text in remote.rs
-#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
-	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.
 #. link (opens a web page) in extension.rs
 #. link in the browser extension's window: the tutorial that adds it without the browser's store
 	Install it by hand	Install it by hand
@@ -3032,9 +3023,6 @@
 #. while a magnet link's file list is fetched, before any peer is found
 #. the trailing ... means it is still going on: keep it
 	Looking for peers...	Looking for peers...
-#. text in crashui.rs
-#. crash report window: looking on GitHub for an issue about the same problem
-	Looking for this problem on GitHub…	Looking for this problem on GitHub…
 #. text in the Options window
 #. the trailing ... means it is still going on: keep it
 	Looking for your default browser...	Looking for your default browser...
@@ -3804,9 +3792,6 @@
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. in the empty download list of a grabber project's node
 	Open the project to see the files it found and download them.	Open the project to see the files it found and download them.
-#. text in crashui.rs
-#. crash report window button: open the GitHub issue already filed (and copy the report to add it there)
-	Open the reported issue	Open the reported issue
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Open the selected download's menu	Open the selected download's menu
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -3901,9 +3886,6 @@
 #. text in remote.rs
 #. remote control page (on a phone): a link shared before this phone was paired
 	Pair this phone with DDM first: the link goes once it is paired.	Pair this phone with DDM first: the link goes once it is paired.
-#. text in remote.rs
-#. remote control page (on a phone): title of the pairing screen
-	Pair with DDownloader	Pair with DDownloader
 #. window title in the Options window
 #. window title: Options → Remote → Pair with DDM... (LAN Boost: pairs this DDM with another computer's DDM on the home network; keep DDM as it is)
 	Pair with DDM	Pair with DDM
@@ -3911,6 +3893,9 @@
 #. Options → Remote button: pairs this DDM with another computer's DDM on the home network (LAN Boost); keep DDM as it is
 #. the trailing ... means it opens a window: keep it
 	Pair with DDM...	Pair with DDM...
+#. text in remote.rs
+#. remote control page (on a phone): title of the pairing screen
+	Pair with DDownloader	Pair with DDownloader
 #. text in the Options window
 #. column title: when the device was paired
 	Paired	Paired
@@ -4472,9 +4457,6 @@
 #. the files chosen: {files} = "3 files", {size} = their total size
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 	Selected: {files}, {size}	Selected: {files}, {size}
-#. text in crashui.rs
-#. crash report window button: open GitHub's crash report form filled in
-	Send on GitHub	Send on GitHub
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Send this to a friend:	Send this to a friend:
 #. text in after.rs
@@ -4759,8 +4741,6 @@
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: column title, the subtitle site it comes from
 	Source	Source
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	Source code	Source code
 #. text in the Link grabber window
 #. Link grabber: {source} is where the links came from ("Links from the browser", a file's name, "Pasted")
 #. {source} = how the download was added, e.g. "from the browser" (keep the braces as they are)
@@ -4981,7 +4961,7 @@
 #. text in the Options window; text in the dates and times (the Scheduler window, the download list, Statistics)
 	Sunday	Sunday
 #. link (opens a web page) in the Options window; link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDM as it is
+#. Options: link at the bottom to DDownloader's website; keep the short name DDM as it is
 	Support DDM	Support DDM
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -5227,9 +5207,6 @@
 	The folder could not be created: {error}	The folder could not be created: {error}
 #. text in errors.rs
 	the folder {path} is not available (drive removed or network share offline?)	the folder {path} is not available (drive removed or network share offline?)
-#. text in crashui.rs
-#. crash report window: after Send opened the browser
-	The form opened in your browser. Drag the report's file (and the .dmp, if you chose to) into it, then submit.	The form opened in your browser. Drag the report's file (and the .dmp, if you chose to) into it, then submit.
 #. text in errors.rs
 #. {code} is the FTP server's reply number (such as 550), {reply} the words it sent with it (left as sent)
 	the FTP server answered {code} {reply}	the FTP server answered {code} {reply}
@@ -5330,7 +5307,7 @@
 #. crash report window: after Copy report
 	The report is on your clipboard.	The report is on your clipboard.
 #. text in crashui.rs
-	The report is on your clipboard: paste it in a comment on the issue.	The report is on your clipboard: paste it in a comment on the issue.
+	The report is on your clipboard: the help page says where to send it.	The report is on your clipboard: the help page says where to send it.
 #. text in the Site grabber window (Tasks → Run site grabber)
 	The same domain and its subdomains	The same domain and its subdomains
 #. text in the Site grabber window (Tasks → Run site grabber)
@@ -5458,6 +5435,9 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: the server didn't send the file (headline)
 	The update server didn't send the update.	The update server didn't send the update.
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates: why it couldn't check: the update server refuses too many checks from one network for a while
+	The update server is limiting checks right now. Try again in an hour.	The update server is limiting checks right now. Try again in an hour.
 #. text in errors.rs
 	the update stopped half-way and {file} couldn't be put back	the update stopped half-way and {file} couldn't be put back
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -6016,6 +5996,8 @@
 #. text in the Options window
 #. column title: the user name
 	User	User
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+	User guide	User guide
 #. label in the Options window
 	User name	User name
 #. text in a download's Properties window; text in the Site grabber window (Tasks → Run site grabber)
@@ -6804,6 +6786,9 @@ extension	Could not look it up	Could not look it up
 #. pairing failed: the other DDM didn't answer
 extension	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.
 #. text in the browser extension
+#. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
+extension	DDM is getting ready for videos. Try again in a moment.	DDM is getting ready for videos. Try again in a moment.
+#. text in the browser extension
 #. the extension's name in the browser's list of extensions and on its toolbar button; keep DDownloader as it is (the extension has the app's name)
 extension	DDownloader	DDownloader
 #. text in the browser extension
@@ -6833,9 +6818,6 @@ extension	DDownloader on another computer	DDownloader on another computer
 #. text in the browser extension
 #. a step on the status page (an extension page that says whether the browser reaches DDownloader and how to fix it) on a system the app doesn't run on; keep the name DDownloader as it is
 extension	DDownloader runs on Windows, Mac and Linux computers. Install it on one, and add this extension to a browser there.	DDownloader runs on Windows, Mac and Linux computers. Install it on one, and add this extension to a browser there.
-#. text in the browser extension
-#. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
-extension	DDM is getting ready for videos. Try again in a moment.	DDM is getting ready for videos. Try again in a moment.
 #. text in the browser extension
 #. item in the right-click menu of the extension's toolbar button: leave this site's downloads to the browser from now on
 extension	Don't take downloads from this site	Don't take downloads from this site
@@ -7852,7 +7834,7 @@ menu	Stop converting and sending	Stop converting and sending
 #. menu command in the main window
 menu	Stop Download	Stop Download
 #. menu command in the main window
-#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDM as it is
+#. Help menu: opens DDownloader's website in the browser; keep the short name DDM as it is
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Su&pport DDM	Su&pport DDM
 #. menu command in the main window
