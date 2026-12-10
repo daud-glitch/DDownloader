@@ -1,5 +1,4 @@
-# Build, lint and test main and every pull request: Windows and Linux, which must pass, and the
-# experimental macOS build (its failures are reported but don't fail the run).
+# Build, lint and test main and every pull request: Windows, Linux and macOS must all pass.
 name: CI
 
 # Pushes to main only: a pull request's branch is tested once as the pull request (a bare push:
@@ -62,12 +61,9 @@ jobs:
             task: test
           - os: macos-latest
             task: lint
-            experimental: true
           - os: macos-latest
             task: test
-            experimental: true
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.experimental == true }}
     # A cold build takes about 10 minutes; a hung runner (apt-get once hung for hours) is cut off
     # instead of running to GitHub's 6 hours.
     timeout-minutes: 45
