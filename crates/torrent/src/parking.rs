@@ -6,10 +6,11 @@
 //! file's bytes in DDM's torrent data instead (`parts/<hash>/`, as libtorrent's part file does):
 //! the file isn't created, nor a folder only unticked files are in. Ticked later, the file is
 //! made and what was kept goes into it; unticked once nothing but what its neighbours share is
-//! in it (none of its own pieces downloaded), a file DDM made leaves the folder again. An
-//! unticked file already there with something in it (an earlier choice's download, or the
-//! person's own file Add torrent asked about) is left untouched; an empty one (DDM 2.0 made
-//! them) is taken away.
+//! in it (none of its own pieces downloaded), a file DDM made leaves the folder again. A file
+//! with no wholly contained pieces stays if any piece it overlaps is present: those bytes could
+//! have been downloaded for that file. An unticked file already there with something in it
+//! (an earlier choice's download, or the person's own file Add torrent asked about) is left
+//! untouched; an empty one (DDM 2.0 made them) is taken away.
 //!
 //! What is kept of a file: its first piece's part ("head", from its start to the end of the piece
 //! it starts in) and its last piece's ("tail"), the only pieces it can share; anything else
@@ -258,6 +259,17 @@ impl Span {
         let end = (self.offset + self.tail) / piece;
         first as usize..end as usize
     }
+
+    /// Pieces to check before removing the file; shared pieces are ambiguous if it has no own.
+    fn pieces_to_preserve(&self, piece: u64) -> std::ops::Range<usize> {
+        let own = self.own_pieces(piece);
+        if !own.is_empty() || self.len == 0 || piece == 0 {
+            return own;
+        }
+        let first = self.offset / piece;
+        let end = (self.offset + self.len - 1) / piece + 1;
+        first as usize..end as usize
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -426,8 +438,11 @@ impl Shared {
             {
                 continue;
             }
-            let own = span.own_pieces(self.piece);
-            if have.get(own).is_none_or(|p| p.iter().any(|h| *h)) {
+            if self.piece == 0 && span.len > 0 {
+                continue;
+            }
+            let pieces = span.pieces_to_preserve(self.piece);
+            if have.get(pieces).is_none_or(|p| p.iter().any(|h| *h)) {
                 continue;
             }
             let Some(name) = self.names.get(i) else {
@@ -732,4 +747,52 @@ fn write_all_at(f: &std::fs::File, mut data: &[u8], mut at: u64) -> std::io::Res
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn parked(offset: u64, len: u64, have: &[bool]) -> bool {
+        let dir = tempfile::tempdir().unwrap();
+        let folder = dir.path().join("out");
+        std::fs::create_dir(&folder).unwrap();
+        let path = folder.join("episode");
+        std::fs::write(&path, vec![0; len as usize]).unwrap();
+        let shared = Shared {
+            dir: dir.path().join("parts"),
+            spans: vec![Span::new(offset, len, 16 * 1024)],
+            piece: 16 * 1024,
+            names: vec!["episode".into()],
+            routes: RwLock::new(Routes {
+                kind: vec![Route::Real],
+                extra: HashMap::new(),
+            }),
+            made: Mutex::new([0].into_iter().collect()),
+        };
+        let gone = shared.park(&[0], have, &folder);
+        assert_eq!(gone.contains(&0), !path.exists());
+        if path.exists() {
+            assert_eq!(std::fs::read(&path).unwrap(), vec![0; len as usize]);
+        }
+        !path.exists()
+    }
+
+    #[test]
+    fn files_without_own_pieces_stay_if_a_shared_piece_is_present() {
+        // 30,001 bytes at offset 50,000 overlap pieces 3 and 4, but contain neither.
+        assert!(!parked(50_000, 30_001, &[false, false, false, true, false]));
+        assert!(!parked(50_000, 30_001, &[false, false, false, false, true]));
+        // An incomplete piece map cannot prove the file is safe to remove.
+        assert!(!parked(50_000, 30_001, &[false, false, false, false]));
+        assert!(parked(50_000, 30_001, &[false; 5]));
+        assert!(!parked(16_384, 1, &[false, true]));
+    }
+
+    #[test]
+    fn files_with_own_pieces_still_park_when_only_shared_pieces_are_present() {
+        assert!(parked(0, 50_000, &[true, false, false, true]));
+        assert!(!parked(0, 50_000, &[false, true, false, false]));
+        assert!(parked(0, 0, &[]));
+    }
 }
