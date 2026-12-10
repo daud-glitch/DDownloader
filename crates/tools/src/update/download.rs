@@ -282,8 +282,8 @@ Connection: close
     async fn a_release_file_is_taken_only_from_a_list_signed_by_mdm() {
         // A list signed by DDownloader's release key (tests/fixtures; a file is taken only as the
         // signed list names it).
-        let zip = "DDownloader-9.9.9-x64.zip";
-        let setup = "DDownloader-9.9.9-setup.exe";
+        let zip = "DannexDownloadManager-9.9.9-x64.zip";
+        let setup = "DannexDownloadManager-9.9.9-setup.exe";
         let assets = |base: &str| -> Vec<(String, String)> {
             ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", zip, setup]
                 .iter()
@@ -347,7 +347,7 @@ Connection: close
     /// (the server no longer has the file here).
     #[tokio::test]
     async fn a_finished_update_file_is_taken_again_without_a_download() {
-        let zip = "DDownloader-9.9.9-x64.zip";
+        let zip = "DannexDownloadManager-9.9.9-x64.zip";
         let assets = |base: &str| -> Vec<(String, String)> {
             ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", zip]
                 .iter()
