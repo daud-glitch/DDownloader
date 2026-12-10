@@ -397,7 +397,9 @@ impl Shared {
                 continue;
             }
             // librqbit's storage, opening this file alone (the others as padding).
-            let existed = folder.join(&metadata.file_infos[i].relative_filename).exists();
+            let existed = folder
+                .join(&metadata.file_infos[i].relative_filename)
+                .exists();
             let only = with_padding(metadata, |k| k != i);
             let mut fs: Box<dyn TorrentStorage> =
                 Box::new(FilesystemStorageFactory::default().create(shared, &only)?);
