@@ -10,7 +10,7 @@ use crate::winui::{self, ButtonKind, LIGHT_BG, LIGHT_TEXT, r};
 
 /// Every toolbar button in its first order: its icon, its label, and the id the settings keep it
 /// by (`Settings::toolbar_buttons`; never changed, a saved list names them).
-pub const BUTTONS: [(Icon, &str, &str); 13] = [
+pub const BUTTONS: [(Icon, &str, &str); 14] = [
     (Icon::AddUrl, "Add URL", "add-url"),
     (Icon::AddTorrent, "Add Torrent", "add-torrent"),
     // i18n: verb: continue the selected downloads
@@ -29,6 +29,7 @@ pub const BUTTONS: [(Icon, &str, &str); 13] = [
     (Icon::Options, "Options", "options"),
     // i18n: noun: the tool that starts and stops queues on time
     (Icon::Scheduler, "Scheduler", "scheduler"),
+    (Icon::PageRemote, "Remote", "remote"),
     (Icon::StartQueue, "Start Queue", "start-queue"),
     (Icon::StopQueue, "Stop Queue", "stop-queue"),
     // i18n: noun: opens the window that picks the interface language (View → Language...)

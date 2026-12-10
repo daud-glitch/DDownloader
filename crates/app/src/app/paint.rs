@@ -433,6 +433,7 @@ impl App {
             Icon::Delete => (deletable, Cmd::Remove),
             Icon::DeleteCompleted => (any_complete, Cmd::DeleteCompleted),
             Icon::Options => (true, Cmd::Options),
+            Icon::PageRemote => (true, Cmd::RemoteSettings),
             Icon::Scheduler => (true, Cmd::Scheduler),
             // The button acts on the main queue (the others: its arrow, the menus).
             Icon::StartQueue => (

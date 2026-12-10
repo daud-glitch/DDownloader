@@ -137,6 +137,7 @@ pub(super) enum Cmd {
     Scheduler,
     /// Downloads → Options (also the toolbar button).
     Options,
+    RemoteSettings,
     /// File → Add batch download (true: from the clipboard).
     Batch(bool),
     /// Tasks → Download video from a page… (yt-dlp, M9).
@@ -755,7 +756,7 @@ impl App {
                     self.batch = Some(crate::batch::Batch::new(clipboard));
                 }
             }
-            Cmd::Options => {
+            Cmd::Options | Cmd::RemoteSettings => {
                 if self.options.is_none() {
                     self.options = Some(
                         crate::options::OptionsDialog::new(
@@ -768,6 +769,10 @@ impl App {
                     );
                 } else {
                     dialogs::raise(ctx, dialogs::dialog_viewport("options"));
+                }
+                if cmd == Cmd::RemoteSettings {
+                    self.options = self.options.take().map(|o| o.on_page(11));
+                    self.raise_options = true;
                 }
             }
             Cmd::Scheduler => {

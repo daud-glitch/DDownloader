@@ -7920,6 +7920,8 @@ toolbar	Language	Language
 #. plural noun: opens the Options window (settings)
 toolbar	Options	Options
 #. toolbar button in the toolbar and its Customize toolbar window (View → Toolbar)
+toolbar	Remote	Remote
+#. toolbar button in the toolbar and its Customize toolbar window (View → Toolbar)
 #. verb: continue the selected downloads
 toolbar	Resume	Resume
 #. toolbar button in the toolbar and its Customize toolbar window (View → Toolbar)

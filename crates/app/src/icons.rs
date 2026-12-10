@@ -542,6 +542,11 @@ mod tests {
     #[test]
     fn every_toolbar_button_has_its_3d_picture_at_every_size() {
         for (icon, ..) in crate::toolbar::BUTTONS {
+            // Remote uses the existing scalable phone icon in every theme.
+            if icon == Icon::PageRemote {
+                assert!(icon.three_d(true, 32.0).is_none());
+                continue;
+            }
             let need = icon.need().unwrap();
             let (_, files) = THREE_D.iter().find(|(n, _)| *n == need).unwrap();
             for (bytes, size) in files.iter().zip(THREE_D_SIZES) {
@@ -553,7 +558,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(THREE_D.len(), crate::toolbar::BUTTONS.len());
+        assert_eq!(THREE_D.len() + 1, crate::toolbar::BUTTONS.len());
         assert!(Icon::PageGeneral.three_d(true, 32.0).is_none());
     }
 
