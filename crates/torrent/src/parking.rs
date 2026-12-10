@@ -337,7 +337,8 @@ impl Shared {
         let span = self.span(i)?;
         for (region, base) in [
             (Region::Head, 0),
-            (Region::Rest, span.head),
+            // Rest offsets are stored relative to the file start (Span::split).
+            (Region::Rest, 0),
             (Region::Tail, span.tail),
         ] {
             let path = self.file(i, region);
