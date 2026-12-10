@@ -8,7 +8,7 @@
 //! made and what was kept goes into it; unticked once nothing but what its neighbours share is
 //! in it (none of its own pieces downloaded), a file DDM made leaves the folder again. An
 //! unticked file already there with something in it (an earlier choice's download, or the
-//! person's own file Add torrent asked about) is opened as before; an empty one (DDM 2.0 made
+//! person's own file Add torrent asked about) is left untouched; an empty one (DDM 2.0 made
 //! them) is taken away.
 //!
 //! What is kept of a file: its first piece's part ("head", from its start to the end of the piece
@@ -100,7 +100,10 @@ impl Registry {
         metadata: &TorrentMetadata,
     ) -> anyhow::Result<()> {
         match self.opened(hash) {
-            Some(s) => s.unpark(files, shared, metadata),
+            Some(s) => {
+                let wanted = self.wanted(hash).context("missing torrent folder")?;
+                s.unpark(files, shared, metadata, &wanted.folder)
+            }
             None => Ok(()),
         }
     }
@@ -334,7 +337,7 @@ impl Shared {
         let span = self.span(i)?;
         for (region, base) in [
             (Region::Head, 0),
-            (Region::Rest, 0),
+            (Region::Rest, span.head),
             (Region::Tail, span.tail),
         ] {
             let path = self.file(i, region);
@@ -385,6 +388,7 @@ impl Shared {
         files: &[usize],
         shared: &ManagedTorrentShared,
         metadata: &TorrentMetadata,
+        folder: &Path,
     ) -> anyhow::Result<()> {
         let mut routes = self.routes_mut();
         for &i in files {
@@ -392,6 +396,7 @@ impl Shared {
                 continue;
             }
             // librqbit's storage, opening this file alone (the others as padding).
+            let existed = folder.join(&metadata.file_infos[i].relative_filename).exists();
             let only = with_padding(metadata, |k| k != i);
             let mut fs: Box<dyn TorrentStorage> =
                 Box::new(FilesystemStorageFactory::default().create(shared, &only)?);
@@ -399,7 +404,9 @@ impl Shared {
             self.move_into(i, &*fs)?;
             routes.extra.insert(i, fs);
             routes.kind[i] = Route::Extra;
-            self.set_made(|m| m.insert(i));
+            if !existed {
+                self.set_made(|m| m.insert(i));
+            }
         }
         Ok(())
     }
@@ -516,9 +523,9 @@ impl TorrentStorage for Storage {
                     continue;
                 }
                 kind[i] = match there {
-                    // Unticked, with something in it: an earlier choice's download, or a file
-                    // that was there and the person chose to use (Add torrent asks): kept open.
-                    Some(m) if m.len() > 0 => Route::Real,
+                    // Never write shared-piece bytes into an existing unticked file.
+                    // Keep it untouched and route those bytes to private torrent storage.
+                    Some(m) if m.len() > 0 => Route::Parked,
                     // Empty: what librqbit made of an unticked file before (DDM 2.0): taken away.
                     Some(_) => {
                         if std::fs::remove_file(&path).is_ok() {
