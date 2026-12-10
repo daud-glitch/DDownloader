@@ -573,7 +573,7 @@ begin
     Exit;
   end;
   Args := 'advfirewall firewall delete rule name="' + RemoteRuleName +
-    '" dir=in program="' + ExpandConstant('{app}\{#AppExe}') + '" protocol=TCP localport=8463';
+    '" dir=in program="' + ExpandConstant('{app}\{#AppExe}') + '" protocol=TCP';
   if not RemoteFirewallCommand(Args) then
   begin
     Log('Remote Connect: firewall rule cleanup requires administrator permission');
