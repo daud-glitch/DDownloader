@@ -55,6 +55,17 @@ def main():
             shutil.copy2(f, target / f.name)
     if not (target / f"DDownloader-{version}-setup.exe").is_file():
         raise SystemExit("Missing production Windows installer")
+    status_file = dist / "windows-signing-status.txt"
+    status = status_file.read_text(encoding="ascii").strip()
+    if status not in {"not-authenticode-signed", "authenticode-verified"}:
+        raise SystemExit("Missing or invalid Windows signing status")
+    disclosure = (
+        "Windows executables are not Authenticode signed. Windows may show Unknown Publisher "
+        "or SmartScreen warnings. OpenPGP signatures verify release integrity, not Windows publisher trust."
+        if status == "not-authenticode-signed"
+        else "Windows Authenticode signatures and timestamps were verified during the build."
+    )
+    shutil.copy2(status_file, target / status_file.name)
     assets = sorted(target.iterdir())
     sums = target / "SHA256SUMS.txt"
     sums.write_text("".join(f"{digest(f)}  {f.name}\n" for f in assets), encoding="ascii")
@@ -62,7 +73,8 @@ def main():
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     section = re.search(r"(?ms)^## \[" + re.escape(version) + r"\][^\n]*\n(.*?)(?=^## |\Z)", changelog)
     notes = section.group(1).strip() if section else "Performance improvements and bug fixes."
-    # Preserve full changelog and source notices; update UI uses a simple branded summary.
+    notes = "**Windows signing status:** " + disclosure + "\n\n" + notes
+    # Preserve full changelog and source notices; update UI includes signing disclosure.
     feed_dir = output / "updates"
     feed_dir.mkdir(parents=True, exist_ok=True)
     feed = feed_dir / "latest.json"
@@ -86,7 +98,7 @@ def main():
         listed = assets + [sums, Path(str(sums) + ".sig")]
         feed.write_text(json.dumps({
             "tag_name": tag, "published_at": date, "html_url": page_url,
-            "body": notes, "assets": [
+            "body": notes, "windows_signing": status, "assets": [
                 {"name": f.name, "browser_download_url": f"{SITE}/files/{tag}/{f.name}",
                  "size": f.stat().st_size} for f in listed]
         }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -104,7 +116,7 @@ def main():
     (page / "index.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>DDownloader {version}</title><h1>DDownloader {version}</h1>'
-        f'<p>Official release downloads</p><ul>{links}</ul>'
+        f'<p>Official release downloads</p><p>{html.escape(disclosure)}</p><ul>{links}</ul>'
         f'<p><a href="{SITE}/">DDownloader home</a></p></html>', encoding="utf-8")
     print("Verified hosting bundle:", output)
 
