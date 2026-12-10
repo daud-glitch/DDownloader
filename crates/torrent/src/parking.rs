@@ -424,6 +424,33 @@ impl Shared {
                 continue;
             };
             let path = folder.join(name);
+            // A full-length file may already contain user data even if the engine lost its
+            // piece map. Check its interior before removing a file we once created.
+            if span.tail > span.head {
+                let Ok(file) = std::fs::File::open(&path) else {
+                    continue;
+                };
+                let Ok(len) = file.metadata().map(|m| m.len()) else {
+                    continue;
+                };
+                let end = span.tail.min(len);
+                let mut at = span.head;
+                let mut buf = vec![0u8; 64 * 1024];
+                let mut preserve = false;
+                while at < end {
+                    let n = ((end - at) as usize).min(buf.len());
+                    if read_exact_at(&file, &mut buf[..n], at).is_err()
+                        || buf[..n].iter().any(|b| *b != 0)
+                    {
+                        preserve = true;
+                        break;
+                    }
+                    at += n as u64;
+                }
+                if preserve {
+                    continue;
+                }
+            }
             // What its ticked neighbours share: its first and last pieces' parts.
             let copied = (|| -> anyhow::Result<()> {
                 for (region, from, to) in [
