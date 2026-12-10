@@ -310,7 +310,7 @@ Connection: close
         let out = dir.path().join("out");
         unzip(&file, &out).unwrap();
         assert_eq!(
-            std::fs::read(single_folder(&out).join("ddownloader.exe")).unwrap(),
+            std::fs::read(single_folder(&out).join("dannexdownloadmanager.exe")).unwrap(),
             b"new program"
         );
         // A file that isn't the one the signed list names is refused, and not kept.
