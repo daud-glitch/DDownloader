@@ -141,7 +141,11 @@ impl Torrents {
             let after_have = pieces_of(&self.api, id(hash)?);
             // Unknown or inconsistent maps must never authorize deleting a file.
             let have: Vec<bool> = if before_have.len() == after_have.len() {
-                before_have.iter().zip(&after_have).map(|(a, b)| *a || *b).collect()
+                before_have
+                    .iter()
+                    .zip(&after_have)
+                    .map(|(a, b)| *a || *b)
+                    .collect()
             } else {
                 Vec::new()
             };
