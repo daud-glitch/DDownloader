@@ -33,7 +33,7 @@ pub const SITE: &str = "https://www.ddownloader.tech";
 /// `/de/`, `/fr/` … folders, so a language folder in the address gave a 404).
 /// [`site_url`] maps a docs/ file to one of these, or to the manual index (`/help`)
 /// when the site has no page for it yet.
-
+///
 /// Where a user guide page opens: the website's English page ([`site_url`]), whatever the
 /// interface language. `doc` is the page's file in docs/ with an optional section
 /// (`"video.md"`, `"README.md#tutorials"`; the guide's contents are README.md), `""` the home page.
