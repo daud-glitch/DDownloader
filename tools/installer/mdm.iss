@@ -168,6 +168,10 @@ Name: "torrents"; Description: "{cm:TaskTorrents}"
 Name: "player"; Description: "{cm:TaskPlayer}"
 Name: "startup"; Description: "{cm:TaskStartup}"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+#ifndef TestBuild
+; Explicit opt-in: allow only the default phone-control listener on a trusted LAN.
+Name: "remotefirewall"; Description: "Allow phone connection on private Wi-Fi (recommended for Remote Connect)"; Flags: unchecked
+#endif
 
 [Files]
 Source: "{#Bin}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
@@ -502,10 +506,92 @@ begin
   WizardForm.FilenameLabel.Caption := '';
 end;
 
+{ Remote Connect: only this installation's executable, inbound TCP 8463, Private
+  profile and LocalSubnet. Never change a network profile, firewall state or block rule. }
+#ifndef TestBuild
+function RemoteRuleName: String;
+begin
+  Result := 'DDownloader Remote Connect ' + GetSHA256OfString(Lowercase(ExpandConstant('{app}\{#AppExe}')));
+end;
+
+function RemoteRuleExists: Boolean;
+var
+  Policy, Rule: Variant;
+begin
+  Result := False;
+  try
+    Policy := CreateOleObject('HNetCfg.FwPolicy2');
+    Rule := Policy.Rules.Item(RemoteRuleName);
+    Result := CompareText(Rule.ApplicationName, ExpandConstant('{app}\{#AppExe}')) = 0;
+  except
+    Log('Remote Connect: no existing installer-owned firewall rule found');
+  end;
+end;
+
+function RemoteFirewallCommand(const Params: String): Boolean;
+var
+  Code: Integer;
+  Netsh: String;
+begin
+  Code := -1;
+  Netsh := ExpandConstant('{sys}\netsh.exe');
+  if IsAdminInstallMode then
+    Result := Exec(Netsh, Params, '', SW_HIDE, ewWaitUntilTerminated, Code)
+  else
+    { The user explicitly selected the task: Windows may ask for administrator approval. }
+    Result := ShellExec('runas', Netsh, Params, '', SW_HIDE, ewWaitUntilTerminated, Code);
+  Result := Result and (Code = 0);
+  Log(Format('Remote Connect firewall command exit code: %d', [Code]));
+end;
+
+procedure ConfigureRemoteFirewall;
+var
+  Args: String;
+begin
+  if WizardSilent or not WizardIsTaskSelected('remotefirewall') then
+    Exit;
+  if RemoteRuleExists then
+    Exit;
+  Args := 'advfirewall firewall add rule name="' + RemoteRuleName +
+    '" dir=in action=allow program="' + ExpandConstant('{app}\{#AppExe}') +
+    '" enable=yes profile=private protocol=TCP localport=8463 remoteip=LocalSubnet edge=no';
+  if not RemoteFirewallCommand(Args) then
+    MsgBox('Phone connection permission was not added. DDownloader is installed normally. ' +
+      'To use Remote Connect, ask the computer administrator to allow DDownloader on private Wi-Fi.', mbInformation, MB_OK);
+end;
+
+procedure RemoveRemoteFirewall;
+var
+  Args: String;
+begin
+  if not RemoteRuleExists then
+    Exit;
+  { Silent per-user uninstall must not unexpectedly request elevation. }
+  if UninstallSilent and not IsAdminInstallMode then
+  begin
+    Log('Remote Connect: administrator approval required to remove the installer-owned rule');
+    Exit;
+  end;
+  Args := 'advfirewall firewall delete rule name="' + RemoteRuleName +
+    '" dir=in program="' + ExpandConstant('{app}\{#AppExe}') + '" protocol=TCP localport=8463';
+  if not RemoteFirewallCommand(Args) then
+  begin
+    Log('Remote Connect: firewall rule cleanup requires administrator permission');
+    if not UninstallSilent then
+      MsgBox('The private-network permission could not be removed. Ask the computer administrator to remove the DDownloader Remote Connect firewall rule.', mbInformation, MB_OK);
+  end;
+end;
+#endif
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
+  begin
+#ifndef TestBuild
+    ConfigureRemoteFirewall;
+#endif
     GetVideoTools;
+  end;
 end;
 
 { ---- Plain words: Inno's own texts trimmed to what a person needs ---------------------------- }
@@ -618,6 +704,9 @@ begin
   Data := ExpandConstant('{#DataDir}');
   if CurUninstallStep = usUninstall then
   begin
+#ifndef TestBuild
+    RemoveRemoteFirewall;
+#endif
     { A running DDM saves its list and quits first: once the user has said yes to removing it,
       before its files go. }
     Status := UninstallProgressForm.StatusLabel.Caption;
