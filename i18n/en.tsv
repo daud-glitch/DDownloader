@@ -2190,6 +2190,8 @@
 #. text in remote.rs
 #. remote control page (on an Android phone): before the steps installing DDM's certificate
 	First, let this phone trust your DDM (once):	First, let this phone trust your DDM (once):
+#. button in the Options window
+	Fix Connection	Fix Connection
 #. text in the Download video window
 #. a note in Download video while FLAC is chosen: FLAC keeps the site's (already lossy) sound exactly, it can't make it better, the file is only bigger
 	FLAC keeps the sound exactly, but it can't add quality the site's sound doesn't have: the file is only bigger.	FLAC keeps the sound exactly, but it can't add quality the site's sound doesn't have: the file is only bigger.
