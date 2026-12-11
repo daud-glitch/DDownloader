@@ -95,7 +95,7 @@ def main():
             continue
         if not re.fullmatch(r"[A-Za-z0-9._-]+", f.name):
             raise SystemExit("Unexpected release filename")
-        if f.name.startswith(("DDownloader-", "DannexDownloadManager-")):
+        if f.name.startswith(f"DDownloader-{version}-"):
             shutil.copy2(f, target / f.name)
     if not (target / f"DDownloader-{version}-setup.exe").is_file():
         raise SystemExit("Missing production Windows installer")

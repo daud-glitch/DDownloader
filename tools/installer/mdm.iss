@@ -26,7 +26,7 @@
 ; data or its settings. The release build is the #else branch, unchanged by it.
 
 #ifndef AppVersion
-  #define AppVersion "0.5.2"
+  #define AppVersion "1.0.0"
 #endif
 #define AppExe "ddownloader.exe"
 #define HostExe "ddownloader-nmhost.exe"
@@ -102,10 +102,8 @@ MinVersion=10.0
 ; The choices page goes straight to Install: the Ready page only repeated them.
 DisableReadyPage=yes
 #if Ver >= EncodeVer(6, 6, 0)
-; The wizard follows Windows' light or dark mode, with DDownloader's own panels: the night sky and its
-; comet beside the Welcome and Finished pages, the icon in the header. One of each per screen
-; scale from 100 to 250%, Setup picks the nearest (tools/icon/build_icon.py draws them). No
-; words in them: the wizard's text is translated.
+; The wizard uses the DDownloader arrow and name on the Welcome and Finished pages,
+; and the DDownloader icon in the header. The logo generator writes all display scales.
 WizardStyle=modern {#WizardMode}
 ; The Welcome page (off by default since Inno Setup 6) shows the panel first.
 DisableWelcomePage=no
@@ -135,7 +133,7 @@ ChangesAssociations=yes
 ; fallback for anything else holding the files (a browser running the host).
 CloseApplications=yes
 VersionInfoVersion={#AppVersion}
-VersionInfoCompany=DDownloader contributors
+VersionInfoCompany=Muhammad Daud
 VersionInfoDescription={#AppName} setup
 VersionInfoProductName={#AppName}
 #ifdef Sign

@@ -3,7 +3,12 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
-## [2.1.0] - 2026-11-29
+## [1.0.0] - 2026-12-11
+
+First official DDownloader-branded desktop release. Includes the tested download engine,
+remote connectivity, torrent file preservation, browser integration and signed update feed.
+
+## [2.1.0] - 2026-11-29 (historical upstream baseline)
 
 ### Watch
 

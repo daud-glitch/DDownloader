@@ -4,8 +4,6 @@
 #                                                 mode: settings beside the exe, no registry)
 #   DDownloader-<version>-x64.zip       the same programs, data in %APPDATA% as installed
 #   SHA256SUMS.txt
-# Each is also written under the name before the rename (DannexDownloadManager-...), for one
-# release: a copy from then updates itself with it.
 # Needs Inno Setup 6 (ISCC.exe on PATH, in $env:ISCC, or in its default folders).
 # Code signing: set $env:MDM_SIGN_COMMAND to a signtool command line with $f for the file, e.g.
 #   signtool sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /a $f
@@ -105,17 +103,11 @@ New-Zip "DDownloader-$version-portable" $true
 New-Zip "DDownloader-$version-x64" $false
 Remove-Item -LiteralPath (Join-Path $dist "stage") -Recurse -Force
 
-# The names before the programs were renamed (DDownloader up to 2.1.0): a copy from then looks
-# for these in the release and updates itself to this one (it starts the program under today's
-# name). The same files under both names, for one release; drop this block (and the legacy names
-# Install::assets keeps) once 2.2 is the oldest copy in use.
-Get-ChildItem $dist -File | Where-Object { $_.Name -like "DDownloader-$version-*" } | ForEach-Object {
-  $legacy = Join-Path $dist ($_.Name -replace '^DDownloader-', 'DannexDownloadManager-')
-  try { New-Item -ItemType HardLink -Path $legacy -Target $_.FullName -Force | Out-Null }
-  catch { Copy-Item -LiteralPath $_.FullName -Destination $legacy -Force }
-}
+# Clean only obsolete generated packages, never installed user data.
+Get-ChildItem $dist -File | Where-Object { $_.Name -like "DannexDownloadManager-*" } |
+  Remove-Item -Force
 
-$files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "DDownloader-$version-*" -or $_.Name -like "DannexDownloadManager-$version-*" }
+$files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "DDownloader-$version-*" }
 $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
   Set-Content -Encoding ascii (Join-Path $dist "SHA256SUMS.txt")
 $files | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
