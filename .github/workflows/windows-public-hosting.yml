@@ -1,0 +1,80 @@
+name: Windows-only public hosting
+on:
+  push:
+    branches: [rebrand-binaries]
+    paths: ['.github/workflows/windows-public-hosting.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  hosting:
+    if: github.ref == 'refs/heads/rebrand-binaries'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b1f421a9ffe174a85ba1265f2b75c72364400452
+          persist-credentials: false
+      - name: Verify exact successful release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/${{ github.repository }}/actions/runs/48728074305 | python3 -c 'import json,sys; x=json.load(sys.stdin); assert x["head_sha"]=="b1f421a9ffe174a85ba1265f2b75c72364400452" and x["head_branch"]=="rebrand-binaries" and x["conclusion"]=="success"'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: DDownloader-Desktop-Hosting-Update
+          path: original-release
+          run-id: 48728074305
+          github-token: ${{ github.token }}
+      - name: Select only Windows and browser integration assets
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          gpg --batch --import crates/tools/keys/mdm-release.asc
+          gpg --batch --verify original-release/updates/latest.json.sig original-release/updates/latest.json
+          gpg --batch --verify original-release/files/v1.0.0/SHA256SUMS.txt.sig original-release/files/v1.0.0/SHA256SUMS.txt
+          (cd original-release/files/v1.0.0; sha256sum -c SHA256SUMS.txt)
+          mkdir public-dist
+          for file in DDownloader-1.0.0-setup.exe DDownloader-1.0.0-portable.zip DDownloader-1.0.0-x64.zip DDownloader-1.0.0-extension-chromium.zip DDownloader-1.0.0-extension-firefox.xpi windows-signing-status.txt; do
+            cp "original-release/files/v1.0.0/$file" public-dist/
+          done
+          cp original-release/files/v1.0.0/DDownloader-1.0.0-symbols-windows-x64.zip public-dist/
+      - name: Prepare corresponding source for release-owner review
+        run: |
+          set -euo pipefail
+          git ls-tree -r --name-only HEAD > source-files.txt
+          # Fail rather than archive obvious tracked private credentials.
+          if grep -Ei '(^|/)(\.env($|\.)|id_rsa($|\.)|id_ed25519($|\.)|credentials\.json$)|\.(pfx|p12|jks|keystore|key)$' source-files.txt; then
+            echo "Review potentially sensitive tracked files before making a public source archive"
+            exit 1
+          fi
+          git archive --format=zip --prefix=DDownloader-1.0.0-source/ --output=public-dist/DDownloader-1.0.0-source.zip HEAD
+          test -f LICENSE && test -f ATTRIBUTION.md
+      - name: Generate and verify signed Windows-only update
+        env:
+          MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+          MDM_RELEASE_PASSPHRASE: ${{ secrets.MDM_RELEASE_PASSPHRASE }}
+        run: |
+          python3 tools/release/hosting_feed.py public-dist public-hosting
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("public-hosting/updates/latest.json")
+          m=json.loads(p.read_text())
+          assert m["tag_name"]=="v1.0.0"
+          assert not any("linux" in a["name"] or "macos" in a["name"] for a in m["assets"])
+          assert any(a["name"]=="DDownloader-1.0.0-source.zip" for a in m["assets"])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DDownloader-Windows-Public-Hosting-v1.0.0
+          path: public-hosting/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-file-inventory
+          path: source-files.txt
+          if-no-files-found: error
