@@ -100,7 +100,10 @@ impl Registry {
         metadata: &TorrentMetadata,
     ) -> anyhow::Result<()> {
         match self.opened(hash) {
-            Some(s) => s.unpark(files, shared, metadata),
+            Some(s) => {
+                let wanted = self.wanted(hash).context("missing torrent folder")?;
+                s.unpark(files, shared, metadata, &wanted.folder)
+            }
             None => Ok(()),
         }
     }
@@ -108,11 +111,17 @@ impl Registry {
     /// Files unticked now: each one DDM made that holds nothing but what its ticked neighbours
     /// share (`have`: the torrent's pieces there) leaves the folder, what they share kept aside.
     /// Returns the files taken out.
-    pub(crate) fn park(&self, hash: &str, files: &[usize], have: &[bool]) -> Vec<usize> {
+    pub(crate) fn park(
+        &self,
+        hash: &str,
+        files: &[usize],
+        have: &[bool],
+        before_progress: &[u64],
+    ) -> Vec<usize> {
         let (Some(s), Some(w)) = (self.opened(hash), self.wanted(hash)) else {
             return Vec::new();
         };
-        s.park(files, have, &w.folder)
+        s.park(files, have, before_progress, &w.folder)
     }
 }
 
@@ -246,6 +255,17 @@ impl Span {
         out
     }
 
+    /// All pieces overlapping a nonempty file are verified, including shared boundary pieces.
+    fn complete_in(&self, piece: u64, have: &[bool]) -> bool {
+        if self.len == 0 || piece == 0 {
+            return false;
+        }
+        let first = (self.offset / piece) as usize;
+        let last = ((self.offset + self.len - 1) / piece) as usize;
+        have.get(first..=last)
+            .is_some_and(|bits| bits.iter().all(|bit| *bit))
+    }
+
     /// The pieces wholly inside it, outside its first and last (only its own data is there).
     fn own_pieces(&self, piece: u64) -> std::ops::Range<usize> {
         if piece == 0 || self.tail <= self.head {
@@ -334,6 +354,7 @@ impl Shared {
         let span = self.span(i)?;
         for (region, base) in [
             (Region::Head, 0),
+            // Rest offsets are stored relative to the file start (Span::split).
             (Region::Rest, 0),
             (Region::Tail, span.tail),
         ] {
@@ -385,6 +406,7 @@ impl Shared {
         files: &[usize],
         shared: &ManagedTorrentShared,
         metadata: &TorrentMetadata,
+        folder: &Path,
     ) -> anyhow::Result<()> {
         let mut routes = self.routes_mut();
         for &i in files {
@@ -392,6 +414,9 @@ impl Shared {
                 continue;
             }
             // librqbit's storage, opening this file alone (the others as padding).
+            let existed = folder
+                .join(&metadata.file_infos[i].relative_filename)
+                .exists();
             let only = with_padding(metadata, |k| k != i);
             let mut fs: Box<dyn TorrentStorage> =
                 Box::new(FilesystemStorageFactory::default().create(shared, &only)?);
@@ -399,12 +424,20 @@ impl Shared {
             self.move_into(i, &*fs)?;
             routes.extra.insert(i, fs);
             routes.kind[i] = Route::Extra;
-            self.set_made(|m| m.insert(i));
+            if !existed {
+                self.set_made(|m| m.insert(i));
+            }
         }
         Ok(())
     }
 
-    fn park(&self, files: &[usize], have: &[bool], folder: &Path) -> Vec<usize> {
+    fn park(
+        &self,
+        files: &[usize],
+        have: &[bool],
+        before_progress: &[u64],
+        folder: &Path,
+    ) -> Vec<usize> {
         let mut out = Vec::new();
         let made = lock(&self.made).clone();
         let mut routes = self.routes_mut();
@@ -416,6 +449,17 @@ impl Shared {
             {
                 continue;
             }
+            // A short file can be complete without a single wholly internal piece.
+            // Selection changes may clear its reported progress, so use the snapshot
+            // taken before deselection as well as the current piece bitmap.
+            if before_progress
+                .get(i)
+                .is_none_or(|done| span.len > 0 && *done >= span.len)
+                || have.is_empty()
+                || span.complete_in(self.piece, have)
+            {
+                continue;
+            }
             let own = span.own_pieces(self.piece);
             if have.get(own).is_none_or(|p| p.iter().any(|h| *h)) {
                 continue;
@@ -424,33 +468,6 @@ impl Shared {
                 continue;
             };
             let path = folder.join(name);
-            // A full-length file may already contain user data even if the engine lost its
-            // piece map. Check its interior before removing a file we once created.
-            if span.tail > span.head {
-                let Ok(file) = std::fs::File::open(&path) else {
-                    continue;
-                };
-                let Ok(len) = file.metadata().map(|m| m.len()) else {
-                    continue;
-                };
-                let end = span.tail.min(len);
-                let mut at = span.head;
-                let mut buf = vec![0u8; 64 * 1024];
-                let mut preserve = false;
-                while at < end {
-                    let n = ((end - at) as usize).min(buf.len());
-                    if read_exact_at(&file, &mut buf[..n], at).is_err()
-                        || buf[..n].iter().any(|b| *b != 0)
-                    {
-                        preserve = true;
-                        break;
-                    }
-                    at += n as u64;
-                }
-                if preserve {
-                    continue;
-                }
-            }
             // What its ticked neighbours share: its first and last pieces' parts.
             let copied = (|| -> anyhow::Result<()> {
                 for (region, from, to) in [
@@ -543,8 +560,8 @@ impl TorrentStorage for Storage {
                     continue;
                 }
                 kind[i] = match there {
-                    // Unticked, nonempty: preserve the existing file. Shared piece bytes
-                    // go to private storage, not into the existing file.
+                    // Never write shared-piece bytes into an existing unticked file.
+                    // Keep it untouched and route those bytes to private torrent storage.
                     Some(m) if m.len() > 0 => Route::Parked,
                     // Empty: what librqbit made of an unticked file before (DDM 2.0): taken away.
                     Some(_) => {

@@ -1,20 +1,11 @@
-//! Is there a newer DDM? The website's release feed (its JSON, else its release page's address
-//! when the feed turns DDM away), through DDM's own connection settings, with every version's
-//! notes since the running one; why not, in plain words ([`CheckError`]).
+//! Is there a newer DDM? Check the official signed release feed through DDM's own
+//! connection settings, with clear errors ([`CheckError`]).
 
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use super::{LATEST, VERSION};
 
-/// The website's page of the newest release, which leads to `releases/tag/<tag>`, and where a
-/// release's files are (`<DOWNLOADS>/v<version>/<file>`): what the check asks when the feed turns
-/// it away (its limit of 60 requests an hour per address, shared by everyone behind one).
-const LATEST_PAGE: &str = "https://www.ddownloader.tech/releases/latest";
-const DOWNLOADS: &str = "https://www.ddownloader.tech/files";
-/// A release's own files at its tag (`<RAW>/<tag>/CHANGELOG.md`): every version's notes since
-/// the running one.
-const RAW: &str = "https://www.ddownloader.tech/files";
 /// The longest a check may take, all its questions together.
 const CHECK_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -58,7 +49,7 @@ pub enum CheckError {
     Offline(String),
     /// No answer in time ([`CHECK_TIMEOUT`]).
     TimedOut,
-    /// The feed turned DDM away for now (403, 429), its release page too.
+    /// The feed turned DDM away for now (403, 429).
     Limited,
     /// The proxy asked for a login, or refused (407).
     Proxy,
@@ -179,36 +170,60 @@ async fn ask(net: &mdm_engine::Options, feed: &str) -> Result<Found, CheckError>
         .map_err(|e| CheckError::from_http(&e))?;
     let status = answer.status().as_u16();
     // No release published yet: nothing newer than this.
-    if status == 404 {
+    if status == 404 && !ours {
         return Ok(Found::Latest);
-    }
-    // Turned away by the feed: the release page says the same, with no limit.
-    if matches!(status, 403 | 429) && ours {
-        drop(answer);
-        return from_release_page(net).await;
     }
     if !(200..300).contains(&status) {
         return Err(CheckError::from_status(status));
     }
-    let text = answer.text().await.map_err(|e| CheckError::from_http(&e))?;
-    let Found::Newer(mut rel) = parse_release(&text, VERSION)? else {
+    let raw = answer
+        .bytes()
+        .await
+        .map_err(|e| CheckError::from_http(&e))?;
+    if ours {
+        // The release feed itself is signed, not just its downloadable files.
+        let sig_url = format!("{feed}.sig");
+        let sig = client_for(net, &sig_url)?
+            .get(&sig_url)
+            .send()
+            .await
+            .map_err(|e| CheckError::from_http(&e))?
+            .error_for_status()
+            .map_err(|e| CheckError::from_http(&e))?
+            .bytes()
+            .await
+            .map_err(|e| CheckError::from_http(&e))?;
+        if !mdm_tools::signed_by_mdm(&raw, &sig) {
+            return Err(CheckError::BadAnswer(
+                "invalid release feed signature".into(),
+            ));
+        }
+    }
+    let text = std::str::from_utf8(&raw).map_err(|e| CheckError::BadAnswer(e.to_string()))?;
+    let Found::Newer(mut rel) = parse_release(text, VERSION)? else {
         return Ok(Found::Latest);
     };
-    // Every version's notes since this one, releases skipped over too (best effort: the
-    // release's own notes otherwise).
-    let changelog = if ours {
-        format!("{RAW}/{}/CHANGELOG.md", rel.tag)
-    } else {
-        url::Url::parse(feed)
-            .and_then(|u| u.join("CHANGELOG.md"))
-            .map(String::from)
-            .unwrap_or_default()
-    };
-    if let Some(log) = changelog_of(net, &changelog).await
-        && let Some(notes) =
+    if ours {
+        // The signed feed contains the release notes and same-origin asset URLs.
+        if !official_release(&rel) {
+            return Err(CheckError::BadAnswer("invalid official asset URL".into()));
+        }
+        return Ok(Found::Newer(rel));
+    }
+    // Lab and explicit alternate feeds can still supply their own changelog.
+    let changelog = url::Url::parse(feed)
+        .and_then(|u| u.join("CHANGELOG.md"))
+        .map(String::from)
+        .unwrap_or_default();
+    if let Some(log) = changelog_of(net, &changelog).await {
+        if rel.date.is_empty() {
+            rel.date = crate::notes::section_date(&log, &rel.version).unwrap_or_default();
+        }
+        if let Some(notes) =
             crate::notes::joined_notes(&crate::notes::sections_between(&log, VERSION, &rel.version))
-    {
-        rel.notes = notes;
+        {
+            rel.notes = notes;
+        }
     }
     Ok(Found::Newer(rel))
 }
@@ -225,68 +240,26 @@ async fn changelog_of(net: &mdm_engine::Options, url: &str) -> Option<String> {
         .flatten()
 }
 
-/// The newest release from its page's address (`…/releases/tag/<tag>`), its files at their
-/// fixed addresses (this copy's, and the signed checksum list: checked the same way), its notes
-/// and date from its CHANGELOG.
-async fn from_release_page(net: &mdm_engine::Options) -> Result<Found, CheckError> {
-    let page = client_for(net, LATEST_PAGE)?
-        .head(LATEST_PAGE)
-        .send()
-        .await
-        .map_err(|e| CheckError::from_http(&e))?;
-    if !page.status().is_success() {
-        return Err(CheckError::from_status(page.status().as_u16()));
-    }
-    let tag = tag_in(page.url())
-        .ok_or_else(|| CheckError::BadAnswer(format!("no version in {}", page.url())))?;
-    let version = tag.trim_start_matches(['v', 'V']).to_owned();
-    if !newer(&version, VERSION) {
-        return Ok(Found::Latest);
-    }
-    let install = mdm_tools::update::Install::detect();
-    let names = install
-        .assets(&version)
-        .into_iter()
-        .take(1)
-        .chain(["SHA256SUMS.txt".to_owned(), "SHA256SUMS.txt.sig".to_owned()]);
-    let assets = names
-        .map(|n| {
-            let url = format!("{DOWNLOADS}/{tag}/{n}");
-            (n, url)
+/// Production updates never direct the app to an external release server.
+fn official_release(rel: &Release) -> bool {
+    let origin = super::SITE;
+    let base = format!("{origin}/files/{}/", rel.tag);
+    let valid = !rel.version.is_empty()
+        && rel.version.split('.').count() == 3
+        && rel
+            .version
+            .split('.')
+            .all(|v| !v.is_empty() && v.bytes().all(|b| b.is_ascii_digit()))
+        && rel.tag == format!("v{}", rel.version);
+    valid
+        && rel.page == format!("{origin}/releases/tag/{}/", rel.tag)
+        && rel.assets.iter().all(|(name, url)| {
+            !name.is_empty()
+                && name
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_'))
+                && url == &format!("{base}{name}")
         })
-        .collect();
-    let log = changelog_of(net, &format!("{RAW}/{tag}/CHANGELOG.md"))
-        .await
-        .unwrap_or_default();
-    let notes =
-        crate::notes::joined_notes(&crate::notes::sections_between(&log, VERSION, &version))
-            .unwrap_or_default();
-    Ok(Found::Newer(Release {
-        date: crate::notes::section_date(&log, &version).unwrap_or_default(),
-        notes,
-        page: page.url().to_string(),
-        assets,
-        sizes: Vec::new(),
-        tag,
-        version,
-    }))
-}
-
-/// The tag a release page's address names (`…/releases/tag/v2.0.1`): letters, digits, dots and
-/// dashes only.
-fn tag_in(url: &url::Url) -> Option<String> {
-    let (_, tag) = url
-        .path()
-        .trim_end_matches('/')
-        .rsplit_once("/releases/tag/")?;
-    let ok = !tag.is_empty()
-        && tag
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-'))
-        && tag
-            .trim_start_matches(['v', 'V'])
-            .starts_with(|c: char| c.is_ascii_digit());
-    ok.then(|| tag.to_owned())
 }
 
 /// The feed's release JSON against the running `current` version.
@@ -347,7 +320,6 @@ pub fn newer(a: &str, b: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::help::SITE;
 
     #[test]
     fn versions_compare_by_number() {
@@ -397,27 +369,17 @@ mod tests {
         ));
     }
 
-    /// The feed turning DDM away (its hourly limit, shared by everyone behind one address) isn't
-    /// the end of the check: the release page's address names the newest release.
     #[test]
-    fn the_release_page_names_the_newest_release() {
-        let tag = |u: &str| tag_in(&url::Url::parse(u).unwrap());
-        assert_eq!(
-            tag("https://www.ddownloader.tech/releases/tag/v2.0.1").as_deref(),
-            Some("v2.0.1")
-        );
-        assert_eq!(
-            tag("https://www.ddownloader.tech/releases/tag/2.1.0-rc.1/").as_deref(),
-            Some("2.1.0-rc.1")
-        );
-        // Still on the page of all releases (none published), or a strange tag: no version.
-        assert_eq!(tag("https://www.ddownloader.tech/releases"), None);
-        assert_eq!(tag("https://www.ddownloader.tech/releases/tag/v1;rm"), None);
-        assert_eq!(
-            tag("https://www.ddownloader.tech/releases/tag/latest"),
-            None
-        );
-        assert!(LATEST_PAGE.starts_with(SITE) && DOWNLOADS.starts_with(SITE));
+    fn official_release_stays_on_the_official_domain() {
+        let json = r#"{"tag_name":"v2.2.0",
+            "html_url":"https://www.ddownloader.tech/releases/tag/v2.2.0/",
+            "assets":[{"name":"DDownloader-2.2.0-setup.exe","browser_download_url":"https://www.ddownloader.tech/files/v2.2.0/DDownloader-2.2.0-setup.exe"}]}"#;
+        let Found::Newer(mut rel) = parse_release(json, "2.1.0").unwrap() else {
+            panic!("expected a new release");
+        };
+        assert!(official_release(&rel));
+        rel.assets[0].1 = "https://example.com/file.exe".into();
+        assert!(!official_release(&rel));
     }
 
     /// Why a check failed, by what the server answered: its limit, the proxy, else its status.

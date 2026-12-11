@@ -13,6 +13,13 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
   use the store still takes the `.xpi` that comes with DDM. (Not in 1.0.0; moves to the next
   version's section when that version is built.)
 
+## [1.0.0] - 2026-12-11
+
+- DDownloader desktop, with its original branded installer, toolbar and browser integration.
+- Remote Connect: open phone pairing and settings directly from the toolbar.
+- Preserve completed torrent files when deselected.
+- Official signed update feed and branded release packages.
+
 ## [2.1.0] - 2026-11-29
 
 ### Watch

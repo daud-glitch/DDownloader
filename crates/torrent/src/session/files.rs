@@ -127,8 +127,7 @@ impl Torrents {
                 .map_err(engine)?;
             unparked?;
         }
-        // Capture the old selection's piece map before the engine can clear its bits.
-        let before_have = pieces_of(&self.api, id(hash)?);
+        let before_progress = h.stats().file_progress;
         self.session
             .update_only_files(&h, files)
             .await
@@ -138,18 +137,8 @@ impl Torrents {
             .filter(|i| was(*i) && !files.contains(i))
             .collect();
         if !unticked.is_empty() {
-            let after_have = pieces_of(&self.api, id(hash)?);
-            // Unknown or inconsistent maps must never authorize deleting a file.
-            let have: Vec<bool> = if before_have.len() == after_have.len() {
-                before_have
-                    .iter()
-                    .zip(&after_have)
-                    .map(|(a, b)| *a || *b)
-                    .collect()
-            } else {
-                Vec::new()
-            };
-            let gone = self.parking.park(hash, &unticked, &have);
+            let have = pieces_of(&self.api, id(hash)?);
+            let gone = self.parking.park(hash, &unticked, &have, &before_progress);
             if !gone.is_empty() {
                 tracing::info!(
                     "torrents: {} unticked files taken out of the torrent's folder (nothing of \

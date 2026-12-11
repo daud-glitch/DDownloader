@@ -200,17 +200,15 @@ async fn only_the_ticked_files_reach_the_folder() {
     .await;
     assert_eq!(s.total, size(e2) + size(e3));
     let (_, chosen, _) = leecher.files(&hash).unwrap();
-    assert_eq!(
-        chosen.map(|v| v.into_iter().collect::<HashSet<_>>()),
-        Some(set(&[ix(e2), ix(e3)]))
-    );
+    let mut expected = vec![ix(e2), ix(e3)];
+    expected.sort_unstable();
+    assert_eq!(chosen, Some(expected));
     // Add trackers (added again, its pieces kept): the same.
     leecher.readd(&hash, &pack.torrent, false).await.unwrap();
     let (_, chosen, _) = leecher.files(&hash).unwrap();
-    assert_eq!(
-        chosen.map(|v| v.into_iter().collect::<HashSet<_>>()),
-        Some(set(&[ix(e2), ix(e3)]))
-    );
+    let mut expected = vec![ix(e2), ix(e3)];
+    expected.sort_unstable();
+    assert_eq!(chosen, Some(expected));
     for n in [e1, sample, nfo] {
         assert!(!out.join(n).exists(), "{n} still isn't in the folder");
     }
@@ -234,6 +232,48 @@ async fn only_the_ticked_files_reach_the_folder() {
     // Removed with its files: what was kept aside goes too.
     leecher.remove(&hash, true).await.unwrap();
     assert!(!parts.exists(), "the kept parts are gone with it");
+    leecher.stop().await;
+    pack.seeder.stop().await;
+}
+
+/// A selected file shorter than one piece must survive deselection once downloaded.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn a_complete_short_file_survives_deselection() {
+    let pack = pack().await;
+    let tmp = tempfile::tempdir().unwrap();
+    let leecher = session(tmp.path().join("s2")).await;
+    let meta = leecher
+        .metadata(
+            &Source::File(pack.torrent.clone()),
+            Duration::from_secs(10),
+            None,
+        )
+        .await
+        .unwrap();
+    let out = meta.folder_in(&tmp.path().join("got"));
+    let short = index(&meta, "Show.nfo");
+    let e2 = index(&meta, "Season 1/Show.S01E02.mkv");
+    let hash = leecher
+        .add(
+            &pack.torrent,
+            &out,
+            Some(vec![short, e2]),
+            vec![pack.seeder_at],
+            false,
+        )
+        .await
+        .unwrap();
+    wait(&leecher, &hash, "both files", |s| {
+        s.phase == Phase::Finished
+    })
+    .await;
+    assert!(whole(&out, &pack, "Show.nfo"));
+    leecher.choose(&hash, &set(&[e2])).await.unwrap();
+    wait(&leecher, &hash, "episode only", |s| {
+        s.total == size("Season 1/Show.S01E02.mkv")
+    })
+    .await;
+    assert!(whole(&out, &pack, "Show.nfo"), "completed short file stays");
     leecher.stop().await;
     pack.seeder.stop().await;
 }

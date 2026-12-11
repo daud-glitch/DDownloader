@@ -461,14 +461,15 @@ fn left_pad(bytes: &[u8], len: usize) -> Option<Vec<u8>> {
 mod tests {
     use super::*;
 
-    const MDM_KEY: &[u8] = include_bytes!("../keys/mdm-release.asc");
+    const LEGACY_FIXTURE_KEY: &[u8] = include_bytes!("../tests/fixtures/legacy-release-test.asc");
+    const PRODUCTION_KEY: &[u8] = include_bytes!("../keys/mdm-release.asc");
     const YTDLP_KEY: &[u8] = include_bytes!("../keys/yt-dlp.asc");
     const MDM_SUMS: &[u8] = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt");
     const MDM_SIG: &[u8] = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt.sig");
     const YTDLP_SUMS: &[u8] = include_bytes!("../tests/fixtures/SHA2-256SUMS");
     const YTDLP_SIG: &[u8] = include_bytes!("../tests/fixtures/SHA2-256SUMS.sig");
     const BOTH: [(&[u8], &[u8], &[u8]); 2] = [
-        (MDM_KEY, MDM_SUMS, MDM_SIG),
+        (LEGACY_FIXTURE_KEY, MDM_SUMS, MDM_SIG),
         (YTDLP_KEY, YTDLP_SUMS, YTDLP_SIG),
     ];
 
@@ -505,8 +506,12 @@ mod tests {
             hex::encode_upper(keys[0].fingerprint)
         };
         assert_eq!(
-            fingerprint(MDM_KEY),
+            fingerprint(LEGACY_FIXTURE_KEY),
             "72A43319B2A706C5BF9C435A37D0745C2ABFA010"
+        );
+        assert_eq!(
+            fingerprint(PRODUCTION_KEY),
+            "50B38C30DB8CC05E3DB13E9E85CC6AD9677E4B0F"
         );
         assert_eq!(
             fingerprint(YTDLP_KEY),
@@ -552,20 +557,22 @@ mod tests {
 
     #[test]
     fn each_key_signs_for_itself_only() {
+        assert!(!verify(PRODUCTION_KEY, MDM_SUMS, MDM_SIG));
+        assert!(!verify(PRODUCTION_KEY, YTDLP_SUMS, YTDLP_SIG));
         assert!(!verify(YTDLP_KEY, MDM_SUMS, MDM_SIG));
-        assert!(!verify(MDM_KEY, YTDLP_SUMS, YTDLP_SIG));
-        assert!(!verify(MDM_KEY, MDM_SUMS, MDM_KEY));
+        assert!(!verify(LEGACY_FIXTURE_KEY, YTDLP_SUMS, YTDLP_SIG));
+        assert!(!verify(LEGACY_FIXTURE_KEY, MDM_SUMS, LEGACY_FIXTURE_KEY));
         assert!(!verify(MDM_SIG, MDM_SUMS, MDM_SIG));
     }
 
     #[test]
     fn armor_is_checked_by_its_checksum() {
         let armored = armor(MDM_SIG, crc24(MDM_SIG));
-        assert!(verify(MDM_KEY, MDM_SUMS, armored.as_bytes()));
+        assert!(verify(LEGACY_FIXTURE_KEY, MDM_SUMS, armored.as_bytes()));
         let wrong = armor(MDM_SIG, crc24(MDM_SIG) ^ 1);
-        assert!(!verify(MDM_KEY, MDM_SUMS, wrong.as_bytes()));
+        assert!(!verify(LEGACY_FIXTURE_KEY, MDM_SUMS, wrong.as_bytes()));
         // A damaged key: "mDME" begins its data.
-        let key = String::from_utf8(MDM_KEY.to_vec())
+        let key = String::from_utf8(LEGACY_FIXTURE_KEY.to_vec())
             .unwrap()
             .replacen("mDME", "mDMF", 1);
         assert!(!verify(key.as_bytes(), MDM_SUMS, MDM_SIG));
@@ -592,7 +599,7 @@ mod tests {
             assert!(!verify(&bytes, YTDLP_SUMS, YTDLP_SIG));
             let text: String = bytes.iter().map(|&b| char::from(b'+' + b % 80)).collect();
             let armored = format!("-----BEGIN PGP SIGNATURE-----\n\n{text}\n=");
-            assert!(!verify(MDM_KEY, MDM_SUMS, armored.as_bytes()));
+            assert!(!verify(LEGACY_FIXTURE_KEY, MDM_SUMS, armored.as_bytes()));
         }
         // The real keys and signatures, each byte damaged in turn, and cut short.
         for (key, sums, sig) in BOTH {

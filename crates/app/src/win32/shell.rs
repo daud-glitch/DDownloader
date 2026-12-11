@@ -18,6 +18,147 @@ pub fn play_sound(file: &str) {
     }
 }
 
+/// Ask Windows for administrator approval to allow this executable's Remote Connect
+/// listener on private local networks only. The firewall and all other rules stay on.
+/// Call from a worker thread: returns only after the elevated operation completes.
+pub fn repair_remote_firewall(port: u16) -> Result<(), String> {
+    use base64::Engine as _;
+    use sha2::Digest as _;
+    use windows_sys::Win32::Foundation::{CloseHandle, WAIT_OBJECT_0};
+    use windows_sys::Win32::System::Com::{
+        COINIT_APARTMENTTHREADED, COINIT_DISABLE_OLE1DDE, CoInitializeEx, CoUninitialize,
+    };
+    use windows_sys::Win32::System::SystemInformation::GetSystemDirectoryW;
+    use windows_sys::Win32::System::Threading::{
+        GetExitCodeProcess, INFINITE, WaitForSingleObject,
+    };
+    use windows_sys::Win32::UI::Shell::{
+        SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW,
+    };
+    use windows_sys::Win32::UI::WindowsAndMessaging::SW_HIDE;
+
+    if crate::offscreen() || port < 1024 {
+        return Err("Remote firewall repair is unavailable in this session.".to_owned());
+    }
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let exe = exe.to_str().ok_or("Invalid application path")?;
+    let name = format!(
+        "DDownloader Remote Connect {}",
+        hex::encode(sha2::Sha256::digest(exe.to_lowercase().as_bytes()))
+    );
+    let engine = base64::engine::general_purpose::STANDARD;
+    // The path is data, not PowerShell source, even when it contains quotes or spaces.
+    let path_data = engine.encode(exe.as_bytes());
+    let script = format!(
+        r#"$ErrorActionPreference = 'Stop'
+try {{
+    $app = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('{path_data}'))
+    $name = '{name}'
+    $policy = New-Object -ComObject HNetCfg.FwPolicy2
+    $rule = $null
+    try {{ $rule = $policy.Rules.Item($name) }} catch {{
+        if ($_.Exception.HResult -ne -2147024894 -and $_.Exception.HResult -ne -2147024893) {{
+            # COM wrappers can report a missing item through a nested exception.
+            $matches = @($policy.Rules | Where-Object {{ $_.Name -eq $name }})
+            if ($matches.Count -ne 0) {{ throw }}
+        }}
+    }}
+    $new = $null -eq $rule
+    if ($new) {{
+        $rule = New-Object -ComObject HNetCfg.FWRule
+        $rule.Name = $name
+    }} elseif ($rule.ApplicationName -ne $app -or $rule.Direction -ne 1 -or $rule.Action -ne 1) {{
+        throw 'Existing rule is not the expected DDownloader allow rule.'
+    }}
+    $rule.Enabled = $false
+    $rule.Description = 'DDownloader phone pairing on private local networks only.'
+    $rule.ApplicationName = $app
+    $rule.Direction = 1
+    $rule.Action = 1
+    $rule.Protocol = 6
+    $rule.LocalPorts = '{port}'
+    $rule.RemotePorts = '*'
+    $rule.LocalAddresses = '*'
+    $rule.RemoteAddresses = 'LocalSubnet'
+    $rule.Profiles = 2
+    $rule.EdgeTraversal = $false
+    $rule.InterfaceTypes = 'All'
+    if ($new) {{ $policy.Rules.Add($rule) }}
+    $rule.Enabled = $true
+    $check = $policy.Rules.Item($name)
+    if (-not $check.Enabled -or $check.ApplicationName -ne $app -or
+        $check.Profiles -ne 2 -or $check.Protocol -ne 6 -or
+        $check.LocalPorts -ne '{port}' -or $check.RemoteAddresses -ne 'LocalSubnet' -or
+        $check.Direction -ne 1 -or $check.Action -ne 1 -or $check.EdgeTraversal) {{
+        throw 'Firewall rule verification failed.'
+    }}
+    exit 0
+}} catch {{ exit 1 }}
+"#
+    );
+    let encoded = engine.encode(
+        script
+            .encode_utf16()
+            .flat_map(u16::to_le_bytes)
+            .collect::<Vec<_>>(),
+    );
+    let wide = |s: &str| s.encode_utf16().chain(Some(0)).collect::<Vec<_>>();
+    let mut directory = vec![0u16; 32768];
+    // SAFETY: the system API receives the length of the allocated UTF-16 buffer.
+    let n = unsafe { GetSystemDirectoryW(directory.as_mut_ptr(), directory.len() as u32) };
+    if n == 0 || n as usize >= directory.len() {
+        return Err("Windows system directory is unavailable.".to_owned());
+    }
+    let directory = String::from_utf16(&directory[..n as usize]).map_err(|e| e.to_string())?;
+    let program = wide(&format!(
+        r"{directory}\WindowsPowerShell\v1.0\powershell.exe"
+    ));
+    let cwd = wide(&directory);
+    let verb = wide("runas");
+    let parameters = wide(&format!(
+        "-NoLogo -NoProfile -NonInteractive -EncodedCommand {encoded}"
+    ));
+    let mut info = SHELLEXECUTEINFOW {
+        cbSize: std::mem::size_of::<SHELLEXECUTEINFOW>() as u32,
+        fMask: SEE_MASK_NOCLOSEPROCESS,
+        lpVerb: verb.as_ptr(),
+        lpFile: program.as_ptr(),
+        lpParameters: parameters.as_ptr(),
+        lpDirectory: cwd.as_ptr(),
+        nShow: SW_HIDE,
+        ..Default::default()
+    };
+    // SAFETY: the strings are NUL terminated and live through the call. The returned process
+    // handle, if present, is waited on and closed; COM is balanced on this worker thread.
+    unsafe {
+        let com = CoInitializeEx(
+            std::ptr::null(),
+            (COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE) as u32,
+        );
+        let launched = ShellExecuteExW(&mut info);
+        let error = std::io::Error::last_os_error();
+        let result = if launched == 0 {
+            Err(error.to_string())
+        } else if info.hProcess.is_null() {
+            Err("Windows did not return a repair process.".to_owned())
+        } else {
+            let mut exit = 1u32;
+            let waited = WaitForSingleObject(info.hProcess, INFINITE);
+            let read = GetExitCodeProcess(info.hProcess, &mut exit);
+            CloseHandle(info.hProcess);
+            if waited == WAIT_OBJECT_0 && read != 0 && exit == 0 {
+                Ok(())
+            } else {
+                Err("Windows could not verify the firewall permission. An administrator or network policy may have blocked the change.".to_owned())
+            }
+        };
+        if com >= 0 {
+            CoUninitialize();
+        }
+        result
+    }
+}
+
 /// Windows' own "Open with" for `path` (the list's and Download complete's Open with...): the
 /// system's chooser of apps, with its "Always use this app" (Windows keeps that choice, so Open
 /// uses the app from then on), which then opens the file with the app picked. Waits until the

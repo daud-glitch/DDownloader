@@ -26,7 +26,7 @@
 ; data or its settings. The release build is the #else branch, unchanged by it.
 
 #ifndef AppVersion
-  #define AppVersion "0.5.2"
+  #define AppVersion "1.0.0"
 #endif
 #define AppExe "ddownloader.exe"
 #define HostExe "ddownloader-nmhost.exe"
@@ -89,7 +89,7 @@ AppPublisher=Muhammad Daud
 AppPublisherURL=https://www.ddownloader.tech
 AppSupportURL=https://www.ddownloader.tech/help/
 AppUpdatesURL=https://www.ddownloader.tech/download.html
-AppCopyright=Copyright (C) 2026 DDownloader contributors
+AppCopyright=Copyright (C) 2026 Muhammad Daud and contributors
 DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -102,10 +102,8 @@ MinVersion=10.0
 ; The choices page goes straight to Install: the Ready page only repeated them.
 DisableReadyPage=yes
 #if Ver >= EncodeVer(6, 6, 0)
-; The wizard follows Windows' light or dark mode, with DDownloader's own panels: the mark and the
-; name beside the Welcome and Finished pages, the app's icon in the header. One of each per screen
-; scale from 100 to 250%, Setup picks the nearest (tools/icon/ddownloader_logo.py draws them).
-; No words beyond the name: the wizard's text is translated.
+; The wizard uses the DDownloader arrow and name on the Welcome and Finished pages,
+; and the DDownloader icon in the header. The logo generator writes all display scales.
 WizardStyle=modern {#WizardMode}
 ; The Welcome page (off by default since Inno Setup 6) shows the panel first.
 DisableWelcomePage=no
@@ -135,7 +133,7 @@ ChangesAssociations=yes
 ; fallback for anything else holding the files (a browser running the host).
 CloseApplications=yes
 VersionInfoVersion={#AppVersion}
-VersionInfoCompany=DDownloader contributors
+VersionInfoCompany=Muhammad Daud
 VersionInfoDescription={#AppName} setup
 VersionInfoProductName={#AppName}
 #ifdef Sign
@@ -168,6 +166,10 @@ Name: "torrents"; Description: "{cm:TaskTorrents}"
 Name: "player"; Description: "{cm:TaskPlayer}"
 Name: "startup"; Description: "{cm:TaskStartup}"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+#ifndef TestBuild
+; Explicit opt-in: allow only the default phone-control listener on a trusted LAN.
+Name: "remotefirewall"; Description: "Allow phone connection on private Wi-Fi (recommended for Remote Connect)"; Flags: unchecked
+#endif
 
 [Files]
 Source: "{#Bin}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion {#SignFlag}
@@ -197,9 +199,6 @@ Type: files; Name: "{app}\dannexdownloadmanager-mcp.exe"
 Type: files; Name: "{autoprograms}\Dannex Download Manager\*"
 Type: dirifempty; Name: "{autoprograms}\Dannex Download Manager"
 Type: files; Name: "{autodesktop}\Dannex Download Manager.lnk"
-; The browser host's manifests under the name from before the rename: today's are
-; tech.ddownloader.host.legacy*.json (the old extension still reaches DDM through them).
-Type: files; Name: "{app}\com.dannexdownloadmanager.host*.json"
 
 [Icons]
 Name: "{#ProgramsDir}\{#AppName}"; Filename: "{app}\{#AppExe}"
@@ -397,8 +396,8 @@ var
   ClosingPage: TOutputMarqueeProgressWizardPage;
 
 { The startup value of the name before the rename starts a program this setup removes: it is
-  taken away, so a start with Windows doesn't run the old copy (today's value is written by the
-  Registry entry for the task the person chose). }
+  taken away, so a start with Windows doesn't run the old copy (today's value is written by
+  the Registry section for the task the person chose). }
 procedure MigrateFormerRunValue;
 var
   Value: String;
@@ -505,10 +504,92 @@ begin
   WizardForm.FilenameLabel.Caption := '';
 end;
 
+{ Remote Connect: only this installation's executable, inbound TCP 8463, Private
+  profile and LocalSubnet. Never change a network profile, firewall state or block rule. }
+#ifndef TestBuild
+function RemoteRuleName: String;
+begin
+  Result := 'DDownloader Remote Connect ' + GetSHA256OfString(Lowercase(ExpandConstant('{app}\{#AppExe}')));
+end;
+
+function RemoteRuleExists: Boolean;
+var
+  Policy, Rule: Variant;
+begin
+  Result := False;
+  try
+    Policy := CreateOleObject('HNetCfg.FwPolicy2');
+    Rule := Policy.Rules.Item(RemoteRuleName);
+    Result := CompareText(Rule.ApplicationName, ExpandConstant('{app}\{#AppExe}')) = 0;
+  except
+    Log('Remote Connect: no existing installer-owned firewall rule found');
+  end;
+end;
+
+function RemoteFirewallCommand(const Params: String): Boolean;
+var
+  Code: Integer;
+  Netsh: String;
+begin
+  Code := -1;
+  Netsh := ExpandConstant('{sys}\netsh.exe');
+  if IsAdminInstallMode then
+    Result := Exec(Netsh, Params, '', SW_HIDE, ewWaitUntilTerminated, Code)
+  else
+    { The user explicitly selected the task: Windows may ask for administrator approval. }
+    Result := ShellExec('runas', Netsh, Params, '', SW_HIDE, ewWaitUntilTerminated, Code);
+  Result := Result and (Code = 0);
+  Log(Format('Remote Connect firewall command exit code: %d', [Code]));
+end;
+
+procedure ConfigureRemoteFirewall;
+var
+  Args: String;
+begin
+  if WizardSilent or not WizardIsTaskSelected('remotefirewall') then
+    Exit;
+  if RemoteRuleExists then
+    Exit;
+  Args := 'advfirewall firewall add rule name="' + RemoteRuleName +
+    '" dir=in action=allow program="' + ExpandConstant('{app}\{#AppExe}') +
+    '" enable=yes profile=private protocol=TCP localport=8463 remoteip=LocalSubnet edge=no';
+  if not RemoteFirewallCommand(Args) then
+    MsgBox('Phone connection permission was not added. DDownloader is installed normally. ' +
+      'To use Remote Connect, ask the computer administrator to allow DDownloader on private Wi-Fi.', mbInformation, MB_OK);
+end;
+
+procedure RemoveRemoteFirewall;
+var
+  Args: String;
+begin
+  if not RemoteRuleExists then
+    Exit;
+  { Silent per-user uninstall must not unexpectedly request elevation. }
+  if UninstallSilent and not IsAdminInstallMode then
+  begin
+    Log('Remote Connect: administrator approval required to remove the installer-owned rule');
+    Exit;
+  end;
+  Args := 'advfirewall firewall delete rule name="' + RemoteRuleName +
+    '" dir=in program="' + ExpandConstant('{app}\{#AppExe}') + '" protocol=TCP';
+  if not RemoteFirewallCommand(Args) then
+  begin
+    Log('Remote Connect: firewall rule cleanup requires administrator permission');
+    if not UninstallSilent then
+      MsgBox('The private-network permission could not be removed. Ask the computer administrator to remove the DDownloader Remote Connect firewall rule.', mbInformation, MB_OK);
+  end;
+end;
+#endif
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
+  begin
+#ifndef TestBuild
+    ConfigureRemoteFirewall;
+#endif
     GetVideoTools;
+  end;
 end;
 
 { ---- Plain words: Inno's own texts trimmed to what a person needs ---------------------------- }
@@ -621,6 +702,9 @@ begin
   Data := ExpandConstant('{#DataDir}');
   if CurUninstallStep = usUninstall then
   begin
+#ifndef TestBuild
+    RemoveRemoteFirewall;
+#endif
     { A running DDM saves its list and quits first: once the user has said yes to removing it,
       before its files go. }
     Status := UninstallProgressForm.StatusLabel.Caption;

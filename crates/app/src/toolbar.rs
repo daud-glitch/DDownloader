@@ -376,6 +376,14 @@ mod tests {
     }
 
     #[test]
+    fn remote_is_visible_by_default_and_respects_customization() {
+        assert_eq!(label(Icon::PageRemote), "Remote");
+        assert!(shown(&[]).contains(&Icon::PageRemote));
+        assert!(shown(&saved(&[("options", true)])).contains(&Icon::PageRemote));
+        assert!(!shown(&saved(&[("remote", false)])).contains(&Icon::PageRemote));
+    }
+
+    #[test]
     fn rows_move_one_place_within_the_list() {
         let mut list = arrange(&[]);
         assert_eq!(move_row(&mut list, 0, true), None);

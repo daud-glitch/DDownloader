@@ -12,8 +12,16 @@ name: Release
 on:
   push:
     tags: ["v*"]
-    branches: ["rebrand-binaries"]
   workflow_dispatch:
+    inputs:
+      require_windows_signing:
+        description: Require trusted Windows Authenticode certificate
+        type: boolean
+        default: false
+      prepare_hosting_release:
+        description: Prepare official OpenPGP-signed hosting release (Windows certificate optional)
+        type: boolean
+        default: true
 
 # Read-only for every job; a job that needs more says so in its own block (publish).
 permissions:
@@ -24,6 +32,8 @@ env:
 
 jobs:
   geo:
+    # The branded release branch is the only manual release source.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/rebrand-binaries'
     # Where a download's server is (#140): this month's IP-to-country table (DB-IP's IP to Country
     # Lite, CC BY 4.0) for every build. A failed download keeps the committed one, with a warning.
     runs-on: ubuntu-latest
@@ -87,18 +97,21 @@ jobs:
 
       # The tagged commit was tested by CI on main (Windows, Linux, macOS): running every test
       # again here cost about 10 minutes of every release. A commit whose CI failed isn't
-      # released; a successful CI run for the exact tagged commit is required.
-      # A run by hand builds the artifacts whatever CI says: it is how a build is tried out.
+      # released; one CI skipped (a change to the website or docs alone) builds as before.
       - name: CI passed for this commit
-        if: startsWith(github.ref, 'refs/tags/')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $runs = gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}" --jq '.workflow_runs[] | .conclusion' 2>$null
-          if ($LASTEXITCODE -ne 0) { throw "Unable to verify CI for this commit" }
-          if ($runs -contains "failure" -or $runs -notcontains "success") { throw "A successful CI run for ${{ github.sha }} is required before publishing" }
-          "CI for this commit: $($runs -join ', ')"
+          $runsJson = gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}&event=push"
+          if ($LASTEXITCODE -ne 0) { throw "Could not verify CI status" }
+          $runs = @((ConvertFrom-Json ($runsJson -join "`n")).workflow_runs | Where-Object { $_.head_sha -eq "${{ github.sha }}" } | Sort-Object run_number -Descending)
+          $production = "${{ startsWith(github.ref, 'refs/tags/') || inputs.prepare_hosting_release == true || inputs.require_windows_signing == true }}" -eq "true"
+          if ($production -and ($runs.Count -eq 0 -or $runs[0].status -ne "completed" -or $runs[0].conclusion -ne "success")) {
+            throw "Production release requires successful completed CI for this exact commit"
+          }
+          if ($runs.Count -gt 0 -and $runs[0].conclusion -eq "failure") { throw "CI failed for this commit" }
+          if ($runs.Count -gt 0) { "CI status: $($runs[0].status) / $($runs[0].conclusion)" } else { "No CI run for this local test build." }
 
       - name: Inno Setup
         shell: pwsh
@@ -114,28 +127,77 @@ jobs:
           if (-not $v -or $v -lt [version]"6.6") { Write-Output "::warning::Inno Setup ${v}: the setup gets the stock look" }
           else { Write-Output "Inno Setup $v" }
 
-      - name: Code-signing certificate
-        id: cert
+      - name: Build and verify Windows packages
         shell: pwsh
         env:
           PFX: ${{ secrets.CODESIGN_PFX_BASE64 }}
           PASSWORD: ${{ secrets.CODESIGN_PASSWORD }}
+          REQUIRE_SIGNING: ${{ startsWith(github.ref, 'refs/tags/') || inputs.require_windows_signing == true }}
         run: |
+          $ErrorActionPreference = 'Stop'
           if (-not $env:PFX) {
-            if ("${{ github.ref }}" -like "refs/tags/*") { throw "Configure the Windows signing certificate before publishing a release" }
-            "No certificate: building unsigned test artifacts."; exit 0
+            if ($env:REQUIRE_SIGNING -eq 'true') { throw "Configure CODESIGN_PFX_BASE64 and CODESIGN_PASSWORD before signing." }
+            Write-Output "::warning::Windows binaries do not have a publicly trusted Authenticode signature. Official release integrity requires OpenPGP signing."
+            ./tools/installer/build.ps1
+            if ($LASTEXITCODE -ne 0) { throw "Windows package build failed" }
+            Set-Content -Encoding ascii target/dist/windows-signing-status.txt "not-authenticode-signed"
+            exit 0
           }
-          $pfx = Join-Path $env:RUNNER_TEMP "codesign.pfx"
-          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX))
-          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
-            Sort-Object FullName -Descending | Select-Object -First 1
-          "command=`"$($signtool.FullName)`" sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /f `"$pfx`" /p `"$env:PASSWORD`" `$f" >> $env:GITHUB_OUTPUT
-
-      - name: Installer and portable zip
-        shell: pwsh
-        env:
-          MDM_SIGN_COMMAND: ${{ steps.cert.outputs.command }}
-        run: ./tools/installer/build.ps1
+          if (-not $env:PASSWORD) { throw "CODESIGN_PASSWORD is missing." }
+          $pfx = Join-Path $env:RUNNER_TEMP "ddownloader-codesign.pfx"
+          $cert = $null
+          try {
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX))
+            $password = ConvertTo-SecureString $env:PASSWORD -AsPlainText -Force
+            $imported = @(Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password)
+            $candidates = @($imported | Where-Object {
+              $_.HasPrivateKey -and $_.NotBefore -le (Get-Date) -and $_.NotAfter -gt (Get-Date) -and
+              ($_.EnhancedKeyUsageList.ObjectId -contains '1.3.6.1.5.5.7.3.3')
+            })
+            if ($candidates.Count -ne 1) { throw "Expected one valid code-signing certificate with a private key." }
+            $cert = $candidates[0]
+            $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
+              Sort-Object FullName -Descending | Select-Object -First 1
+            if (-not $signtool) { throw "Windows SDK SignTool not found." }
+            Remove-Item Env:PFX, Env:PASSWORD -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $pfx -Force
+            $env:MDM_SIGN_COMMAND = ('"{0}" sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /s My /sha1 {1} $f' -f $signtool.FullName,$cert.Thumbprint)
+            ./tools/installer/build.ps1
+            $setup = @(Get-ChildItem target/dist -File -Filter 'DDownloader-*-setup.exe')
+            if ($setup.Count -lt 1) { throw "Windows setup executable missing." }
+            $binaries = @('ddownloader.exe','ddownloader-nmhost.exe','ddownloader-cli.exe','ddownloader-mcp.exe') |
+              ForEach-Object { Get-Item (Join-Path 'target/release' $_) }
+            foreach ($file in @($setup) + @($binaries)) {
+              & $signtool.FullName verify /pa /all /tw $file.FullName
+              if ($LASTEXITCODE -ne 0) { throw "Signature or trusted timestamp verification failed: $($file.Name)" }
+              $signature = Get-AuthenticodeSignature -LiteralPath $file.FullName
+              if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Thumbprint -ne $cert.Thumbprint -or -not $signature.TimeStamperCertificate) {
+                throw "Publisher certificate or timestamp mismatch: $($file.Name)"
+              }
+            }
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $zips = @(Get-ChildItem target/dist -File | Where-Object { $_.Name -match '^DDownloader-.*-(portable|x64)\.zip$' })
+            if ($zips.Count -lt 2) { throw "Missing portable or x64 archive." }
+            foreach ($zip in $zips) {
+              $archive = [IO.Compression.ZipFile]::OpenRead($zip.FullName)
+              try {
+                foreach ($binary in $binaries) {
+                  $entry = @($archive.Entries | Where-Object { $_.Name -eq $binary.Name })
+                  if ($entry.Count -ne 1) { throw "Missing or duplicate executable in $($zip.Name): $($binary.Name)" }
+                  $stream = $entry[0].Open()
+                  try { $hash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash }
+                  finally { $stream.Dispose() }
+                  if ($hash -ne (Get-FileHash -LiteralPath $binary.FullName -Algorithm SHA256).Hash) { throw "Packaged executable mismatch: $($binary.Name)" }
+                }
+              } finally { $archive.Dispose() }
+            }
+            Set-Content -Encoding ascii target/dist/windows-signing-status.txt "authenticode-verified"
+            "Verified trusted Authenticode signatures and timestamps; publisher: $($cert.Subject)"
+          } finally {
+            Remove-Item Env:MDM_SIGN_COMMAND, Env:PFX, Env:PASSWORD -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $pfx -Force -ErrorAction SilentlyContinue
+            if ($cert) { Remove-Item -LiteralPath ("Cert:\CurrentUser\My\" + $cert.Thumbprint) -Force -ErrorAction SilentlyContinue }
+          }
 
       # Crash reports: the release's symbols (dump_syms reads each program's .pdb beside it; no
       # download includes the .pdb files themselves).
@@ -363,6 +425,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+          MDM_RELEASE_PASSPHRASE: ${{ secrets.MDM_RELEASE_PASSPHRASE }}
         shell: pwsh
         run: |
           # One SHA256SUMS.txt for every file (each build wrote its own).
@@ -370,23 +433,9 @@ jobs:
           $files = Get-ChildItem dist -File | Sort-Object Name
           $sums = $files | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
           Set-Content -Encoding ascii dist/SHA256SUMS.txt $sums
-          # Signed with DDownloader's release key (fingerprint
-          # 72A43319B2A706C5BF9C435A37D0745C2ABFA010, since 0.6.2), whose public half the app
-          # carries: DDM updates itself only from a list it signed
-          # (crates/tools/src/update/download.rs; the public key is crates/tools/keys/mdm-release.asc).
-          if ($env:MDM_RELEASE_KEY) {
-            $key = Join-Path $env:RUNNER_TEMP "mdm-release.asc"
-            Set-Content -Encoding ascii $key $env:MDM_RELEASE_KEY
-            gpg --batch --quiet --import $key
-            Remove-Item $key
-            gpg --batch --yes --detach-sign --local-user 72A43319B2A706C5BF9C435A37D0745C2ABFA010 `
-              --output dist/SHA256SUMS.txt.sig dist/SHA256SUMS.txt
-            if ($LASTEXITCODE) { throw "signing SHA256SUMS.txt failed" }
-            gpg --batch --verify dist/SHA256SUMS.txt.sig dist/SHA256SUMS.txt
-            if ($LASTEXITCODE) { throw "the signature of SHA256SUMS.txt doesn't verify" }
-          } else {
-            Write-Warning "MDM_RELEASE_KEY isn't set: this release is unsigned, and DDM won't update to it by itself."
-          }
+          # Sign with the pinned release key, then verify in an independent keyring.
+          python3 tools/release/hosting_feed.py --sign-file dist/SHA256SUMS.txt
+          if ($LASTEXITCODE) { throw "Release checksum signing failed" }
           # Notes: the version's section of CHANGELOG.md ("## [X.Y.Z]" up to the next "## "),
           # else GitHub's list of changes since the last tag; first, the invitation to try the
           # macOS builds when they are there (Linux's files are no longer "-experimental").
@@ -423,5 +472,33 @@ jobs:
             Set-Content -Encoding utf8 notes.md ($invite + $thanks.Trim())
             gh release create "${{ github.ref_name }}" --latest --title $title --notes-file notes.md --generate-notes $all
           }
-          # The website lives in the separate ddownloader-site folder now. It is uploaded
-          # by hand, so no rebuild is started here (the old pages.yml workflow is deleted).
+          # The website links to the latest published release: rebuild it now that the files are
+          # there (a release made with this token starts no workflow by itself).
+          gh workflow run pages.yml --ref main
+
+  hosting-update:
+    # Private repositories use this artifact; nothing needs to be public on GitHub.
+    needs: [windows, extension, linux, macos]
+    if: >-
+      success() && (startsWith(github.ref, 'refs/tags/') ||
+      (github.event_name == 'workflow_dispatch' && inputs.prepare_hosting_release == true))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: dist
+          pattern: "{windows,extension,linux,macos-arm64,macos-x86_64}"
+          merge-multiple: true
+      - name: Create official signed hosting update
+        env:
+          MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+          MDM_RELEASE_PASSPHRASE: ${{ secrets.MDM_RELEASE_PASSPHRASE }}
+        run: python3 tools/release/hosting_feed.py dist hosting-update
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DDownloader-Desktop-Hosting-Update
+          path: hosting-update/
+          if-no-files-found: error

@@ -118,6 +118,62 @@ impl OptionsDialog {
             on,
             "opt-remote-port",
         );
+        #[cfg(windows)]
+        {
+            use std::sync::atomic::{AtomicBool, Ordering};
+            static REPAIRING: AtomicBool = AtomicBool::new(false);
+            let can_repair = on
+                && self.s.remote_listen.trim() != mdm_remote::addrs::THIS_COMPUTER
+                && !REPAIRING.load(Ordering::Acquire);
+            let response = winui::button_light(
+                ui,
+                r(o, 222.0, 168.0, 158.0, 21.0),
+                "Fix Connection",
+                if can_repair {
+                    ButtonKind::Normal
+                } else {
+                    ButtonKind::Disabled
+                },
+                false,
+            );
+            if response
+                .on_hover_text("Allow this app and port on private local networks with administrator approval.")
+                .clicked()
+                && can_repair
+                && !REPAIRING.swap(true, Ordering::AcqRel)
+            {
+                let port = self.remote_port();
+                let ctx = ui.ctx().clone();
+                std::thread::spawn(move || {
+                    let answer = rfd::MessageDialog::new()
+                        .set_title("DDownloader - Remote Connect")
+                        .set_description(format!(
+                            "Allow DDownloader to receive phone connections on private local networks, TCP port {port}? Windows may ask for administrator approval. Public networks and other firewall rules will not be changed."
+                        ))
+                        .set_buttons(rfd::MessageButtons::OkCancel)
+                        .show();
+                    if answer == rfd::MessageDialogResult::Ok {
+                        let (level, message) = match crate::win32::repair_remote_firewall(port) {
+                            Ok(()) => (
+                                rfd::MessageLevel::Info,
+                                "Private-network permission added and verified. Click OK in Remote settings, then retry pairing on your trusted Wi-Fi. If it still fails, check the network profile or ask your network administrator.".to_owned(),
+                            ),
+                            Err(error) => (
+                                rfd::MessageLevel::Warning,
+                                format!("Permission could not be verified: {error}"),
+                            ),
+                        };
+                        rfd::MessageDialog::new()
+                            .set_title("DDownloader - Remote Connect")
+                            .set_description(message)
+                            .set_level(level)
+                            .show();
+                    }
+                    REPAIRING.store(false, Ordering::Release);
+                    ctx.request_repaint();
+                });
+            }
+        }
         // What it does now: as saved, or what OK changes.
         group(ui, o, 16.0, 200.0, 392.0, 92.0, "Status");
         let running = self.remote.as_ref().map(|r| r.status());
@@ -440,8 +496,16 @@ impl OptionsDialog {
                     o.x + 346.0,
                     14.0,
                 );
+                // A native phone can pin the exact PC certificate directly from the
+                // QR shown on this trusted screen. The web page still reads #pair= as before.
                 let link = match &shown {
-                    Some((code, _)) => format!("{url}#pair={code}"),
+                    Some((code, _)) => match remote.fingerprint() {
+                        Some(fp) => {
+                            let pin = fp.replace(':', "").to_ascii_lowercase();
+                            format!("{url}?ddm_pin={pin}#pair={code}")
+                        }
+                        None => format!("{url}#pair={code}"),
+                    },
                     None => url.clone(),
                 };
                 crate::remote::paint_qr(&p, r(o, 90.0, 56.0, 180.0, 180.0), &link);

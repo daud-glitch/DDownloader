@@ -37,7 +37,7 @@ use sha2::{Digest, Sha256};
 /// yt-dlp's release signing key, from its repository (`public.key`).
 const YTDLP_KEY: &str = include_str!("../keys/yt-dlp.asc");
 /// DDownloader's release signing key (Ed25519, fingerprint
-/// 72A43319B2A706C5BF9C435A37D0745C2ABFA010, since 0.6.2): release.yml signs each release's
+/// 50B38C30DB8CC05E3DB13E9E85CC6AD9677E4B0F): release.yml signs each release's
 /// SHA256SUMS.txt with it (the MDM_RELEASE_KEY secret), and DDM updates itself only from a list
 /// it signed.
 const MDM_KEY: &str = include_str!("../keys/mdm-release.asc");
@@ -531,12 +531,15 @@ mod tests {
     }
 
     #[test]
-    fn mdm_releases_are_checked_against_mdms_own_key() {
+    fn production_key_rejects_legacy_and_unrelated_signatures() {
         let sums = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt");
         let sig = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt.sig");
-        assert!(signed_by_mdm(sums, sig));
+        let fixture_key = include_str!("../tests/fixtures/legacy-release-test.asc");
+        assert!(signed_by(fixture_key, sums, sig));
+        assert!(!signed_by_mdm(sums, sig));
         let mut forged = sums.to_vec();
         forged[0] = if forged[0] == b'0' { b'1' } else { b'0' };
+        assert!(!signed_by(fixture_key, &forged, sig));
         assert!(!signed_by_mdm(&forged, sig));
         // Each key signs for itself only.
         assert!(!signed_by_ytdlp(sums, sig));
