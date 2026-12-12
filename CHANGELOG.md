@@ -13,6 +13,11 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
   use the store still takes the `.xpi` that comes with DDM. (Not in 1.0.0; moves to the next
   version's section when that version is built.)
 
+## [1.0.1] - 2026-12-12
+
+- Windows: support the official Microsoft Edge Add-ons extension.
+- Stop offering the old Chrome Web Store listing; manual browser integration remains available.
+
 ## [1.0.0] - 2026-12-11
 
 - DDownloader desktop, with its original branded installer, toolbar and browser integration.

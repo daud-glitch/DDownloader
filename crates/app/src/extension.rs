@@ -187,6 +187,11 @@ impl Extension {
             let y = BANNER + 16.0 + k as f32 * ROW;
             let page = if is_gecko(name) {
                 mdm_ipc::extension::firefox_page().map(str::to_owned)
+            } else if name == "Microsoft Edge" {
+                Some(
+                    "https://microsoftedge.microsoft.com/addons/detail/ddownloader/jijlbgkbbjbgigfcdgbceejblobcogmm"
+                        .to_owned(),
+                )
             } else {
                 store.clone()
             };

@@ -1,0 +1,294 @@
+name: Windows patch release
+on:
+  push:
+    branches: [rebrand-binaries]
+    paths: ['.github/workflows/windows-patch.yml']
+  workflow_dispatch:
+    inputs:
+      require_windows_signing:
+        description: Require trusted Windows Authenticode certificate
+        type: boolean
+        default: false
+      prepare_hosting_release:
+        description: Prepare signed hosting artifact
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  ci-gate:
+    if: github.ref == 'refs/heads/rebrand-binaries'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - name: Require successful CI for exact patch commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 120); do
+            state="$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$SHA&event=push" --jq '.workflow_runs | sort_by(.run_number) | last | if . == null then "missing" else (.status + "/" + (.conclusion // "")) end')"
+            echo "$state"
+            case "$state" in
+              completed/success) exit 0 ;;
+              completed/*) exit 1 ;;
+            esac
+            sleep 30
+          done
+          exit 1
+  geo:
+    # The branded release branch is the only manual release source.
+    needs: ci-gate
+    # Where a download's server is (#140): this month's IP-to-country table (DB-IP's IP to Country
+    # Lite, CC BY 4.0) for every build. A failed download keeps the committed one, with a warning.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: IP-to-country table
+        run: python3 tools/geo/build.py --release
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: geo-data
+          path: crates/geo/data/*
+          retention-days: 7
+
+  windows:
+    needs: geo
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      actions: read # whether CI passed for the tagged commit
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: geo-data
+          path: crates/geo/data
+
+      - name: Toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: release-${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: release-${{ runner.os }}-cargo-
+
+      - name: Tag matches Cargo.toml
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+          if ("v$v" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} but Cargo.toml says $v" }
+
+      # BoringSSL, under the browser-like connection (#668, crates/engine/src/browserlike.rs), is
+      # built with NASM on Windows; the runner has CMake and LLVM's libclang already.
+      - name: NASM
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install nasm --version 2.16.3 --no-progress -y
+          "C:\Program Files\NASM" >> $env:GITHUB_PATH
+
+      # The tagged commit was tested by CI on main (Windows, Linux, macOS): running every test
+      # again here cost about 10 minutes of every release. A commit whose CI failed isn't
+      # released; one CI skipped (a change to the website or docs alone) builds as before.
+      - name: CI passed for this commit
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $runsJson = gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}&event=push"
+          if ($LASTEXITCODE -ne 0) { throw "Could not verify CI status" }
+          $runs = @((ConvertFrom-Json ($runsJson -join "`n")).workflow_runs | Where-Object { $_.head_sha -eq "${{ github.sha }}" } | Sort-Object run_number -Descending)
+          $production = "${{ startsWith(github.ref, 'refs/tags/') || inputs.prepare_hosting_release == true || inputs.require_windows_signing == true }}" -eq "true"
+          if ($production -and ($runs.Count -eq 0 -or $runs[0].status -ne "completed" -or $runs[0].conclusion -ne "success")) {
+            throw "Production release requires successful completed CI for this exact commit"
+          }
+          if ($runs.Count -gt 0 -and $runs[0].conclusion -eq "failure") { throw "CI failed for this commit" }
+          if ($runs.Count -gt 0) { "CI status: $($runs[0].status) / $($runs[0].conclusion)" } else { "No CI run for this local test build." }
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          # The setup's own panels and its wizard that follows Windows' light or dark mode need
+          # Inno Setup 6.6 or later (mdm.iss); an older one builds the setup with Inno's stock look.
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          $version = { if (Test-Path $iscc) { [version](Get-Item $iscc).VersionInfo.FileVersion } }
+          if (-not (& $version) -or (& $version) -lt [version]"6.6") {
+            choco upgrade innosetup --no-progress -y
+          }
+          $v = & $version
+          if (-not $v -or $v -lt [version]"6.6") { Write-Output "::warning::Inno Setup ${v}: the setup gets the stock look" }
+          else { Write-Output "Inno Setup $v" }
+
+      - name: Build and verify Windows packages
+        shell: pwsh
+        env:
+          PFX: ${{ secrets.CODESIGN_PFX_BASE64 }}
+          PASSWORD: ${{ secrets.CODESIGN_PASSWORD }}
+          REQUIRE_SIGNING: ${{ startsWith(github.ref, 'refs/tags/') || inputs.require_windows_signing == true }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:PFX) {
+            if ($env:REQUIRE_SIGNING -eq 'true') { throw "Configure CODESIGN_PFX_BASE64 and CODESIGN_PASSWORD before signing." }
+            Write-Output "::warning::Windows binaries do not have a publicly trusted Authenticode signature. Official release integrity requires OpenPGP signing."
+            ./tools/installer/build.ps1
+            if ($LASTEXITCODE -ne 0) { throw "Windows package build failed" }
+            Set-Content -Encoding ascii target/dist/windows-signing-status.txt "not-authenticode-signed"
+            exit 0
+          }
+          if (-not $env:PASSWORD) { throw "CODESIGN_PASSWORD is missing." }
+          $pfx = Join-Path $env:RUNNER_TEMP "ddownloader-codesign.pfx"
+          $cert = $null
+          try {
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX))
+            $password = ConvertTo-SecureString $env:PASSWORD -AsPlainText -Force
+            $imported = @(Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password)
+            $candidates = @($imported | Where-Object {
+              $_.HasPrivateKey -and $_.NotBefore -le (Get-Date) -and $_.NotAfter -gt (Get-Date) -and
+              ($_.EnhancedKeyUsageList.ObjectId -contains '1.3.6.1.5.5.7.3.3')
+            })
+            if ($candidates.Count -ne 1) { throw "Expected one valid code-signing certificate with a private key." }
+            $cert = $candidates[0]
+            $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
+              Sort-Object FullName -Descending | Select-Object -First 1
+            if (-not $signtool) { throw "Windows SDK SignTool not found." }
+            Remove-Item Env:PFX, Env:PASSWORD -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $pfx -Force
+            $env:MDM_SIGN_COMMAND = ('"{0}" sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /s My /sha1 {1} $f' -f $signtool.FullName,$cert.Thumbprint)
+            ./tools/installer/build.ps1
+            $setup = @(Get-ChildItem target/dist -File -Filter 'DDownloader-*-setup.exe')
+            if ($setup.Count -lt 1) { throw "Windows setup executable missing." }
+            $binaries = @('ddownloader.exe','ddownloader-nmhost.exe','ddownloader-cli.exe','ddownloader-mcp.exe') |
+              ForEach-Object { Get-Item (Join-Path 'target/release' $_) }
+            foreach ($file in @($setup) + @($binaries)) {
+              & $signtool.FullName verify /pa /all /tw $file.FullName
+              if ($LASTEXITCODE -ne 0) { throw "Signature or trusted timestamp verification failed: $($file.Name)" }
+              $signature = Get-AuthenticodeSignature -LiteralPath $file.FullName
+              if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Thumbprint -ne $cert.Thumbprint -or -not $signature.TimeStamperCertificate) {
+                throw "Publisher certificate or timestamp mismatch: $($file.Name)"
+              }
+            }
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $zips = @(Get-ChildItem target/dist -File | Where-Object { $_.Name -match '^DDownloader-.*-(portable|x64)\.zip$' })
+            if ($zips.Count -lt 2) { throw "Missing portable or x64 archive." }
+            foreach ($zip in $zips) {
+              $archive = [IO.Compression.ZipFile]::OpenRead($zip.FullName)
+              try {
+                foreach ($binary in $binaries) {
+                  $entry = @($archive.Entries | Where-Object { $_.Name -eq $binary.Name })
+                  if ($entry.Count -ne 1) { throw "Missing or duplicate executable in $($zip.Name): $($binary.Name)" }
+                  $stream = $entry[0].Open()
+                  try { $hash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash }
+                  finally { $stream.Dispose() }
+                  if ($hash -ne (Get-FileHash -LiteralPath $binary.FullName -Algorithm SHA256).Hash) { throw "Packaged executable mismatch: $($binary.Name)" }
+                }
+              } finally { $archive.Dispose() }
+            }
+            Set-Content -Encoding ascii target/dist/windows-signing-status.txt "authenticode-verified"
+            "Verified trusted Authenticode signatures and timestamps; publisher: $($cert.Subject)"
+          } finally {
+            Remove-Item Env:MDM_SIGN_COMMAND, Env:PFX, Env:PASSWORD -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $pfx -Force -ErrorAction SilentlyContinue
+            if ($cert) { Remove-Item -LiteralPath ("Cert:\CurrentUser\My\" + $cert.Thumbprint) -Force -ErrorAction SilentlyContinue }
+          }
+
+      # Crash reports: the release's symbols (dump_syms reads each program's .pdb beside it; no
+      # download includes the .pdb files themselves).
+      - name: Symbols
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }} # downloads the build's helpers signed in (fetch_release.py)
+        run: |
+          $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+          $exes = "ddownloader", "ddownloader-nmhost", "ddownloader-cli", "ddownloader-mcp" |
+            ForEach-Object { "target/release/$_.exe" }
+          python tools/installer/symbols.py windows-x64 $v target/dist @exes
+          if ($LASTEXITCODE) { throw "symbols failed" }
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows
+          path: target/dist/*
+
+  hosting-update:
+    needs: windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: windows
+          path: dist
+      - name: Create signed Windows-only hosting update
+        env:
+          MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+          MDM_RELEASE_PASSPHRASE: ${{ secrets.MDM_RELEASE_PASSPHRASE }}
+        run: python3 tools/release/hosting_feed.py dist hosting-update
+      - name: Verify signed feed, checksum list and patch assets
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          gpg --batch --import crates/tools/keys/mdm-release.asc
+          gpg --batch --verify hosting-update/updates/latest.json.sig hosting-update/updates/latest.json
+          version="$(python3 -c 'import tomllib;print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')"
+          (cd "hosting-update/files/v$version"; gpg --batch --verify SHA256SUMS.txt.sig SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+          python3 - "$version" <<'PY'
+          import json, pathlib, sys
+          version = sys.argv[1]
+          m = json.loads(pathlib.Path("hosting-update/updates/latest.json").read_text())
+          assert version == "1.0.1" and m["tag_name"] == "v" + version
+          assert tuple(map(int, version.split("."))) > (1, 0, 0)
+          names = {a["name"] for a in m["assets"]}
+          assert "DDownloader-1.0.1-setup.exe" in names
+          assert "DDownloader-1.0.1-portable.zip" in names
+          assert not any("linux" in n or "macos" in n for n in names)
+          for a in m["assets"]:
+              p = pathlib.Path("hosting-update/files/v" + version) / a["name"]
+              assert p.stat().st_size == a["size"]
+              assert a["browser_download_url"] == "https://www.ddownloader.tech/files/v" + version + "/" + a["name"]
+          print("Verified signed update from 1.0.0 to 1.0.1")
+          PY
+          rm -f "hosting-update/files/v$version/CHANGELOG.md"
+          printf '%s\n' '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/download"><title>DDownloader downloads</title><a href="/download">DDownloader downloads</a></html>' > "hosting-update/releases/tag/v$version/index.html"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DDownloader-Windows-Patch-Hosting
+          path: hosting-update/
+          if-no-files-found: error
+      - name: Prepare corresponding source privately for license review
+        run: |
+          set -euo pipefail
+          git ls-tree -r --name-only HEAD > source-files.txt
+          if grep -Ei '(^|/)(\.env($|\.)|id_rsa($|\.)|id_ed25519($|\.)|credentials\.json$)|\.(pfx|p12|jks|keystore|key)$' source-files.txt; then
+            echo "Review potentially sensitive tracked files"
+            exit 1
+          fi
+          git archive --format=zip --prefix=DDownloader-1.0.1-source/ --output=DDownloader-1.0.1-source.zip HEAD
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Corresponding-source-private-review
+          path: |
+            DDownloader-1.0.1-source.zip
+            source-files.txt
+          if-no-files-found: error
