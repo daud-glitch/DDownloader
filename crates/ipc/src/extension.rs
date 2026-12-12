@@ -13,10 +13,10 @@ pub const STORE_ID: &str = "plmckdlgphkcfkifahbkonbibfedckih";
 /// Whether the store shows the listing (its review passed): the app and the website then link to
 /// it, and the browsers are offered it ([`store_page`], [`listed_store_id`]). Until then the app
 /// offers the bundled (unpacked) extension and its tutorial.
-pub const STORE_LISTED: bool = true;
+pub const STORE_LISTED: bool = false;
 /// Its IDs in Microsoft Edge Add-ons and Opera add-ons, which give their own; placeholders until
 /// listed there, never served then (`valid_id`).
-pub const OTHER_STORE_IDS: [&str; 2] = ["EDGE_ADDONS_ID_PENDING", "OPERA_ADDONS_ID_PENDING"];
+pub const OTHER_STORE_IDS: [&str; 2] = ["jijlbgkbbjbgigfcdgbceejblobcogmm", "OPERA_ADDONS_ID_PENDING"];
 /// The Firefox add-on's page on addons.mozilla.org, once it is listed there (Firefox then installs
 /// and updates it from there); empty until then, and [`firefox_page`] is `None`. Listed on
 /// 2026-12-05: the app's Firefox rows, and the website's Add to Firefox, open it.
@@ -368,6 +368,8 @@ mod tests {
             copy_of(STORE_ID),
             if valid_id(STORE_ID) { "store" } else { "" }
         );
+        assert_eq!(copy_of(OTHER_STORE_IDS[0]), "edge-store");
+        assert!(chromium_ids().contains(&OTHER_STORE_IDS[0]));
         assert_eq!(copy_of("EDGE_ADDONS_ID_PENDING"), "");
         assert_eq!(copy_of("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), "");
     }
