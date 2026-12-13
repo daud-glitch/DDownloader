@@ -551,7 +551,10 @@ mod tests {
         )
         .unwrap();
         assert_eq!(own(dir.path()).map(|i| i.exe), Some(exe));
-        assert!(!refreshable(dir.path()), "retired player must not be refreshed");
+        assert!(
+            !refreshable(dir.path()),
+            "retired player must not be refreshed"
+        );
         // No program in it: refused, nothing left.
         let empty = dir.path().join("empty.zip");
         {

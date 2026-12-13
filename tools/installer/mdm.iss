@@ -154,7 +154,8 @@ lang_en.TaskStartup=Start DDM when &Windows starts
 lang_en.ChoicesTitle=A few choices
 lang_en.ChoicesDesc={#AppName} can set these up for you.
 lang_en.ToolsLater=Some parts will finish setting up the next time you're online.
-lang_en.Launch=Start {#AppName}
+lang_en.Launch=Launch {#AppName}
+VisitWebsite=Open the official DDownloader website
 lang_en.AddExtension=Add {#AppName} to my &browser
 lang_en.KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 
@@ -236,7 +237,11 @@ Root: HKA; Subkey: "Software\Classes\{#MagnetClass}\shell\open\command"; ValueTy
 Filename: "{app}\{#HostExe}"; Parameters: "--register"; Flags: runhidden; Tasks: browser; Check: not IsAdminInstallMode
 Filename: "{app}\{#HostExe}"; Parameters: "--register --all-users"; Flags: runhidden; Tasks: browser; Check: IsAdminInstallMode
 #endif
-Filename: "{app}\{#AppExe}"; Description: "{cm:Launch}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExe}"; Description: "{cm:Launch}"; Flags: nowait postinstall skipifsilent runasoriginaluser
+#ifndef TestBuild
+; Checked by default on Finish; users can opt out. Never open a browser during a silent update.
+Filename: "https://www.ddownloader.tech/"; Description: "{cm:VisitWebsite}"; Flags: shellexec nowait postinstall skipifsilent runasoriginaluser
+#endif
 ; DDM's "Add DDownloader to your browser" window (the Chrome Web Store's page in each
 ; browser it finds), until a browser's extension has reached DDM.
 Filename: "{app}\{#AppExe}"; Parameters: "/show extension"; Description: "{cm:AddExtension}"; Flags: nowait postinstall skipifsilent; Tasks: browser; Check: ExtensionMissing
@@ -654,7 +659,7 @@ begin
           S := S + #13#10#13#10 + CustomMessage('ToolsLater');
         WizardForm.FinishedLabel.Caption := S;
         WizardForm.AdjustLabelHeight(WizardForm.FinishedLabel);
-        { The boxes (Start, Add to my browser) a line's space under the text, however long it is
+        { The boxes (Launch, website, Add to my browser) a line's space under the text, however long it is
           in this language. }
         D := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height + ScaleY(16) - WizardForm.RunList.Top;
         WizardForm.RunList.Top := WizardForm.RunList.Top + D;

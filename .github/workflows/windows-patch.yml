@@ -209,7 +209,7 @@ jobs:
             if ($cert) { Remove-Item -LiteralPath ("Cert:\CurrentUser\My\" + $cert.Thumbprint) -Force -ErrorAction SilentlyContinue }
           }
 
-      - name: Verify v1.0.2 packages contain no player
+      - name: Verify v1.0.2 packages and Finish options
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -223,6 +223,9 @@ jobs:
             } finally { $archive.Dispose() }
           }
           if (Select-String -Path tools/installer/mdm.iss -Pattern 'Name: "player"|--install-helpers --player|DPlayer-Setup') { throw 'Installer still includes a player option' }
+          $setupScript = Get-Content tools/installer/mdm.iss -Raw
+          if ($setupScript -notmatch '(?m)^Filename: "\{app\}\\\{#AppExe\}"; Description: "\{cm:Launch\}"; Flags: nowait postinstall skipifsilent runasoriginaluser$') { throw 'Launch checkbox missing' }
+          if ($setupScript -notmatch '(?m)^Filename: "https://www\.ddownloader\.tech/"; Description: "\{cm:VisitWebsite\}"; Flags: shellexec nowait postinstall skipifsilent runasoriginaluser$') { throw 'Website Finish checkbox missing' }
 
       # Crash reports: the release's symbols (dump_syms reads each program's .pdb beside it; no
       # download includes the .pdb files themselves).

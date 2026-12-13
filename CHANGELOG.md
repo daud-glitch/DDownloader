@@ -16,6 +16,7 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 ## [1.0.2] - 2026-12-13
 
 - Remove integrated media playback and its installer option; no automatic MPV downloads.
+- Windows setup: Finish offers checked-by-default launch and official website options; silent updates do not open the website.
 - Completed files may be opened in the operating system's default application.
 - Remove MPV recommendation from Linux installers. Keep download and conversion helpers.
 
