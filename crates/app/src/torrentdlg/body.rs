@@ -286,11 +286,7 @@ impl TorrentDialog {
             &p,
             589.0,
             6.0,
-            &[
-                ("Download Now", 105.0),
-                ("Later", 91.0),
-                ("Cancel", 91.0),
-            ],
+            &[("Download Now", 105.0), ("Later", 91.0), ("Cancel", 91.0)],
             160.0,
         )[..] else {
             unreachable!("three buttons")

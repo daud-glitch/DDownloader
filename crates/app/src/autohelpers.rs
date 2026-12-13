@@ -433,7 +433,10 @@ pub fn setup_main() -> std::process::ExitCode {
     let tools = data.join("tools");
     // The setup's "Install DDownloader Player": kept (Options changes it later). Wanted, what isn't
     // got now DDM gets by itself once online (`tick`).
-    if let Err(e) = mdm_tools::mpv::set_wanted(&tools, mdm_tools::mpv::ENABLED && player_asked(std::env::args())) {
+    if let Err(e) = mdm_tools::mpv::set_wanted(
+        &tools,
+        mdm_tools::mpv::ENABLED && player_asked(std::env::args()),
+    ) {
         tracing::warn!("setup: the player's choice couldn't be kept: {e}");
     }
     let all_there = match tokio::runtime::Runtime::new() {
