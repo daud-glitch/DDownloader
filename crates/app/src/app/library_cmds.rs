@@ -99,6 +99,10 @@ impl App {
     /// start, its place forgotten first), with what follows it. Its file is looked at beside the
     /// window first: one gone is said, and the Library looks at its files again.
     pub(super) fn library_play(&mut self, snap: &crate::library::Snapshot, at: usize, fresh: bool) {
+        if !mdm_tools::mpv::ENABLED {
+            crate::launch::open(&snap.media[at].path);
+            return;
+        }
         let (list, start) = snap.playlist_for(at);
         let first = &snap.media[at];
         let entries: Vec<player::Entry> = list.iter().map(|&i| entry(&snap.media[i])).collect();

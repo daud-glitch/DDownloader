@@ -274,6 +274,9 @@ pub fn take_watch_now(ctx: &egui::Context) -> bool {
 /// Play `plan`: in the player when it is there, else once it is installed (its window asks). Never
 /// waits: the plan waits for the look at the player, taken at the next tick.
 pub fn play(plan: Plan, ctx: &egui::Context) {
+    if !mdm_tools::mpv::ENABLED {
+        return;
+    }
     let _ = found(Some(ctx));
     let mut s = shared();
     s.ctx = Some(ctx.clone());
@@ -300,7 +303,9 @@ pub fn tick(rt: &tokio::runtime::Handle, ctx: &egui::Context) {
 
 /// The window that gets the player, when one is open, and Find subtitles' (in the UI pass).
 pub fn dialogs(ctx: &egui::Context, rt: &tokio::runtime::Handle) {
-    if let Some((plan, found)) = install::show(ctx, rt) {
+    if mdm_tools::mpv::ENABLED
+        && let Some((plan, found)) = install::show(ctx, rt)
+    {
         start(rt, ctx, plan, found);
     }
     crate::subfind::show(ctx, rt);

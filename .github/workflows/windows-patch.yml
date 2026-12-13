@@ -209,6 +209,186 @@ jobs:
             if ($cert) { Remove-Item -LiteralPath ("Cert:\CurrentUser\My\" + $cert.Thumbprint) -Force -ErrorAction SilentlyContinue }
           }
 
+      - name: Verify downloader-only package contents
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archives = @(Get-ChildItem target/dist -File | Where-Object { $_.Name -match '^DDownloader-.*-(portable|x64)\.zip (dump_syms reads each program's .pdb beside it; no
+      # download includes the .pdb files themselves).
+      - name: Symbols
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }} # downloads the build's helpers signed in (fetch_release.py)
+        run: |
+          $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+          $exes = "ddownloader", "ddownloader-nmhost", "ddownloader-cli", "ddownloader-mcp" |
+            ForEach-Object { "target/release/$_.exe" }
+          python tools/installer/symbols.py windows-x64 $v target/dist @exes
+          if ($LASTEXITCODE) { throw "symbols failed" }
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows
+          path: target/dist/*
+
+  hosting-update:
+    needs: windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: windows
+          path: dist
+      - name: Create signed Windows-only hosting update
+        env:
+          MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+          MDM_RELEASE_PASSPHRASE: ${{ secrets.MDM_RELEASE_PASSPHRASE }}
+        run: python3 tools/release/hosting_feed.py dist hosting-update
+      - name: Verify signed feed, checksum list and patch assets
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          gpg --batch --import crates/tools/keys/mdm-release.asc
+          gpg --batch --verify hosting-update/updates/latest.json.sig hosting-update/updates/latest.json
+          version="$(python3 -c 'import tomllib;print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')"
+          (cd "hosting-update/files/v$version"; gpg --batch --verify SHA256SUMS.txt.sig SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+          python3 - "$version" <<'PY'
+          import json, pathlib, sys
+          version = sys.argv[1]
+          m = json.loads(pathlib.Path("hosting-update/updates/latest.json").read_text())
+          assert version == "1.0.2" and m["tag_name"] == "v" + version
+          assert tuple(map(int, version.split("."))) > (1, 0, 1)
+          names = {a["name"] for a in m["assets"]}
+          assert "DDownloader-1.0.2-setup.exe" in names
+          assert "DDownloader-1.0.2-portable.zip" in names
+          assert not any("linux" in n or "macos" in n for n in names)
+          for a in m["assets"]:
+              p = pathlib.Path("hosting-update/files/v" + version) / a["name"]
+              assert p.stat().st_size == a["size"]
+              assert a["browser_download_url"] == "https://www.ddownloader.tech/files/v" + version + "/" + a["name"]
+          print("Verified signed update from 1.0.1 to 1.0.2")
+          PY
+          rm -f "hosting-update/files/v$version/CHANGELOG.md"
+          printf '%s\n' '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/download"><title>DDownloader downloads</title><a href="/download">DDownloader downloads</a></html>' > "hosting-update/releases/tag/v$version/index.html"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DDownloader-Windows-Patch-Hosting
+          path: hosting-update/
+          if-no-files-found: error
+      - name: Prepare corresponding source privately for license review
+        run: |
+          set -euo pipefail
+          git ls-tree -r --name-only HEAD > source-files.txt
+          if grep -Ei '(^|/)(\.env($|\.)|id_rsa($|\.)|id_ed25519($|\.)|credentials\.json$)|\.(pfx|p12|jks|keystore|key)$' source-files.txt; then
+            echo "Review potentially sensitive tracked files"
+            exit 1
+          fi
+          git archive --format=zip --prefix=DDownloader-1.0.2-source/ --output=DDownloader-1.0.2-source.zip HEAD
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Corresponding-source-private-review
+          path: |
+            DDownloader-1.0.2-source.zip
+            source-files.txt
+          if-no-files-found: error
+ })
+          if ($archives.Count -lt 2) { throw 'Missing Windows ZIP packages' }
+          foreach ($zip in $archives) {
+            $archive = [IO.Compression.ZipFile]::OpenRead($zip.FullName)
+            try {
+              $forbidden = @($archive.Entries | Where-Object { $_.Name -match '^(DPlayer.*\.exe|mpv\.(exe|com)|libmpv.*\.dll) (dump_syms reads each program's .pdb beside it; no
+      # download includes the .pdb files themselves).
+      - name: Symbols
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }} # downloads the build's helpers signed in (fetch_release.py)
+        run: |
+          $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+          $exes = "ddownloader", "ddownloader-nmhost", "ddownloader-cli", "ddownloader-mcp" |
+            ForEach-Object { "target/release/$_.exe" }
+          python tools/installer/symbols.py windows-x64 $v target/dist @exes
+          if ($LASTEXITCODE) { throw "symbols failed" }
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows
+          path: target/dist/*
+
+  hosting-update:
+    needs: windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: windows
+          path: dist
+      - name: Create signed Windows-only hosting update
+        env:
+          MDM_RELEASE_KEY: ${{ secrets.MDM_RELEASE_KEY }}
+          MDM_RELEASE_PASSPHRASE: ${{ secrets.MDM_RELEASE_PASSPHRASE }}
+        run: python3 tools/release/hosting_feed.py dist hosting-update
+      - name: Verify signed feed, checksum list and patch assets
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          gpg --batch --import crates/tools/keys/mdm-release.asc
+          gpg --batch --verify hosting-update/updates/latest.json.sig hosting-update/updates/latest.json
+          version="$(python3 -c 'import tomllib;print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')"
+          (cd "hosting-update/files/v$version"; gpg --batch --verify SHA256SUMS.txt.sig SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+          python3 - "$version" <<'PY'
+          import json, pathlib, sys
+          version = sys.argv[1]
+          m = json.loads(pathlib.Path("hosting-update/updates/latest.json").read_text())
+          assert version == "1.0.2" and m["tag_name"] == "v" + version
+          assert tuple(map(int, version.split("."))) > (1, 0, 1)
+          names = {a["name"] for a in m["assets"]}
+          assert "DDownloader-1.0.2-setup.exe" in names
+          assert "DDownloader-1.0.2-portable.zip" in names
+          assert not any("linux" in n or "macos" in n for n in names)
+          for a in m["assets"]:
+              p = pathlib.Path("hosting-update/files/v" + version) / a["name"]
+              assert p.stat().st_size == a["size"]
+              assert a["browser_download_url"] == "https://www.ddownloader.tech/files/v" + version + "/" + a["name"]
+          print("Verified signed update from 1.0.1 to 1.0.2")
+          PY
+          rm -f "hosting-update/files/v$version/CHANGELOG.md"
+          printf '%s\n' '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/download"><title>DDownloader downloads</title><a href="/download">DDownloader downloads</a></html>' > "hosting-update/releases/tag/v$version/index.html"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DDownloader-Windows-Patch-Hosting
+          path: hosting-update/
+          if-no-files-found: error
+      - name: Prepare corresponding source privately for license review
+        run: |
+          set -euo pipefail
+          git ls-tree -r --name-only HEAD > source-files.txt
+          if grep -Ei '(^|/)(\.env($|\.)|id_rsa($|\.)|id_ed25519($|\.)|credentials\.json$)|\.(pfx|p12|jks|keystore|key)$' source-files.txt; then
+            echo "Review potentially sensitive tracked files"
+            exit 1
+          fi
+          git archive --format=zip --prefix=DDownloader-1.0.2-source/ --output=DDownloader-1.0.2-source.zip HEAD
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Corresponding-source-private-review
+          path: |
+            DDownloader-1.0.2-source.zip
+            source-files.txt
+          if-no-files-found: error
+ })
+              if ($forbidden.Count) { throw "Player file in $($zip.Name)" }
+            } finally { $archive.Dispose() }
+          }
+          if (Select-String -Path tools/installer/mdm.iss -Pattern 'Name: "player"|--install-helpers --player|DPlayer-Setup') { throw 'Installer still includes a player option' }
       # Crash reports: the release's symbols (dump_syms reads each program's .pdb beside it; no
       # download includes the .pdb files themselves).
       - name: Symbols
@@ -257,17 +437,17 @@ jobs:
           import json, pathlib, sys
           version = sys.argv[1]
           m = json.loads(pathlib.Path("hosting-update/updates/latest.json").read_text())
-          assert version == "1.0.1" and m["tag_name"] == "v" + version
-          assert tuple(map(int, version.split("."))) > (1, 0, 0)
+          assert version == "1.0.2" and m["tag_name"] == "v" + version
+          assert tuple(map(int, version.split("."))) > (1, 0, 1)
           names = {a["name"] for a in m["assets"]}
-          assert "DDownloader-1.0.1-setup.exe" in names
-          assert "DDownloader-1.0.1-portable.zip" in names
+          assert "DDownloader-1.0.2-setup.exe" in names
+          assert "DDownloader-1.0.2-portable.zip" in names
           assert not any("linux" in n or "macos" in n for n in names)
           for a in m["assets"]:
               p = pathlib.Path("hosting-update/files/v" + version) / a["name"]
               assert p.stat().st_size == a["size"]
               assert a["browser_download_url"] == "https://www.ddownloader.tech/files/v" + version + "/" + a["name"]
-          print("Verified signed update from 1.0.0 to 1.0.1")
+          print("Verified signed update from 1.0.1 to 1.0.2")
           PY
           rm -f "hosting-update/files/v$version/CHANGELOG.md"
           printf '%s\n' '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/download"><title>DDownloader downloads</title><a href="/download">DDownloader downloads</a></html>' > "hosting-update/releases/tag/v$version/index.html"
@@ -284,11 +464,11 @@ jobs:
             echo "Review potentially sensitive tracked files"
             exit 1
           fi
-          git archive --format=zip --prefix=DDownloader-1.0.1-source/ --output=DDownloader-1.0.1-source.zip HEAD
+          git archive --format=zip --prefix=DDownloader-1.0.2-source/ --output=DDownloader-1.0.2-source.zip HEAD
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: Corresponding-source-private-review
           path: |
-            DDownloader-1.0.1-source.zip
+            DDownloader-1.0.2-source.zip
             source-files.txt
           if-no-files-found: error

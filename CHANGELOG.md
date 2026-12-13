@@ -13,6 +13,12 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
   use the store still takes the `.xpi` that comes with DDM. (Not in 1.0.0; moves to the next
   version's section when that version is built.)
 
+## [1.0.2] - 2026-12-13
+
+- Remove integrated media playback and its installer option; no automatic MPV downloads.
+- Completed files may be opened in the operating system's default application.
+- Remove MPV recommendation from Linux installers. Keep download and conversion helpers.
+
 ## [1.0.1] - 2026-12-12
 
 - Windows: support the official Microsoft Edge Add-ons extension.

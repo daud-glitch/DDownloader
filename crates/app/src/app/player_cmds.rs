@@ -17,6 +17,15 @@ impl App {
     /// [`Self::play`] from torrent file `picked`; `watch`: a torrent watched without saving it
     /// (Watch now).
     pub(super) fn play_picked(&mut self, id: u64, picked: Option<usize>, watch: bool) {
+        if !mdm_tools::mpv::ENABLED {
+            if let Some(item) = self.items.iter().find(|i| i.id == id)
+                && item.torrent.is_none()
+                && item.status == Status::Complete
+            {
+                crate::launch::open(&item.dest);
+            }
+            return;
+        }
         let Some(item) = self.items.iter().find(|i| i.id == id) else {
             return;
         };
@@ -275,6 +284,10 @@ impl App {
     /// one (`player::watch`), downloads its files in order, and plays at once (its first episode,
     /// or its main file). When the player closes it goes with its files, unless Keep it was chosen.
     pub(super) fn watch_torrent(&mut self, mut add: crate::torrentdlg::TorrentAdd) {
+        if !mdm_tools::mpv::ENABLED {
+            let _ = self.add_torrent_here(add, Some(false));
+            return;
+        }
         let hash = add.meta.info_hash.clone();
         let usual = add.dir.clone();
         let folder = player::watch::folder_for(&usual, &hash);

@@ -80,9 +80,12 @@ impl Arch {
     }
 }
 
-/// Whether DDM installs the player itself here (Windows and macOS); elsewhere the system's.
+/// The integrated player is retired in downloader-only builds.
+pub const ENABLED: bool = false;
+
+/// Whether DDM automatically installs a player.
 pub fn installs() -> bool {
-    Os::this() != Os::Linux
+    ENABLED
 }
 
 /// The release file for `os` and `arch` among `names`: Windows' MSVC build (its debug symbols,
@@ -181,7 +184,7 @@ pub fn system() -> Option<Installed> {
 /// Whether the once-per-session update has a player to refresh: DDM's own (the system's is its
 /// package manager's).
 pub fn refreshable(dir: &Path) -> bool {
-    own(dir).is_some()
+    ENABLED && own(dir).is_some()
 }
 
 /// Where the person's choice is kept: "on" or "off" (the setup's "Install DDownloader Player", then
@@ -215,7 +218,7 @@ pub async fn install_latest(
 ) -> Result<Installed, Error> {
     if !installs() {
         return Err(Error::Missing(
-            "player build for this system (install the system's mpv)".into(),
+            "the integrated player has been removed".into(),
         ));
     }
     let client = crate::release_client(net, RELEASES)?;

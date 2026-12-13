@@ -594,7 +594,7 @@ $scenarios = [ordered]@{}
 
 $scenarios["fresh"] = {
   Initialize-Data
-  $code = Invoke-Silent $NewSetup "browser,torrents,player,startup,desktopicon" "fresh-install.log"
+  $code = Invoke-Silent $NewSetup "browser,torrents,startup,desktopicon" "fresh-install.log"
   Check ($code -eq 0) "setup exit code 0 ($code)"
   Check-Installed $Bin
   Check-Choices @("browser", "torrents", "startup", "desktopicon")
@@ -615,12 +615,12 @@ $scenarios["none"] = {
 $scenarios["upgrade-old"] = {
   if (-not $OldSetup) { Log "    (skipped: no -OldBin)"; return }
   Initialize-Data
-  $code = Invoke-Silent $OldSetup "torrents,player,startup" "upgrade-old-install.log"
+  $code = Invoke-Silent $OldSetup "torrents,startup" "upgrade-old-install.log"
   Check ($code -eq 0) "the older setup installed ($code)"
   $p = Start-TestDDM
   $url = Add-TestDownload "while-running-old.zip"
   Check (-not (Test-ListHas $url)) "the download added while it runs isn't saved yet"
-  $code = Invoke-Silent $NewSetup "browser,torrents,player,startup" "upgrade-old.log"
+  $code = Invoke-Silent $NewSetup "browser,torrents,startup" "upgrade-old.log"
   Check ($code -eq 0) "the upgrade's exit code 0 ($code)"
   Check-ClosedFirst "upgrade-old.log"
   Check $p.HasExited "the older DDM quit"
@@ -633,11 +633,11 @@ $scenarios["upgrade-old"] = {
 
 $scenarios["upgrade-new"] = {
   Initialize-Data
-  $code = Invoke-Silent $NewSetup "torrents,player" "upgrade-new-install.log"
+  $code = Invoke-Silent $NewSetup "torrents" "upgrade-new-install.log"
   Check ($code -eq 0) "installed ($code)"
   $p = Start-TestDDM
   $url = Add-TestDownload "while-running-new.zip"
-  $code = Invoke-Silent $NewSetup "torrents,player" "upgrade-new.log"
+  $code = Invoke-Silent $NewSetup "torrents" "upgrade-new.log"
   Check ($code -eq 0) "the repair's exit code 0 ($code)"
   Check-ClosedFirst "upgrade-new.log"
   Check $p.HasExited "DDM quit"
@@ -650,7 +650,7 @@ $scenarios["upgrade-new"] = {
 
 $scenarios["relaunch"] = {
   Initialize-Data
-  $code = Invoke-Silent $NewSetup "torrents,player" "relaunch-install.log"
+  $code = Invoke-Silent $NewSetup "torrents" "relaunch-install.log"
   $p = Start-TestDDM
   $url = Add-TestDownload "before-update.zip"
   # Update now: DDM starts the setup, then quits (update/apply Install::Installer).
@@ -670,14 +670,16 @@ $scenarios["relaunch"] = {
 
 $scenarios["wizard"] = {
   Initialize-Data -Helpers @("ffmpeg")
-  $code = Invoke-Silent $NewSetup "player" "wizard-install.log"
+  $code = Invoke-Silent $NewSetup "torrents" "wizard-install.log"
   $p = Start-TestDDM
   $shots = if ($Shots) { $d = Join-Path $Shots "wizard"; New-Item -ItemType Directory -Force $d | Out-Null; $d } else { "" }
-  $r = Invoke-Interactive $NewLightSetup "browser,torrents,player,startup,desktopicon" "wizard.log" "en" $shots
+  $r = Invoke-Interactive $NewLightSetup "browser,torrents,startup,desktopicon" "wizard.log" "en" $shots
   Check ($r.code -eq 0) "the wizard's exit code 0 ($($r.code))"
   Check-ClosedFirst "wizard.log"
   $text = Get-Content -Raw (Join-Path $Logs "wizard.log")
-  Check ($text -match "The video helpers: --install-helpers --player") "the helpers step asked for DDownloader Player too"
+  Check ($text -match "The video helpers: --install-helpers\r?\n") "the helpers step only requests download helpers"
+  Check ($text -notmatch "The video helpers: --install-helpers --player") "no player installation requested"
+  Check (-not (Test-Path (Join-Path $Data "tools\mpv\current.json"))) "no MPV installed"
   Check ($text -match "The video helpers: exit code 0") "and got everything (online)"
   Check (($r.seen -join "`n") -notmatch [regex]::Escape("The following applications are using files")) "no page listing applications to close"
   Check (($r.seen -join "`n") -match "Setup has finished installing") "the Finished page"
@@ -703,7 +705,7 @@ $scenarios["wizard-noplayer"] = {
 $scenarios["offline"] = {
   Initialize-Data -Offline -Helpers @("ffmpeg")
   $shots = if ($Shots) { $d = Join-Path $Shots "offline"; New-Item -ItemType Directory -Force $d | Out-Null; $d } else { "" }
-  $r = Invoke-Interactive $NewLightSetup "player" "offline.log" "en" $shots
+  $r = Invoke-Interactive $NewLightSetup "torrents" "offline.log" "en" $shots
   Check ($r.code -eq 0) "the wizard's exit code 0 ($($r.code))"
   $text = Get-Content -Raw (Join-Path $Logs "offline.log")
   Check ($text -match "The video helpers: failed") "the helpers couldn't be got"
@@ -755,11 +757,11 @@ $scenarios["pictures"] = {
       Reset-Test
       # yt-dlp missing and the network unreachable: the Finished page shows its note.
       Initialize-Data -Offline -Helpers @("ffmpeg")
-      $r = Invoke-Interactive $setup "browser,torrents,player,startup" "pictures-$lang-$mode.log" $lang (& $dir "install")
+      $r = Invoke-Interactive $setup "browser,torrents,startup" "pictures-$lang-$mode.log" $lang (& $dir "install")
       Check ($r.code -eq 0) "$lang $mode first install ($($r.code))"
       Stop-TestDDM
       $p = Start-TestDDM
-      $r = Invoke-Interactive $setup "browser,torrents,player,startup" "pictures-$lang-$mode-again.log" $lang (& $dir "over-running")
+      $r = Invoke-Interactive $setup "browser,torrents,startup" "pictures-$lang-$mode-again.log" $lang (& $dir "over-running")
       Check ($r.code -eq 0) "$lang $mode over a running DDM ($($r.code))"
       Check-ClosedFirst "pictures-$lang-$mode-again.log"
       Stop-TestDDM

@@ -3,12 +3,11 @@
 ;
 ; Install for the current user (no administrator rights, %LOCALAPPDATA%\Programs) or for
 ; everyone (Program Files); the wizard asks. Tasks: browser integration (native messaging host
-; for Chrome, Edge, Brave and Firefox), .torrent files and magnet links, DDownloader Player, start with
+; for Chrome, Edge, Brave and Firefox), .torrent files and magnet links, start with
 ; Windows, a desktop shortcut. A running DDM is closed first, in every mode and silently: it saves
 ; its list and quits (ExitRunningApp below), so no "close the applications" page or question
-; comes. Once the files are in, the wizard gets the video helpers (yt-dlp, ffmpeg; DDownloader Player
-; too when that box is ticked) under one generic line, "Finishing installation...", with a
-; progress bar: the installed program's --install-helpers (--player) downloads and checks them as
+; comes. Once the files are in, the wizard gets the video helpers (yt-dlp, ffmpeg) under one generic line, "Finishing installation...", with a
+; progress bar: the installed program's --install-helpers downloads and checks them as
 ; DDM always does (crates/app/src/autohelpers.rs). They can't be skipped and are never named or
 ; explained (the owner's wish); offline, or when a download fails, the setup finishes with one
 ; short note and DDM gets them by itself once it's online. The Finished page can open DDM's "Add
@@ -151,7 +150,6 @@ SignedUninstaller=yes
 [CustomMessages]
 lang_en.TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 lang_en.TaskTorrents=Open .&torrent files and magnet links with DDM
-lang_en.TaskPlayer=Install DDownloader &Player to watch videos as they download
 lang_en.TaskStartup=Start DDM when &Windows starts
 lang_en.ChoicesTitle=A few choices
 lang_en.ChoicesDesc={#AppName} can set these up for you.
@@ -163,7 +161,6 @@ lang_en.KeepData=Also delete your download list and settings?%n%nYour downloaded
 [Tasks]
 Name: "browser"; Description: "{cm:TaskBrowser}"
 Name: "torrents"; Description: "{cm:TaskTorrents}"
-Name: "player"; Description: "{cm:TaskPlayer}"
 Name: "startup"; Description: "{cm:TaskStartup}"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 #ifndef TestBuild
@@ -456,8 +453,7 @@ begin
   end;
 end;
 
-{ After the files: the installed program gets yt-dlp and ffmpeg (and DDownloader Player when its box
-  is ticked: --player) into the user's data folder and checks them (yt-dlp's signed checksum
+{ After the files: the installed program gets yt-dlp and ffmpeg into the user's data folder and checks them (yt-dlp's signed checksum
   list, ffmpeg's published checksums), while the bar shows how far it is, under Inno's own
   "Finishing installation..." (no names, no explanation). Installed for everyone, the setup runs
   as an administrator: the program then runs as the user who started the setup (their data
@@ -473,8 +469,6 @@ begin
     Exit;
   Exe := ExpandConstant('{app}\{#AppExe}');
   Params := '--install-helpers';
-  if WizardIsTaskSelected('player') then
-    Params := Params + ' --player';
   WizardForm.StatusLabel.Caption := SetupMessage(msgStatusRunProgram);
   WizardForm.FilenameLabel.Caption := '';
   WizardForm.ProgressGauge.Min := 0;
