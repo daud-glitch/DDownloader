@@ -70,6 +70,7 @@ pub fn file_entry(path: &Path) -> Entry {
 }
 
 /// Whether `name` is something the player plays (a video or a sound).
+#[allow(dead_code)]
 pub fn playable(name: &Path) -> bool {
     mdm_tools::mpv::ENABLED && media::playable(name)
 }

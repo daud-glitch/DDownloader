@@ -258,11 +258,6 @@ fn watch_now_id() -> egui::Id {
     egui::Id::unique("ddownloader-player-watch-now")
 }
 
-/// Add torrent's Watch now was pressed (it then closes as Download Now does).
-pub fn ask_watch_now(ctx: &egui::Context) {
-    ctx.data_mut(|d| d.insert_temp(watch_now_id(), true));
-}
-
 /// Whether Add torrent closed by Watch now (asked once).
 pub fn take_watch_now(ctx: &egui::Context) -> bool {
     ctx.data_mut(|d| d.remove_temp::<bool>(watch_now_id()))
