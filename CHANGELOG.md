@@ -18,7 +18,7 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 Initial public release (includes all pre-launch desktop revisions).
 
 - Remove integrated media playback and its installer option; no automatic MPV downloads.
-- Windows setup: Finish offers checked-by-default launch and official website options; silent updates do not open the website.
+- Windows setup: Finish offers a launch checkbox; successful interactive installations automatically open the official website without a website checkbox. Silent updates do not open the website.
 - Completed files may be opened in the operating system's default application.
 - Remove MPV recommendation from Linux installers. Keep download and conversion helpers.
 

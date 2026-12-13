@@ -225,7 +225,9 @@ jobs:
           if (Select-String -Path tools/installer/mdm.iss -Pattern 'Name: "player"|--install-helpers --player|DPlayer-Setup') { throw 'Installer still includes a player option' }
           $setupScript = Get-Content tools/installer/mdm.iss
           if ($setupScript -notcontains 'Filename: "{app}\{#AppExe}"; Description: "{cm:Launch}"; Flags: nowait postinstall skipifsilent runasoriginaluser') { throw 'Launch checkbox missing' }
-          if ($setupScript -notcontains 'Filename: "https://www.ddownloader.tech/"; Description: "{cm:VisitWebsite}"; Flags: shellexec nowait postinstall skipifsilent runasoriginaluser') { throw 'Website Finish checkbox missing' }
+          if ($setupScript -match 'cm:VisitWebsite|^Filename: "https://www\.ddownloader\.tech/";') { throw 'Website must not be an installer checkbox' }
+          if ($setupScript -notcontains '  if (CurStep = ssDone) and not WizardSilent then') { throw 'Interactive successful completion guard missing' }
+          if ($setupScript -notmatch 'ShellExecAsOriginalUser.*https://www\.ddownloader\.tech/') { throw 'Automatic website opening missing' }
 
       # Crash reports: the release's symbols (dump_syms reads each program's .pdb beside it; no
       # download includes the .pdb files themselves).

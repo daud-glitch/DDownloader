@@ -155,7 +155,6 @@ lang_en.ChoicesTitle=A few choices
 lang_en.ChoicesDesc={#AppName} can set these up for you.
 lang_en.ToolsLater=Some parts will finish setting up the next time you're online.
 lang_en.Launch=Launch {#AppName}
-VisitWebsite=Open the official DDownloader website
 lang_en.AddExtension=Add {#AppName} to my &browser
 lang_en.KeepData=Also delete your download list and settings?%n%nYour downloaded files are not touched either way.
 
@@ -238,10 +237,6 @@ Filename: "{app}\{#HostExe}"; Parameters: "--register"; Flags: runhidden; Tasks:
 Filename: "{app}\{#HostExe}"; Parameters: "--register --all-users"; Flags: runhidden; Tasks: browser; Check: IsAdminInstallMode
 #endif
 Filename: "{app}\{#AppExe}"; Description: "{cm:Launch}"; Flags: nowait postinstall skipifsilent runasoriginaluser
-#ifndef TestBuild
-; Checked by default on Finish; users can opt out. Never open a browser during a silent update.
-Filename: "https://www.ddownloader.tech/"; Description: "{cm:VisitWebsite}"; Flags: shellexec nowait postinstall skipifsilent runasoriginaluser
-#endif
 ; DDM's "Add DDownloader to your browser" window (the Chrome Web Store's page in each
 ; browser it finds), until a browser's extension has reached DDM.
 Filename: "{app}\{#AppExe}"; Parameters: "/show extension"; Description: "{cm:AddExtension}"; Flags: nowait postinstall skipifsilent; Tasks: browser; Check: ExtensionMissing
@@ -581,6 +576,10 @@ end;
 #endif
 
 procedure CurStepChanged(CurStep: TSetupStep);
+#ifndef TestBuild
+var
+  WebsiteError: Integer;
+#endif
 begin
   if CurStep = ssPostInstall then
   begin
@@ -589,6 +588,18 @@ begin
 #endif
     GetVideoTools;
   end;
+#ifndef TestBuild
+  { Open the website once, only after successful interactive setup. }
+  if (CurStep = ssDone) and not WizardSilent then
+  begin
+    try
+      if not ShellExecAsOriginalUser('open', 'https://www.ddownloader.tech/', '', '', SW_SHOWNORMAL, ewNoWait, WebsiteError) then
+        Log('Could not open official website: ' + IntToStr(WebsiteError));
+    except
+      Log('Could not open official website: ' + GetExceptionMessage);
+    end;
+  end;
+#endif
 end;
 
 { ---- Plain words: Inno's own texts trimmed to what a person needs ---------------------------- }
@@ -659,7 +670,7 @@ begin
           S := S + #13#10#13#10 + CustomMessage('ToolsLater');
         WizardForm.FinishedLabel.Caption := S;
         WizardForm.AdjustLabelHeight(WizardForm.FinishedLabel);
-        { The boxes (Launch, website, Add to my browser) a line's space under the text, however long it is
+        { The boxes (Launch, Add to my browser) a line's space under the text, however long it is
           in this language. }
         D := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height + ScaleY(16) - WizardForm.RunList.Top;
         WizardForm.RunList.Top := WizardForm.RunList.Top + D;
