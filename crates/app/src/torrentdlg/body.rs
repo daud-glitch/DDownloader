@@ -319,15 +319,15 @@ impl TorrentDialog {
             });
         if cfg!(windows)
             && winui::button(
-            ui,
-            r(o, watch_at.0, 428.0, watch_at.1, 21.0),
-            // i18n: Add torrent's button: play the torrent at once in the DDownloader Player without saving it (it goes when the player closes, unless kept)
-            "Watch now",
-            kind(watchable, false),
-            false,
-            None,
-        )
-        .clicked()
+                ui,
+                r(o, watch_at.0, 428.0, watch_at.1, 21.0),
+                // i18n: Add torrent's button: play the torrent at once in the DDownloader Player without saving it (it goes when the player closes, unless kept)
+                "Watch now",
+                kind(watchable, false),
+                false,
+                None,
+            )
+            .clicked()
             && watchable
         {
             crate::app::player::ask_watch_now(ui.ctx());
