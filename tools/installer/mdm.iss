@@ -28,6 +28,11 @@
 #ifndef AppVersion
   #define AppVersion "1.0.0"
 #endif
+#ifdef DPlayerVersion
+  #ifndef DPlayerSHA256
+    #error "A reviewed DPlayer installer SHA256 is required"
+  #endif
+#endif
 #define AppExe "ddownloader.exe"
 #define HostExe "ddownloader-nmhost.exe"
 #define Root "..\.."
@@ -168,6 +173,11 @@ Name: "startup"; Description: "{cm:TaskStartup}"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 #ifndef TestBuild
 ; Explicit opt-in: allow only the default phone-control listener on a trusted LAN.
+#ifdef DPlayerVersion
+Name: "dplayer"; Description: "Install standalone DPlayer from the official website"; Flags: unchecked
+#else
+Name: "dplayer"; Description: "Visit the official DPlayer download page after setup"; Flags: unchecked
+#endif
 Name: "remotefirewall"; Description: "Allow phone connection on private Wi-Fi (recommended for Remote Connect)"; Flags: unchecked
 #endif
 
@@ -243,6 +253,11 @@ Filename: "{app}\{#AppExe}"; Description: "{cm:Launch}"; Flags: nowait postinsta
 ; DDM's "Add DDownloader to your browser" window (the Chrome Web Store's page in each
 ; browser it finds), until a browser's extension has reached DDM.
 Filename: "{app}\{#AppExe}"; Parameters: "/show extension"; Description: "{cm:AddExtension}"; Flags: nowait postinstall skipifsilent; Tasks: browser; Check: ExtensionMissing
+#ifndef TestBuild
+#ifndef DPlayerVersion
+Filename: "https://www.ddownloader.tech/dplayer"; Flags: shellexec runasoriginaluser nowait skipifsilent; Tasks: dplayer
+#endif
+#endif
 ; Update now in DDM runs this setup silently with /relaunch=1: DDM starts again once installed,
 ; as the user (not as the administrator an all-users update asked for).
 Filename: "{app}\{#AppExe}"; Parameters: "/updated"; Flags: nowait runasoriginaluser; Check: Relaunch
@@ -581,6 +596,40 @@ begin
 end;
 #endif
 
+#ifndef TestBuild
+#ifdef DPlayerVersion
+{ Optional independent player: only the exact reviewed installer hash is accepted.
+  Version and hash come from the release operator, never from a remote untrusted feed. }
+procedure InstallDPlayer;
+var
+  FileName, Url, Exe: String;
+  Code: Integer;
+  Ran: Boolean;
+begin
+  if WizardSilent or not WizardIsTaskSelected('dplayer') then
+    Exit;
+  FileName := 'DPlayer-Setup-{#DPlayerVersion}-x64.exe';
+  Url := 'https://www.ddownloader.tech/dplayer/files/v{#DPlayerVersion}/' + FileName;
+  Ran := False;
+  Code := -1;
+  try
+    DownloadTemporaryFile(Url, FileName, '{#DPlayerSHA256}', nil);
+    Exe := ExpandConstant('{tmp}\') + FileName;
+    if CompareText(GetSHA256OfFile(Exe), '{#DPlayerSHA256}') <> 0 then
+      RaiseException('DPlayer installer verification failed');
+    if IsAdminInstallMode then
+      Ran := ExecAsOriginalUser(Exe, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon', '', SW_SHOW, ewWaitUntilTerminated, Code)
+    else
+      Ran := Exec(Exe, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon', '', SW_SHOW, ewWaitUntilTerminated, Code);
+  except
+    Log('DPlayer: ' + GetExceptionMessage);
+  end;
+  if not Ran or (Code <> 0) then
+    MsgBox('DDownloader is installed. DPlayer could not be installed; please visit https://www.ddownloader.tech/dplayer.', mbInformation, MB_OK);
+end;
+#endif
+#endif
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
@@ -589,6 +638,11 @@ begin
     ConfigureRemoteFirewall;
 #endif
     GetVideoTools;
+#ifndef TestBuild
+#ifdef DPlayerVersion
+    InstallDPlayer;
+#endif
+#endif
   end;
 end;
 
