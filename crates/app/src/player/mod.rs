@@ -274,6 +274,9 @@ pub fn take_watch_now(ctx: &egui::Context) -> bool {
 /// Play `plan`: in the player when it is there, else once it is installed (its window asks). Never
 /// waits: the plan waits for the look at the player, taken at the next tick.
 pub fn play(plan: Plan, ctx: &egui::Context) {
+    if !cfg!(windows) {
+        return;
+    }
     let _ = found(Some(ctx));
     let mut s = shared();
     s.ctx = Some(ctx.clone());

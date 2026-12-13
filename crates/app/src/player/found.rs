@@ -26,6 +26,13 @@ static FOUND: LazyLock<crate::launch::Asked<(), Look>> = LazyLock::new(Default::
 
 /// The player as last found, read beside the window (#743); None until a first look answers.
 pub fn found(repaint: Option<&egui::Context>) -> Option<Look> {
+    if !cfg!(windows) {
+        return Some(Look {
+            player: None,
+            wanted: false,
+            unrunnable: false,
+        });
+    }
     FOUND.get(
         &(),
         Duration::from_secs(30),
@@ -92,6 +99,9 @@ pub fn wanted_but_missing() -> bool {
 /// Options → Archives → DDownloader Player: get it by itself, and keep it up to date, or not. Written
 /// beside the window; the look answers it then (the checkbox follows).
 pub fn set_wanted(on: bool) {
+    if !cfg!(windows) {
+        return;
+    }
     let Some(dir) = mdm_tools::tools_dir() else {
         return;
     };

@@ -78,6 +78,9 @@ pub fn playable(name: &Path) -> bool {
 /// read them (never waits); a torrent out of the session, from the .torrent kept for it, read
 /// beside the window once (true until known: Play then says when there is nothing to play).
 pub fn torrent_playable(host: &crate::torrents::Host, hash: &str) -> bool {
+    if !cfg!(windows) {
+        return false;
+    }
     if let Some((files, _, _)) = host.get().and_then(|t| t.seen_files(hash)) {
         return files.iter().any(|f| !f.padding && media::playable(&f.path));
     }
@@ -112,6 +115,9 @@ pub fn torrent_playable(host: &crate::torrents::Host, hash: &str) -> bool {
 /// Whether download `item` can play: a torrent with a video or sound file
 /// ([`torrent_playable`]), or a finished video or sound file.
 pub fn item_playable(host: &crate::torrents::Host, item: &crate::model::Item) -> bool {
+    if !cfg!(windows) {
+        return false;
+    }
     match &item.torrent {
         Some(spec) => item.remote.is_none() && torrent_playable(host, &spec.hash),
         None => item.status == crate::model::Status::Complete && media::playable(&item.dest),

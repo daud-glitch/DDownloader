@@ -80,9 +80,9 @@ impl Arch {
     }
 }
 
-/// Whether DDM installs the player itself here (Windows and macOS); elsewhere the system's.
+/// Whether DDM installs the integrated player on this platform (Windows only).
 pub fn installs() -> bool {
-    Os::this() != Os::Linux
+    cfg!(windows)
 }
 
 /// The release file for `os` and `arch` among `names`: Windows' MSVC build (its debug symbols,
@@ -215,7 +215,7 @@ pub async fn install_latest(
 ) -> Result<Installed, Error> {
     if !installs() {
         return Err(Error::Missing(
-            "player build for this system (install the system's mpv)".into(),
+            "DDownloader Player is available only on Windows".into(),
         ));
     }
     let client = crate::release_client(net, RELEASES)?;

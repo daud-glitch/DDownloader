@@ -310,13 +310,15 @@ impl TorrentDialog {
         let ready = has && count > 0 && !self.folder.trim().is_empty() && !busy;
         // Watch now (the DDownloader Player): plays at once without saving it (crate::app::player::
         // watch), for a torrent with a video or sound file.
-        let watchable = ready
+        let watchable = cfg!(windows)
+            && ready
             && self.meta.as_ref().is_some_and(|m| {
                 m.files
                     .iter()
                     .any(|f| !f.padding && crate::app::player::playable(&f.path))
             });
-        if winui::button(
+        if cfg!(windows)
+            && winui::button(
             ui,
             r(o, watch_at.0, 428.0, watch_at.1, 21.0),
             // i18n: Add torrent's button: play the torrent at once in the DDownloader Player without saving it (it goes when the player closes, unless kept)

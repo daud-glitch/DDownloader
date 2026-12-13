@@ -17,6 +17,9 @@ impl App {
     /// [`Self::play`] from torrent file `picked`; `watch`: a torrent watched without saving it
     /// (Watch now).
     pub(super) fn play_picked(&mut self, id: u64, picked: Option<usize>, watch: bool) {
+        if !cfg!(windows) {
+            return;
+        }
         let Some(item) = self.items.iter().find(|i| i.id == id) else {
             return;
         };
