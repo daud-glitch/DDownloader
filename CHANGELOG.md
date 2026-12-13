@@ -13,19 +13,17 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
   use the store still takes the `.xpi` that comes with DDM. (Not in 1.0.0; moves to the next
   version's section when that version is built.)
 
-## [1.0.2] - 2026-12-13
+## [1.0.0] - 2026-12-13
+
+Initial public release (includes all pre-launch desktop revisions).
 
 - Remove integrated media playback and its installer option; no automatic MPV downloads.
 - Windows setup: Finish offers checked-by-default launch and official website options; silent updates do not open the website.
 - Completed files may be opened in the operating system's default application.
 - Remove MPV recommendation from Linux installers. Keep download and conversion helpers.
 
-## [1.0.1] - 2026-12-12
-
 - Windows: support the official Microsoft Edge Add-ons extension.
 - Stop offering the old Chrome Web Store listing; manual browser integration remains available.
-
-## [1.0.0] - 2026-12-11
 
 - DDownloader desktop, with its original branded installer, toolbar and browser integration.
 - Remote Connect: open phone pairing and settings directly from the toolbar.

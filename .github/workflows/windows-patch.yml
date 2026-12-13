@@ -1,4 +1,4 @@
-name: Windows patch release
+name: Windows initial public release
 on:
   push:
     branches: [rebrand-binaries]
@@ -209,7 +209,7 @@ jobs:
             if ($cert) { Remove-Item -LiteralPath ("Cert:\CurrentUser\My\" + $cert.Thumbprint) -Force -ErrorAction SilentlyContinue }
           }
 
-      - name: Verify v1.0.2 packages and Finish options
+      - name: Verify v1.0.0 packages and Finish options
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -275,23 +275,22 @@ jobs:
           import json, pathlib, sys
           version = sys.argv[1]
           m = json.loads(pathlib.Path("hosting-update/updates/latest.json").read_text())
-          assert version == "1.0.2" and m["tag_name"] == "v" + version
-          assert tuple(map(int, version.split("."))) > (1, 0, 1)
+          assert version == "1.0.0" and m["tag_name"] == "v" + version
           names = {a["name"] for a in m["assets"]}
-          assert "DDownloader-1.0.2-setup.exe" in names
-          assert "DDownloader-1.0.2-portable.zip" in names
+          assert "DDownloader-1.0.0-setup.exe" in names
+          assert "DDownloader-1.0.0-portable.zip" in names
           assert not any("linux" in n or "macos" in n for n in names)
           for a in m["assets"]:
               p = pathlib.Path("hosting-update/files/v" + version) / a["name"]
               assert p.stat().st_size == a["size"]
               assert a["browser_download_url"] == "https://www.ddownloader.tech/files/v" + version + "/" + a["name"]
-          print("Verified signed update from 1.0.1 to 1.0.2")
+          print("Verified signed initial public release v1.0.0")
           PY
           rm -f "hosting-update/files/v$version/CHANGELOG.md"
           printf '%s\n' '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/download"><title>DDownloader downloads</title><a href="/download">DDownloader downloads</a></html>' > "hosting-update/releases/tag/v$version/index.html"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: DDownloader-Windows-Patch-Hosting
+          name: DDownloader-Windows-Public-Hosting-v1.0.0
           path: hosting-update/
           if-no-files-found: error
       - name: Prepare corresponding source privately for license review
@@ -302,11 +301,11 @@ jobs:
             echo "Review potentially sensitive tracked files"
             exit 1
           fi
-          git archive --format=zip --prefix=DDownloader-1.0.2-source/ --output=DDownloader-1.0.2-source.zip HEAD
+          git archive --format=zip --prefix=DDownloader-1.0.0-source/ --output=DDownloader-1.0.0-source.zip HEAD
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: Corresponding-source-private-review
           path: |
-            DDownloader-1.0.2-source.zip
+            DDownloader-1.0.0-source.zip
             source-files.txt
           if-no-files-found: error
