@@ -6179,9 +6179,6 @@
 #. checkbox in the Options window; text in the Scheduler window
 #. Scheduler → Download limits: checkbox; a message says so when the limit stops the downloads, and when they go on
 	Warn me before downloads are stopped	Warn me before downloads are stopped
-#. button in the Add torrent window
-#. Add torrent's button: play the torrent at once in the DDownloader Player without saving it (it goes when the player closes, unless kept)
-	Watch now	Watch now
 #. text in library.rs
 #. Library: a video (or every episode of a show) played to its end
 	Watched	Watched

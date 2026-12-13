@@ -209,7 +209,7 @@ jobs:
             if ($cert) { Remove-Item -LiteralPath ("Cert:\CurrentUser\My\" + $cert.Thumbprint) -Force -ErrorAction SilentlyContinue }
           }
 
-      - name: Verify v1.0.2 downloader-only package contents
+      - name: Verify v1.0.2 packages contain no player
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.IO.Compression.FileSystem
