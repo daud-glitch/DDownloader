@@ -246,6 +246,31 @@ pub mod mp4 {
         Ok((count, ticks))
     }
 
+    /// Read stsz sample count and total payload bytes without allocating a table.
+    pub fn read_stsz(mut r: impl Read, payload_size: u64) -> io::Result<(u32, u64)> {
+        if payload_size < 12 {
+            return Err(invalid());
+        }
+        let mut header = [0; 12];
+        r.read_exact(&mut header)?;
+        let fixed = u32::from_be_bytes(header[4..8].try_into().unwrap());
+        let count = u32::from_be_bytes(header[8..12].try_into().unwrap());
+        let expected = 12 + if fixed == 0 { u64::from(count) * 4 } else { 0 };
+        if header[..4] != [0; 4] || payload_size != expected {
+            return Err(invalid());
+        }
+        if fixed != 0 {
+            return Ok((count, u64::from(fixed) * u64::from(count)));
+        }
+        let mut total = 0u64;
+        for _ in 0..count {
+            let mut size = [0; 4];
+            r.read_exact(&mut size)?;
+            total += u64::from(u32::from_be_bytes(size));
+        }
+        Ok((count, total))
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -341,6 +366,15 @@ pub mod mp4 {
             let mut body = boxed(b"tkhd", &tkhd);
             body.extend(boxed(b"mdia", &boxed(b"hdlr", &hdlr)));
             boxed(b"trak", &body)
+        }
+
+        #[test]
+        fn reads_sample_sizes() {
+            let fixed = [0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 3];
+            assert_eq!(read_stsz(&fixed[..], 12).unwrap(), (3, 30));
+            let variable = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 5, 0, 0, 0, 9];
+            assert_eq!(read_stsz(&variable[..], 20).unwrap(), (2, 14));
+            assert!(read_stsz(&variable[..16], 20).is_err());
         }
 
         #[test]
