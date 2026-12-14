@@ -94,8 +94,11 @@ fn own(dir: &Path) -> Option<Installed> {
     std::fs::read(dir.join("ffmpeg").join("current.json"))
         .ok()
         .and_then(|text| serde_json::from_slice::<Installed>(&text).ok())
-        .filter(|i| i.exe.is_file())
+        .filter(|i| i.exe.is_file() && i.exe.with_file_name("ffprobe.exe").is_file())
 }
+
+// Serialize managed installs across conversion, video and helper workers.
+static INSTALL_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 /// Install the newest stable LGPL build into `dir` unless the installed one is as new, the zip
 /// downloaded with DDM's engine (`net`), counted into `progress`.
@@ -104,6 +107,7 @@ pub async fn install_latest(
     net: &mdm_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
+    let _guard = INSTALL_LOCK.lock().await;
     // The person's own copy: theirs to update (#51).
     if let Some(mine) = crate::chosen::chosen(dir, crate::chosen::Helper::Ffmpeg) {
         return Ok(mine);
@@ -231,6 +235,9 @@ fn unpack(zip_path: &Path, root: &Path, version: &str, from: &str) -> Result<Pat
     let exe = folder.join("ffmpeg.exe");
     if !exe.is_file() {
         return Err(Error::Missing("ffmpeg.exe in the build".into()));
+    }
+    if !folder.join("ffprobe.exe").is_file() {
+        return Err(Error::Missing("ffprobe.exe in the build".into()));
     }
     Ok(exe)
 }
