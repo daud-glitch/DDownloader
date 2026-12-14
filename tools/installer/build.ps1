@@ -11,6 +11,7 @@
 # installer and its uninstaller.
 param([switch]$NoBuild, [string]$SignCommand = $env:MDM_SIGN_COMMAND)
 $ErrorActionPreference = "Stop"
+$buildTimer = [System.Diagnostics.Stopwatch]::StartNew()
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $dist = Join-Path $root "target\dist"
 # Cargo's target folder: CARGO_TARGET_DIR when it is set (a second checkout building elsewhere).
@@ -49,8 +50,10 @@ if (-not $iscc) { throw "Inno Setup 6 (ISCC.exe) not found" }
 New-Item -ItemType Directory -Force $dist | Out-Null
 $isccArgs = @("/Qp", "/DAppVersion=$version", "/DBin=$bin")
 if ($SignCommand) { $isccArgs += @("/DSign", "/Smdmsign=$SignCommand") }
+$setupTimer = [System.Diagnostics.Stopwatch]::StartNew()
 & $iscc @isccArgs (Join-Path $PSScriptRoot "mdm.iss")
 if ($LASTEXITCODE) { throw "ISCC failed" }
+$setupTimer.Stop()
 
 # The zips: the same programs; the portable one adds a `data` folder next to the exe, which
 # switches the app to portable mode. The plain zip keeps its data in %APPDATA% as installed.
@@ -111,3 +114,13 @@ $files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "DDownloader-$
 $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
   Set-Content -Encoding ascii (Join-Path $dist "SHA256SUMS.txt")
 $files | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
+
+# Report exact sizes and packaging time in CI logs, without changing signed artifacts.
+$buildTimer.Stop()
+Write-Host ("Installer compiler seconds: {0:F2}" -f $setupTimer.Elapsed.TotalSeconds)
+Write-Host ("Total build/package seconds: {0:F2}" -f $buildTimer.Elapsed.TotalSeconds)
+foreach ($exe in "ddownloader.exe", "ddownloader-nmhost.exe", "ddownloader-cli.exe", "ddownloader-mcp.exe") {
+  $item = Get-Item -LiteralPath (Join-Path $bin $exe)
+  Write-Host ("Binary bytes: {0} {1}" -f $item.Name, $item.Length)
+}
+$files | Sort-Object Name | ForEach-Object { Write-Host ("Package bytes: {0} {1}" -f $_.Name, $_.Length) }
