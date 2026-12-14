@@ -319,7 +319,7 @@ impl Jobs {
         let (tx, rx) = std::sync::mpsc::channel();
         let progress = Arc::new(AtomicU32::new(2.0f32.to_bits()));
         let stop = Arc::new(AtomicBool::new(false));
-        let job = mdm_tools::convert::Job {
+        let mut job = mdm_tools::convert::Job {
             ffmpeg: exe,
             input: work.file.clone(),
             target: work.convert.unwrap_or(Target::Phone),
@@ -330,11 +330,52 @@ impl Jobs {
         std::thread::Builder::new()
             .name("ddm-convert".into())
             .spawn(move || {
-                let res = mdm_tools::convert::convert(
+                let mut res = mdm_tools::convert::convert(
                     &job,
                     &|f| p.store(f.to_bits(), Ordering::Relaxed),
                     &s,
                 );
+                if cfg!(windows)
+                    && res.as_ref().is_err_and(ConvertError::needs_other_build)
+                    && !s.load(Ordering::Relaxed)
+                    && let Some(dir) = mdm_tools::tools_dir()
+                    && mdm_tools::chosen::chosen(&dir, mdm_tools::chosen::Helper::Ffmpeg).is_none()
+                {
+                    p.store(2.0f32.to_bits(), Ordering::Relaxed);
+                    let full = match mdm_tools::ffmpeg::full_installed(&dir) {
+                        Some(full) => Ok(full),
+                        None => match tokio::runtime::Runtime::new() {
+                            Ok(rt) => rt
+                                .block_on(mdm_tools::ffmpeg::install_latest(
+                                    &dir,
+                                    &crate::settings::own_net(),
+                                    None,
+                                ))
+                                .map_err(|e| e.to_string()),
+                            Err(e) => Err(e.to_string()),
+                        },
+                    };
+                    match full {
+                        Ok(full) if full.exe != job.ffmpeg && !s.load(Ordering::Relaxed) => {
+                            crate::videodlg::tools_changed(None);
+                            job.ffmpeg = full.exe;
+                            res = mdm_tools::convert::convert(
+                                &job,
+                                &|f| p.store(f.to_bits(), Ordering::Relaxed),
+                                &s,
+                            );
+                        }
+                        Err(why) => {
+                            res = Err(ConvertError::Failed(format!(
+                                "FFmpeg fallback installation failed: {why}"
+                            )));
+                        }
+                        _ => {}
+                    }
+                    if s.load(Ordering::Relaxed) && res.is_err() {
+                        res = Err(ConvertError::Stopped);
+                    }
+                }
                 if let Ok(d) = &res {
                     tracing::info!(
                         "convert: {} ({}, {})",
