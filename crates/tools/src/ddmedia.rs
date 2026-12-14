@@ -505,6 +505,34 @@ pub mod mp4 {
         out.write_all(&body)
     }
 
+    /// Preserve complete sample entries, including codec configuration boxes.
+    /// Entries must be supplied as complete ISO BMFF boxes, not raw codec data.
+    pub fn write_sample_descriptions(
+        mut out: impl std::io::Write,
+        entries: &[&[u8]],
+    ) -> io::Result<()> {
+        let count = u32::try_from(entries.len()).map_err(|_| invalid())?;
+        if count == 0 {
+            return Err(invalid());
+        }
+        let mut size = 8u64;
+        for &entry in entries {
+            let len = entry.len() as u64;
+            let a = atom(&mut std::io::Cursor::new(entry), 0, len)?;
+            if a.end != len || len - a.body < 8 || entry[..4] == [0; 4] {
+                return Err(invalid());
+            }
+            size = size.checked_add(len).ok_or_else(invalid)?;
+        }
+        write_box_header(&mut out, *b"stsd", size)?;
+        out.write_all(&[0; 4])?;
+        out.write_all(&count.to_be_bytes())?;
+        for entry in entries {
+            out.write_all(entry)?;
+        }
+        Ok(())
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -693,6 +721,18 @@ pub mod mp4 {
             assert_eq!(&out[28..32], &2u32.to_be_bytes());
             assert_eq!(&out[96..100], &(1920u32 << 16).to_be_bytes());
             assert!(write_track_header(Vec::new(), 0, 1, None).is_err());
+        }
+
+        #[test]
+        fn preserves_sample_entry_bytes() {
+            let entry = boxed(b"mp4a", &[0, 0, 0, 0, 0, 0, 0, 1]);
+            let mut out = Vec::new();
+            write_sample_descriptions(&mut out, &[&entry]).unwrap();
+            assert_eq!(&out[4..8], b"stsd");
+            assert_eq!(&out[12..16], &1u32.to_be_bytes());
+            assert_eq!(&out[16..], entry.as_slice());
+            assert!(write_sample_descriptions(Vec::new(), &[]).is_err());
+            assert!(write_sample_descriptions(Vec::new(), &[&entry[..7]]).is_err());
         }
 
         #[test]
