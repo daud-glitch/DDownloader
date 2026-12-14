@@ -303,6 +303,74 @@ pub mod mp4 {
         Ok(())
     }
 
+    /// Visit sample-to-chunk runs: first chunk, samples per chunk, description index.
+    pub fn sample_to_chunk(
+        mut r: impl Read,
+        payload_size: u64,
+        mut visit: impl FnMut(u32, u32, u32) -> io::Result<()>,
+    ) -> io::Result<()> {
+        let mut header = [0; 8];
+        if payload_size < 8 {
+            return Err(invalid());
+        }
+        r.read_exact(&mut header)?;
+        let count = u32::from_be_bytes(header[4..].try_into().unwrap());
+        if header[..4] != [0; 4] || payload_size != 8 + u64::from(count) * 12 {
+            return Err(invalid());
+        }
+        let mut previous = 0;
+        for _ in 0..count {
+            let mut entry = [0; 12];
+            r.read_exact(&mut entry)?;
+            let first = u32::from_be_bytes(entry[..4].try_into().unwrap());
+            let samples = u32::from_be_bytes(entry[4..8].try_into().unwrap());
+            let description = u32::from_be_bytes(entry[8..].try_into().unwrap());
+            if first <= previous || (previous == 0 && first != 1)
+                || samples == 0 || description == 0
+            {
+                return Err(invalid());
+            }
+            visit(first, samples, description)?;
+            previous = first;
+        }
+        Ok(())
+    }
+
+    /// Visit composition-time runs, preserving signed offsets in version 1.
+    pub fn composition_offsets(
+        mut r: impl Read,
+        payload_size: u64,
+        mut visit: impl FnMut(u32, i64) -> io::Result<()>,
+    ) -> io::Result<()> {
+        let mut header = [0; 8];
+        if payload_size < 8 {
+            return Err(invalid());
+        }
+        r.read_exact(&mut header)?;
+        let count = u32::from_be_bytes(header[4..].try_into().unwrap());
+        if header[0] > 1 || header[1..4] != [0; 3]
+            || payload_size != 8 + u64::from(count) * 8
+        {
+            return Err(invalid());
+        }
+        for _ in 0..count {
+            let mut entry = [0; 8];
+            r.read_exact(&mut entry)?;
+            let samples = u32::from_be_bytes(entry[..4].try_into().unwrap());
+            let raw: [u8; 4] = entry[4..].try_into().unwrap();
+            if samples == 0 {
+                return Err(invalid());
+            }
+            let offset = if header[0] == 1 {
+                i64::from(i32::from_be_bytes(raw))
+            } else {
+                i64::from(u32::from_be_bytes(raw))
+            };
+            visit(samples, offset)?;
+        }
+        Ok(())
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -398,6 +466,25 @@ pub mod mp4 {
             let mut body = boxed(b"tkhd", &tkhd);
             body.extend(boxed(b"mdia", &boxed(b"hdlr", &hdlr)));
             boxed(b"trak", &body)
+        }
+
+        #[test]
+        fn reads_mapping_and_composition() {
+            let mapping = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 1];
+            sample_to_chunk(&mapping[..], 20, |first, samples, description| {
+                assert_eq!((first, samples, description), (1, 3, 1));
+                Ok(())
+            })
+            .unwrap();
+            let mut invalid_mapping = mapping;
+            invalid_mapping[11] = 2;
+            assert!(sample_to_chunk(&invalid_mapping[..], 20, |_, _, _| Ok(())).is_err());
+            let composition = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 255, 255, 255, 254];
+            composition_offsets(&composition[..], 16, |count, offset| {
+                assert_eq!((count, offset), (2, -2));
+                Ok(())
+            })
+            .unwrap();
         }
 
         #[test]
