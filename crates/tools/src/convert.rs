@@ -216,6 +216,9 @@ pub struct Done {
 /// Run `job`: `progress` gets 0.0 to 1.0 as it goes; `stop` ends it (the temporary file
 /// removed). The new file is placed under its own name, never over another file.
 pub fn convert(job: &Job, progress: &dyn Fn(f32), stop: &AtomicBool) -> Result<Done, ConvertError> {
+    if stop.load(std::sync::atomic::Ordering::Relaxed) {
+        return Err(ConvertError::Stopped);
+    }
     let media = probe(&job.ffmpeg, &job.input)?;
     if job.target.video() && media.video.is_none() {
         return Err(ConvertError::NoVideo);
@@ -253,7 +256,7 @@ pub fn convert(job: &Job, progress: &dyn Fn(f32), stop: &AtomicBool) -> Result<D
     let first = plan(job.target, &media, order[0])?;
     // The disk's free space for about what the new file takes, and a margin.
     if let (Some(need), Some(vol)) = (first.estimate, mdm_engine::disk::volume_of(&job.dir))
-        && vol.free < need + (32 << 20)
+        && vol.free < need.saturating_add(32 << 20)
     {
         return Err(ConvertError::NoSpace);
     }
