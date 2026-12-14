@@ -795,6 +795,28 @@ pub mod mp4 {
         }
 
         #[test]
+        fn merge_preflight_checks_track_roles() {
+            fn timed_track(id: u32, handler: &[u8; 4]) -> Vec<u8> {
+                let mut tkhd = [0; 16];
+                tkhd[12..].copy_from_slice(&id.to_be_bytes());
+                let mut hdlr = [0; 12];
+                hdlr[8..].copy_from_slice(handler);
+                let mut media = Vec::new();
+                write_media_header(&mut media, 1000, 2000).unwrap();
+                media.extend(boxed(b"hdlr", &hdlr));
+                let mut track = boxed(b"tkhd", &tkhd);
+                track.extend(boxed(b"mdia", &media));
+                boxed(b"moov", &boxed(b"trak", &track))
+            }
+            let video = timed_track(1, b"vide");
+            let audio = timed_track(1, b"soun");
+            let (v, a) = merge_preflight(Cursor::new(&video), Cursor::new(&audio)).unwrap();
+            assert_eq!(v, a);
+            assert_eq!(v.duration, 2000);
+            assert!(merge_preflight(Cursor::new(&audio), Cursor::new(&video)).is_err());
+        }
+
+        #[test]
         fn reads_sample_sizes() {
             let fixed = [0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 3];
             assert_eq!(read_stsz(&fixed[..], 12).unwrap(), (3, 30));
