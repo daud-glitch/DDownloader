@@ -82,8 +82,29 @@ jobs:
           cat benchmark.txt
           ./ffmpeg.exe -v error -i bench-merged.mp4 -f null -
           rm bench.mp4 bench.m4a bench-merged.mp4
+          # Capture dependency information for packaging review.
+          objdump -p ffmpeg.exe | grep 'DLL Name' > dependencies.txt
+          objdump -p ffprobe.exe | grep 'DLL Name' >> dependencies.txt
+          cat dependencies.txt
           sha256sum *.exe > SHA256SUMS
           du -h *.exe
+      - name: Verify standalone Windows executables
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          Push-Location package
+          try {
+            & .\ffmpeg.exe -version
+            if ($LASTEXITCODE -ne 0) { throw 'Standalone ffmpeg failed' }
+            & .\ffprobe.exe -version
+            if ($LASTEXITCODE -ne 0) { throw 'Standalone ffprobe failed' }
+            & .\ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 2 -c:a libmp3lame standalone.mp3
+            if ($LASTEXITCODE -ne 0) { throw 'Standalone encode failed' }
+            & .\ffprobe.exe -v error -show_streams standalone.mp3
+            if ($LASTEXITCODE -ne 0) { throw 'Standalone probe failed' }
+            Remove-Item standalone.mp3
+          } finally { Pop-Location }
       - uses: actions/upload-artifact@v4
         with:
           name: ffmpeg-lite-experimental
