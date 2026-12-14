@@ -82,6 +82,15 @@ jobs:
           cat benchmark.txt
           ./ffmpeg.exe -v error -i bench-merged.mp4 -f null -
           rm bench.mp4 bench.m4a bench-merged.mp4
+          # Sustained merge benchmark with a substantial synthetic input.
+          ./ffmpeg.exe -v error -f lavfi -i testsrc2=size=1920x1080:rate=30 -t 120 -c:v mpeg4 -q:v 2 large.mp4
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 120 -c:a aac large.m4a
+          du -h large.mp4 large.m4a > large-benchmark.txt
+          ./ffmpeg.exe -v info -benchmark -i large.mp4 -i large.m4a -map 0:v:0 -map 1:a:0 -c copy large-merged.mp4 2>> large-benchmark.txt
+          ./ffprobe.exe -v error -show_entries stream=codec_type,codec_name,duration -of json large-merged.mp4 >> large-benchmark.txt
+          ./ffmpeg.exe -v error -i large-merged.mp4 -f null -
+          cat large-benchmark.txt
+          rm large.mp4 large.m4a large-merged.mp4
           # Capture dependency information for packaging review.
           objdump -p ffmpeg.exe | grep 'DLL Name' > dependencies.txt
           objdump -p ffprobe.exe | grep 'DLL Name' >> dependencies.txt
