@@ -1,6 +1,7 @@
 name: FFmpeg Lite
 on:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -43,3 +44,4 @@ jobs:
         with:
           name: ffmpeg-lite-experimental
           path: package/
+          if-no-files-found: error
