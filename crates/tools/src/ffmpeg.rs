@@ -5,8 +5,10 @@
 //! version kept.
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::{Error, Installed, make_current, mark_downloaded, newer, sum_for};
 
@@ -57,17 +59,29 @@ fn best_build(release: &Release) -> Option<&Asset> {
         .map(|(_, a)| a)
 }
 
-/// Prefer an explicitly chosen FFmpeg, then a system installation, then the managed copy.
-/// Its exe is ffmpeg(.exe); yt-dlp is given its folder.
+/// The documented order: an explicitly chosen FFmpeg, a compatible system installation, a complete
+/// managed full build (a previous fallback's), then the bundled Lite build. A system copy that
+/// already lacked a capability (`mark_incompatible`) is skipped, so the managed full build is used
+/// instead of failing and falling back again. Its exe is ffmpeg(.exe); yt-dlp is given its folder.
 pub fn installed(dir: &Path) -> Option<Installed> {
     let chosen = crate::chosen::chosen(dir, crate::chosen::Helper::Ffmpeg);
     #[cfg(any(unix, windows))]
-    return chosen
-        .or_else(|| crate::system::installed("ffmpeg"))
-        .or_else(|| own(dir))
-        .or_else(bundled);
+    {
+        let system = crate::system::installed("ffmpeg").filter(|i| !is_incompatible(dir, &i.exe));
+        pick(chosen, system, own(dir), bundled())
+    }
     #[cfg(not(any(unix, windows)))]
     chosen.or_else(|| own(dir))
+}
+
+/// [`installed`]'s order, each copy already found and checked.
+fn pick(
+    chosen: Option<Installed>,
+    system: Option<Installed>,
+    own: Option<Installed>,
+    bundled: Option<Installed>,
+) -> Option<Installed> {
+    chosen.or(system).or(own).or(bundled)
 }
 
 /// Installer-provided tools, kept separate from the optional full managed build.
@@ -97,8 +111,82 @@ fn own(dir: &Path) -> Option<Installed> {
         .filter(|i| i.exe.is_file() && i.exe.with_file_name("ffprobe.exe").is_file())
 }
 
-// Serialize managed installs across conversion, video and helper workers.
+/// The system FFmpegs already known to lack a capability, beside the managed install.
+const INCOMPATIBLE: &str = "incompatible.json";
+
+#[derive(Default, Serialize, Deserialize)]
+struct IncompatibleList {
+    #[serde(default)]
+    incompatible: Vec<PathBuf>,
+}
+
+/// A path as the file system names it, so two spellings of one program match.
+fn canonical(path: &Path) -> PathBuf {
+    std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())
+}
+
+/// The system FFmpegs recorded as lacking a capability.
+pub fn incompatible(dir: &Path) -> Vec<PathBuf> {
+    std::fs::read(dir.join("ffmpeg").join(INCOMPATIBLE))
+        .ok()
+        .and_then(|b| serde_json::from_slice::<IncompatibleList>(&b).ok())
+        .map(|l| l.incompatible)
+        .unwrap_or_default()
+}
+
+/// Whether `exe` is one of them.
+pub fn is_incompatible(dir: &Path, exe: &Path) -> bool {
+    let exe = canonical(exe);
+    incompatible(dir)
+        .iter()
+        .any(|known| canonical(known) == exe)
+}
+
+/// Record that `exe` lacked a capability a conversion needed, so it is not selected again (a
+/// chosen FFmpeg still is: the person's choice comes first, and a fallback never runs with one).
+pub fn mark_incompatible(dir: &Path, exe: &Path) -> Result<(), Error> {
+    let root = dir.join("ffmpeg");
+    std::fs::create_dir_all(&root)?;
+    let exe = canonical(exe);
+    let mut list = incompatible(dir);
+    if list.iter().any(|known| canonical(known) == exe) {
+        return Ok(());
+    }
+    list.push(exe);
+    let text = serde_json::to_vec_pretty(&IncompatibleList { incompatible: list })
+        .map_err(|e| Error::BadRelease(e.to_string()))?;
+    let tmp = root.join(format!("{INCOMPATIBLE}.tmp"));
+    std::fs::write(&tmp, text)?;
+    std::fs::rename(&tmp, root.join(INCOMPATIBLE))?;
+    Ok(())
+}
+
+// Serialize managed installs across conversion, video and helper workers in this process.
 static INSTALL_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+fn stopped(stop: Option<&AtomicBool>) -> bool {
+    stop.is_some_and(|s| s.load(Ordering::Relaxed))
+}
+
+fn cancelled() -> Error {
+    Error::Download(mdm_engine::Error::Cancelled)
+}
+
+/// Reuse a complete managed full build, or download one. Never overwrites a user-chosen FFmpeg.
+pub async fn ensure_full(
+    dir: &Path,
+    net: &mdm_engine::Options,
+    progress: Option<&crate::update::Progress>,
+    stop: Option<&AtomicBool>,
+) -> Result<Installed, Error> {
+    if let Some(full) = full_installed(dir) {
+        return Ok(full);
+    }
+    if stopped(stop) {
+        return Err(cancelled());
+    }
+    install_latest_cancellable(dir, net, progress, stop).await
+}
 
 /// Install the newest stable LGPL build into `dir` unless the installed one is as new, the zip
 /// downloaded with DDM's engine (`net`), counted into `progress`.
@@ -107,7 +195,20 @@ pub async fn install_latest(
     net: &mdm_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
+    install_latest_cancellable(dir, net, progress, None).await
+}
+
+/// Like [`install_latest`], stopped when `stop` is set (conversion or video Stop).
+pub async fn install_latest_cancellable(
+    dir: &Path,
+    net: &mdm_engine::Options,
+    progress: Option<&crate::update::Progress>,
+    stop: Option<&AtomicBool>,
+) -> Result<Installed, Error> {
     let _guard = INSTALL_LOCK.lock().await;
+    if stopped(stop) {
+        return Err(cancelled());
+    }
     // The person's own copy: theirs to update (#51).
     if let Some(mine) = crate::chosen::chosen(dir, crate::chosen::Helper::Ffmpeg) {
         return Ok(mine);
@@ -118,6 +219,9 @@ pub async fn install_latest(
         ));
     }
     let client = crate::release_client(net, RELEASES)?;
+    if stopped(stop) {
+        return Err(cancelled());
+    }
     let body = client
         .get(RELEASES)
         .send()
@@ -125,6 +229,9 @@ pub async fn install_latest(
         .error_for_status()?
         .bytes()
         .await?;
+    if stopped(stop) {
+        return Err(cancelled());
+    }
     let mut releases: Vec<Release> =
         serde_json::from_slice(&body).map_err(|e| Error::BadRelease(e.to_string()))?;
     // Newest first (RFC 3339 times sort as text); the first with a build and its checksums.
@@ -155,6 +262,9 @@ pub async fn install_latest(
         .iter()
         .find(|a| a.name == "checksums.sha256")
         .ok_or_else(|| Error::Missing("checksums.sha256".into()))?;
+    if stopped(stop) {
+        return Err(cancelled());
+    }
     let sums = client
         .get(&sums.browser_download_url)
         .send()
@@ -176,20 +286,97 @@ pub async fn install_latest(
     // Download to a file beside the install (about 80 MB), checked against the checksum.
     let root = dir.join("ffmpeg");
     std::fs::create_dir_all(&root)?;
+    // Across separate DDM processes: only one download/unpack at a time; waiters re-check.
+    let _cross = acquire_install_lock(&root, stop).await?;
+    if let Some(current) = own(dir)
+        && !newer(&version, &current.version)
+    {
+        return Ok(current);
+    }
+    if stopped(stop) {
+        return Err(cancelled());
+    }
     // Named by its checksum: one release's cut-off download resumes, never another's.
     let zip_path = root.join(format!("ffmpeg-{}.zip", hex::encode(&expected[..8])));
-    crate::fetch_verified(
+    crate::fetch_verified_cancellable(
         &asset.browser_download_url,
         &zip_path,
         expected,
         net,
         progress,
+        stop,
     )
     .await?;
+    if stopped(stop) {
+        return Err(cancelled());
+    }
     let res = unpack(&zip_path, &root, &version, &asset.browser_download_url);
     let _ = std::fs::remove_file(&zip_path);
-    let exe = res?;
+    let exe = match res {
+        Ok(exe) => exe,
+        Err(e) => {
+            let _ = std::fs::remove_dir_all(root.join(&version));
+            return Err(e);
+        }
+    };
     make_current(&root, Installed { version, exe })
+}
+
+/// Exclusive lock file under `tools/ffmpeg/` so two DDM processes never unpack together.
+struct InstallFileLock {
+    _file: std::fs::File,
+}
+
+async fn acquire_install_lock(
+    root: &Path,
+    stop: Option<&AtomicBool>,
+) -> Result<InstallFileLock, Error> {
+    let path = root.join("install.lock");
+    let mut wait = Duration::from_millis(50);
+    loop {
+        if stopped(stop) {
+            return Err(cancelled());
+        }
+        match try_lock_file(&path) {
+            Ok(file) => return Ok(InstallFileLock { _file: file }),
+            Err(e) if is_lock_busy(&e) => {
+                tokio::time::sleep(wait).await;
+                wait = (wait * 2).min(Duration::from_secs(1));
+            }
+            Err(e) => return Err(e.into()),
+        }
+    }
+}
+
+fn try_lock_file(path: &Path) -> std::io::Result<std::fs::File> {
+    #[cfg(windows)]
+    {
+        use std::fs::OpenOptions;
+        use std::os::windows::fs::OpenOptionsExt;
+        // FILE_SHARE_NONE: another process holding install.lock gets a sharing violation.
+        OpenOptions::new()
+            .create(true)
+            .write(true)
+            .truncate(false)
+            .share_mode(0)
+            .open(path)
+    }
+    #[cfg(not(windows))]
+    {
+        // FFmpeg full installs are Windows-only; keep a placeholder file for tests.
+        std::fs::OpenOptions::new()
+            .create(true)
+            .write(true)
+            .truncate(false)
+            .open(path)
+    }
+}
+
+fn is_lock_busy(err: &std::io::Error) -> bool {
+    matches!(
+        err.kind(),
+        std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::WouldBlock
+    ) || err.raw_os_error() == Some(32) // ERROR_SHARING_VIOLATION
 }
 
 /// Unpack the zip's `bin/` (ffmpeg.exe, ffprobe.exe and their DLLs) into `root/<version>/`.
@@ -342,6 +529,148 @@ mod tests {
         assert!(full_installed(dir.path()).is_none());
         std::fs::write(root.join("ffprobe.exe"), b"fixture").unwrap();
         assert!(full_installed(dir.path()).is_some());
+    }
+
+    #[test]
+    fn the_selection_order_is_chosen_system_managed_then_bundled() {
+        let i = |v: &str| Installed {
+            version: v.into(),
+            exe: PathBuf::from(format!("C:\\{v}\\ffmpeg.exe")),
+        };
+        let order = |c, s, o, b| pick(c, s, o, b).map(|i| i.version);
+        assert_eq!(
+            order(
+                Some(i("mine")),
+                Some(i("sys")),
+                Some(i("full")),
+                Some(i("lite"))
+            ),
+            Some("mine".into())
+        );
+        assert_eq!(
+            order(None, Some(i("sys")), Some(i("full")), Some(i("lite"))),
+            Some("sys".into())
+        );
+        assert_eq!(
+            order(None, None, Some(i("full")), Some(i("lite"))),
+            Some("full".into())
+        );
+        assert_eq!(
+            order(None, None, None, Some(i("lite"))),
+            Some("lite".into())
+        );
+        assert_eq!(order(None, None, None, None), None);
+    }
+
+    #[test]
+    fn a_complete_managed_build_is_found_by_its_own_path() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("ffmpeg");
+        std::fs::create_dir_all(&root).unwrap();
+        let exe = root.join("ffmpeg.exe");
+        std::fs::write(&exe, b"full").unwrap();
+        std::fs::write(root.join("ffprobe.exe"), b"probe").unwrap();
+        let managed = Installed {
+            version: "9.0.20260101".into(),
+            exe: exe.clone(),
+        };
+        std::fs::write(
+            root.join("current.json"),
+            serde_json::to_vec(&managed).unwrap(),
+        )
+        .unwrap();
+        let got = full_installed(dir.path()).expect("managed full");
+        assert_eq!(got.exe, exe);
+        assert_eq!(got.version, "9.0.20260101");
+    }
+
+    #[test]
+    fn a_system_build_that_lacked_a_capability_is_skipped_from_then_on() {
+        let dir = tempfile::tempdir().unwrap();
+        let sys = dir.path().join("system-ffmpeg.exe");
+        std::fs::write(&sys, b"thin").unwrap();
+        assert!(!is_incompatible(dir.path(), &sys));
+        mark_incompatible(dir.path(), &sys).expect("marked");
+        assert!(sys.is_file());
+        assert!(is_incompatible(dir.path(), &sys));
+        // Marking again changes nothing (one entry, not two).
+        mark_incompatible(dir.path(), &sys).expect("marked again");
+        assert_eq!(incompatible(dir.path()).len(), 1);
+        // The filter `installed` uses: a marked system copy is not chosen.
+        let thin = Installed {
+            version: crate::SYSTEM.into(),
+            exe: sys.clone(),
+        };
+        let system = Some(thin).filter(|i| !is_incompatible(dir.path(), &i.exe));
+        assert_eq!(system, None);
+    }
+
+    #[test]
+    fn ensure_full_reuses_complete_install_without_network() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("ffmpeg");
+        std::fs::create_dir_all(&root).unwrap();
+        let exe = root.join("ffmpeg.exe");
+        std::fs::write(&exe, b"full").unwrap();
+        std::fs::write(root.join("ffprobe.exe"), b"probe").unwrap();
+        let installed = Installed {
+            version: "9.0.20260101".into(),
+            exe: exe.clone(),
+        };
+        std::fs::write(
+            root.join("current.json"),
+            serde_json::to_vec(&installed).unwrap(),
+        )
+        .unwrap();
+        let net = mdm_engine::Options {
+            route: mdm_engine::Route::Down {
+                label: "offline".into(),
+            },
+            ..Default::default()
+        };
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let got = rt
+            .block_on(ensure_full(dir.path(), &net, None, None))
+            .expect("reuse");
+        assert_eq!(got.exe, exe);
+    }
+
+    #[test]
+    fn ensure_full_respects_stop_before_download() {
+        let dir = tempfile::tempdir().unwrap();
+        let stop = AtomicBool::new(true);
+        let net = mdm_engine::Options {
+            route: mdm_engine::Route::Down {
+                label: "offline".into(),
+            },
+            ..Default::default()
+        };
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let err = rt
+            .block_on(ensure_full(dir.path(), &net, None, Some(&stop)))
+            .expect_err("stopped");
+        assert!(matches!(err, Error::Download(mdm_engine::Error::Cancelled)));
+    }
+
+    #[test]
+    fn cross_process_lock_serializes_holders() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("ffmpeg");
+        std::fs::create_dir_all(&root).unwrap();
+        let first = try_lock_file(&root.join("install.lock")).expect("first lock");
+        let second = try_lock_file(&root.join("install.lock"));
+        #[cfg(windows)]
+        {
+            let err = second.expect_err("second lock blocked");
+            assert!(is_lock_busy(&err), "{err}");
+        }
+        #[cfg(not(windows))]
+        {
+            // Non-Windows install path is unused; open still succeeds without share_mode.
+            let _ = second.expect("posix open");
+        }
+        drop(first);
+        try_lock_file(&root.join("install.lock")).expect("lock free again");
     }
 
     #[test]

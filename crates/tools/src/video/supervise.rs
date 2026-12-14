@@ -562,7 +562,6 @@ pub(super) fn attempt(
     if cfg!(windows)
         && !ran.status.as_ref().is_ok_and(|s| s.success())
         && crate::convert::missing_capability(&ran.failure)
-        && let Some(engine) = engine
         && let Some(dir) = crate::tools_dir()
         && crate::chosen::chosen(&dir, crate::chosen::Helper::Ffmpeg).is_none()
         && let Some(i) = ours.iter().position(|a| a == "--ffmpeg-location")
@@ -573,14 +572,44 @@ pub(super) fn attempt(
             return Attempt::Stopped;
         }
         note(progress, "Getting full FFmpeg for media processing".into());
-        let full = match crate::ffmpeg::full_installed(&dir) {
-            Some(full) => Ok(full),
-            None => engine.engine.handle.block_on(crate::ffmpeg::install_latest(
-                &dir,
-                &engine.engine.opts,
-                None,
-            )),
-        };
+        // The system copy that lacked the capability is not chosen again.
+        let _ = crate::ffmpeg::mark_incompatible(&dir, &Path::new(previous).join("ffmpeg.exe"));
+        // The install runs on a thread of its own so Stop can end it while it downloads.
+        let stop = std::sync::atomic::AtomicBool::new(false);
+        let install_progress = crate::update::Progress::default();
+        let full = std::thread::scope(|scope| {
+            let installer = scope.spawn(|| match engine {
+                Some(e) => e.engine.handle.block_on(crate::ffmpeg::ensure_full(
+                    &dir,
+                    &e.engine.opts,
+                    Some(&install_progress),
+                    Some(&stop),
+                )),
+                // No engine on this run (a downloader without one): a runtime of its own.
+                None => match tokio::runtime::Runtime::new() {
+                    Ok(rt) => rt.block_on(crate::ffmpeg::ensure_full(
+                        &dir,
+                        &mdm_engine::Options::default(),
+                        Some(&install_progress),
+                        Some(&stop),
+                    )),
+                    Err(e) => Err(crate::Error::Missing(format!(
+                        "a runtime for the FFmpeg fallback installation: {e}"
+                    ))),
+                },
+            });
+            while !installer.is_finished() {
+                if progress.lock().unwrap().state == State::Stopped {
+                    stop.store(true, std::sync::atomic::Ordering::Relaxed);
+                }
+                std::thread::sleep(std::time::Duration::from_millis(100));
+            }
+            installer.join().unwrap_or_else(|_| {
+                Err(crate::Error::Missing(
+                    "the FFmpeg fallback installation".into(),
+                ))
+            })
+        });
         if progress.lock().unwrap().state == State::Stopped {
             return Attempt::Stopped;
         }
@@ -602,6 +631,9 @@ pub(super) fn attempt(
                     };
                     fallback_args = Some(args);
                 }
+            }
+            Err(crate::Error::Download(mdm_engine::Error::Cancelled)) => {
+                return Attempt::Stopped;
             }
             Err(e) => return failed(format!("FFmpeg fallback installation failed: {e}"), false),
         }

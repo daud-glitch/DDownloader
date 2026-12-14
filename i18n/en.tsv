@@ -2337,6 +2337,10 @@
 	Get DDM's certificate	Get DDM's certificate
 #. button in the Options window
 	Get System	Get System
+#. text in after.rs
+#. a download's status in the list: conversion needs a fuller FFmpeg; DDM is downloading it
+#. the trailing ... means it is still going on: keep it
+	Getting full FFmpeg...	Getting full FFmpeg...
 #. text in after.rs; text in autohelpers.rs; text in the Download video window
 #. Download video, while DDM gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
 #. the trailing ... means it is still going on: keep it

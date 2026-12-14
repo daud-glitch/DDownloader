@@ -228,7 +228,26 @@ pub(crate) async fn fetch_verified(
     net: &mdm_engine::Options,
     progress: Option<&update::Progress>,
 ) -> Result<(), Error> {
+    fetch_verified_cancellable(url, path, expected, net, progress, None).await
+}
+
+/// Like [`fetch_verified`], stopped early when `stop` is set: the partial download is kept for
+/// resume, and the error is the engine's cancelled state.
+pub(crate) async fn fetch_verified_cancellable(
+    url: &str,
+    path: &Path,
+    expected: [u8; 32],
+    net: &mdm_engine::Options,
+    progress: Option<&update::Progress>,
+    stop: Option<&std::sync::atomic::AtomicBool>,
+) -> Result<(), Error> {
+    use std::sync::atomic::Ordering;
+    use std::time::Duration;
+
     use mdm_engine::verify::{Algo, Hash};
+    if stop.is_some_and(|s| s.load(Ordering::Relaxed)) {
+        return Err(Error::Download(mdm_engine::Error::Cancelled));
+    }
     let url = url::Url::parse(url).map_err(|e| Error::BadRelease(e.to_string()))?;
     let opts = mdm_engine::Options {
         checksum: Some(Hash {
@@ -237,14 +256,27 @@ pub(crate) async fn fetch_verified(
         }),
         ..net.clone()
     };
-    let got = mdm_engine::fetch(url, path, opts, |done, total| {
-        if let Some(p) = progress {
-            use std::sync::atomic::Ordering::Relaxed;
-            p.got.store(done, Relaxed);
-            p.total.store(total.unwrap_or(0), Relaxed);
+    let download = async {
+        mdm_engine::fetch(url, path, opts, |done, total| {
+            if let Some(p) = progress {
+                p.got.store(done, Ordering::Relaxed);
+                p.total.store(total.unwrap_or(0), Ordering::Relaxed);
+            }
+        })
+        .await
+    };
+    tokio::pin!(download);
+    let got = loop {
+        if stop.is_some_and(|s| s.load(Ordering::Relaxed)) {
+            // Dropping the fetch future cancels the engine download (resume state kept).
+            return Err(Error::Download(mdm_engine::Error::Cancelled));
         }
-    })
-    .await;
+        tokio::select! {
+            biased;
+            r = &mut download => break r,
+            _ = tokio::time::sleep(Duration::from_millis(100)) => {}
+        }
+    };
     let state = mdm_engine::state::state_path(path);
     let forget = || {
         let _ = std::fs::remove_file(path);
