@@ -45,8 +45,14 @@ mod tests {
 
     #[test]
     fn recognizes_container_signatures() {
-        assert_eq!(detect(&b"\0\0\0\x18ftypisom"[..]).unwrap(), Container::IsoBmff);
-        assert_eq!(detect(&[0x1a, 0x45, 0xdf, 0xa3][..]).unwrap(), Container::MatroskaFamily);
+        assert_eq!(
+            detect(&b"\0\0\0\x18ftypisom"[..]).unwrap(),
+            Container::IsoBmff
+        );
+        assert_eq!(
+            detect(&[0x1a, 0x45, 0xdf, 0xa3][..]).unwrap(),
+            Container::MatroskaFamily
+        );
         assert_eq!(detect(&b"RIFF\0\0\0\0WAVE"[..]).unwrap(), Container::Wave);
         assert_eq!(detect(&b"fLaC"[..]).unwrap(), Container::Flac);
         assert_eq!(detect(&b"OggS"[..]).unwrap(), Container::Ogg);
@@ -54,7 +60,12 @@ mod tests {
 
     #[test]
     fn unknown_and_truncated_inputs() {
-        for b in [&b""[..], &b"RIFF"[..], &b"\0\0\0\x18ftyp"[..], &b"random"[..]] {
+        for b in [
+            &b""[..],
+            &b"RIFF"[..],
+            &b"\0\0\0\x18ftyp"[..],
+            &b"random"[..],
+        ] {
             assert_eq!(detect(b).unwrap(), Container::Unknown);
         }
     }
@@ -97,7 +108,10 @@ pub mod mp4 {
                 let mut tail = [0; 4];
                 r.read_exact(&mut tail)?;
                 let high = u32::from_be_bytes(h[..4].try_into().unwrap());
-                ((u64::from(high) << 32) | u64::from(u32::from_be_bytes(tail)), 16)
+                (
+                    (u64::from(high) << 32) | u64::from(u32::from_be_bytes(tail)),
+                    16,
+                )
             }
             n => (u64::from(n), 8),
         };
@@ -147,7 +161,10 @@ pub mod mp4 {
         } else {
             u64::from(u32::from_be_bytes(field(r, a, duration_offset)?))
         };
-        Ok(Timing { timescale, duration })
+        Ok(Timing {
+            timescale,
+            duration,
+        })
     }
 
     /// Read the media-header timing of each track, preserving integer precision.
@@ -171,7 +188,9 @@ pub mod mp4 {
                                 let mut z = m.body;
                                 while z < m.end {
                                     let h = atom(&mut r, z, m.end)?;
-                                    if &h.kind == b"mdhd" && found.replace(timing(&mut r, &h)?).is_some() {
+                                    if &h.kind == b"mdhd"
+                                        && found.replace(timing(&mut r, &h)?).is_some()
+                                    {
                                         return Err(invalid());
                                     }
                                     z = h.end;
@@ -325,8 +344,10 @@ pub mod mp4 {
             let first = u32::from_be_bytes(entry[..4].try_into().unwrap());
             let samples = u32::from_be_bytes(entry[4..8].try_into().unwrap());
             let description = u32::from_be_bytes(entry[8..].try_into().unwrap());
-            if first <= previous || (previous == 0 && first != 1)
-                || samples == 0 || description == 0
+            if first <= previous
+                || (previous == 0 && first != 1)
+                || samples == 0
+                || description == 0
             {
                 return Err(invalid());
             }
@@ -348,9 +369,7 @@ pub mod mp4 {
         }
         r.read_exact(&mut header)?;
         let count = u32::from_be_bytes(header[4..].try_into().unwrap());
-        if header[0] > 1 || header[1..4] != [0; 3]
-            || payload_size != 8 + u64::from(count) * 8
-        {
+        if header[0] > 1 || header[1..4] != [0; 3] || payload_size != 8 + u64::from(count) * 8 {
             return Err(invalid());
         }
         for _ in 0..count {
@@ -400,7 +419,10 @@ pub mod mp4 {
         let header = write_box_header(&mut out, *b"mdat", payload)?;
         let copied = io::copy(&mut input.take(payload), &mut out)?;
         if copied != payload {
-            return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "short media payload"));
+            return Err(io::Error::new(
+                io::ErrorKind::UnexpectedEof,
+                "short media payload",
+            ));
         }
         Ok(header + copied)
     }
@@ -419,7 +441,9 @@ pub mod mp4 {
             if offset < old_start || offset >= old_end {
                 return Err(invalid());
             }
-            new_start.checked_add(offset - old_start).ok_or_else(invalid)
+            new_start
+                .checked_add(offset - old_start)
+                .ok_or_else(invalid)
         };
         for &offset in offsets {
             relocate(offset)?;
@@ -540,7 +564,10 @@ pub mod mp4 {
         kind: [u8; 4],
         children: &[&[u8]],
     ) -> io::Result<()> {
-        if !matches!(&kind, b"moov" | b"trak" | b"mdia" | b"minf" | b"stbl" | b"dinf") {
+        if !matches!(
+            &kind,
+            b"moov" | b"trak" | b"mdia" | b"minf" | b"stbl" | b"dinf"
+        ) {
             return Err(invalid());
         }
         let mut size = 0u64;
@@ -594,7 +621,11 @@ pub mod mp4 {
             return Err(invalid());
         }
         let total = video_len.checked_add(audio_len).ok_or_else(invalid)?;
-        let header = if total <= u64::from(u32::MAX) - 8 { 8 } else { 16 };
+        let header = if total <= u64::from(u32::MAX) - 8 {
+            8
+        } else {
+            16
+        };
         let first = start.checked_add(header).ok_or_else(invalid)?;
         let second = first.checked_add(video_len).ok_or_else(invalid)?;
         second.checked_add(audio_len).ok_or_else(invalid)?;
@@ -745,7 +776,10 @@ pub mod mp4 {
             let mut large = Vec::new();
             assert_eq!(write_box_header(&mut large, *b"mdat", 1 << 32).unwrap(), 16);
             assert_eq!(&large[..8], b"\0\0\0\x01mdat");
-            assert_eq!(u64::from_be_bytes(large[8..].try_into().unwrap()), (1 << 32) + 16);
+            assert_eq!(
+                u64::from_be_bytes(large[8..].try_into().unwrap()),
+                (1 << 32) + 16
+            );
             assert!(write_box_header(Vec::new(), *b"mdat", u64::MAX).is_err());
         }
 
@@ -773,10 +807,13 @@ pub mod mp4 {
             assert_eq!(&out[4..8], b"mvhd");
             let mut reader = Cursor::new(out);
             let a = atom(&mut reader, 0, 120).unwrap();
-            assert_eq!(timing(&mut reader, &a).unwrap(), Timing {
-                timescale: 1000,
-                duration: 1 << 40,
-            });
+            assert_eq!(
+                timing(&mut reader, &a).unwrap(),
+                Timing {
+                    timescale: 1000,
+                    duration: 1 << 40,
+                }
+            );
             assert!(write_movie_header(Vec::new(), 0, 1, 2).is_err());
         }
 
@@ -846,8 +883,8 @@ pub mod mp4 {
         #[test]
         fn combines_media_payloads() {
             let mut out = Vec::new();
-            let offsets = write_combined_media(&b"abc"[..], 3, &b"de"[..], 2, &mut out, 24)
-                .unwrap();
+            let offsets =
+                write_combined_media(&b"abc"[..], 3, &b"de"[..], 2, &mut out, 24).unwrap();
             assert_eq!(offsets, (32, 35));
             assert_eq!(&out, b"\x00\x00\x00\x0dmdatabcde");
             assert!(write_combined_media(&b"a"[..], 2, &b"b"[..], 1, Vec::new(), 0).is_err());
@@ -885,7 +922,19 @@ pub mod mp4 {
             let mut body = sample(1, b"vide");
             body.extend(sample(2, b"soun"));
             let found = tracks(Cursor::new(boxed(b"moov", &body))).unwrap();
-            assert_eq!(found, vec![Track { id: 1, handler: *b"vide" }, Track { id: 2, handler: *b"soun" }]);
+            assert_eq!(
+                found,
+                vec![
+                    Track {
+                        id: 1,
+                        handler: *b"vide"
+                    },
+                    Track {
+                        id: 2,
+                        handler: *b"soun"
+                    }
+                ]
+            );
         }
 
         #[test]
