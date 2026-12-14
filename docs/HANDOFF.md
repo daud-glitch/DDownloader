@@ -25,23 +25,24 @@ Ship a stable Windows 1.0.0 release through Phases 1–5. Do not publish release
 - Selection order remains: chosen → compatible system → managed full → bundled Lite. “Compatible” means not listed in `incompatible.json`.
 - Version stays **1.0.0**. No public release tags without approval.
 
-## In progress
+## Completed (continued)
 
-### Phase 2 — Advanced media compatibility
+### Phase 2 — Advanced media compatibility (commits `be3294b`, `cf997c8`)
 
 - FFmpeg Lite `--disable-network` kept: engine owns HTTP/HLS/DASH; documented in `docs/ARCHITECTURE.md`.
-- CI test job installs ffmpeg (`MDM_TEST_FFMPEG`) so convert/media tests do not soft-skip.
-- New `crates/tools/tests/media_compat.rs`: remux (MP4/MKV/MOV), A/V merge, MP3 128/192/320, M4A extract, local HLS/DASH reconstruct, original preserved on failure.
-- `convert_e2e` fails closed when `CI=true` and ffmpeg is missing; H.264 fixtures try OpenH264 then x264.
+- CI test job installs ffmpeg (`MDM_TEST_FFMPEG`); convert/media soft-skip forbidden when `CI=true`.
+- `crates/tools/tests/media_compat.rs`: remux MP4/MKV/MOV, A/V merge, MP3 128/192/320, M4A, local HLS (DASH best-effort), original preserved on failure.
+- `convert_e2e` runs for real on CI (OpenH264 then x264 fixture encode).
+
+**Verified:** https://github.com/daud-glitch/DDownloader/actions/runs/49356571394 — lint + test + extension success.
 
 ## Remaining
 
-1. Finish Phase 2 CI verification; optional multi-track/subtitle remux fixtures.
-2. **Phase 3** — Performance benchmarks with before/after measurements.
-3. **Phase 4** — Inno Setup installer (Lite + ffprobe, no DPlayer, Finish opens website).
-4. **Phase 5** — Release artifacts + checksums + notes (prepare only; do not publish).
-5. **Phase 6** — Hold (LAN/mobile transfer).
+1. **Phase 3** — Performance benchmarks with before/after measurements.
+2. **Phase 4** — Inno Setup installer (Lite + ffprobe, no DPlayer, Finish opens website).
+3. **Phase 5** — Release artifacts + checksums + notes (prepare only; do not publish).
+4. **Phase 6** — Hold (LAN/mobile transfer).
 
 ## Next concrete step
 
-Push Phase 2 media tests; confirm GitHub Actions `windows-latest test` runs `media_compat` and `convert_e2e` with chocolatey ffmpeg.
+Phase 3: inventory existing bench docs/scripts, measure baseline on CI or lab scripts, apply small non-rewrite optimizations only with measured gains.
