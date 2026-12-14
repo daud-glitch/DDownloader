@@ -187,6 +187,34 @@ fn is_no_space(text: &str) -> bool {
     t.contains("no space left") || t.contains("disk full") || t.contains("not enough space")
 }
 
+/// Only explicit missing capabilities justify offering another FFmpeg build.
+/// Generic invalid data, transport, disk and hardware errors do not.
+pub fn missing_capability(message: &str) -> bool {
+    let text = message.to_ascii_lowercase();
+    [
+        "unknown encoder",
+        "unknown decoder",
+        "unknown input format",
+        "unknown output format",
+        "no such filter",
+        "protocol not found",
+        "decoder not found",
+        "encoder not found",
+    ]
+    .iter()
+    .any(|needle| text.contains(needle))
+}
+
+impl ConvertError {
+    /// Whether another build may help, without downloading anything.
+    pub fn needs_other_build(&self) -> bool {
+        match self {
+            Self::Failed(message) | Self::Unreadable(message) => missing_capability(message),
+            _ => false,
+        }
+    }
+}
+
 /// ffmpeg, its standard input closed.
 fn command(ffmpeg: &Path) -> Command {
     let mut cmd = Command::new(ffmpeg);
@@ -327,6 +355,30 @@ mod tests {
             serde_json::from_str::<Target>("\"phone\"").unwrap(),
             Target::Phone
         );
+    }
+
+    #[test]
+    fn distinguishes_missing_capabilities_from_other_failures() {
+        for message in [
+            "Unknown encoder 'libx264'",
+            "Decoder not found",
+            "Protocol not found",
+            "No such filter: scale",
+        ] {
+            assert!(ConvertError::Failed(message.into()).needs_other_build());
+        }
+        for message in [
+            "Invalid data found when processing input",
+            "Connection timed out",
+            "HTTP error 403 Forbidden",
+            "Permission denied",
+            "No space left on device",
+            "Cannot load nvcuda.dll",
+        ] {
+            assert!(!ConvertError::Failed(message.into()).needs_other_build());
+        }
+        assert!(!ConvertError::Stopped.needs_other_build());
+        assert!(!ConvertError::NoSpace.needs_other_build());
     }
 
     #[test]
