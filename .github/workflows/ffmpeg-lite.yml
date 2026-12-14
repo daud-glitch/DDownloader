@@ -86,7 +86,31 @@ jobs:
           objdump -p ffmpeg.exe | grep 'DLL Name' > dependencies.txt
           objdump -p ffprobe.exe | grep 'DLL Name' >> dependencies.txt
           cat dependencies.txt
-          sha256sum *.exe > SHA256SUMS
+          # Bundle the recursive UCRT64 runtime dependency closure.
+          shopt -s nullglob
+          queue=(ffmpeg.exe ffprobe.exe)
+          for ((i=0; i<${#queue[@]}; i++)); do
+            objdump -p "${queue[i]}" > imports.tmp
+            while read -r dll; do
+              if [[ -f "/ucrt64/bin/$dll" && ! -f "$dll" ]]; then
+                cp "/ucrt64/bin/$dll" .
+                queue+=("$dll")
+              fi
+            done < <(awk '/DLL Name:/ {print $3}' imports.tmp)
+          done
+          rm imports.tmp
+          printf '%s\n' "${queue[@]}" > bundled-runtime.txt
+          cat bundled-runtime.txt
+          mkdir -p runtime-licenses
+          for dll in *.dll; do
+            pkg=$(pacman -Qoq "/ucrt64/bin/$dll")
+            mkdir -p "runtime-licenses/$pkg"
+            pacman -Q "$pkg" > "runtime-licenses/$pkg/version.txt"
+            if [[ -d "/ucrt64/share/licenses/$pkg" ]]; then
+              cp -r "/ucrt64/share/licenses/$pkg/." "runtime-licenses/$pkg/"
+            fi
+          done
+          sha256sum *.exe *.dll > SHA256SUMS
           du -h *.exe
       - name: Verify standalone Windows executables
         shell: pwsh
