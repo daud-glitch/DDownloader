@@ -324,6 +324,27 @@ mod tests {
     }
 
     #[test]
+    fn incomplete_managed_install_is_not_reused() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("ffmpeg");
+        std::fs::create_dir_all(&root).unwrap();
+        let exe = root.join("ffmpeg.exe");
+        std::fs::write(&exe, b"fixture").unwrap();
+        let installed = Installed {
+            version: "9.0".into(),
+            exe,
+        };
+        std::fs::write(
+            root.join("current.json"),
+            serde_json::to_vec(&installed).unwrap(),
+        )
+        .unwrap();
+        assert!(full_installed(dir.path()).is_none());
+        std::fs::write(root.join("ffprobe.exe"), b"fixture").unwrap();
+        assert!(full_installed(dir.path()).is_some());
+    }
+
+    #[test]
     fn unpacks_only_bin_files() {
         let dir = tempfile::tempdir().unwrap();
         let zip_path = dir.path().join("b.zip");
