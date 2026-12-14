@@ -194,6 +194,12 @@ fn unpack(zip_path: &Path, root: &Path, version: &str, from: &str) -> Result<Pat
         if !entry.is_file() || !in_bin {
             continue;
         }
+        // ffplay is not used by the downloader. Keep both command-line tools
+        // and every shared library to preserve conversion and probing support.
+        let lower = name.to_string_lossy().to_ascii_lowercase();
+        if lower == "ffplay.exe" {
+            continue;
+        }
         let dest = folder.join(&name);
         let mut out = std::fs::File::create(&dest)?;
         std::io::copy(&mut entry, &mut out)?;
@@ -300,6 +306,8 @@ mod tests {
             for (name, data) in [
                 ("ffmpeg-n9.0/bin/ffmpeg.exe", "exe"),
                 ("ffmpeg-n9.0/bin/avcodec-62.dll", "dll"),
+                ("ffmpeg-n9.0/bin/ffprobe.exe", "probe"),
+                ("ffmpeg-n9.0/bin/ffplay.exe", "player"),
                 ("ffmpeg-n9.0/doc/readme.txt", "doc"),
                 ("ffmpeg-n9.0/LICENSE.txt", "lic"),
             ] {
@@ -312,6 +320,8 @@ mod tests {
         let folder = exe.parent().unwrap();
         assert_eq!(std::fs::read_to_string(&exe).unwrap(), "exe");
         assert!(folder.join("avcodec-62.dll").is_file());
+        assert!(folder.join("ffprobe.exe").is_file());
+        assert!(!folder.join("ffplay.exe").exists());
         assert!(!folder.join("readme.txt").exists());
         assert!(!folder.join("LICENSE.txt").exists());
     }
