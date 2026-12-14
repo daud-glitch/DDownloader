@@ -591,7 +591,10 @@ pub(super) fn attempt(
                 {
                     let mut args = ours.to_vec();
                     args[i + 1] = folder.to_string_lossy().into_owned();
-                    note(progress, "Retrying media processing with full FFmpeg".into());
+                    note(
+                        progress,
+                        "Retrying media processing with full FFmpeg".into(),
+                    );
                     ran = match run(exe, &args, &file, progress, child, None) {
                         Ok(Some(r)) => r,
                         Ok(None) => return Attempt::Stopped,
