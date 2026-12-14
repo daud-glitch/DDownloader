@@ -195,6 +195,32 @@ pub mod mp4 {
         Ok(result)
     }
 
+    /// Validate a decoding-time table and return sample count and total ticks.
+    /// Entries are (sample_count, sample_delta), as in an MP4 stts box.
+    pub fn decode_timing(entries: &[(u32, u32)]) -> io::Result<(u64, u64)> {
+        let mut count = 0u64;
+        let mut ticks = 0u64;
+        for &(samples, delta) in entries {
+            if samples == 0 {
+                return Err(invalid());
+            }
+            count = count.checked_add(u64::from(samples)).ok_or_else(invalid)?;
+            ticks = ticks
+                .checked_add(u64::from(samples) * u64::from(delta))
+                .ok_or_else(invalid)?;
+        }
+        Ok((count, ticks))
+    }
+
+    /// Convert ticks between timescales without floating point drift.
+    pub fn rescale(ticks: u64, source: u32, target: u32) -> io::Result<u64> {
+        if source == 0 || target == 0 {
+            return Err(invalid());
+        }
+        let value = u128::from(ticks) * u128::from(target) / u128::from(source);
+        u64::try_from(value).map_err(|_| invalid())
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -290,6 +316,16 @@ pub mod mp4 {
             let mut body = boxed(b"tkhd", &tkhd);
             body.extend(boxed(b"mdia", &boxed(b"hdlr", &hdlr)));
             boxed(b"trak", &body)
+        }
+
+        #[test]
+        fn timing_arithmetic() {
+            assert_eq!(decode_timing(&[(30, 1000), (2, 500)]).unwrap(), (32, 31000));
+            assert!(decode_timing(&[(0, 1)]).is_err());
+            assert!(decode_timing(&[(u32::MAX, u32::MAX); 2]).is_err());
+            assert_eq!(rescale(48000, 48000, 90000).unwrap(), 90000);
+            assert!(rescale(1, 0, 1).is_err());
+            assert!(rescale(u64::MAX, 1, 2).is_err());
         }
 
         #[test]
