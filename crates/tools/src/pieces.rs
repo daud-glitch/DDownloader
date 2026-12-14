@@ -165,7 +165,10 @@ pub fn hls(
                 .get("URI")
                 .and_then(|u| join(u))
                 .ok_or(Unlisted::NoPieces)?;
-            let part = a.get("BYTERANGE").and_then(|r| byte_range(r, 0));
+            let part = match a.get("BYTERANGE") {
+                Some(r) => Some(byte_range(r, 0).ok_or(Unlisted::NoPieces)?),
+                None => None,
+            };
             pieces.push(Piece {
                 url: with_query(url, extra_query),
                 range: part,
@@ -192,7 +195,7 @@ pub fn hls(
 
 /// `<length>[@<offset>]`: (offset, length), the offset `after` when left out.
 fn byte_range(s: &str, after: u64) -> Option<(u64, u64)> {
-    let (len, at) = match s.trim().split_once('@') {
+    let (len, at): (u64, u64) = match s.trim().split_once('@') {
         Some((l, o)) => (l.trim().parse().ok()?, o.trim().parse().ok()?),
         None => (s.trim().parse().ok()?, after),
     };
@@ -221,12 +224,18 @@ pub fn dash(format: &Value) -> Option<Vec<Piece>> {
                 (Some(r), _) => {
                     let start = r.get("start")?.as_u64()?;
                     let end = r.get("end")?.as_u64()?;
-                    Some((start, end.checked_sub(start)?))
+                    let len = end.checked_sub(start)?;
+                    if len == 0 {
+                        return None;
+                    }
+                    Some((start, len))
                 }
                 (None, Some(r)) => {
                     let (a, b) = r.split_once('-')?;
                     let (a, b): (u64, u64) = (a.trim().parse().ok()?, b.trim().parse().ok()?);
-                    Some((a, b.checked_sub(a)?.checked_add(1)?))
+                    let len = b.checked_sub(a)?.checked_add(1)?;
+                    a.checked_add(len)?;
+                    Some((a, len))
                 }
                 (None, None) => None,
             };
