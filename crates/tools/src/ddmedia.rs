@@ -125,6 +125,76 @@ pub mod mp4 {
         Ok(bytes)
     }
 
+    /// Decode time in media timescale units, not wall-clock time.
+    #[derive(Debug, PartialEq, Eq)]
+    pub struct Timing {
+        pub timescale: u32,
+        pub duration: u64,
+    }
+
+    fn timing(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Timing> {
+        let (scale_offset, duration_offset, wide) = match field::<1>(r, a, 0)?[0] {
+            0 => (12, 16, false),
+            1 => (20, 24, true),
+            _ => return Err(invalid()),
+        };
+        let timescale = u32::from_be_bytes(field(r, a, scale_offset)?);
+        if timescale == 0 {
+            return Err(invalid());
+        }
+        let duration = if wide {
+            u64::from_be_bytes(field(r, a, duration_offset)?)
+        } else {
+            u64::from(u32::from_be_bytes(field(r, a, duration_offset)?))
+        };
+        Ok(Timing { timescale, duration })
+    }
+
+    /// Read the media-header timing of each track, preserving integer precision.
+    pub fn track_timings(mut r: impl Read + Seek) -> io::Result<Vec<(u32, Timing)>> {
+        let limit = r.seek(SeekFrom::End(0))?;
+        let mut pos = 0;
+        let mut result = Vec::new();
+        while pos < limit {
+            let a = atom(&mut r, pos, limit)?;
+            if &a.kind == b"moov" {
+                let mut p = a.body;
+                while p < a.end {
+                    let t = atom(&mut r, p, a.end)?;
+                    if &t.kind == b"trak" {
+                        let info = track(&mut r, &t)?;
+                        let mut q = t.body;
+                        let mut found = None;
+                        while q < t.end {
+                            let m = atom(&mut r, q, t.end)?;
+                            if &m.kind == b"mdia" {
+                                let mut z = m.body;
+                                while z < m.end {
+                                    let h = atom(&mut r, z, m.end)?;
+                                    if &h.kind == b"mdhd" && found.replace(timing(&mut r, &h)?).is_some() {
+                                        return Err(invalid());
+                                    }
+                                    z = h.end;
+                                }
+                            }
+                            q = m.end;
+                        }
+                        if result.len() >= 1024 || result.iter().any(|(id, _)| *id == info.id) {
+                            return Err(invalid());
+                        }
+                        result.push((info.id, found.ok_or_else(invalid)?));
+                    }
+                    p = t.end;
+                }
+            }
+            pos = a.end;
+        }
+        if result.is_empty() {
+            return Err(invalid());
+        }
+        Ok(result)
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
