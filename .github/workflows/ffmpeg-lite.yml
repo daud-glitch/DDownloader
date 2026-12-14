@@ -55,6 +55,27 @@ jobs:
             ./ffprobe.exe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 high-merged.mp4 | grep aac
             rm high.mp4 high.m4a high-merged.mp4
           done
+          # Generate a WebM fixture with the native Opus encoder; verify decoding.
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 2 -strict experimental -c:a opus audio.webm
+          ./ffmpeg.exe -v error -i audio.webm -f null -
+          # Local HLS and DASH packaging and reconstruction (no external service).
+          mkdir -p hls dash
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 6 -c:a aac -f hls -hls_time 2 -hls_list_size 0 hls/index.m3u8
+          ./ffmpeg.exe -v error -i hls/index.m3u8 -c copy hls.m4a
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 6 -c:a aac -f dash -seg_duration 2 dash/index.mpd
+          ./ffmpeg.exe -v error -i dash/index.mpd -c copy dash.m4a
+          for file in hls.m4a dash.m4a; do
+            ./ffmpeg.exe -v error -i "$file" -f null -
+            ./ffprobe.exe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file" | grep aac
+          done
+          rm -rf hls dash audio.webm hls.m4a dash.m4a
+          # Record FFmpeg's own CPU time and peak memory for a longer local merge.
+          ./ffmpeg.exe -v error -f lavfi -i testsrc2=size=1920x1080:rate=25 -t 30 -c:v mpeg4 -q:v 4 bench.mp4
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 30 -c:a aac bench.m4a
+          ./ffmpeg.exe -v info -benchmark -i bench.mp4 -i bench.m4a -map 0:v:0 -map 1:a:0 -c copy bench-merged.mp4 2> benchmark.txt
+          cat benchmark.txt
+          ./ffmpeg.exe -v error -i bench-merged.mp4 -f null -
+          rm bench.mp4 bench.m4a bench-merged.mp4
           sha256sum *.exe > SHA256SUMS
           du -h *.exe
       - uses: actions/upload-artifact@v4
