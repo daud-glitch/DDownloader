@@ -438,27 +438,7 @@ var
   { They couldn't all be got now: the Finished page says DDM gets them itself. }
   ToolsLater: Boolean;
 
-{ One line of the program's --install-helpers output: "get <name> <k> <n>", "progress <0-1000>",
-  "ready <name> <version>", "failed <name> <why>" (autohelpers.rs, Line). Only the bar shows it:
-  the line above it stays generic, and the names go to the setup's log. }
-procedure HelperLine(const S: String; const Error, FirstLine: Boolean);
-begin
-  if Copy(S, 1, 9) = 'progress ' then
-    WizardForm.ProgressGauge.Position := StrToIntDef(Trim(Copy(S, 10, 8)), WizardForm.ProgressGauge.Position)
-  else
-  begin
-    Log('The video helpers: ' + S);
-    if Copy(S, 1, 7) = 'failed ' then
-      ToolsLater := True;
-  end;
-end;
-
-{ After the files: the installed program gets yt-dlp and ffmpeg into the user's data folder and checks them (yt-dlp's signed checksum
-  list, ffmpeg's published checksums), while the bar shows how far it is, under Inno's own
-  "Finishing installation..." (no names, no explanation). Installed for everyone, the setup runs
-  as an administrator: the program then runs as the user who started the setup (their data
-  folder), and the bar only moves. A silent setup (DDM's own Update now) leaves anything missing
-  to DDM, which gets it in the background. }
+{ Record the player preference locally; media helpers are fetched by the app on startup. }
 procedure GetVideoTools;
 var
   Exe, Params: String;
@@ -468,34 +448,14 @@ begin
   if WizardSilent then
     Exit;
   Exe := ExpandConstant('{app}\{#AppExe}');
-  Params := '--install-helpers';
-  WizardForm.StatusLabel.Caption := SetupMessage(msgStatusRunProgram);
-  WizardForm.FilenameLabel.Caption := '';
-  WizardForm.ProgressGauge.Min := 0;
-  WizardForm.ProgressGauge.Max := 1000;
-  WizardForm.ProgressGauge.Position := 0;
+  Params := '--install-helpers --defer-helpers';
   Code := -1;
-  Log('The video helpers: ' + Params);
   if IsAdminInstallMode then
-  begin
-    WizardForm.ProgressGauge.Style := npbstMarquee;
-    Ran := ExecAsOriginalUser(Exe, Params, '', SW_HIDE, ewWaitUntilTerminated, Code);
-    WizardForm.ProgressGauge.Style := npbstNormal;
-  end
+    Ran := ExecAsOriginalUser(Exe, Params, '', SW_HIDE, ewWaitUntilTerminated, Code)
   else
-  begin
-    try
-      Ran := ExecAndLogOutput(Exe, Params, '', SW_HIDE, ewWaitUntilTerminated, Code, @HelperLine);
-    except
-      Ran := False;
-      Log('The video helpers: ' + GetExceptionMessage);
-    end;
-  end;
-  if not Ran or (Code <> 0) then
-    ToolsLater := True;
-  Log(Format('The video helpers: exit code %d', [Code]));
-  WizardForm.ProgressGauge.Position := WizardForm.ProgressGauge.Max;
-  WizardForm.FilenameLabel.Caption := '';
+    Ran := Exec(Exe, Params, '', SW_HIDE, ewWaitUntilTerminated, Code);
+  ToolsLater := not Ran or (Code <> 0);
+  Log(Format('Deferred media helpers: exit code %d', [Code]));
 end;
 
 { Remote Connect: only this installation's executable, inbound TCP 8463, Private
