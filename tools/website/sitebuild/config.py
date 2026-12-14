@@ -19,7 +19,7 @@ WEB = ROOT / "website"
 CONTENT = WEB / "content"
 OUT = ROOT / "target" / "site"
 SITE = "https://www.ddownloader.tech"
-REPO = "https://www.ddownloader.tech"
+REPO = "https://github.com/daud-glitch/DDownloader"
 
 
 def extension_listings() -> tuple[str, str]:
