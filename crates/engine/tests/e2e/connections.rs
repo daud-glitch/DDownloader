@@ -431,9 +431,12 @@ async fn sockets_are_reused_between_segments() {
 
 #[tokio::test]
 async fn survives_drops_and_503s() {
-    let s = server("rate=8M&drop_after=300K&drop_every=3&fail_every=5").await;
-    let (log, _) = fetch(&s, "/gen/6M?seed=2", 2, fast_opts()).await;
-    assert!(log.iter().any(|e| e.outcome == "dropped"));
+    // Keep the transfer large and slow enough for the injected faults to occur
+    // before adaptive connection scheduling completes the download.
+    let s = server("rate=2M&drop_after=300K&drop_every=3&fail_every=5").await;
+    let (log, size) = fetch(&s, "/gen/24M?seed=2", 2, fast_opts()).await;
+    assert_eq!(size, 24 << 20);
+    assert!(log.iter().any(|e| e.outcome == "dropped"), "{log:#?}");
 }
 
 /// A server busy when the download starts (its first answers 503): the first request is retried
