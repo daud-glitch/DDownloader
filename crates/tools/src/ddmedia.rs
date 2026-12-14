@@ -271,6 +271,38 @@ pub mod mp4 {
         Ok((count, total))
     }
 
+    /// Visit chunk offsets in stco/co64 without allocating the entire table.
+    pub fn chunk_offsets(
+        mut r: impl Read,
+        payload_size: u64,
+        wide: bool,
+        mut visit: impl FnMut(u64) -> io::Result<()>,
+    ) -> io::Result<()> {
+        let mut header = [0; 8];
+        if payload_size < 8 {
+            return Err(invalid());
+        }
+        r.read_exact(&mut header)?;
+        let count = u32::from_be_bytes(header[4..].try_into().unwrap());
+        let width = if wide { 8 } else { 4 };
+        if header[..4] != [0; 4] || payload_size != 8 + u64::from(count) * width {
+            return Err(invalid());
+        }
+        for _ in 0..count {
+            let offset = if wide {
+                let mut bytes = [0; 8];
+                r.read_exact(&mut bytes)?;
+                u64::from_be_bytes(bytes)
+            } else {
+                let mut bytes = [0; 4];
+                r.read_exact(&mut bytes)?;
+                u64::from(u32::from_be_bytes(bytes))
+            };
+            visit(offset)?;
+        }
+        Ok(())
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -366,6 +398,19 @@ pub mod mp4 {
             let mut body = boxed(b"tkhd", &tkhd);
             body.extend(boxed(b"mdia", &boxed(b"hdlr", &hdlr)));
             boxed(b"trak", &body)
+        }
+
+        #[test]
+        fn reads_chunk_offsets() {
+            let bytes = [0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 12, 0, 0, 0, 30];
+            let mut offsets = Vec::new();
+            chunk_offsets(&bytes[..], 16, false, |offset| {
+                offsets.push(offset);
+                Ok(())
+            })
+            .unwrap();
+            assert_eq!(offsets, [12, 30]);
+            assert!(chunk_offsets(&bytes[..], 16, true, |_| Ok(())).is_err());
         }
 
         #[test]
