@@ -69,8 +69,13 @@ fn scale_filter(side: u32, encoder: Encoder) -> String {
 /// How `target` is made from `media` with `encoder` (when video is encoded).
 pub fn plan(target: Target, media: &Media, encoder: Encoder) -> Result<Plan, ConvertError> {
     let s = |v: &[&str]| v.iter().map(|a| (*a).to_owned()).collect::<Vec<_>>();
-    let seconds = media.duration.filter(|d| d.is_finite() && *d > 0.0).unwrap_or(0.0);
-    let bytes_at = |kbps: u32| ((seconds * f64::from(kbps) * 1000.0 / 8.0 * 1.03) as u64).saturating_add(65_536);
+    let seconds = media
+        .duration
+        .filter(|d| d.is_finite() && *d > 0.0)
+        .unwrap_or(0.0);
+    let bytes_at = |kbps: u32| {
+        ((seconds * f64::from(kbps) * 1000.0 / 8.0 * 1.03) as u64).saturating_add(65_536)
+    };
     match target {
         Target::Mp3(kbps) => {
             let a = media.audio.as_ref().ok_or(ConvertError::NoAudio)?;
