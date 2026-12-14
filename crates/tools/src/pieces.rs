@@ -142,9 +142,9 @@ pub fn hls(
                 range: range.take(),
                 key: key_for(&key, sequence),
             });
-            sequence += 1;
+            sequence = sequence.checked_add(1).ok_or(Unlisted::NoPieces)?;
         } else if let Some(v) = line.strip_prefix("#EXT-X-MEDIA-SEQUENCE:") {
-            sequence = v.trim().parse().unwrap_or(0);
+            sequence = v.trim().parse().map_err(|_| Unlisted::NoPieces)?;
         } else if let Some(v) = line.strip_prefix("#EXT-X-KEY:") {
             let a = attributes(v);
             match a.get("METHOD").map(String::as_str) {
@@ -172,10 +172,9 @@ pub fn hls(
                 key: key_for(&key, sequence),
             });
         } else if let Some(v) = line.strip_prefix("#EXT-X-BYTERANGE:") {
-            if let Some(r) = byte_range(v, range_end) {
-                range_end = r.0 + r.1;
-                range = Some(r);
-            }
+            let r = byte_range(v, range_end).ok_or(Unlisted::NoPieces)?;
+            range_end = r.0.checked_add(r.1).ok_or(Unlisted::NoPieces)?;
+            range = Some(r);
         } else if line.starts_with("#EXT-X-ENDLIST") {
             ended = true;
         } else if line.starts_with("#EXT-X-STREAM-INF") {
@@ -197,6 +196,9 @@ fn byte_range(s: &str, after: u64) -> Option<(u64, u64)> {
         Some((l, o)) => (l.trim().parse().ok()?, o.trim().parse().ok()?),
         None => (s.trim().parse().ok()?, after),
     };
+    if len == 0 || at.checked_add(len).is_none() {
+        return None;
+    }
     Some((at, len))
 }
 
@@ -224,7 +226,7 @@ pub fn dash(format: &Value) -> Option<Vec<Piece>> {
                 (None, Some(r)) => {
                     let (a, b) = r.split_once('-')?;
                     let (a, b): (u64, u64) = (a.trim().parse().ok()?, b.trim().parse().ok()?);
-                    Some((a, b.checked_sub(a)? + 1))
+                    Some((a, b.checked_sub(a)?.checked_add(1)?))
                 }
                 (None, None) => None,
             };
@@ -886,5 +888,24 @@ mod tests {
         assert_eq!(decrypt(&sealed[..15], &key, &iv), None);
         assert_eq!(iv_of("0x1"), Some(sequence_iv(1)));
         assert_eq!(iv_of("12"), None);
+    }
+}
+
+#[cfg(test)]
+mod ddmedia_range_tests {
+    use super::*;
+
+    #[test]
+    fn rejects_invalid_hls_ranges_and_sequences() {
+        let base = Url::parse("https://example.com/video.m3u8").unwrap();
+        for tag in [
+            "#EXT-X-BYTERANGE:0@0",
+            "#EXT-X-BYTERANGE:2@18446744073709551615",
+            "#EXT-X-MEDIA-SEQUENCE:invalid",
+            "#EXT-X-MEDIA-SEQUENCE:18446744073709551615",
+        ] {
+            let playlist = format!("#EXTM3U\n{tag}\nsegment.ts\n#EXT-X-ENDLIST\n");
+            assert!(hls(&playlist, &base, None, None).is_err());
+        }
     }
 }
