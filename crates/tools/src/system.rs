@@ -40,7 +40,9 @@ fn find_in(name: &str, dirs: impl IntoIterator<Item = PathBuf>) -> Option<PathBu
 fn runnable(exe: &Path) -> bool {
     // metadata follows package-manager symlinks and rejects broken ones.
     #[cfg(unix)]
-    return exe.metadata().is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0);
+    return exe
+        .metadata()
+        .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0);
     #[cfg(windows)]
     {
         pe_header(exe).unwrap_or(false)
