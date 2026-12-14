@@ -57,15 +57,16 @@ fn best_build(release: &Release) -> Option<&Asset> {
         .map(|(_, a)| a)
 }
 
-/// The ffmpeg to use: the person's own (`chosen`, #51), else DDM's install in `dir`
-/// (`dir/ffmpeg/current.json`), if any and still there; on Linux and macOS, else the system's
-/// own. Its `exe` is `ffmpeg(.exe)`; yt-dlp is given its folder.
+/// Prefer an explicitly chosen FFmpeg, then a system installation, then the managed copy.
+/// Its exe is ffmpeg(.exe); yt-dlp is given its folder.
 pub fn installed(dir: &Path) -> Option<Installed> {
-    let own = crate::chosen::chosen(dir, crate::chosen::Helper::Ffmpeg).or_else(|| own(dir));
+    let chosen = crate::chosen::chosen(dir, crate::chosen::Helper::Ffmpeg);
     #[cfg(any(unix, windows))]
-    return own.or_else(|| crate::system::installed("ffmpeg"));
+    return chosen
+        .or_else(|| crate::system::installed("ffmpeg"))
+        .or_else(|| own(dir));
     #[cfg(not(any(unix, windows)))]
-    own
+    chosen.or_else(|| own(dir))
 }
 
 /// DDM's own install in `dir`.
