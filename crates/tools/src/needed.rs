@@ -59,14 +59,20 @@ mod tests {
     fn what_is_missing_follows_what_the_rest_of_ddm_uses() {
         let dir = tempfile::tempdir().unwrap();
         let empty = missing(dir.path());
-        assert_eq!(empty.contains(&Helper::Ffmpeg), cfg!(windows) && crate::ffmpeg::installed(dir.path()).is_none());
+        assert_eq!(
+            empty.contains(&Helper::Ffmpeg),
+            cfg!(windows) && crate::ffmpeg::installed(dir.path()).is_none()
+        );
         assert!(
             !empty.contains(&Helper::GalleryDl),
             "galleries ask for theirs"
         );
         #[cfg(windows)]
         {
-            assert_eq!(empty.contains(&Helper::YtDlp), crate::installed(dir.path()).is_none());
+            assert_eq!(
+                empty.contains(&Helper::YtDlp),
+                crate::installed(dir.path()).is_none()
+            );
             // DDM's own yt-dlp (a program in its version's folder, named current).
             crate::put(
                 dir.path(),
@@ -77,7 +83,10 @@ mod tests {
                 "https://x/",
             )
             .unwrap();
-            assert_eq!(missing(dir.path()).contains(&Helper::Ffmpeg), crate::system::installed("ffmpeg").is_none());
+            assert_eq!(
+                missing(dir.path()).contains(&Helper::Ffmpeg),
+                crate::system::installed("ffmpeg").is_none()
+            );
             // The person's own ffmpeg (Helpers... → Use another program...): there, never
             // downloaded over.
             let mine = dir.path().join("my-ffmpeg.exe");
@@ -93,7 +102,10 @@ mod tests {
             assert!(missing(dir.path()).is_empty());
             // Gone from the disk: missing again.
             std::fs::remove_file(&mine).unwrap();
-            assert_eq!(missing(dir.path()).contains(&Helper::Ffmpeg), crate::system::installed("ffmpeg").is_none());
+            assert_eq!(
+                missing(dir.path()).contains(&Helper::Ffmpeg),
+                crate::system::installed("ffmpeg").is_none()
+            );
         }
     }
 }
