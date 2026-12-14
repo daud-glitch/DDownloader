@@ -50,6 +50,20 @@ if (-not $iscc) { throw "Inno Setup 6 (ISCC.exe) not found" }
 New-Item -ItemType Directory -Force $dist | Out-Null
 $isccArgs = @("/Qp", "/DAppVersion=$version", "/DBin=$bin")
 if ($SignCommand) { $isccArgs += @("/DSign", "/Smdmsign=$SignCommand") }
+$liteDir = $env:DDM_FFMPEG_LITE_DIR
+if ($liteDir) {
+  $liteDir = (Resolve-Path -LiteralPath $liteDir).Path
+  foreach ($name in @("ffmpeg.exe", "ffprobe.exe", "COPYING.LGPLv2.1", "SHA256SUMS", "source-commit.txt", "config.h")) {
+    if (-not (Test-Path -LiteralPath (Join-Path $liteDir $name) -PathType Leaf)) { throw "Missing FFmpeg Lite file: $name" }
+  }
+  foreach ($name in @("ffmpeg.exe", "ffprobe.exe")) {
+    $line = @(Get-Content (Join-Path $liteDir "SHA256SUMS") | Where-Object { $_ -match "^([a-fA-F0-9]{64})\s+\*?$([regex]::Escape($name))$" })
+    if ($line.Count -ne 1 -or $line[0].Substring(0,64) -ne (Get-FileHash (Join-Path $liteDir $name)).Hash) { throw "FFmpeg Lite checksum mismatch: $name" }
+    & (Join-Path $liteDir $name) -version
+    if ($LASTEXITCODE) { throw "FFmpeg Lite executable failed: $name" }
+  }
+  $isccArgs += "/DLiteDir=$liteDir"
+}
 $setupTimer = [System.Diagnostics.Stopwatch]::StartNew()
 & $iscc @isccArgs (Join-Path $PSScriptRoot "mdm.iss")
 if ($LASTEXITCODE) { throw "ISCC failed" }
@@ -69,6 +83,9 @@ function New-Zip([string]$name, [bool]$portable) {
   Copy-Item (Join-Path $root "target\extension\ddm-firefox.xpi") (Join-Path $stage "extension")
   Copy-Item (Join-Path $root "LICENSE") (Join-Path $stage "LICENSE.txt")
   Copy-Item (Join-Path $root "ATTRIBUTION.md") (Join-Path $stage "ATTRIBUTION.txt")
+  if ($liteDir) {
+    Copy-Item -LiteralPath $liteDir -Destination (Join-Path $stage "ffmpeg-lite") -Recurse
+  }
   if ($portable) {
     New-Item -ItemType Directory -Force (Join-Path $stage "data") | Out-Null
     Set-Content -Encoding utf8 (Join-Path $stage "data\README.txt") @"
