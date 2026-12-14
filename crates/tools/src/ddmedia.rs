@@ -371,6 +371,40 @@ pub mod mp4 {
         Ok(())
     }
 
+    /// Write a compact or extended ISO BMFF box header.
+    pub fn write_box_header(
+        mut out: impl std::io::Write,
+        kind: [u8; 4],
+        payload: u64,
+    ) -> io::Result<u64> {
+        if payload <= u64::from(u32::MAX) - 8 {
+            out.write_all(&((payload + 8) as u32).to_be_bytes())?;
+            out.write_all(&kind)?;
+            Ok(8)
+        } else {
+            let size = payload.checked_add(16).ok_or_else(invalid)?;
+            out.write_all(&1u32.to_be_bytes())?;
+            out.write_all(&kind)?;
+            out.write_all(&size.to_be_bytes())?;
+            Ok(16)
+        }
+    }
+
+    /// Copy exactly one media payload with bounded memory.
+    /// The caller must discard the partial output on error.
+    pub fn write_mdat(
+        input: impl Read,
+        mut out: impl std::io::Write,
+        payload: u64,
+    ) -> io::Result<u64> {
+        let header = write_box_header(&mut out, *b"mdat", payload)?;
+        let copied = io::copy(&mut input.take(payload), &mut out)?;
+        if copied != payload {
+            return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "short media payload"));
+        }
+        Ok(header + copied)
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -498,6 +532,19 @@ pub mod mp4 {
             .unwrap();
             assert_eq!(offsets, [12, 30]);
             assert!(chunk_offsets(&bytes[..], 16, true, |_| Ok(())).is_err());
+        }
+
+        #[test]
+        fn writes_media_boxes() {
+            let mut out = Vec::new();
+            assert_eq!(write_mdat(&b"abc"[..], &mut out, 3).unwrap(), 11);
+            assert_eq!(out, b"\0\0\0\x0bmdatabc");
+            assert!(write_mdat(&b"a"[..], Vec::new(), 2).is_err());
+            let mut large = Vec::new();
+            assert_eq!(write_box_header(&mut large, *b"mdat", 1 << 32).unwrap(), 16);
+            assert_eq!(&large[..8], b"\0\0\0\x01mdat");
+            assert_eq!(u64::from_be_bytes(large[8..].try_into().unwrap()), (1 << 32) + 16);
+            assert!(write_box_header(Vec::new(), *b"mdat", u64::MAX).is_err());
         }
 
         #[test]
