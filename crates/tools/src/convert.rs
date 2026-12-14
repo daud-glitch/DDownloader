@@ -317,11 +317,13 @@ pub fn convert(job: &Job, progress: &dyn Fn(f32), stop: &AtomicBool) -> Result<D
                     && plan.encoder.is_some()
                     && k + 1 < order.len();
                 if !again {
-                    return Err(if matches!(e, ConvertError::Failed(_)) && !e.needs_other_build() {
-                        missing.unwrap_or(e)
-                    } else {
-                        e
-                    });
+                    return Err(
+                        if matches!(e, ConvertError::Failed(_)) && !e.needs_other_build() {
+                            missing.unwrap_or(e)
+                        } else {
+                            e
+                        },
+                    );
                 }
                 if e.needs_other_build() {
                     missing = Some(ConvertError::Failed(e.to_string()));
