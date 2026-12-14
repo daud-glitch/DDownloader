@@ -6,6 +6,7 @@
 
 pub mod chosen;
 pub mod convert;
+pub mod ddmedia;
 pub mod ffmpeg;
 mod folder;
 pub mod gallery;
