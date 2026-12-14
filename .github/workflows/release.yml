@@ -77,10 +77,17 @@ jobs:
         shell: pwsh
         run: |
           $lite = Join-Path $env:RUNNER_TEMP "ddm-ffmpeg-lite"
-          foreach ($name in @("ffmpeg.exe", "ffprobe.exe", "SHA256SUMS")) {
+          foreach ($name in @("ffmpeg.exe", "ffprobe.exe", "SHA256SUMS", "COPYING.LGPLv2.1")) {
             if (-not (Test-Path (Join-Path $lite $name) -PathType Leaf)) { throw "Missing Lite artifact: $name" }
           }
+          if (-not (Test-Path (Join-Path $lite "runtime-licenses") -PathType Container)) {
+            throw "Missing Lite artifact: runtime-licenses"
+          }
+          if (Test-Path (Join-Path $lite "ffplay.exe") -PathType Leaf) {
+            throw "Lite artifact must not include ffplay.exe"
+          }
           "DDM_FFMPEG_LITE_DIR=$lite" >> $env:GITHUB_ENV
+          "DDM_REQUIRE_FFMPEG_LITE=1" >> $env:GITHUB_ENV
 
       - name: Toolchain
         run: rustup show active-toolchain || rustup toolchain install

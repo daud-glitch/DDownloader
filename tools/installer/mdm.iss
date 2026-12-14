@@ -6,12 +6,12 @@
 ; for Chrome, Edge, Brave and Firefox), .torrent files and magnet links, start with
 ; Windows, a desktop shortcut. A running DDM is closed first, in every mode and silently: it saves
 ; its list and quits (ExitRunningApp below), so no "close the applications" page or question
-; comes. Once the files are in, the wizard gets the video helpers (yt-dlp, ffmpeg) under one generic line, "Finishing installation...", with a
-; progress bar: the installed program's --install-helpers downloads and checks them as
-; DDM always does (crates/app/src/autohelpers.rs). They can't be skipped and are never named or
-; explained (the owner's wish); offline, or when a download fails, the setup finishes with one
-; short note and DDM gets them by itself once it's online. The Finished page can open DDM's "Add
-; DDownloader to your browser" window (the extension is in the Chrome Web Store).
+; comes. FFmpeg Lite (ffmpeg + ffprobe, no ffplay) ships in {app}\ffmpeg-lite when the release
+; build sets LiteDir. After files are copied, the setup runs --install-helpers --defer-helpers
+; only to record preferences: it does not download full FFmpeg or yt-dlp during the wizard.
+; Missing helpers are fetched by DDM itself on first launch when online (autohelpers). The
+; Finished page can launch DDM and opens https://ddownloader.tech; the browser-extension window
+; is optional when the browser task is selected.
 ; Uninstalling asks whether to keep the download list and settings; removing them also removes
 ; DDM's sign-ins from Windows Credential Manager (ddownloader --forget-sign-ins).
 ;

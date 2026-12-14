@@ -36,13 +36,24 @@ Ship a stable Windows 1.0.0 release through Phases 1–5. Do not publish release
 
 **Verified:** https://github.com/daud-glitch/DDownloader/actions/runs/49356571394 — lint + test + extension success.
 
+### Phase 3 — Performance inventory
+
+- Matrix of measured vs unmeasured goals: `docs/bench/phase3-matrix.md`.
+- No speculative hot-path rewrites without new before/after numbers.
+
+### Phase 4 — Installer alignment (in progress)
+
+- Docs/header match deferred helpers (`mdm.iss`, `ARCHITECTURE.md`).
+- `build.ps1` / release.yml require Lite package integrity (no ffplay, LGPL + runtime-licenses).
+- `test-setup.ps1` drops removed Player task; expects `--defer-helpers`.
+
 ## Remaining
 
-1. **Phase 3** — Performance benchmarks with before/after measurements.
-2. **Phase 4** — Inno Setup installer (Lite + ffprobe, no DPlayer, Finish opens website).
-3. **Phase 5** — Release artifacts + checksums + notes (prepare only; do not publish).
-4. **Phase 6** — Hold (LAN/mobile transfer).
+1. Finish Phase 4 local/CI installer smoke when Inno + release artifacts available.
+2. **Phase 5** — Release artifacts + checksums + notes (prepare only; do not publish).
+3. **Phase 6** — Hold (LAN/mobile transfer).
+4. Optional Phase 3: Windows startup/idle RAM lab measurements.
 
 ## Next concrete step
 
-Phase 3: inventory existing bench docs/scripts, measure baseline on CI or lab scripts, apply small non-rewrite optimizations only with measured gains.
+Verify release workflow still builds with stricter Lite checks; prepare Phase 5 artifact checklist without publishing.

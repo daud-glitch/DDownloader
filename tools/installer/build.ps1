@@ -51,10 +51,20 @@ New-Item -ItemType Directory -Force $dist | Out-Null
 $isccArgs = @("/Qp", "/DAppVersion=$version", "/DBin=$bin")
 if ($SignCommand) { $isccArgs += @("/DSign", "/Smdmsign=$SignCommand") }
 $liteDir = $env:DDM_FFMPEG_LITE_DIR
+if ($env:DDM_REQUIRE_FFMPEG_LITE -eq "1" -and -not $liteDir) {
+  throw "DDM_REQUIRE_FFMPEG_LITE=1 but DDM_FFMPEG_LITE_DIR is not set"
+}
 if ($liteDir) {
   $liteDir = (Resolve-Path -LiteralPath $liteDir).Path
   foreach ($name in @("ffmpeg.exe", "ffprobe.exe", "COPYING.LGPLv2.1", "SHA256SUMS", "source-commit.txt", "config.h")) {
     if (-not (Test-Path -LiteralPath (Join-Path $liteDir $name) -PathType Leaf)) { throw "Missing FFmpeg Lite file: $name" }
+  }
+  if (Test-Path -LiteralPath (Join-Path $liteDir "ffplay.exe") -PathType Leaf) {
+    throw "FFmpeg Lite must not include ffplay.exe"
+  }
+  $runtimeLic = Join-Path $liteDir "runtime-licenses"
+  if (-not (Test-Path -LiteralPath $runtimeLic -PathType Container)) {
+    throw "Missing FFmpeg Lite runtime-licenses folder"
   }
   foreach ($name in @("ffmpeg.exe", "ffprobe.exe")) {
     $line = @(Get-Content (Join-Path $liteDir "SHA256SUMS") | Where-Object { $_ -match "^([a-fA-F0-9]{64})\s+\*?$([regex]::Escape($name))$" })
