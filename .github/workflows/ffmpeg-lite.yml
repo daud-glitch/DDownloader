@@ -2,6 +2,10 @@ name: FFmpeg Lite
 on:
   workflow_dispatch:
   workflow_call:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ffmpeg-lite.yml'
 permissions:
   contents: read
 jobs:
