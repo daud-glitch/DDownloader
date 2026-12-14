@@ -64,9 +64,24 @@ pub fn installed(dir: &Path) -> Option<Installed> {
     #[cfg(any(unix, windows))]
     return chosen
         .or_else(|| crate::system::installed("ffmpeg"))
-        .or_else(|| own(dir));
+        .or_else(|| own(dir))
+        .or_else(bundled);
     #[cfg(not(any(unix, windows)))]
     chosen.or_else(|| own(dir))
+}
+
+/// Installer-provided tools, kept separate from the optional full managed build.
+#[cfg(any(unix, windows))]
+fn bundled() -> Option<Installed> {
+    if !cfg!(windows) {
+        return None;
+    }
+    let folder = std::env::current_exe().ok()?.parent()?.join("ffmpeg-lite");
+    let exe = folder.join("ffmpeg.exe");
+    (exe.is_file() && folder.join("ffprobe.exe").is_file()).then(|| Installed {
+        version: "7.1.3".into(),
+        exe,
+    })
 }
 
 /// DDM's own install in `dir`.
