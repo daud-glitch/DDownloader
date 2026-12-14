@@ -310,6 +310,7 @@ jobs:
           path: target/dist/*
 
   linux:
+    if: ${{ false }} # Deferred platform; preserve build definition.
     # The oldest supported Ubuntu: the programs run on its glibc (2.35) and newer.
     needs: geo
     runs-on: ubuntu-22.04
@@ -355,6 +356,7 @@ jobs:
   # Apple Silicon and Intel, each on its own runner at the same time (one after the other took
   # about 47 minutes, the release's longest job).
   macos:
+    if: ${{ false }} # Deferred platform; preserve build definition.
     needs: geo
     runs-on: macos-latest
     strategy:
@@ -403,7 +405,7 @@ jobs:
     if: >-
       always() && startsWith(github.ref, 'refs/tags/') && needs.windows.result == 'success' &&
       needs.extension.result == 'success'
-    needs: [windows, extension, linux, macos]
+    needs: [windows, extension]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -416,7 +418,7 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           path: dist
-          pattern: "{windows,extension,linux,macos-arm64,macos-x86_64}"
+          pattern: "{windows,extension}"
           merge-multiple: true
 
       - name: Publish release
@@ -476,7 +478,7 @@ jobs:
 
   hosting-update:
     # Private repositories use this artifact; nothing needs to be public on GitHub.
-    needs: [windows, extension, linux, macos]
+    needs: [windows, extension]
     if: >-
       success() && (startsWith(github.ref, 'refs/tags/') ||
       (github.event_name == 'workflow_dispatch' && inputs.prepare_hosting_release == true))
@@ -488,7 +490,7 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           path: dist
-          pattern: "{windows,extension,linux,macos-arm64,macos-x86_64}"
+          pattern: "{windows,extension}"
           merge-multiple: true
       - name: Create official signed hosting update
         env:
