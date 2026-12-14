@@ -310,6 +310,14 @@ wait up to 10 minutes, and at once when the route changes. A video started meanw
 list ("Waiting") and starts once yt-dlp is there; the browser's quality menu sends the click to
 the Download video window, which says "Getting ready..." and looks the page up once it can.
 
+Windows ships a small **FFmpeg Lite** build beside the program (`ffmpeg-lite\`, built with
+`--disable-network` in `.github/workflows/ffmpeg-lite.yml`). HTTP(S), HLS and MPEG-DASH downloads
+use DDM's own engine (`streams`, `pieces`); ffmpeg only remuxes, merges or converts files already
+on disk. When Lite lacks an encoder, decoder, filter, format or protocol, conversion and video
+post-process call `ffmpeg::ensure_full` once (verified BtbN LGPL shared build), never looping, and
+a system copy that already failed is skipped (`incompatible.json`). User-chosen ffmpeg is never
+replaced.
+
 A download's server location (#140) is the country of the address it connected to, looked up in
 `mdm-geo`'s table on this computer (`countries.rs` names it in the interface language); the
 release job builds the table again from the month's data (`tools/geo/build.py --release`).

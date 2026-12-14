@@ -18,9 +18,13 @@ fn ffmpeg() -> Option<PathBuf> {
     } else {
         "ffmpeg"
     };
-    std::env::split_paths(&std::env::var_os("PATH")?)
+    let found = std::env::split_paths(&std::env::var_os("PATH")?)
         .map(|d| d.join(name))
-        .find(|p| p.is_file())
+        .find(|p| p.is_file());
+    if found.is_none() && std::env::var_os("CI").is_some() {
+        panic!("CI requires ffmpeg (MDM_TEST_FFMPEG or PATH); install it in the workflow");
+    }
+    found
 }
 
 /// A clip of `seconds` made by ffmpeg: `video` its picture's encoder and size, `audio` its
@@ -52,6 +56,41 @@ fn clip(ffmpeg: &Path, out: &Path, video: &[&str], audio: &[&str], size: &str, s
     assert!(status.success(), "the clip {out:?} is made");
 }
 
+/// H.264+AAC fixture: try OpenH264, then x264 (chocolatey/GPL CI builds).
+fn clip_h264_aac(ffmpeg: &Path, out: &Path, size: &str, seconds: u32) {
+    for video in [
+        &["-c:v", "libopenh264", "-b:v", "6M"][..],
+        &["-c:v", "libx264", "-preset", "ultrafast", "-crf", "28"][..],
+    ] {
+        let mut cmd = Command::new(ffmpeg);
+        cmd.args([
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+        ])
+        .arg(format!("testsrc2=size={size}:rate=30:duration={seconds}"))
+        .args(["-f", "lavfi", "-i"])
+        .arg(format!("sine=frequency=440:duration={seconds}"))
+        .args(video)
+        .args(["-c:a", "aac"])
+        .arg("-shortest")
+        .arg(out);
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            cmd.creation_flags(0x0800_0000);
+        }
+        if cmd.status().is_ok_and(|s| s.success()) {
+            return;
+        }
+    }
+    panic!("the H.264/AAC clip {out:?} is made");
+}
+
 fn job(ffmpeg: &Path, input: &Path, target: Target, hardware: bool) -> Job {
     Job {
         ffmpeg: ffmpeg.to_owned(),
@@ -79,14 +118,7 @@ fn every_target_from_real_clips() {
     let dir = tempfile::tempdir().unwrap();
     // An MP4 of H.264 and AAC (what phones play), and a WebM of VP9 and Opus (what they don't).
     let mp4 = dir.path().join("pattern.mp4");
-    clip(
-        &ff,
-        &mp4,
-        &["-c:v", "libopenh264", "-b:v", "6M"],
-        &["-c:a", "aac"],
-        "1280x720",
-        3,
-    );
+    clip_h264_aac(&ff, &mp4, "1280x720", 3);
     let webm = dir.path().join("pattern.webm");
     clip(
         &ff,
