@@ -436,6 +436,11 @@ pub fn setup_main() -> std::process::ExitCode {
     if let Err(e) = mdm_tools::mpv::set_wanted(&tools, player_asked(std::env::args())) {
         tracing::warn!("setup: the player's choice couldn't be kept: {e}");
     }
+    // Interactive setup records the player preference without waiting for network I/O.
+    // The existing background helper task handles missing media tools on app startup.
+    if std::env::args().any(|arg| arg == "--defer-helpers") {
+        return std::process::ExitCode::SUCCESS;
+    }
     let all_there = match tokio::runtime::Runtime::new() {
         Ok(rt) => rt.block_on(get_for_setup(&tools, &net)),
         Err(e) => {
