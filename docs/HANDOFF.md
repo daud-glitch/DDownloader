@@ -47,13 +47,19 @@ Ship a stable Windows 1.0.0 release through Phases 1–5. Do not publish release
 - `build.ps1` / release.yml require Lite package integrity (no ffplay, LGPL + runtime-licenses).
 - `test-setup.ps1` drops removed Player task; expects `--defer-helpers`.
 
+### Phase 5 — Release preparation (in progress)
+
+- Checklist: `docs/release/1.0.0-checklist.md`
+- Changelog `## [1.0.0] - 2026-12-14` expanded for FFmpeg Lite / deferred helpers
+- Build via Release `workflow_dispatch` (artifacts only; **no** `v1.0.0` tag until approved)
+
 ## Remaining
 
-1. Finish Phase 4 local/CI installer smoke when Inno + release artifacts available.
-2. **Phase 5** — Release artifacts + checksums + notes (prepare only; do not publish).
+1. Download and verify Release workflow artifacts (setup, portable, SHA256SUMS, hosting package).
+2. Maintainer approval for `v1.0.0` tag + GitHub Release + website deploy.
 3. **Phase 6** — Hold (LAN/mobile transfer).
-4. Optional Phase 3: Windows startup/idle RAM lab measurements.
+4. Confirm Android package URL for site linking (separate repo).
 
 ## Next concrete step
 
-Verify release workflow still builds with stricter Lite checks; prepare Phase 5 artifact checklist without publishing.
+Run Release workflow by hand; store artifacts; wait for explicit publish approval.

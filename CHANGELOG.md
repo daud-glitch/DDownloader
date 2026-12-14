@@ -3,10 +3,22 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
-## [1.0.0] - 2026-12-11
+## [1.0.0] - 2026-12-14
 
 First official DDownloader-branded desktop release. Includes the tested download engine,
 remote connectivity, torrent file preservation, browser integration and signed update feed.
+
+### Media tools (Windows)
+
+- **FFmpeg Lite** ships with the installer and portable packages (ffmpeg + ffprobe, no ffplay,
+  no networking in the Lite build). HTTP, HLS and DASH downloads use DDM's engine; ffmpeg only
+  remuxes, merges or converts files already on disk.
+- When Lite lacks an encoder, decoder, filter, format or protocol, DDM downloads a verified full
+  LGPL FFmpeg once, retries the same job, and does not loop. A thin system FFmpeg that already
+  failed is skipped afterward. User-chosen ffmpeg is never replaced.
+- The Windows setup records helper preferences without downloading full FFmpeg or yt-dlp during
+  the wizard (`--defer-helpers`). Missing tools finish on first launch when online.
+- Conversion status shows **Getting full FFmpeg...** while a fallback install runs.
 
 ## [2.1.0] - 2026-11-29 (historical upstream baseline)
 
