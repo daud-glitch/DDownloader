@@ -221,6 +221,31 @@ pub mod mp4 {
         u64::try_from(value).map_err(|_| invalid())
     }
 
+    /// Read an stts box payload (FullBox header and entries), with bounded memory.
+    pub fn read_stts(mut r: impl Read, payload_size: u64) -> io::Result<(u64, u64)> {
+        let mut header = [0; 8];
+        if payload_size < 8 {
+            return Err(invalid());
+        }
+        r.read_exact(&mut header)?;
+        let entries = u32::from_be_bytes(header[4..].try_into().unwrap());
+        if header[..4] != [0; 4] || payload_size != 8 + u64::from(entries) * 8 {
+            return Err(invalid());
+        }
+        let mut count = 0u64;
+        let mut ticks = 0u64;
+        for _ in 0..entries {
+            let mut entry = [0; 8];
+            r.read_exact(&mut entry)?;
+            let samples = u32::from_be_bytes(entry[..4].try_into().unwrap());
+            let delta = u32::from_be_bytes(entry[4..].try_into().unwrap());
+            let (c, t) = decode_timing(&[(samples, delta)])?;
+            count = count.checked_add(c).ok_or_else(invalid)?;
+            ticks = ticks.checked_add(t).ok_or_else(invalid)?;
+        }
+        Ok((count, ticks))
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -316,6 +341,14 @@ pub mod mp4 {
             let mut body = boxed(b"tkhd", &tkhd);
             body.extend(boxed(b"mdia", &boxed(b"hdlr", &hdlr)));
             boxed(b"trak", &body)
+        }
+
+        #[test]
+        fn reads_stts_payload() {
+            let bytes = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 10];
+            assert_eq!(read_stts(&bytes[..], 16).unwrap(), (3, 30));
+            assert!(read_stts(&bytes[..], 15).is_err());
+            assert!(read_stts(&bytes[..12], 16).is_err());
         }
 
         #[test]
