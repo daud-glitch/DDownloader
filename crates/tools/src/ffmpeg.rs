@@ -84,6 +84,11 @@ fn bundled() -> Option<Installed> {
     })
 }
 
+/// The already downloaded full build, independent of normal selection priority.
+pub fn full_installed(dir: &Path) -> Option<Installed> {
+    own(dir)
+}
+
 /// DDM's own install in `dir`.
 fn own(dir: &Path) -> Option<Installed> {
     std::fs::read(dir.join("ffmpeg").join("current.json"))
