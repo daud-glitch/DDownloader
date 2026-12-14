@@ -178,6 +178,9 @@ Source: "{#Bin}\ddownloader-mcp.exe"; DestDir: "{app}"; Flags: ignoreversion {#S
 ; Chrome Web Store.
 Source: "{#Root}\target\extension\chromium\*"; DestDir: "{app}\extension\chromium"; Flags: ignoreversion recursesubdirs
 Source: "{#Root}\target\extension\ddm-firefox.xpi"; DestDir: "{app}\extension"; Flags: ignoreversion
+#ifdef LiteDir
+Source: "{#LiteDir}\*"; DestDir: "{app}\ffmpeg-lite"; Flags: ignoreversion recursesubdirs
+#endif
 Source: "{#Root}\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "{#Root}\ATTRIBUTION.md"; DestDir: "{app}"; DestName: "ATTRIBUTION.txt"; Flags: ignoreversion
 
