@@ -19,13 +19,13 @@ jobs:
         with:
           msystem: UCRT64
           update: true
-          install: git make diffutils mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-lame mingw-w64-ucrt-x86_64-pkgconf
+          install: git make diffutils mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-lame mingw-w64-ucrt-x86_64-libxml2 mingw-w64-ucrt-x86_64-pkgconf
       - name: Build LGPL media tools
         run: |
           set -eux
           git clone --depth 1 --branch n7.1.3 https://github.com/FFmpeg/FFmpeg.git ffmpeg
           cd ffmpeg
-          ./configure --prefix="$PWD/out" --disable-debug --disable-doc --disable-ffplay --disable-indevs --disable-outdevs --enable-indev=lavfi --disable-postproc --disable-network --disable-autodetect --enable-small --enable-libmp3lame --enable-static --disable-shared --pkg-config-flags=--static
+          ./configure --prefix="$PWD/out" --disable-debug --disable-doc --disable-ffplay --disable-indevs --disable-outdevs --enable-indev=lavfi --disable-postproc --disable-network --disable-autodetect --enable-small --enable-libmp3lame --enable-libxml2 --enable-static --disable-shared --pkg-config-flags=--static
           make -j4
           make install
           mkdir -p ../package
@@ -59,6 +59,7 @@ jobs:
           ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 2 -strict experimental -c:a opus audio.webm
           ./ffmpeg.exe -v error -i audio.webm -f null -
           # Local HLS and DASH packaging and reconstruction (no external service).
+          ./ffmpeg.exe -hide_banner -demuxers | grep -E ' D +dash '
           mkdir -p hls dash
           ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 6 -c:a aac -f hls -hls_time 2 -hls_list_size 0 hls/index.m3u8
           ./ffmpeg.exe -v error -i hls/index.m3u8 -c copy hls.m4a
