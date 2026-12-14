@@ -59,3 +59,185 @@ mod tests {
         }
     }
 }
+
+pub mod mp4 {
+    use std::io::{self, Read, Seek, SeekFrom};
+
+    #[derive(Debug, PartialEq, Eq)]
+    pub struct Track {
+        pub id: u32,
+        pub handler: [u8; 4],
+    }
+
+    fn invalid() -> io::Error {
+        io::Error::new(io::ErrorKind::InvalidData, "invalid MP4 box")
+    }
+
+    struct Atom {
+        kind: [u8; 4],
+        body: u64,
+        end: u64,
+    }
+
+    fn atom(r: &mut (impl Read + Seek), pos: u64, limit: u64) -> io::Result<Atom> {
+        if limit.saturating_sub(pos) < 8 {
+            return Err(invalid());
+        }
+        r.seek(SeekFrom::Start(pos))?;
+        let mut h = [0; 8];
+        r.read_exact(&mut h)?;
+        let size = u32::from_be_bytes(h[..4].try_into().unwrap());
+        let (size, header) = match size {
+            0 => (limit - pos, 8),
+            1 => {
+                if limit - pos < 16 {
+                    return Err(invalid());
+                }
+                r.read_exact(&mut h[..4])?;
+                let mut tail = [0; 4];
+                r.read_exact(&mut tail)?;
+                let high = u32::from_be_bytes(h[..4].try_into().unwrap());
+                ((u64::from(high) << 32) | u64::from(u32::from_be_bytes(tail)), 16)
+            }
+            n => (u64::from(n), 8),
+        };
+        if size < header || size > limit - pos {
+            return Err(invalid());
+        }
+        Ok(Atom {
+            kind: h[4..].try_into().unwrap(),
+            body: pos + header,
+            end: pos + size,
+        })
+    }
+
+    fn field<const N: usize>(
+        r: &mut (impl Read + Seek),
+        a: &Atom,
+        offset: u64,
+    ) -> io::Result<[u8; N]> {
+        if offset > a.end - a.body || N as u64 > a.end - a.body - offset {
+            return Err(invalid());
+        }
+        r.seek(SeekFrom::Start(a.body + offset))?;
+        let mut bytes = [0; N];
+        r.read_exact(&mut bytes)?;
+        Ok(bytes)
+    }
+
+    fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
+        let mut pos = a.body;
+        let mut id = None;
+        let mut handler = None;
+        while pos < a.end {
+            let child = atom(r, pos, a.end)?;
+            match &child.kind {
+                b"tkhd" => {
+                    let offset = match field::<1>(r, &child, 0)?[0] {
+                        0 => 12,
+                        1 => 20,
+                        _ => return Err(invalid()),
+                    };
+                    let value = u32::from_be_bytes(field(r, &child, offset)?);
+                    if value == 0 || id.replace(value).is_some() {
+                        return Err(invalid());
+                    }
+                }
+                b"mdia" => {
+                    let mut p = child.body;
+                    while p < child.end {
+                        let sub = atom(r, p, child.end)?;
+                        if &sub.kind == b"hdlr" && handler.replace(field(r, &sub, 8)?).is_some() {
+                            return Err(invalid());
+                        }
+                        p = sub.end;
+                    }
+                }
+                _ => {}
+            }
+            pos = child.end;
+        }
+        Ok(Track {
+            id: id.ok_or_else(invalid)?,
+            handler: handler.ok_or_else(invalid)?,
+        })
+    }
+
+    /// Inspect movie track headers without reading media payloads into memory.
+    pub fn tracks(mut r: impl Read + Seek) -> io::Result<Vec<Track>> {
+        let limit = r.seek(SeekFrom::End(0))?;
+        let mut pos = 0;
+        let mut result = Vec::new();
+        let mut movie = false;
+        while pos < limit {
+            let a = atom(&mut r, pos, limit)?;
+            if &a.kind == b"moov" {
+                if movie {
+                    return Err(invalid());
+                }
+                movie = true;
+                let mut p = a.body;
+                while p < a.end {
+                    let child = atom(&mut r, p, a.end)?;
+                    if &child.kind == b"trak" {
+                        if result.len() >= 1024 {
+                            return Err(invalid());
+                        }
+                        let t = track(&mut r, &child)?;
+                        if result.iter().any(|old: &Track| old.id == t.id) {
+                            return Err(invalid());
+                        }
+                        result.push(t);
+                    }
+                    p = child.end;
+                }
+            }
+            pos = a.end;
+        }
+        if !movie || result.is_empty() {
+            return Err(invalid());
+        }
+        Ok(result)
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+        use std::io::Cursor;
+
+        fn boxed(kind: &[u8; 4], body: &[u8]) -> Vec<u8> {
+            let mut v = ((body.len() + 8) as u32).to_be_bytes().to_vec();
+            v.extend(kind);
+            v.extend(body);
+            v
+        }
+
+        fn sample(id: u32, handler: &[u8; 4]) -> Vec<u8> {
+            let mut tkhd = [0; 16];
+            tkhd[12..].copy_from_slice(&id.to_be_bytes());
+            let mut hdlr = [0; 12];
+            hdlr[8..].copy_from_slice(handler);
+            let mut body = boxed(b"tkhd", &tkhd);
+            body.extend(boxed(b"mdia", &boxed(b"hdlr", &hdlr)));
+            boxed(b"trak", &body)
+        }
+
+        #[test]
+        fn reads_audio_and_video_tracks() {
+            let mut body = sample(1, b"vide");
+            body.extend(sample(2, b"soun"));
+            let found = tracks(Cursor::new(boxed(b"moov", &body))).unwrap();
+            assert_eq!(found, vec![Track { id: 1, handler: *b"vide" }, Track { id: 2, handler: *b"soun" }]);
+        }
+
+        #[test]
+        fn rejects_truncation_and_duplicate_ids() {
+            let mut body = sample(1, b"vide");
+            body.extend(sample(1, b"soun"));
+            assert!(tracks(Cursor::new(boxed(b"moov", &body))).is_err());
+            let mut bytes = boxed(b"moov", &sample(1, b"vide"));
+            bytes.pop();
+            assert!(tracks(Cursor::new(bytes)).is_err());
+        }
+    }
+}
