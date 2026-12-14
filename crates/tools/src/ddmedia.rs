@@ -533,6 +533,32 @@ pub mod mp4 {
         Ok(())
     }
 
+    /// Assemble a container from complete child boxes without modifying their payloads.
+    /// Callers are responsible for the semantic validity of the child boxes.
+    pub fn write_container(
+        mut out: impl std::io::Write,
+        kind: [u8; 4],
+        children: &[&[u8]],
+    ) -> io::Result<()> {
+        if !matches!(&kind, b"moov" | b"trak" | b"mdia" | b"minf" | b"stbl" | b"dinf") {
+            return Err(invalid());
+        }
+        let mut size = 0u64;
+        for &child in children {
+            let len = child.len() as u64;
+            let a = atom(&mut std::io::Cursor::new(child), 0, len)?;
+            if a.end != len || child[..4] == [0; 4] {
+                return Err(invalid());
+            }
+            size = size.checked_add(len).ok_or_else(invalid)?;
+        }
+        write_box_header(&mut out, kind, size)?;
+        for child in children {
+            out.write_all(child)?;
+        }
+        Ok(())
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -733,6 +759,18 @@ pub mod mp4 {
             assert_eq!(&out[16..], entry.as_slice());
             assert!(write_sample_descriptions(Vec::new(), &[]).is_err());
             assert!(write_sample_descriptions(Vec::new(), &[&entry[..7]]).is_err());
+        }
+
+        #[test]
+        fn assembles_container_children() {
+            let mut header = Vec::new();
+            write_movie_header(&mut header, 1000, 2000, 2).unwrap();
+            let track = sample(1, b"vide");
+            let mut movie = Vec::new();
+            write_container(&mut movie, *b"moov", &[&header, &track]).unwrap();
+            assert_eq!(tracks(Cursor::new(movie)).unwrap()[0].id, 1);
+            assert!(write_container(Vec::new(), *b"moov", &[&track[..7]]).is_err());
+            assert!(write_container(Vec::new(), *b"mdat", &[]).is_err());
         }
 
         #[test]
