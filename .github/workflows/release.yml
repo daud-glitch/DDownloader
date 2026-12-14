@@ -101,9 +101,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $runsJson = gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}&event=push"
+          $runsJson = gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}"
           if ($LASTEXITCODE -ne 0) { throw "Could not verify CI status" }
-          $runs = @((ConvertFrom-Json ($runsJson -join "`n")).workflow_runs | Where-Object { $_.head_sha -eq "${{ github.sha }}" } | Sort-Object run_number -Descending)
+          $runs = @((ConvertFrom-Json ($runsJson -join "`n")).workflow_runs | Where-Object { $_.head_sha -eq "${{ github.sha }}" -and $_.event -in @("push", "workflow_dispatch") } | Sort-Object run_number -Descending)
           $production = "${{ startsWith(github.ref, 'refs/tags/') || inputs.prepare_hosting_release == true || inputs.require_windows_signing == true }}" -eq "true"
           if ($production -and ($runs.Count -eq 0 -or $runs[0].status -ne "completed" -or $runs[0].conclusion -ne "success")) {
             throw "Production release requires successful completed CI for this exact commit"
