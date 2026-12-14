@@ -559,6 +559,27 @@ pub mod mp4 {
         Ok(())
     }
 
+    /// Validate that a candidate pair contains exactly one video and one audio track.
+    /// This is a preflight only: codec compatibility and sample extents must still
+    /// be checked before a native merge is attempted.
+    pub fn merge_preflight(
+        mut video: impl Read + Seek,
+        mut audio: impl Read + Seek,
+    ) -> io::Result<(Timing, Timing)> {
+        fn single(r: &mut (impl Read + Seek), handler: [u8; 4]) -> io::Result<Timing> {
+            let tracks = tracks(&mut *r)?;
+            if tracks.len() != 1 || tracks[0].handler != handler {
+                return Err(invalid());
+            }
+            let mut timings = track_timings(r)?;
+            if timings.len() != 1 || timings[0].0 != tracks[0].id {
+                return Err(invalid());
+            }
+            Ok(timings.remove(0).1)
+        }
+        Ok((single(&mut video, *b"vide")?, single(&mut audio, *b"soun")?))
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
