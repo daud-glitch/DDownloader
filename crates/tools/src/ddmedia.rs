@@ -405,6 +405,34 @@ pub mod mp4 {
         Ok(header + copied)
     }
 
+    /// Write absolute chunk offsets after relocating a contiguous media payload.
+    /// Always use co64 so relocation cannot change the size of the offset table.
+    pub fn write_relocated_offsets(
+        mut out: impl std::io::Write,
+        offsets: &[u64],
+        old_start: u64,
+        old_end: u64,
+        new_start: u64,
+    ) -> io::Result<()> {
+        let count = u32::try_from(offsets.len()).map_err(|_| invalid())?;
+        let relocate = |offset: u64| {
+            if offset < old_start || offset >= old_end {
+                return Err(invalid());
+            }
+            new_start.checked_add(offset - old_start).ok_or_else(invalid)
+        };
+        for &offset in offsets {
+            relocate(offset)?;
+        }
+        write_box_header(&mut out, *b"co64", 8 + u64::from(count) * 8)?;
+        out.write_all(&[0; 4])?;
+        out.write_all(&count.to_be_bytes())?;
+        for &offset in offsets {
+            out.write_all(&relocate(offset)?.to_be_bytes())?;
+        }
+        Ok(())
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -545,6 +573,22 @@ pub mod mp4 {
             assert_eq!(&large[..8], b"\0\0\0\x01mdat");
             assert_eq!(u64::from_be_bytes(large[8..].try_into().unwrap()), (1 << 32) + 16);
             assert!(write_box_header(Vec::new(), *b"mdat", u64::MAX).is_err());
+        }
+
+        #[test]
+        fn relocates_chunk_offsets() {
+            let mut out = Vec::new();
+            write_relocated_offsets(&mut out, &[100, 120], 100, 140, 1 << 32).unwrap();
+            assert_eq!(&out[4..8], b"co64");
+            let mut offsets = Vec::new();
+            chunk_offsets(&out[8..], 24, true, |offset| {
+                offsets.push(offset);
+                Ok(())
+            })
+            .unwrap();
+            assert_eq!(offsets, [1 << 32, (1 << 32) + 20]);
+            assert!(write_relocated_offsets(Vec::new(), &[140], 100, 140, 0).is_err());
+            assert!(write_relocated_offsets(Vec::new(), &[101], 100, 140, u64::MAX).is_err());
         }
 
         #[test]
