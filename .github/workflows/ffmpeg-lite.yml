@@ -64,11 +64,12 @@ jobs:
           ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 6 -c:a aac -f hls -hls_time 2 -hls_list_size 0 hls/index.m3u8
           ./ffmpeg.exe -v error -i hls/index.m3u8 -c copy hls.m4a
           ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 6 -c:a aac -f dash -seg_duration 2 dash/index.mpd
-          # Use an absolute file URI to avoid Windows relative DASH base-path ambiguity.
-          dash_uri="file:///$(cygpath -am "$PWD/dash/index.mpd")"
+          # Use explicit file: base URLs and native Windows paths for local DASH.
           ls -l dash
+          dash_base="file:$(cygpath -am "$PWD/dash")/"
+          sed -i "s|<Period |<BaseURL>$dash_base</BaseURL>\n\t<Period |" dash/index.mpd
           cat dash/index.mpd
-          ./ffmpeg.exe -v error -protocol_whitelist file,crypto,data -i "$dash_uri" -c copy dash.m4a
+          ./ffmpeg.exe -v debug -protocol_whitelist file,crypto,data -i "$(cygpath -am "$PWD/dash/index.mpd")" -c copy dash.m4a
           for file in hls.m4a dash.m4a; do
             ./ffmpeg.exe -v error -i "$file" -f null -
             ./ffprobe.exe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file" | grep aac
