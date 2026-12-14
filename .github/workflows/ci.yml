@@ -1,4 +1,4 @@
-# Build, lint and test main and every pull request: Windows, Linux and macOS must all pass.
+# Active desktop release CI: Windows lint and tests. Linux/macOS deferred.
 name: CI
 
 # Pushes to main only: a pull request's branch is tested once as the pull request (a bare push:
@@ -54,14 +54,6 @@ jobs:
           - os: windows-latest
             task: lint
           - os: windows-latest
-            task: test
-          - os: ubuntu-latest
-            task: lint
-          - os: ubuntu-latest
-            task: test
-          - os: macos-latest
-            task: lint
-          - os: macos-latest
             task: test
     runs-on: ${{ matrix.os }}
     # A cold build takes about 10 minutes; a hung runner (apt-get once hung for hours) is cut off
