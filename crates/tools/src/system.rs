@@ -1,5 +1,6 @@
 //! Helpers installed by a Unix package manager or Homebrew (#452).
 
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
@@ -8,17 +9,21 @@ use crate::Installed;
 /// The usual package-manager folders (Homebrew on Apple silicon and on Intel, then the system's):
 /// an app opened from the Dock or Finder may not inherit the shell's PATH, so helpers are looked
 /// for there too, and a helper found there gets them on its PATH for its own tools (#659).
+#[cfg(unix)]
 pub(crate) const PACKAGE_DIRS: [&str; 3] = ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"];
 
 /// PATH first, then [`PACKAGE_DIRS`]. Discovery only reads metadata, never starts a helper on
 /// the UI thread.
 pub(crate) fn installed(name: &str) -> Option<Installed> {
     let path = std::env::var_os("PATH").unwrap_or_default();
-    find_in(
+    #[cfg(unix)]
+    let found = find_in(
         name,
         std::env::split_paths(&path).chain(PACKAGE_DIRS.map(PathBuf::from)),
-    )
-    .map(|exe| Installed {
+    );
+    #[cfg(windows)]
+    let found = find_in(&format!("{name}.exe"), std::env::split_paths(&path));
+    found.map(|exe| Installed {
         version: crate::SYSTEM.into(),
         exe,
     })
@@ -34,11 +39,17 @@ fn find_in(name: &str, dirs: impl IntoIterator<Item = PathBuf>) -> Option<PathBu
 
 fn runnable(exe: &Path) -> bool {
     // metadata follows package-manager symlinks and rejects broken ones.
-    exe.metadata()
-        .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+    #[cfg(unix)]
+    return exe.metadata().is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0);
+    #[cfg(windows)]
+    {
+        use std::io::Read;
+        let mut magic = [0u8; 2];
+        exe.is_file() && std::fs::File::open(exe).and_then(|mut f| f.read_exact(&mut magic)).is_ok() && magic == *b"MZ"
+    }
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 mod tests {
     use super::*;
 
@@ -88,5 +99,21 @@ mod tests {
             find_in("yt-dlp", dirs),
             Some(root.path().join("first/yt-dlp"))
         );
+    }
+}
+
+#[cfg(all(test, windows))]
+mod windows_tests {
+    use super::*;
+
+    #[test]
+    fn ignores_missing_and_non_pe_helpers() {
+        let root = tempfile::tempdir().unwrap();
+        let exe = root.path().join("ffmpeg.exe");
+        assert_eq!(find_in("ffmpeg.exe", [root.path().to_owned()]), None);
+        std::fs::write(&exe, b"invalid").unwrap();
+        assert_eq!(find_in("ffmpeg.exe", [root.path().to_owned()]), None);
+        std::fs::write(&exe, b"MZ").unwrap();
+        assert_eq!(find_in("ffmpeg.exe", [root.path().to_owned()]), Some(exe));
     }
 }
