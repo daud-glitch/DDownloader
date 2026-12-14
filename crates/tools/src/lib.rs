@@ -24,7 +24,7 @@ pub mod streams;
 /// Find subtitles: providers, matching, safe subtitle text.
 pub mod subtitles_find;
 // System helper discovery is for Linux and macOS; Windows keeps its verified managed copies.
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 mod system;
 pub mod update;
 pub mod video;
@@ -290,9 +290,9 @@ pub fn sum_for(sums: &str, name: &str) -> Option<[u8; 32]> {
 /// (`dir/yt-dlp/current.json`), if any and still there; on Linux and macOS, else the system's.
 pub fn installed(dir: &Path) -> Option<Installed> {
     let own = chosen::chosen(dir, chosen::Helper::YtDlp).or_else(|| own_ytdlp(dir));
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     return own.or_else(|| system::installed("yt-dlp"));
-    #[cfg(not(unix))]
+    #[cfg(not(any(unix, windows)))]
     own
 }
 
