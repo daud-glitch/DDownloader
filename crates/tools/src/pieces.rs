@@ -243,12 +243,16 @@ pub fn dash(format: &Value) -> Option<Vec<Piece>> {
 /// AES-128-CBC with `key` and `iv` over `data`, then its PKCS#7 padding taken off as yt-dlp's
 /// `unpad_pkcs7` does (by the last byte). None: not whole blocks, or no such key.
 pub fn decrypt(data: &[u8], key: &[u8; 16], iv: &[u8; 16]) -> Option<Vec<u8>> {
+    decrypt_owned(data.to_vec(), key, iv)
+}
+
+// Reuse the downloaded segment allocation rather than copying it before decryption.
+fn decrypt_owned(mut buf: Vec<u8>, key: &[u8; 16], iv: &[u8; 16]) -> Option<Vec<u8>> {
     use aws_lc_rs::cipher::{AES_128, DecryptingKey, DecryptionContext, UnboundCipherKey};
-    if data.is_empty() || !data.len().is_multiple_of(16) {
+    if buf.is_empty() || !buf.len().is_multiple_of(16) {
         return None;
     }
     let k = DecryptingKey::cbc(UnboundCipherKey::new(&AES_128, key).ok()?).ok()?;
-    let mut buf = data.to_vec();
     let n = k
         .decrypt(&mut buf, DecryptionContext::Iv128((*iv).into()))
         .ok()?
@@ -737,7 +741,7 @@ async fn fetch_piece(run: &Run, c: usize, i: usize, piece: &Piece) -> Result<(),
     let data = match &piece.key {
         Some(k) => {
             let key = key_of(run, &k.uri).await?;
-            decrypt(&body, &key, &k.iv)
+            decrypt_owned(body, &key, &k.iv)
                 .ok_or_else(|| PieceError::Dead("the piece can't be decrypted".into()))?
         }
         None => body,
@@ -881,6 +885,7 @@ mod tests {
             .unwrap();
         assert_ne!(sealed[..16], plain[..16]);
         assert_eq!(decrypt(&sealed, &key, &iv).unwrap(), plain);
+        assert_eq!(decrypt_owned(sealed.clone(), &key, &iv).unwrap(), plain);
         // The wrong IV spoils the first block only (CBC); not whole blocks: none.
         let wrong = decrypt(&sealed, &key, &sequence_iv(41)).unwrap();
         assert_ne!(wrong[..16], plain[..16]);
