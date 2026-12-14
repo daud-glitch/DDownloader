@@ -20,7 +20,7 @@ jobs:
           set -eux
           git clone --depth 1 --branch n7.1.3 https://github.com/FFmpeg/FFmpeg.git ffmpeg
           cd ffmpeg
-          ./configure --prefix="$PWD/out" --disable-debug --disable-doc --disable-ffplay --disable-avdevice --disable-postproc --disable-network --disable-autodetect --enable-small --enable-libmp3lame --enable-static --disable-shared --pkg-config-flags=--static
+          ./configure --prefix="$PWD/out" --disable-debug --disable-doc --disable-ffplay --disable-indevs --disable-outdevs --enable-indev=lavfi --disable-postproc --disable-network --disable-autodetect --enable-small --enable-libmp3lame --enable-static --disable-shared --pkg-config-flags=--static
           make -j4
           make install
           mkdir -p ../package
