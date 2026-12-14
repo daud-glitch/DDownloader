@@ -457,6 +457,54 @@ pub mod mp4 {
         out.write_all(&body)
     }
 
+    /// Write a version-one media header. Duration is in media ticks.
+    pub fn write_media_header(
+        mut out: impl std::io::Write,
+        timescale: u32,
+        duration: u64,
+    ) -> io::Result<()> {
+        if timescale == 0 {
+            return Err(invalid());
+        }
+        let mut body = [0u8; 36];
+        body[0] = 1;
+        body[20..24].copy_from_slice(&timescale.to_be_bytes());
+        body[24..32].copy_from_slice(&duration.to_be_bytes());
+        // ISO 639-2 "und" (undetermined).
+        body[32..34].copy_from_slice(&0x55c4u16.to_be_bytes());
+        write_box_header(&mut out, *b"mdhd", 36)?;
+        out.write_all(&body)
+    }
+
+    /// Write a version-one track header for an unrotated audio or video track.
+    /// Duration is in movie ticks; dimensions are integer pixels.
+    pub fn write_track_header(
+        mut out: impl std::io::Write,
+        id: u32,
+        duration: u64,
+        dimensions: Option<(u16, u16)>,
+    ) -> io::Result<()> {
+        if id == 0 || dimensions.is_some_and(|(w, h)| w == 0 || h == 0) {
+            return Err(invalid());
+        }
+        let mut body = [0u8; 96];
+        body[0] = 1;
+        body[3] = 7;
+        body[20..24].copy_from_slice(&id.to_be_bytes());
+        body[28..36].copy_from_slice(&duration.to_be_bytes());
+        if let Some((w, h)) = dimensions {
+            body[88..92].copy_from_slice(&(u32::from(w) << 16).to_be_bytes());
+            body[92..96].copy_from_slice(&(u32::from(h) << 16).to_be_bytes());
+        } else {
+            body[48..50].copy_from_slice(&0x100u16.to_be_bytes());
+        }
+        body[52..56].copy_from_slice(&0x10000u32.to_be_bytes());
+        body[68..72].copy_from_slice(&0x10000u32.to_be_bytes());
+        body[84..88].copy_from_slice(&0x40000000u32.to_be_bytes());
+        write_box_header(&mut out, *b"tkhd", 96)?;
+        out.write_all(&body)
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -628,6 +676,23 @@ pub mod mp4 {
                 duration: 1 << 40,
             });
             assert!(write_movie_header(Vec::new(), 0, 1, 2).is_err());
+        }
+
+        #[test]
+        fn writes_track_and_media_headers() {
+            let mut out = Vec::new();
+            write_media_header(&mut out, 48000, 96000).unwrap();
+            let mut reader = Cursor::new(out);
+            let a = atom(&mut reader, 0, 44).unwrap();
+            assert_eq!(a.kind, *b"mdhd");
+            assert_eq!(timing(&mut reader, &a).unwrap().duration, 96000);
+            let mut out = Vec::new();
+            write_track_header(&mut out, 2, 2000, Some((1920, 1080))).unwrap();
+            assert_eq!(out.len(), 104);
+            assert_eq!(&out[4..8], b"tkhd");
+            assert_eq!(&out[28..32], &2u32.to_be_bytes());
+            assert_eq!(&out[96..100], &(1920u32 << 16).to_be_bytes());
+            assert!(write_track_header(Vec::new(), 0, 1, None).is_err());
         }
 
         #[test]
