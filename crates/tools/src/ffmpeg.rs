@@ -62,9 +62,9 @@ fn best_build(release: &Release) -> Option<&Asset> {
 /// own. Its `exe` is `ffmpeg(.exe)`; yt-dlp is given its folder.
 pub fn installed(dir: &Path) -> Option<Installed> {
     let own = crate::chosen::chosen(dir, crate::chosen::Helper::Ffmpeg).or_else(|| own(dir));
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     return own.or_else(|| crate::system::installed("ffmpeg"));
-    #[cfg(not(unix))]
+    #[cfg(not(any(unix, windows)))]
     own
 }
 
