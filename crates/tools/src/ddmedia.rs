@@ -433,6 +433,30 @@ pub mod mp4 {
         Ok(())
     }
 
+    /// Write a version-1 movie header with a 64-bit duration and identity matrix.
+    pub fn write_movie_header(
+        mut out: impl std::io::Write,
+        timescale: u32,
+        duration: u64,
+        next_track: u32,
+    ) -> io::Result<()> {
+        if timescale == 0 || next_track == 0 {
+            return Err(invalid());
+        }
+        let mut body = [0u8; 112];
+        body[0] = 1;
+        body[20..24].copy_from_slice(&timescale.to_be_bytes());
+        body[24..32].copy_from_slice(&duration.to_be_bytes());
+        body[32..36].copy_from_slice(&0x10000u32.to_be_bytes());
+        body[36..38].copy_from_slice(&0x100u16.to_be_bytes());
+        body[48..52].copy_from_slice(&0x10000u32.to_be_bytes());
+        body[64..68].copy_from_slice(&0x10000u32.to_be_bytes());
+        body[80..84].copy_from_slice(&0x40000000u32.to_be_bytes());
+        body[108..112].copy_from_slice(&next_track.to_be_bytes());
+        write_box_header(&mut out, *b"mvhd", body.len() as u64)?;
+        out.write_all(&body)
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -589,6 +613,21 @@ pub mod mp4 {
             assert_eq!(offsets, [1 << 32, (1 << 32) + 20]);
             assert!(write_relocated_offsets(Vec::new(), &[140], 100, 140, 0).is_err());
             assert!(write_relocated_offsets(Vec::new(), &[101], 100, 140, u64::MAX).is_err());
+        }
+
+        #[test]
+        fn writes_movie_header() {
+            let mut out = Vec::new();
+            write_movie_header(&mut out, 1000, 1 << 40, 3).unwrap();
+            assert_eq!(out.len(), 120);
+            assert_eq!(&out[4..8], b"mvhd");
+            let mut reader = Cursor::new(out);
+            let a = atom(&mut reader, 0, 120).unwrap();
+            assert_eq!(timing(&mut reader, &a).unwrap(), Timing {
+                timescale: 1000,
+                duration: 1 << 40,
+            });
+            assert!(write_movie_header(Vec::new(), 0, 1, 2).is_err());
         }
 
         #[test]
