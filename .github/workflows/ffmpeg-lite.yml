@@ -1,0 +1,45 @@
+name: FFmpeg Lite
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: git make diffutils mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-lame mingw-w64-ucrt-x86_64-pkgconf
+      - name: Build LGPL media tools
+        run: |
+          set -eux
+          git clone --depth 1 --branch n7.1.3 https://github.com/FFmpeg/FFmpeg.git ffmpeg
+          cd ffmpeg
+          ./configure --prefix="$PWD/out" --disable-debug --disable-doc --disable-ffplay --disable-avdevice --disable-postproc --disable-network --disable-autodetect --enable-small --enable-libmp3lame --enable-static --disable-shared --pkg-config-flags=--static
+          make -j4
+          make install
+          mkdir -p ../package
+          cp out/bin/ffmpeg.exe out/bin/ffprobe.exe ../package/
+          cp COPYING.LGPLv2.1 ../package/
+          git rev-parse HEAD > ../package/source-commit.txt
+          cp config.h ../package/
+          cd ../package
+          ./ffmpeg.exe -version
+          ./ffprobe.exe -version
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 1 -c:a libmp3lame test.mp3
+          ./ffprobe.exe -v error -show_streams test.mp3
+          ./ffmpeg.exe -v error -f lavfi -i testsrc2=size=320x240:rate=25 -t 1 -c:v mpeg4 video.mp4
+          ./ffmpeg.exe -v error -i video.mp4 -i test.mp3 -c:v copy -c:a aac merged.mp4
+          ./ffmpeg.exe -v error -i merged.mp4 -f null -
+          rm test.mp3 video.mp4 merged.mp4
+          sha256sum *.exe > SHA256SUMS
+          du -h *.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-lite-experimental
+          path: package/
