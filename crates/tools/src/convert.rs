@@ -290,6 +290,7 @@ pub fn convert(job: &Job, progress: &dyn Fn(f32), stop: &AtomicBool) -> Result<D
     }
     let temp = temp_path(&job.dir, &name);
     let mut last = ConvertError::Failed("ffmpeg could not convert it".into());
+    let mut missing = None;
     for (k, encoder) in order.iter().enumerate() {
         let plan = plan(job.target, &media, *encoder)?;
         match run(job, &media, &plan, &temp, progress, stop) {
@@ -316,7 +317,14 @@ pub fn convert(job: &Job, progress: &dyn Fn(f32), stop: &AtomicBool) -> Result<D
                     && plan.encoder.is_some()
                     && k + 1 < order.len();
                 if !again {
-                    return Err(e);
+                    return Err(if matches!(e, ConvertError::Failed(_)) && !e.needs_other_build() {
+                        missing.unwrap_or(e)
+                    } else {
+                        e
+                    });
+                }
+                if e.needs_other_build() {
+                    missing = Some(ConvertError::Failed(e.to_string()));
                 }
                 last = e;
             }
