@@ -37,7 +37,20 @@ jobs:
           ./ffmpeg.exe -v error -f lavfi -i testsrc2=size=320x240:rate=25 -t 1 -c:v mpeg4 video.mp4
           ./ffmpeg.exe -v error -i video.mp4 -i test.mp3 -c:v copy -c:a aac merged.mp4
           ./ffmpeg.exe -v error -i merged.mp4 -f null -
-          rm test.mp3 video.mp4 merged.mp4
+          ./ffmpeg.exe -v error -i test.mp3 -c:a flac test.flac
+          ./ffmpeg.exe -v error -i test.flac -c:a aac test.m4a
+          ./ffmpeg.exe -v error -i merged.mp4 -c copy merged.mkv
+          ./ffmpeg.exe -v error -i merged.mkv -f null -
+          rm test.mp3 video.mp4 merged.mp4 test.flac test.m4a merged.mkv
+          # Stream-copy at high resolutions, without requiring a GPU or long encodes.
+          for size in 3840x2160 7680x4320; do
+            ./ffmpeg.exe -v error -f lavfi -i "color=size=$size:rate=1" -frames:v 1 -c:v mpeg4 high.mp4
+            ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 1 -c:a aac high.m4a
+            ./ffmpeg.exe -v error -i high.mp4 -i high.m4a -map 0:v:0 -map 1:a:0 -c copy high-merged.mp4
+            test "$(./ffprobe.exe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x high-merged.mp4 | tr -d '\r')" = "$size"
+            ./ffprobe.exe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 high-merged.mp4 | grep aac
+            rm high.mp4 high.m4a high-merged.mp4
+          done
           sha256sum *.exe > SHA256SUMS
           du -h *.exe
       - uses: actions/upload-artifact@v4
