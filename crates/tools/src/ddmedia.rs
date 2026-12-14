@@ -580,6 +580,33 @@ pub mod mp4 {
         Ok((single(&mut video, *b"vide")?, single(&mut audio, *b"soun")?))
     }
 
+    /// Stream two media payloads into one mdat, returning the payload offsets.
+    /// The caller must relocate both tracks' chunk tables to these offsets.
+    pub fn write_combined_media(
+        mut video: impl Read,
+        video_len: u64,
+        mut audio: impl Read,
+        audio_len: u64,
+        mut out: impl std::io::Write,
+        start: u64,
+    ) -> io::Result<(u64, u64)> {
+        if video_len == 0 || audio_len == 0 {
+            return Err(invalid());
+        }
+        let total = video_len.checked_add(audio_len).ok_or_else(invalid)?;
+        let header = if total <= u64::from(u32::MAX) - 8 { 8 } else { 16 };
+        let first = start.checked_add(header).ok_or_else(invalid)?;
+        let second = first.checked_add(video_len).ok_or_else(invalid)?;
+        second.checked_add(audio_len).ok_or_else(invalid)?;
+        write_box_header(&mut out, *b"mdat", total)?;
+        if io::copy(&mut (&mut video).take(video_len), &mut out)? != video_len
+            || io::copy(&mut (&mut audio).take(audio_len), &mut out)? != audio_len
+        {
+            return Err(invalid());
+        }
+        Ok((first, second))
+    }
+
     fn track(r: &mut (impl Read + Seek), a: &Atom) -> io::Result<Track> {
         let mut pos = a.body;
         let mut id = None;
@@ -814,6 +841,16 @@ pub mod mp4 {
             assert_eq!(v, a);
             assert_eq!(v.duration, 2000);
             assert!(merge_preflight(Cursor::new(&audio), Cursor::new(&video)).is_err());
+        }
+
+        #[test]
+        fn combines_media_payloads() {
+            let mut out = Vec::new();
+            let offsets = write_combined_media(&b"abc"[..], 3, &b"de"[..], 2, &mut out, 24)
+                .unwrap();
+            assert_eq!(offsets, (32, 35));
+            assert_eq!(&out, b"\x00\x00\x00\x0dmdatabcde");
+            assert!(write_combined_media(&b"a"[..], 2, &b"b"[..], 1, Vec::new(), 0).is_err());
         }
 
         #[test]
