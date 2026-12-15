@@ -2,7 +2,7 @@ name: Release signing key check
 
 on:
   push:
-    branches: [rebrand-binaries]
+    branches: [rebrand-binaries, integrate/rebrand-media]
     paths:
       - "crates/tools/keys/mdm-release.asc"
       - "tools/release/hosting_feed.py"
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   verify:
-    if: github.ref == 'refs/heads/rebrand-binaries'
+    if: github.ref == 'refs/heads/rebrand-binaries' || github.ref == 'refs/heads/integrate/rebrand-media'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

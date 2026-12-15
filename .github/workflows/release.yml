@@ -236,6 +236,18 @@ jobs:
           python tools/installer/symbols.py windows-x64 $v target/dist @exes
           if ($LASTEXITCODE) { throw "symbols failed" }
 
+      # build.ps1 wrote SHA256SUMS before symbols.py added the symbols zip: refresh every package hash.
+      - name: Refresh SHA256SUMS
+        shell: pwsh
+        run: |
+          $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+          $dist = "target/dist"
+          $files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "DDownloader-$v-*" } | Sort-Object Name
+          if ($files.Count -lt 1) { throw "no DDownloader-$v-* packages in $dist" }
+          $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
+            Set-Content -Encoding ascii (Join-Path $dist "SHA256SUMS.txt")
+          Get-Content (Join-Path $dist "SHA256SUMS.txt")
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: windows
