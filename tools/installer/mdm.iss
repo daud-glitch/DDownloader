@@ -88,7 +88,7 @@ AppPublisher=Muhammad Daud
 AppPublisherURL=https://www.ddownloader.tech
 AppSupportURL=https://www.ddownloader.tech/help/
 AppUpdatesURL=https://www.ddownloader.tech/download.html
-AppCopyright=Copyright (C) 2026 Muhammad Daud and contributors
+AppCopyright=Copyright (C) 2026 Muhammad Daud
 DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -133,6 +133,7 @@ ChangesAssociations=yes
 CloseApplications=yes
 VersionInfoVersion={#AppVersion}
 VersionInfoCompany=Muhammad Daud
+VersionInfoCopyright=Copyright (C) 2026 Muhammad Daud
 VersionInfoDescription={#AppName} setup
 VersionInfoProductName={#AppName}
 #ifdef Sign
