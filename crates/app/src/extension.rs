@@ -708,9 +708,9 @@ fn seen_text(s: &mdm_ipc::extension::Seen) -> String {
             crate::i18n::t("{browser}: the extension {version} from the Chrome Web Store connected")
         }
         // i18n: a check of Test browser integration: {browser} is a browser's name, {version} the extension's version number; this copy was loaded by hand from DDownloader's own folder (Load unpacked)
-        (false, "unpacked") => {
-            crate::i18n::t("{browser}: the extension {version} loaded from DDownloader's folder connected")
-        }
+        (false, "unpacked") => crate::i18n::t(
+            "{browser}: the extension {version} loaded from DDownloader's folder connected",
+        ),
         // i18n: a check of Test browser integration: {browser} is a browser's name, {version} the extension's version number
         (false, _) => crate::i18n::t("{browser}: the extension {version} connected"),
     };

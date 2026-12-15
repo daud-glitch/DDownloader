@@ -50,7 +50,9 @@ impl GalleryGet {
             )
         });
         let tool = mdm_tools::gallery::installed(&dir).ok_or_else(|| match &old {
-            Some(why) => anyhow::anyhow!("{why}; run install-gallery-dl for DDownloader's own copy"),
+            Some(why) => {
+                anyhow::anyhow!("{why}; run install-gallery-dl for DDownloader's own copy")
+            }
             None => anyhow::anyhow!("gallery-dl is not installed: run install-gallery-dl"),
         })?;
         if let Some(why) = &old {

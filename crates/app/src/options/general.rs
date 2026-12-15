@@ -341,7 +341,8 @@ impl OptionsDialog {
             |label: &str| winui::buttons_to_right(&p, 392.0, 0.0, &[(label, 73.0)], 160.0)[0];
         let keys_at = fit_right("Keys...");
         // i18n: Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDownloader download it
-        let label = crate::i18n::t("Keys that leave a link to the browser, or give it to DDownloader");
+        let label =
+            crate::i18n::t("Keys that leave a link to the browser, or give it to DDownloader");
         // Inside the browsers' group box: it starts no further out than the group's frame.
         let (rect, cut) = winui::text_right_within(
             &p,

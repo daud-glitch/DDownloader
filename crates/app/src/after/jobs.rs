@@ -481,7 +481,9 @@ pub fn convert_words(e: &ConvertError) -> String {
         ConvertError::NotSmaller => t("This video is as small as it gets: the original is kept"),
         ConvertError::Stopped => CopyError::Stopped.words(),
         // i18n: why a file couldn't be converted: it isn't a video or sound file ffmpeg reads (damaged, or another kind)
-        ConvertError::Unreadable(_) => t("This file isn't a video or sound file DDownloader can read"),
+        ConvertError::Unreadable(_) => {
+            t("This file isn't a video or sound file DDownloader can read")
+        }
         ConvertError::Failed(why) | ConvertError::Io(why) => why.clone(),
     }
 }

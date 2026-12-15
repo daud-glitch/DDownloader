@@ -196,7 +196,10 @@ impl OptionsDialog {
             ),
             Some(Status::Listening(_)) if lan_only => (
                 // i18n: Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDownloader as they are
-                crate::i18n::t("LAN Boost is on: only your paired DDownloader apps can reach DDownloader.").to_owned(),
+                crate::i18n::t(
+                    "LAN Boost is on: only your paired DDownloader apps can reach DDownloader.",
+                )
+                .to_owned(),
                 true,
             ),
             Some(Status::Listening(_)) => (

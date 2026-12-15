@@ -161,7 +161,9 @@ impl Http {
         let (status, body, retry_after) = self.send(ServiceKind::RealDebrid, req).await?;
         if (200..300).contains(&status) {
             return serde_json::from_slice(&body).map_err(|_| {
-                Fault::Service(ServiceFault::Other("an answer DDownloader can't read".into()))
+                Fault::Service(ServiceFault::Other(
+                    "an answer DDownloader can't read".into(),
+                ))
             });
         }
         let f = fault(status, &body, retry_after);

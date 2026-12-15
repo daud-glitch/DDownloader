@@ -391,7 +391,9 @@ fn failed(name: &str, e: &Error) -> String {
             crate::i18n::t("7z and RAR archives need 7-Zip, which isn't installed").to_owned()
         }
         // i18n: why an archive wasn't extracted (after "Couldn't extract {name}: ")
-        Error::Unsupported => crate::i18n::t("it is not an archive DDownloader extracts").to_owned(),
+        Error::Unsupported => {
+            crate::i18n::t("it is not an archive DDownloader extracts").to_owned()
+        }
         // i18n: why an archive wasn't extracted (after "Couldn't extract {name}: ")
         Error::Cancelled => crate::i18n::t("it was stopped").to_owned(),
         Error::Io(e) => crate::errors::describe(&mdm_engine::Error::Io(Arc::new(

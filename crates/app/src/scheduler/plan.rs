@@ -55,8 +55,9 @@ impl Scheduler {
             on && crate::network::CAN_TELL,
         );
         if !crate::network::CAN_TELL {
-            let why =
-                crate::i18n::t("Not on this system yet: DDownloader can't tell a metered connection here");
+            let why = crate::i18n::t(
+                "Not on this system yet: DDownloader can't tell a metered connection here",
+            );
             metered.on_hover_text(why).on_disabled_hover_text(why);
         }
         winui::etched_h(&p, o.x + 239.0, o.y + 76.0, 388.0);

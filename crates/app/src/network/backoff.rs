@@ -378,7 +378,10 @@ mod tests {
             delay_during < 0.08,
             "the delay stays near the target: {delay_during:.3} s"
         );
-        assert!(ddm_after > 0.95, "DDownloader takes the line back: {ddm_after:.3}");
+        assert!(
+            ddm_after > 0.95,
+            "DDownloader takes the line back: {ddm_after:.3}"
+        );
     }
 
     /// A line whose buffer never holds the target's worth: the delay never rises, DDownloader is never

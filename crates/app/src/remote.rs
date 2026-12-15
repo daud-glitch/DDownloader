@@ -111,7 +111,9 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on a phone): codes were tried too fast
     crate::i18n::mark("Wait a moment, then try again."),
     // i18n: remote control page (on a phone): DDownloader can't be reached while pairing
-    crate::i18n::mark("DDownloader does not answer. Check that it is running and on the same network."),
+    crate::i18n::mark(
+        "DDownloader does not answer. Check that it is running and on the same network.",
+    ),
     // i18n: remote control page (on a phone): DDownloader can't be reached now; the page keeps trying by itself
     crate::i18n::mark("DDownloader does not answer. Trying again..."),
     // i18n: remote control page (on a phone): free disk space on the computer; {size} e.g. "120 GB"
@@ -167,7 +169,9 @@ const PAGE: &[&str] = &[
         "DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.",
     ),
     // i18n: remote control page (on a phone): the phone offers to install DDownloader's page as an app; "Share" and "DDownloader" as the phone shows them
-    crate::i18n::mark("Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader."),
+    crate::i18n::mark(
+        "Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.",
+    ),
     // i18n: remote control page (on a phone): button: install DDownloader's page as an app on the phone
     crate::i18n::mark("Install"),
     // i18n: remote control page (on an Android phone that trusts DDownloader): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
@@ -205,7 +209,9 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on an iPhone): the other way to send a link; "Paste" is the page's button
     crate::i18n::mark("Or copy a link in any app, open this page and tap Paste."),
     // i18n: remote control page (opened on a computer): what sends links there
-    crate::i18n::mark("On a computer, DDownloader's browser extension sends links and videos to DDownloader."),
+    crate::i18n::mark(
+        "On a computer, DDownloader's browser extension sends links and videos to DDownloader.",
+    ),
     // i18n: remote control page (on a phone): button closing a window
     crate::i18n::mark("Done"),
     // i18n: remote control page (on a phone): the clipboard is empty

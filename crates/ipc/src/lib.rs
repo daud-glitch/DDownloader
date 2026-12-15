@@ -331,7 +331,8 @@ struct Envelope {
 /// log's detail (`LOG`), native Wayland (`WAYLAND`). Developers' and tests' switches keep their
 /// `MDM_` names only.
 pub fn env_var_os(name: &str) -> Option<std::ffi::OsString> {
-    std::env::var_os(format!("DDownloader_{name}")).or_else(|| std::env::var_os(format!("MDM_{name}")))
+    std::env::var_os(format!("DDownloader_{name}"))
+        .or_else(|| std::env::var_os(format!("MDM_{name}")))
 }
 
 /// [`env_var_os`] as text (None when it isn't valid Unicode).

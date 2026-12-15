@@ -120,10 +120,8 @@ fn a_magnet_handed_over_while_add_torrent_is_open_opens_after_it() {
     let opened = "window opened: add-torrent";
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         wait_for(&mut app, data, "window opened: main", 1, wait);
-        let first =
-            "magnet:?xt=urn:btih:5b4f0c3a9e1d27f86c0b3a4e9d1f2a7c6e8b0d14&dn=DDownloader%20test%201";
-        let second =
-            "magnet:?xt=urn:btih:7c1e9a2b4d6f8e0a1c3b5d7f9e2a4c6b8d0f1e23&dn=DDownloader%20test%202";
+        let first = "magnet:?xt=urn:btih:5b4f0c3a9e1d27f86c0b3a4e9d1f2a7c6e8b0d14&dn=DDownloader%20test%201";
+        let second = "magnet:?xt=urn:btih:7c1e9a2b4d6f8e0a1c3b5d7f9e2a4c6b8d0f1e23&dn=DDownloader%20test%202";
         second_launch(data, &[first]);
         wait_for(&mut app, data, opened, 1, wait);
         // Its first frames drawn (a close asked before then isn't seen by the window yet).
