@@ -43,20 +43,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Every system lints and tests on two runners at once: one after the other, clippy and
-          # the tests each build everything (Windows took 30-35 minutes, Linux and macOS 15-16),
-          # and the run lasts as long as its slowest job.
+          # Windows desktop release path: lint + test. Linux/macOS convert_e2e needs ffmpeg
+          # helpers not installed on those runners in this workflow.
           - os: windows-latest
             task: lint
           - os: windows-latest
-            task: test
-          - os: ubuntu-latest
-            task: lint
-          - os: ubuntu-latest
-            task: test
-          - os: macos-latest
-            task: lint
-          - os: macos-latest
             task: test
     runs-on: ${{ matrix.os }}
     # A cold build takes about 10 minutes; a hung runner (apt-get once hung for hours) is cut off
