@@ -769,7 +769,7 @@
 #. the download list's Time left column of a download waiting for the data plan's cheap hours; {time} when they start (22:00)
 #. {time} = a time of day (keep the braces as they are)
 	At {time}	At {time}
-#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. Site grabber: a file type to collect
 #. Link grabber: a filter button: links to sound files (music)
 #. the DDownloader Player's right-click menu: the submenu of the video's sound tracks
@@ -909,11 +909,11 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Brunei	Brunei
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video
 #. the trailing ... means it is still going on: keep it
 	Buffering...	Buffering...
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video: {percent} of the wait done
 	Buffering... {percent}	Buffering... {percent}
 #. text in countries.rs
@@ -1023,7 +1023,7 @@
 #. text in the Scheduler window
 #. link after "Windows' power options don't allow wake timers": opens Power Options' advanced settings, where it can be changed
 	Change	Change
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the video's chapters
 	Chapters	Chapters
 #. text in network.rs; text in the Scheduler window
@@ -1447,6 +1447,8 @@
 #. text in the Options window
 #. a date's order: day first (30/10/2026)
 	Day, month, year	Day, month, year
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+	DDownloader	DDownloader
 #. text in gallerydlg.rs
 	DDownloader can download this gallery's files.	DDownloader can download this gallery's files.
 #. text in the Options window
@@ -1455,6 +1457,9 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed (headline); {folder} is DDownloader's folder, like "C:\\Program Files\\DDownloader"
 	DDownloader can't change its folder ({folder}).	DDownloader can't change its folder ({folder}).
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+	DDownloader can't open its window: this system lacks {libraries}.	DDownloader can't open its window: this system lacks {libraries}.
 #. text in gallerydlg.rs
 	DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).	DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).
 #. text in the Download video window
@@ -1463,6 +1468,9 @@
 #. text in remote.rs
 #. remote control page (on a phone): the address typed isn't one DDownloader downloads (not http, https, ftp or magnet)
 	DDownloader cannot download this address.	DDownloader cannot download this address.
+#. text in crashui.rs
+#. crash report window heading: DDownloader crashed and is gone
+	DDownloader closed unexpectedly	DDownloader closed unexpectedly
 #. text in remote.rs
 #. remote control page (on a phone): adding a download failed
 	DDownloader could not add it.	DDownloader could not add it.
@@ -1479,6 +1487,8 @@
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options; {browser} = its name, {error} = yt-dlp's words
 #. {error} = an error message (keep the braces as they are)
 	DDownloader couldn't read {browser}'s cookies: {error}	DDownloader couldn't read {browser}'s cookies: {error}
+#. text in crashui.rs
+	DDownloader crash report	DDownloader crash report
 #. text in remote.rs
 #. remote control page (on a phone): DDownloader can't be reached while pairing
 	DDownloader does not answer. Check that it is running and on the same network.	DDownloader does not answer. Check that it is running and on the same network.
@@ -1486,21 +1496,43 @@
 #. remote control page (on a phone): DDownloader can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
 	DDownloader does not answer. Trying again...	DDownloader does not answer. Trying again...
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
+	DDownloader downloads this file in order while you watch or listen.	DDownloader downloads this file in order while you watch or listen.
 #. text in the Download video window
 #. the Download video window: the browser chosen in Options has no cookies on this computer (not installed, or another profile); {browser} = its name
 	DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.
 #. text in remote.rs
 #. remote control page (on a phone): what was shared holds no address DDownloader downloads
 	DDownloader found no link in what was shared.	DDownloader found no link in what was shared.
+#. text in crashui.rs
+#. crash report window heading: an internal error, DDownloader still running
+	DDownloader hit an internal error	DDownloader hit an internal error
 #. text in remote.rs
 #. remote control page (on a phone): DDownloader is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
 	DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.	DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.
 #. text in remote.rs
 #. remote control page (on a phone): a magnet link shared was added; DDownloader reads the torrent's files first
 	DDownloader is reading the torrent: it joins the list in a moment.	DDownloader is reading the torrent: it joins the list in a moment.
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+	DDownloader is running the queue "{queue}"	DDownloader is running the queue "{queue}"
+#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. Options → Archives: group box title: DDownloader's own video and sound player
+	DDownloader Player	DDownloader Player
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window when it couldn't be installed, with the reason
+#. {error} = an error message (keep the braces as they are)
+	DDownloader Player couldn't be installed: {error}	DDownloader Player couldn't be installed: {error}
 #. text in remote.rs
 #. remote control page (on a phone): no pairing code is shown in DDownloader; "Pair a device" is DDownloader's button
 	DDownloader shows no code now. Click Pair a device there first.	DDownloader shows no code now. Click Pair a device there first.
+#. text in crashui.rs
+#. crash report window heading: DDownloader's window doesn't answer (frozen)
+	DDownloader stopped responding	DDownloader stopped responding
+#. text in crashui.rs
+	DDownloader stopped responding for a while	DDownloader stopped responding for a while
 #. text in extension.rs
 #. a check of Test browser integration: Options → General → Take downloads from web browsers is ticked
 	DDownloader takes downloads from web browsers	DDownloader takes downloads from web browsers
@@ -1512,48 +1544,16 @@
 #. text in remote.rs
 #. remote control page (on a phone): after "Ask for the quality next time"
 	DDownloader will ask for the quality of the next video.	DDownloader will ask for the quality of the next video.
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates: headline when a new version is out; {version} like "2.0.2"
+#. {version} = a version number (keep the braces as they are)
+	DDownloader {version} is available	DDownloader {version} is available
 #. text in the Options window
 #. Options → General: label before Edit...: which of DDownloader's commands the browsers' right-click menu shows
 	DDownloader's commands in the browsers' right-click menu	DDownloader's commands in the browsers' right-click menu
 #. text in the Options window
 #. Options → General: label before Edit...: DDownloader's download button over videos and sound players in web pages
 	DDownloader's download button over videos in browsers	DDownloader's download button over videos in browsers
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	DDownloader	DDownloader
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-	DDownloader can't open its window: this system lacks {libraries}.	DDownloader can't open its window: this system lacks {libraries}.
-#. text in crashui.rs
-#. crash report window heading: DDownloader crashed and is gone
-	DDownloader closed unexpectedly	DDownloader closed unexpectedly
-#. text in crashui.rs
-	DDownloader crash report	DDownloader crash report
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
-#. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
-	DDownloader downloads this file in order while you watch or listen.	DDownloader downloads this file in order while you watch or listen.
-#. text in crashui.rs
-#. crash report window heading: an internal error, DDownloader still running
-	DDownloader hit an internal error	DDownloader hit an internal error
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-	DDownloader is running the queue "{queue}"	DDownloader is running the queue "{queue}"
-#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
-#. Options → Archives: group box title: DDownloader's own video and sound player
-	DDownloader Player	DDownloader Player
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
-#. the DDownloader Player window when it couldn't be installed, with the reason
-#. {error} = an error message (keep the braces as they are)
-	DDownloader Player couldn't be installed: {error}	DDownloader Player couldn't be installed: {error}
-#. text in crashui.rs
-#. crash report window heading: DDownloader's window doesn't answer (frozen)
-	DDownloader stopped responding	DDownloader stopped responding
-#. text in crashui.rs
-	DDownloader stopped responding for a while	DDownloader stopped responding for a while
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: headline when a new version is out; {version} like "2.0.2"
-#. {version} = a version number (keep the braces as they are)
-	DDownloader {version} is available	DDownloader {version} is available
 #. text in helpers.rs
 #. Video helpers: {version} = the version of DDownloader's own copy
 #. {version} = a version number (keep the braces as they are)
@@ -2155,7 +2155,7 @@
 #. window title in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the DDownloader Player)
 	Find subtitles	Find subtitles
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
 #. the trailing ... means it is still going on: keep it
 	Find subtitles...	Find subtitles...
@@ -2298,7 +2298,7 @@
 	From {site}	From {site}
 #. text in the Batch download window
 	From:	From:
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the video fills the screen (ticked while it does)
 	Full screen	Full screen
 #. text in countries.rs
@@ -2577,10 +2577,10 @@
 #. text in remote.rs
 #. remote control page (on a phone): the phone offers to install DDownloader's page as an app; "Share" and "DDownloader" as the phone shows them
 	Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.	Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
 	Install DDownloader Player to play this.	Install DDownloader Player to play this.
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
 	Install DDownloader Player to play this. Your system asks for your password.	Install DDownloader Player to play this. Your system asks for your password.
 #. link (opens a web page) in extension.rs
@@ -2589,10 +2589,10 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 	Install it from Download page.	Install it from Download page.
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
 	Install it with Homebrew (brew install mpv), then press Play again.	Install it with Homebrew (brew install mpv), then press Play again.
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on Linux when DDownloader can't install the system's package itself: "mpv" is the package's name, not translated
 	Install the "mpv" package, then press Play again.	Install the "mpv" package, then press Play again.
 #. button in gallerydlg.rs
@@ -2601,7 +2601,7 @@
 #. text in unix.rs
 #. Linux, after a missing library's name, on a distribution DDownloader doesn't know
 	Install what's missing from your distribution's packages.	Install what's missing from your distribution's packages.
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window while it is installed; a percentage may follow
 #. the trailing ... means it is still going on: keep it
 	Installing DDownloader Player...	Installing DDownloader Player...
@@ -2672,7 +2672,6 @@
 #. in the empty download list of a grabber project's node, while it explores its site
 	It is exploring its site now. Open it to see how far it is.	It is exploring its site now. Open it to see how far it is.
 #. text in extracting archives (a download's log, the Archive password window)
-#. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 	it is not an archive DDownloader extracts	it is not an archive DDownloader extracts
 #. text in network.rs
 #. "Why is it slow?" headline
@@ -2784,7 +2783,7 @@
 #. message or event log entry in the main window
 #. event log entry: a torrent watched without saving was kept (Keep it): it becomes a normal download in the usual folder
 	Kept	Kept
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. shown on the DDownloader Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
 	Kept in your downloads	Kept in your downloads
 #. text in the Add torrent window
@@ -2796,7 +2795,6 @@
 #. window title: the keys that force or prevent downloading with DDownloader
 	Keys	Keys
 #. text in the Options window
-#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDownloader download it
 	Keys that leave a link to the browser, or give it to DDownloader	Keys that leave a link to the browser, or give it to DDownloader
 #. button in the Options window
 #. the trailing ... means it opens a window: keep it
@@ -3386,7 +3384,7 @@
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. {time} = a time of day (keep the braces as they are)
 	No connection. Next try {time}.	No connection. Next try {time}.
-#. text in torrent downloads; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in torrent downloads; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. an error: the app has no folder for its own data
 	no data folder	no data folder
 #. text in torrent downloads
@@ -3575,7 +3573,7 @@
 	Not found. Next try {time}.	Not found. Next try {time}.
 #. value in a column's filter list in the download list
 	Not in a queue	Not in a queue
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
 	not installed	not installed
 #. text in helpers.rs
@@ -3588,11 +3586,12 @@
 #. Options → General → Download panels: before a number of seconds: the button doesn't show over a video or sound shorter than that (0: any length)
 	Not on media shorter than (seconds):	Not on media shorter than (seconds):
 #. text in the Options window; text in the Scheduler window
+#. tooltip of the greyed metered-connection setting (Options → Connection) on macOS
 	Not on this system yet: DDownloader can't tell a metered connection here	Not on this system yet: DDownloader can't tell a metered connection here
 #. text in a dialog box
 #. tooltip of the greyed "Only while I'm using the computer" (Speed Limiter settings) on Linux and macOS
 	Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time	Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. shown briefly on the DDownloader Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
 	Not saved. Press K to keep it.	Not saved. Press K to keep it.
 #. message or event log entry in the main window
@@ -3896,16 +3895,14 @@
 #. text in remote.rs
 #. remote control page (on a phone): a link shared before this phone was paired
 	Pair this phone with DDownloader first: the link goes once it is paired.	Pair this phone with DDownloader first: the link goes once it is paired.
-#. window title in the Options window
+#. window title in the Options window; text in remote.rs
 #. window title: Options → Remote → Pair with DDownloader... (LAN Boost: pairs this DDownloader with another computer's DDownloader on the home network; keep DDownloader as it is)
+#. remote control page (on a phone): title of the pairing screen
 	Pair with DDownloader	Pair with DDownloader
 #. button in the Options window
 #. Options → Remote button: pairs this DDownloader with another computer's DDownloader on the home network (LAN Boost); keep DDownloader as it is
 #. the trailing ... means it opens a window: keep it
 	Pair with DDownloader...	Pair with DDownloader...
-#. text in remote.rs
-#. remote control page (on a phone): title of the pairing screen
-	Pair with DDownloader	Pair with DDownloader
 #. text in the Options window
 #. column title: when the device was paired
 	Paired	Paired
@@ -3962,7 +3959,7 @@
 #. text in the Link grabber window
 #. Link grabber: where links came from: the clipboard (pasted with Ctrl+V)
 	Pasted	Pasted
-#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. verb: pause the download
 #. remote control page (on a phone): button: pause a download
 #. Subscriptions window: button that pauses the selected subscription (no checks, no downloads)
@@ -4019,12 +4016,12 @@
 #. text in the settings
 #. a way of asking a DNS, in its name in messages: "Cloudflare (plain DNS)"
 	plain DNS	plain DNS
-#. text in library.rs; button in the Options window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in library.rs; button in the Options window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. Library: an album page's button that plays it from its first track
 #. verb: plays the sound
 #. the DDownloader Player's right-click menu: plays the paused video
 	Play	Play
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. button of the DDownloader Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
 	Play in browser	Play in browser
 #. button in a download's progress window
@@ -4033,7 +4030,7 @@
 #. text in library.rs
 #. Library: a show page's button that plays its next episode; {episode} is "S01E03"
 	Play {episode}	Play {episode}
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
 	Playlist	Playlist
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
@@ -4843,14 +4840,14 @@
 #. text in the Options window
 #. tooltip of "Start DDownloader with the computer": started with the computer, DDownloader's window stays hidden, its icon in the notification area (system tray)
 	Started with the computer, it waits in the notification area	Started with the computer, it waits in the notification area
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces from the peers
 #. the trailing ... means it is still going on: keep it
 	Starting...	Starting...
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
 	Starting... {percent}	Starting... {percent}
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
 	Starting... {percent} · {wait}	Starting... {percent} · {wait}
 #. text in the Options window; text in the Subscriptions window (Tasks → Subscriptions...)
@@ -4939,7 +4936,7 @@
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. window title (Tasks → Subscriptions…): channels, playlists and podcasts whose new items download by themselves
 	Subscriptions	Subscriptions
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. a subscription's settings: the subtitles chosen in Download video saved with each video
 #. a torrent's file: subtitles whose language its name doesn't say
 #. label before the list of a video's subtitle languages
@@ -5296,7 +5293,7 @@
 #. text in the Add torrent window
 #. a magnet link's lookup ran out of time: the peers that answered had no file list
 	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.
-#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't play, with the reason
 #. {error} = an error message (keep the braces as they are)
 	The player couldn't start: {error}	The player couldn't start: {error}
@@ -5529,7 +5526,6 @@
 #. remote control page (on a phone): the file chosen is too large for a .torrent file
 	This file is too large to be a torrent.	This file is too large to be a torrent.
 #. text in after.rs
-#. why a file couldn't be converted: it isn't a video or sound file ffmpeg reads (damaged, or another kind)
 	This file isn't a video or sound file DDownloader can read	This file isn't a video or sound file DDownloader can read
 #. text in a dialog box
 	This folder does not exist:	This folder does not exist:
@@ -5769,7 +5765,7 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Trinidad and Tobago	Trinidad and Tobago
-#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
 #. Options → Remote → Pair with DDownloader: button: start pairing again
 #. button in Download video: try at once to get what it needs for videos (it was offline)
 #. button: try the update again after it failed
@@ -6407,6 +6403,7 @@
 #. {version} = a version number (keep the braces as they are)
 	{browser}: the extension {version} from the Chrome Web Store connected	{browser}: the extension {version} from the Chrome Web Store connected
 #. text in extension.rs
+#. a check of Test browser integration: {browser} is a browser's name, {version} the extension's version number; this copy was loaded by hand from DDownloader's own folder (Load unpacked)
 #. {version} = a version number (keep the braces as they are)
 	{browser}: the extension {version} loaded from DDownloader's folder connected	{browser}: the extension {version} loaded from DDownloader's folder connected
 #. text in whereis.rs
@@ -6577,7 +6574,6 @@
 #. text in errors.rs
 	{problem} ({cause})	{problem} ({cause})
 #. text in errors.rs
-#. a debrid service's error: too many requests; DDownloader waits and retries
 	{service} asks to slow down; DDownloader will try again in a minute	{service} asks to slow down; DDownloader will try again in a minute
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
@@ -6614,6 +6610,7 @@
 #. a debrid service's error: the account has no premium (or it ended)
 	{service}: this needs a premium account	{service}: this needs a premium account
 #. text in errors.rs
+#. a debrid service's error: too many downloads at once through the account
 	{service}: too many downloads at once through your account; DDownloader will try again	{service}: too many downloads at once through your account; DDownloader will try again
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up

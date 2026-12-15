@@ -552,7 +552,7 @@
         },
         "startup": {
           "default": false,
-          "description": "`/startup` (beyond IDM): started with the session (Options → General → Launch on\nstartup, or the installer's \"Start when Windows starts\", #226), or by the browser's native\nhost for a download it hands over: DDM starts in the notification area, its window hidden.\nChanges nothing in a running app.",
+          "description": "`/startup` (beyond IDM): started with the session (Options → General → Launch on\nstartup, or the installer's \"Start when Windows starts\", #226), or by the browser's native\nhost for a download it hands over: DDownloader starts in the notification area, its window hidden.\nChanges nothing in a running app.",
           "type": "boolean"
         },
         "token": {
@@ -680,7 +680,7 @@
         },
         "label": {
           "default": "",
-          "description": "What the menu shows (\"720p mp4\"), in DDM's language.",
+          "description": "What the menu shows (\"720p mp4\"), in DDownloader's language.",
           "type": "string"
         },
         "size": {
@@ -732,21 +732,21 @@
       "description": "The browser's quality menu (`video_lookup`, `video_poll`, `video_pick`, `video_cancel`): where\na look-up is, or what became of a choice. Answered whatever the automation API's switch (the browser's\nhost asks, not a program).",
       "properties": {
         "choices": {
-          "description": "`ready`: the qualities to choose from, labelled in DDM's language; `video_pick` takes a\nplace in this list.",
+          "description": "`ready`: the qualities to choose from, labelled in DDownloader's language; `video_pick` takes a\nplace in this list.",
           "items": {
             "$ref": "#/$defs/VideoChoice"
           },
           "type": "array"
         },
         "merge": {
-          "description": "`pending` and `ready`: whether the qualities that need merging are offered (ffmpeg is\nthere), so the menu can show the list it reads from the page itself as DDM will offer it,\nbefore DDM's comes. Absent from an app older than the field.",
+          "description": "`pending` and `ready`: whether the qualities that need merging are offered (ffmpeg is\nthere), so the menu can show the list it reads from the page itself as DDownloader will offer it,\nbefore DDownloader's comes. Absent from an app older than the field.",
           "type": [
             "boolean",
             "null"
           ]
         },
         "message": {
-          "description": "`failed` with [`lookup::ERROR`]: why, in DDM's words and language.",
+          "description": "`failed` with [`lookup::ERROR`]: why, in DDownloader's words and language.",
           "type": [
             "string",
             "null"
