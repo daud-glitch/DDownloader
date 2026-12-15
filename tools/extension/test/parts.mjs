@@ -16,9 +16,11 @@ assert.ok(VIDEO_PARTS.every((f) => extensionText(f).split("\n").length <= 1000),
   const ctx = new Proxy({}, { get: () => stub });
   const world = vm.createContext({ addEventListener: () => {}, removeEventListener: () => {} });
   vm.runInContext("globalThis.globalThis = globalThis;", world);
-  for (const f of VIDEO_PARTS.filter((f) => f !== "video.js")) vm.runInContext(extensionText(f), world, { filename: f });
+  // lazy.js is a bootstrap (empty-iframe deferral), not a __ddmVideoParts contributor.
+  const partFiles = VIDEO_PARTS.filter((f) => f !== "video.js" && f !== "video/lazy.js");
+  for (const f of partFiles) vm.runInContext(extensionText(f), world, { filename: f });
   // Twice, as an injection into a page that has them already: nothing declared twice.
-  for (const f of VIDEO_PARTS.filter((f) => f !== "video.js")) vm.runInContext(extensionText(f), world, { filename: f });
+  for (const f of partFiles) vm.runInContext(extensionText(f), world, { filename: f });
   const parts = vm.runInContext("globalThis.__ddmVideoParts", world);
   const given = new Set();
   for (const [name, part] of Object.entries(parts)) {

@@ -21,10 +21,9 @@
 // sits, the drag), ahead (asking the app, ahead of a click too) and picks (the qualities' menu).
 (() => {
   // One button per page: a copy cut off from the extension (after an update) gives way to the
-  // new one.
+  // new one. video/lazy.js may hold the slot in empty iframes until a player appears.
   const prev = globalThis.__mdmVideoButton;
-  if (prev && typeof prev === "object" && prev.alive()) return;
-  if (prev && typeof prev.teardown === "function") prev.teardown();
+  const start = () => {
   const ext = globalThis.browser ?? globalThis.chrome;
   const parts = globalThis.__ddmVideoParts || {};
   const { SITES, siteName, videoPage } = parts.address;
@@ -499,6 +498,7 @@
 
   // At most one look per frame, however fast the pointer moves.
   function onMove(e) {
+    if (document.hidden) return;
     pointer = { x: e.clientX, y: e.clientY };
     lastMove = Date.now();
     if (!scan) scan = requestAnimationFrame(look);
@@ -935,4 +935,17 @@
   go.addEventListener("focus", () => {
     if (video && !held && go.matches(":focus-visible")) askAhead(video, "hover");
   });
+  }; // start
+
+  if (globalThis.__ddmVideoDefer) {
+    globalThis.__ddmVideoBoot = () => {
+      const held = globalThis.__mdmVideoButton;
+      if (held && typeof held.teardown === "function") held.teardown();
+      start();
+    };
+    return;
+  }
+  if (prev && typeof prev === "object" && prev.alive()) return;
+  if (prev && typeof prev.teardown === "function") prev.teardown();
+  start();
 })();

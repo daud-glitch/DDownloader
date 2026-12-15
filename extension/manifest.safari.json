@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "default_locale": "en",
     "name": "__MSG_name__",
-    "version": "1.0",
+    "version": "1.0.1",
     "description": "__MSG_description__",
     "permissions": [
         "contextMenus",
@@ -59,6 +59,7 @@
                 "<all_urls>"
             ],
             "js": [
+                "video/lazy.js",
                 "video/address.js",
                 "video/qualities.js",
                 "video/look.js",
