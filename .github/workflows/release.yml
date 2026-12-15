@@ -32,8 +32,8 @@ env:
 
 jobs:
   geo:
-    # The branded release branch is the only manual release source.
-    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/rebrand-binaries'
+    # Manual Release builds from the branded baseline or the rebrand+media integrate branch.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/rebrand-binaries' || github.ref == 'refs/heads/integrate/rebrand-media'
     # Where a download's server is (#140): this month's IP-to-country table (DB-IP's IP to Country
     # Lite, CC BY 4.0) for every build. A failed download keeps the committed one, with a warning.
     runs-on: ubuntu-latest
@@ -51,8 +51,11 @@ jobs:
           path: crates/geo/data/*
           retention-days: 7
 
+  ffmpeg-lite:
+    uses: ./.github/workflows/ffmpeg-lite.yml
+
   windows:
-    needs: geo
+    needs: [geo, ffmpeg-lite]
     runs-on: windows-latest
     permissions:
       contents: read
@@ -66,6 +69,27 @@ jobs:
         with:
           name: geo-data
           path: crates/geo/data
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ffmpeg-lite-experimental
+          path: ${{ runner.temp }}/ddm-ffmpeg-lite
+
+      - name: Stage bundled FFmpeg Lite
+        shell: pwsh
+        run: |
+          $lite = Join-Path $env:RUNNER_TEMP "ddm-ffmpeg-lite"
+          foreach ($name in @("ffmpeg.exe", "ffprobe.exe", "SHA256SUMS", "COPYING.LGPLv2.1")) {
+            if (-not (Test-Path (Join-Path $lite $name) -PathType Leaf)) { throw "Missing Lite artifact: $name" }
+          }
+          if (-not (Test-Path (Join-Path $lite "runtime-licenses") -PathType Container)) {
+            throw "Missing Lite artifact: runtime-licenses"
+          }
+          if (Test-Path (Join-Path $lite "ffplay.exe") -PathType Leaf) {
+            throw "Lite artifact must not include ffplay.exe"
+          }
+          "DDM_FFMPEG_LITE_DIR=$lite" >> $env:GITHUB_ENV
+          "DDM_REQUIRE_FFMPEG_LITE=1" >> $env:GITHUB_ENV
 
       - name: Toolchain
         run: rustup show active-toolchain || rustup toolchain install

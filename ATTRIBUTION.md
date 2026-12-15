@@ -46,6 +46,15 @@ unRAR restriction for its RAR code), run as a separate program when the user has
 It is neither bundled nor linked: UnRAR's licence doesn't allow its code in a GPL program, and a
 built-in 7z decoder made DDM about 1 MB larger.
 
+## FFmpeg Lite (Windows)
+
+Windows releases may ship a small **FFmpeg Lite** build (FFmpeg 7.1.3, LGPL) as
+`ffmpeg-lite\ffmpeg.exe` and `ffprobe.exe` beside the program, with `COPYING.LGPLv2.1` and
+`runtime-licenses\` for linked runtime libraries. It is built without networking
+(`.github/workflows/ffmpeg-lite.yml`) and without ffplay. A fuller LGPL shared build from
+[BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) is downloaded only when a conversion
+or merge needs a capability Lite lacks. FFmpeg's source is at <https://ffmpeg.org/>.
+
 ## DDownloader Player
 
 The DDownloader Player (Play, Watch now) is [mpv](https://mpv.io/), by the mpv, MPlayer and mplayer2
@@ -54,7 +63,9 @@ run as a separate program with DDM's own settings. It is neither bundled nor lin
 and macOS DDM downloads the official build from
 [mpv's own releases](https://github.com/mpv-player/mpv/releases) when the player is first wanted,
 checked against the SHA-256 GitHub publishes for that file, and keeps it up to date; on Linux it
-uses the system's mpv package. Its source is at <https://github.com/mpv-player/mpv>.
+uses the system's mpv package. Its source is at <https://github.com/mpv-player/mpv>. The Windows
+setup no longer offers a separate Player install task; the player remains optional via Helpers /
+first use.
 
 System resources used at run time and **not** bundled: Windows fonts (Segoe UI, Tahoma,
 Arial) and each system's own file-type icons (the Windows shell's, macOS Finder's, the Linux

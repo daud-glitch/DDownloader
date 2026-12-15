@@ -10,25 +10,34 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - **Firefox's add-on is on addons.mozilla.org:** DDM's **Add DDownloader to your browser** window
   opens its page in Firefox, Zen and LibreWolf, where **Add to Firefox** installs it and keeps it
   up to date. The website's Add to Firefox and its help pages say the same. A Firefox that won't
-  use the store still takes the `.xpi` that comes with DDM. (Not in 1.0.0; moves to the next
-  version's section when that version is built.)
+  use the store still takes the `.xpi` that comes with DDM.
 
-## [1.0.0] - 2026-12-13
+## [1.0.0] - TBD
 
-Initial public release (includes all pre-launch desktop revisions).
+Windows installer on the `rebrand-binaries` UI baseline, with FFmpeg Lite / automatic fallback
+ported from `main`.
+
+### Desktop (rebrand-binaries)
 
 - Remove integrated media playback and its installer option; no automatic MPV downloads.
 - Windows setup: Finish offers a launch checkbox; successful interactive installations automatically open the official website without a website checkbox. Silent updates do not open the website.
 - Completed files may be opened in the operating system's default application.
-- Remove MPV recommendation from Linux installers. Keep download and conversion helpers.
-
-- Windows: support the official Microsoft Edge Add-ons extension.
-- Stop offering the old Chrome Web Store listing; manual browser integration remains available.
-
 - DDownloader desktop, with its original branded installer, toolbar and browser integration.
-- Remote Connect: open phone pairing and settings directly from the toolbar.
+- Remote Connect: open phone pairing and settings directly from the toolbar (default visible).
+- Windows: support the official Microsoft Edge Add-ons extension; Chrome Web Store listing not offered.
 - Preserve completed torrent files when deselected.
-- Official signed update feed and branded release packages.
+
+### Media tools (Windows, from main)
+
+- **FFmpeg Lite** ships with the installer and portable packages (ffmpeg + ffprobe, no ffplay,
+  no networking in the Lite build). HTTP, HLS and DASH downloads use DDM's engine; ffmpeg only
+  remuxes, merges or converts files already on disk.
+- When Lite lacks an encoder, decoder, filter, format or protocol, DDM downloads a verified full
+  LGPL FFmpeg once, retries the same job, and does not loop. A thin system FFmpeg that already
+  failed is skipped afterward. User-chosen ffmpeg is never replaced.
+- The Windows setup records helper preferences without downloading full FFmpeg or yt-dlp during
+  the wizard (`--defer-helpers`). Missing tools finish on first launch when online.
+- Conversion status shows **Getting full FFmpeg...** while a fallback install runs.
 
 ## [2.1.0] - 2026-11-29
 

@@ -69,8 +69,13 @@ fn scale_filter(side: u32, encoder: Encoder) -> String {
 /// How `target` is made from `media` with `encoder` (when video is encoded).
 pub fn plan(target: Target, media: &Media, encoder: Encoder) -> Result<Plan, ConvertError> {
     let s = |v: &[&str]| v.iter().map(|a| (*a).to_owned()).collect::<Vec<_>>();
-    let seconds = media.duration.unwrap_or(0.0).max(0.0);
-    let bytes_at = |kbps: u32| (seconds * f64::from(kbps) * 1000.0 / 8.0 * 1.03) as u64 + 65_536;
+    let seconds = media
+        .duration
+        .filter(|d| d.is_finite() && *d > 0.0)
+        .unwrap_or(0.0);
+    let bytes_at = |kbps: u32| {
+        ((seconds * f64::from(kbps) * 1000.0 / 8.0 * 1.03) as u64).saturating_add(65_536)
+    };
     match target {
         Target::Mp3(kbps) => {
             let a = media.audio.as_ref().ok_or(ConvertError::NoAudio)?;
@@ -81,7 +86,7 @@ pub fn plan(target: Target, media: &Media, encoder: Encoder) -> Result<Plan, Con
                 args.extend(s(&["-map", &format!("0:v:{n}"), "-c:v", "copy"]));
             }
             // An MP3 at this bitrate or lower: copied as it is.
-            let copy = a.codec == "mp3" && a.bitrate.is_none_or(|b| b <= kbps + 8);
+            let copy = a.codec == "mp3" && a.bitrate.is_none_or(|b| b <= kbps.saturating_add(8));
             if copy {
                 args.extend(s(&["-c:a", "copy"]));
             } else {
@@ -170,7 +175,7 @@ pub fn plan(target: Target, media: &Media, encoder: Encoder) -> Result<Plan, Con
             args.extend(s(&["-movflags", "+faststart", "-map_metadata", "0"]));
             let remux = copy_video && (copy_audio || media.audio.is_none());
             let estimate = if copy_video {
-                media.bitrate.map(|b| bytes_at(b + 64))
+                media.bitrate.map(|b| bytes_at(b.saturating_add(64)))
             } else {
                 Some(bytes_at(video_kbps + audio_kbps))
             };
@@ -245,6 +250,17 @@ At least one output file must be specified";
             plan(Target::Mp3(320), &silent, Encoder::X264),
             Err(ConvertError::NoAudio)
         );
+    }
+
+    #[test]
+    fn audio_estimates_do_not_overflow() {
+        let mut media = parse_media(MP4);
+        media.duration = Some(f64::MAX);
+        for rate in [128, 192, 320] {
+            let p = plan(Target::Mp3(rate), &media, Encoder::X264).unwrap();
+            assert_eq!(p.estimate, Some(u64::MAX));
+            assert!(has(&p.args, &["-map_metadata", "0"]));
+        }
     }
 
     #[test]

@@ -11,6 +11,7 @@
 # installer and its uninstaller.
 param([switch]$NoBuild, [string]$SignCommand = $env:MDM_SIGN_COMMAND)
 $ErrorActionPreference = "Stop"
+$buildTimer = [System.Diagnostics.Stopwatch]::StartNew()
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $dist = Join-Path $root "target\dist"
 # Cargo's target folder: CARGO_TARGET_DIR when it is set (a second checkout building elsewhere).
@@ -49,8 +50,34 @@ if (-not $iscc) { throw "Inno Setup 6 (ISCC.exe) not found" }
 New-Item -ItemType Directory -Force $dist | Out-Null
 $isccArgs = @("/Qp", "/DAppVersion=$version", "/DBin=$bin")
 if ($SignCommand) { $isccArgs += @("/DSign", "/Smdmsign=$SignCommand") }
+$liteDir = $env:DDM_FFMPEG_LITE_DIR
+if ($env:DDM_REQUIRE_FFMPEG_LITE -eq "1" -and -not $liteDir) {
+  throw "DDM_REQUIRE_FFMPEG_LITE=1 but DDM_FFMPEG_LITE_DIR is not set"
+}
+if ($liteDir) {
+  $liteDir = (Resolve-Path -LiteralPath $liteDir).Path
+  foreach ($name in @("ffmpeg.exe", "ffprobe.exe", "COPYING.LGPLv2.1", "SHA256SUMS", "source-commit.txt", "config.h")) {
+    if (-not (Test-Path -LiteralPath (Join-Path $liteDir $name) -PathType Leaf)) { throw "Missing FFmpeg Lite file: $name" }
+  }
+  if (Test-Path -LiteralPath (Join-Path $liteDir "ffplay.exe") -PathType Leaf) {
+    throw "FFmpeg Lite must not include ffplay.exe"
+  }
+  $runtimeLic = Join-Path $liteDir "runtime-licenses"
+  if (-not (Test-Path -LiteralPath $runtimeLic -PathType Container)) {
+    throw "Missing FFmpeg Lite runtime-licenses folder"
+  }
+  foreach ($name in @("ffmpeg.exe", "ffprobe.exe")) {
+    $line = @(Get-Content (Join-Path $liteDir "SHA256SUMS") | Where-Object { $_ -match "^([a-fA-F0-9]{64})\s+\*?$([regex]::Escape($name))$" })
+    if ($line.Count -ne 1 -or $line[0].Substring(0,64) -ne (Get-FileHash (Join-Path $liteDir $name)).Hash) { throw "FFmpeg Lite checksum mismatch: $name" }
+    & (Join-Path $liteDir $name) -version
+    if ($LASTEXITCODE) { throw "FFmpeg Lite executable failed: $name" }
+  }
+  $isccArgs += "/DLiteDir=$liteDir"
+}
+$setupTimer = [System.Diagnostics.Stopwatch]::StartNew()
 & $iscc @isccArgs (Join-Path $PSScriptRoot "mdm.iss")
 if ($LASTEXITCODE) { throw "ISCC failed" }
+$setupTimer.Stop()
 
 # The zips: the same programs; the portable one adds a `data` folder next to the exe, which
 # switches the app to portable mode. The plain zip keeps its data in %APPDATA% as installed.
@@ -66,6 +93,9 @@ function New-Zip([string]$name, [bool]$portable) {
   Copy-Item (Join-Path $root "target\extension\ddm-firefox.xpi") (Join-Path $stage "extension")
   Copy-Item (Join-Path $root "LICENSE") (Join-Path $stage "LICENSE.txt")
   Copy-Item (Join-Path $root "ATTRIBUTION.md") (Join-Path $stage "ATTRIBUTION.txt")
+  if ($liteDir) {
+    Copy-Item -LiteralPath $liteDir -Destination (Join-Path $stage "ffmpeg-lite") -Recurse
+  }
   if ($portable) {
     New-Item -ItemType Directory -Force (Join-Path $stage "data") | Out-Null
     Set-Content -Encoding utf8 (Join-Path $stage "data\README.txt") @"
@@ -111,3 +141,13 @@ $files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "DDownloader-$
 $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
   Set-Content -Encoding ascii (Join-Path $dist "SHA256SUMS.txt")
 $files | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
+
+# Report exact sizes and packaging time in CI logs, without changing signed artifacts.
+$buildTimer.Stop()
+Write-Host ("Installer compiler seconds: {0:F2}" -f $setupTimer.Elapsed.TotalSeconds)
+Write-Host ("Total build/package seconds: {0:F2}" -f $buildTimer.Elapsed.TotalSeconds)
+foreach ($exe in "ddownloader.exe", "ddownloader-nmhost.exe", "ddownloader-cli.exe", "ddownloader-mcp.exe") {
+  $item = Get-Item -LiteralPath (Join-Path $bin $exe)
+  Write-Host ("Binary bytes: {0} {1}" -f $item.Name, $item.Length)
+}
+$files | Sort-Object Name | ForEach-Object { Write-Host ("Package bytes: {0} {1}" -f $_.Name, $_.Length) }

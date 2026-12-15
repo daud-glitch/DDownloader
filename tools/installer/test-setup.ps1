@@ -33,13 +33,10 @@
 #   relaunch        Update now's way: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /relaunch=1 while
 #                   DDM quits by itself: installed, DDM started again with /updated, list kept
 #   wizard          interactive, DDM running, every choice: "Closing applications..." then no
-#                   Restart Manager page; the helpers step runs with --player and gets what is
-#                   missing (online: yt-dlp when -Tools has only ffmpeg); Finished without the
-#                   offline note
-#   wizard-noplayer interactive, DDownloader Player unticked: --install-helpers alone
-#   offline         interactive, the network unreachable (a proxy that answers nothing): the
-#                   Finished page says some parts finish once online; DDM, started online, gets
-#                   the missing helper by itself
+#                   Restart Manager page; helpers are deferred (--install-helpers --defer-helpers),
+#                   so the wizard does not download yt-dlp/ffmpeg; Finished without the offline note
+#   offline         interactive, the network unreachable: setup still finishes (helpers deferred);
+#                   DDM, started online, gets the missing helper by itself
 #   uninstall-running  silent uninstall while DDM runs: it quits first, files go, list kept
 #   uninstall-remove   interactive uninstall, "Also delete your download list" answered Yes: the
 #                   data folder and the test's keychain entries go, the user's stay
@@ -670,36 +667,22 @@ $scenarios["relaunch"] = {
 
 $scenarios["wizard"] = {
   Initialize-Data -Helpers @("ffmpeg")
-  $code = Invoke-Silent $NewSetup "torrents" "wizard-install.log"
+  $code = Invoke-Silent $NewSetup "" "wizard-install.log"
   $p = Start-TestDDM
   $shots = if ($Shots) { $d = Join-Path $Shots "wizard"; New-Item -ItemType Directory -Force $d | Out-Null; $d } else { "" }
   $r = Invoke-Interactive $NewLightSetup "browser,torrents,startup,desktopicon" "wizard.log" "en" $shots
   Check ($r.code -eq 0) "the wizard's exit code 0 ($($r.code))"
   Check-ClosedFirst "wizard.log"
   $text = Get-Content -Raw (Join-Path $Logs "wizard.log")
-  Check ($text -match "The video helpers: --install-helpers\r?\n") "the helpers step only requests download helpers"
-  Check ($text -notmatch "The video helpers: --install-helpers --player") "no player installation requested"
-  Check (-not (Test-Path (Join-Path $Data "tools\mpv\current.json"))) "no MPV installed"
-  Check ($text -match "The video helpers: exit code 0") "and got everything (online)"
+  Check ($text -match "Deferred media helpers: exit code 0") "helpers deferred without network download"
   Check (($r.seen -join "`n") -notmatch [regex]::Escape("The following applications are using files")) "no page listing applications to close"
   Check (($r.seen -join "`n") -match "Setup has finished installing") "the Finished page"
   Check (($r.seen -join "`n") -notmatch "next time you're online") "without the offline note"
-  Check (Test-Path (Join-Path $Data "tools\yt-dlp\current.json")) "yt-dlp downloaded by the setup"
+  Check (-not (Test-Path (Join-Path $Data "tools\yt-dlp\current.json"))) "yt-dlp not downloaded during setup"
   Stop-TestDDM
   Check-Choices @("browser", "torrents", "startup", "desktopicon") -Started
   Check (Invoke-SilentUninstall "wizard-uninstall.log") "silent uninstall finished"
   Check-Removed
-}
-
-$scenarios["wizard-noplayer"] = {
-  Initialize-Data
-  $r = Invoke-Interactive $NewLightSetup "torrents" "wizard-noplayer.log"
-  Check ($r.code -eq 0) "the wizard's exit code 0 ($($r.code))"
-  $text = Get-Content -Raw (Join-Path $Logs "wizard-noplayer.log")
-  Check ($text -match "The video helpers: --install-helpers\r?\n") "the helpers step without --player"
-  Stop-TestDDM
-  Check-Choices @("torrents") -Started
-  Check (Invoke-SilentUninstall "wizard-noplayer-uninstall.log") "silent uninstall finished"
 }
 
 $scenarios["offline"] = {
@@ -708,8 +691,8 @@ $scenarios["offline"] = {
   $r = Invoke-Interactive $NewLightSetup "torrents" "offline.log" "en" $shots
   Check ($r.code -eq 0) "the wizard's exit code 0 ($($r.code))"
   $text = Get-Content -Raw (Join-Path $Logs "offline.log")
-  Check ($text -match "The video helpers: failed") "the helpers couldn't be got"
-  Check (($r.seen -join "`n") -match "next time you're online") "the Finished page says some parts finish once online"
+  Check ($text -match "Deferred media helpers: exit code 0") "helpers deferred even offline"
+  Check (($r.seen -join "`n") -match "Setup has finished installing") "setup finished offline"
   Stop-TestDDM
   # Online again: DDM gets what is missing by itself.
   Initialize-Data -Helpers @("ffmpeg")

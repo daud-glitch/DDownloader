@@ -296,16 +296,22 @@ up by their hash within the free API's budget (the key in the keychain, as above
 warns is held at `dialogs::open_file` until the warning's Open anyway.
 
 The video tools (yt-dlp, and ffmpeg on Windows) live in the data folder's `tools` and are never
-asked for (`autohelpers.rs`). The Windows setup runs the installed program with
-`--install-helpers`, which gets what is missing with `mdm_tools::needed` and prints its progress
-line by line for the wizard's bar (`tools/installer/mdm.iss` reads it, under Inno's own
-"Finishing installation...": the windows never name or explain the helpers, only Helpers... and
-the logs do). Whatever is still missing
-when the app runs (the setup was offline, a zip copy, Linux and macOS) a background task gets: at
-once while the network is up (the adapter watch's route), again after a failure with a doubling
-wait up to 10 minutes, and at once when the route changes. A video started meanwhile waits in the
-list ("Waiting") and starts once yt-dlp is there; the browser's quality menu sends the click to
-the Download video window, which says "Getting ready..." and looks the page up once it can.
+asked for (`autohelpers.rs`). The Windows setup ships FFmpeg Lite beside the program when the
+release build provides it, then runs `--install-helpers --defer-helpers` so the wizard does not
+download helpers (`tools/installer/mdm.iss`). Whatever is still missing when the app runs (the
+setup was offline, a zip copy, Linux and macOS) a background task gets: at once while the network
+is up (the adapter watch's route), again after a failure with a doubling wait up to 10 minutes,
+and at once when the route changes. A video started meanwhile waits in the list ("Waiting") and
+starts once yt-dlp is there; the browser's quality menu sends the click to the Download video
+window, which says "Getting ready..." and looks the page up once it can.
+
+Windows ships a small **FFmpeg Lite** build beside the program (`ffmpeg-lite\`, built with
+`--disable-network` in `.github/workflows/ffmpeg-lite.yml`). HTTP(S), HLS and MPEG-DASH downloads
+use DDM's own engine (`streams`, `pieces`); ffmpeg only remuxes, merges or converts files already
+on disk. When Lite lacks an encoder, decoder, filter, format or protocol, conversion and video
+post-process call `ffmpeg::ensure_full` once (verified BtbN LGPL shared build), never looping, and
+a system copy that already failed is skipped (`incompatible.json`). User-chosen ffmpeg is never
+replaced.
 
 A download's server location (#140) is the country of the address it connected to, looked up in
 `mdm-geo`'s table on this computer (`countries.rs` names it in the interface language); the

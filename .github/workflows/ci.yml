@@ -91,6 +91,17 @@ jobs:
           choco install nasm --version 2.16.3 --no-progress -y
           "C:\Program Files\NASM" >> $env:GITHUB_PATH
 
+      # Real ffmpeg for convert_e2e / media_compat (Phase 2): CI must not soft-skip those tests.
+      - name: FFmpeg
+        if: runner.os == 'Windows' && matrix.task == 'test'
+        shell: pwsh
+        run: |
+          choco install ffmpeg --no-progress -y
+          $ff = (Get-Command ffmpeg -ErrorAction SilentlyContinue).Source
+          if (-not $ff) { throw "ffmpeg missing after choco install" }
+          "MDM_TEST_FFMPEG=$ff" >> $env:GITHUB_ENV
+          Write-Host "MDM_TEST_FFMPEG=$ff"
+
       - name: Linux libraries
         if: runner.os == 'Linux'
         timeout-minutes: 10

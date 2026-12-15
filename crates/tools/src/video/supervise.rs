@@ -440,7 +440,11 @@ pub(super) fn run(
     let slot = child.lock().unwrap();
     let (warnings, failure) = slot.as_ref().map_or_else(
         || (Vec::new(), "yt-dlp stopped".to_owned()),
-        |s| (s.warnings(), s.failure().to_string()),
+        |s| {
+            let failure = s.failure().to_string();
+            let tail = s.tail();
+            (s.warnings(), format!("{failure}\n{tail}"))
+        },
     );
     Ok(Some(Ran {
         status,
@@ -548,11 +552,93 @@ pub(super) fn attempt(
     let originals = translation_originals(ours, &info);
     let ours = with_originals(ours, &originals);
     let ours = ours.as_slice();
-    let ran = match run(exe, ours, &file, progress, child, meter) {
+    let mut ran = match run(exe, ours, &file, progress, child, meter) {
         Ok(Some(r)) => r,
         Ok(None) => return Attempt::Stopped,
         Err(e) => return failed(e, rerouted),
     };
+    // Retry post-processing on the same downloaded streams and information file.
+    let mut fallback_args = None;
+    if cfg!(windows)
+        && !ran.status.as_ref().is_ok_and(|s| s.success())
+        && crate::convert::missing_capability(&ran.failure)
+        && let Some(dir) = crate::tools_dir()
+        && crate::chosen::chosen(&dir, crate::chosen::Helper::Ffmpeg).is_none()
+        && let Some(i) = ours.iter().position(|a| a == "--ffmpeg-location")
+        && let Some(previous) = ours.get(i + 1)
+    {
+        end(child);
+        if progress.lock().unwrap().state == State::Stopped {
+            return Attempt::Stopped;
+        }
+        note(progress, "Getting full FFmpeg for media processing".into());
+        // The system copy that lacked the capability is not chosen again.
+        let _ = crate::ffmpeg::mark_incompatible(&dir, &Path::new(previous).join("ffmpeg.exe"));
+        // The install runs on a thread of its own so Stop can end it while it downloads.
+        let stop = std::sync::atomic::AtomicBool::new(false);
+        let install_progress = crate::update::Progress::default();
+        let full = std::thread::scope(|scope| {
+            let installer = scope.spawn(|| match engine {
+                Some(e) => e.engine.handle.block_on(crate::ffmpeg::ensure_full(
+                    &dir,
+                    &e.engine.opts,
+                    Some(&install_progress),
+                    Some(&stop),
+                )),
+                // No engine on this run (a downloader without one): a runtime of its own.
+                None => match tokio::runtime::Runtime::new() {
+                    Ok(rt) => rt.block_on(crate::ffmpeg::ensure_full(
+                        &dir,
+                        &mdm_engine::Options::default(),
+                        Some(&install_progress),
+                        Some(&stop),
+                    )),
+                    Err(e) => Err(crate::Error::Missing(format!(
+                        "a runtime for the FFmpeg fallback installation: {e}"
+                    ))),
+                },
+            });
+            while !installer.is_finished() {
+                if progress.lock().unwrap().state == State::Stopped {
+                    stop.store(true, std::sync::atomic::Ordering::Relaxed);
+                }
+                std::thread::sleep(std::time::Duration::from_millis(100));
+            }
+            installer.join().unwrap_or_else(|_| {
+                Err(crate::Error::Missing(
+                    "the FFmpeg fallback installation".into(),
+                ))
+            })
+        });
+        if progress.lock().unwrap().state == State::Stopped {
+            return Attempt::Stopped;
+        }
+        match full {
+            Ok(full) => {
+                if let Some(folder) = full.exe.parent()
+                    && folder != Path::new(previous)
+                {
+                    let mut args = ours.to_vec();
+                    args[i + 1] = folder.to_string_lossy().into_owned();
+                    note(
+                        progress,
+                        "Retrying media processing with full FFmpeg".into(),
+                    );
+                    ran = match run(exe, &args, &file, progress, child, None) {
+                        Ok(Some(r)) => r,
+                        Ok(None) => return Attempt::Stopped,
+                        Err(e) => return failed(e, rerouted),
+                    };
+                    fallback_args = Some(args);
+                }
+            }
+            Err(crate::Error::Download(mdm_engine::Error::Cancelled)) => {
+                return Attempt::Stopped;
+            }
+            Err(e) => return failed(format!("FFmpeg fallback installation failed: {e}"), false),
+        }
+    }
+    let ours = fallback_args.as_deref().unwrap_or(ours);
     let quality = ran.quality.clone();
     let video = match (&ran.status, ran.saved) {
         // `--ignore-errors` (subtitles asked) lets yt-dlp end well with no file: the file

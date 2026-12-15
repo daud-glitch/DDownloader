@@ -187,6 +187,34 @@ fn is_no_space(text: &str) -> bool {
     t.contains("no space left") || t.contains("disk full") || t.contains("not enough space")
 }
 
+/// Only explicit missing capabilities justify offering another FFmpeg build.
+/// Generic invalid data, transport, disk and hardware errors do not.
+pub fn missing_capability(message: &str) -> bool {
+    let text = message.to_ascii_lowercase();
+    [
+        "unknown encoder",
+        "unknown decoder",
+        "unknown input format",
+        "unknown output format",
+        "no such filter",
+        "protocol not found",
+        "decoder not found",
+        "encoder not found",
+    ]
+    .iter()
+    .any(|needle| text.contains(needle))
+}
+
+impl ConvertError {
+    /// Whether another build may help, without downloading anything.
+    pub fn needs_other_build(&self) -> bool {
+        match self {
+            Self::Failed(message) | Self::Unreadable(message) => missing_capability(message),
+            _ => false,
+        }
+    }
+}
+
 /// ffmpeg, its standard input closed.
 fn command(ffmpeg: &Path) -> Command {
     let mut cmd = Command::new(ffmpeg);
@@ -216,6 +244,9 @@ pub struct Done {
 /// Run `job`: `progress` gets 0.0 to 1.0 as it goes; `stop` ends it (the temporary file
 /// removed). The new file is placed under its own name, never over another file.
 pub fn convert(job: &Job, progress: &dyn Fn(f32), stop: &AtomicBool) -> Result<Done, ConvertError> {
+    if stop.load(std::sync::atomic::Ordering::Relaxed) {
+        return Err(ConvertError::Stopped);
+    }
     let media = probe(&job.ffmpeg, &job.input)?;
     if job.target.video() && media.video.is_none() {
         return Err(ConvertError::NoVideo);
@@ -253,12 +284,13 @@ pub fn convert(job: &Job, progress: &dyn Fn(f32), stop: &AtomicBool) -> Result<D
     let first = plan(job.target, &media, order[0])?;
     // The disk's free space for about what the new file takes, and a margin.
     if let (Some(need), Some(vol)) = (first.estimate, mdm_engine::disk::volume_of(&job.dir))
-        && vol.free < need + (32 << 20)
+        && vol.free < need.saturating_add(32 << 20)
     {
         return Err(ConvertError::NoSpace);
     }
     let temp = temp_path(&job.dir, &name);
     let mut last = ConvertError::Failed("ffmpeg could not convert it".into());
+    let mut missing = None;
     for (k, encoder) in order.iter().enumerate() {
         let plan = plan(job.target, &media, *encoder)?;
         match run(job, &media, &plan, &temp, progress, stop) {
@@ -285,7 +317,16 @@ pub fn convert(job: &Job, progress: &dyn Fn(f32), stop: &AtomicBool) -> Result<D
                     && plan.encoder.is_some()
                     && k + 1 < order.len();
                 if !again {
-                    return Err(e);
+                    return Err(
+                        if matches!(e, ConvertError::Failed(_)) && !e.needs_other_build() {
+                            missing.unwrap_or(e)
+                        } else {
+                            e
+                        },
+                    );
+                }
+                if e.needs_other_build() {
+                    missing = Some(ConvertError::Failed(e.to_string()));
                 }
                 last = e;
             }
@@ -324,6 +365,30 @@ mod tests {
             serde_json::from_str::<Target>("\"phone\"").unwrap(),
             Target::Phone
         );
+    }
+
+    #[test]
+    fn distinguishes_missing_capabilities_from_other_failures() {
+        for message in [
+            "Unknown encoder 'libx264'",
+            "Decoder not found",
+            "Protocol not found",
+            "No such filter: scale",
+        ] {
+            assert!(ConvertError::Failed(message.into()).needs_other_build());
+        }
+        for message in [
+            "Invalid data found when processing input",
+            "Connection timed out",
+            "HTTP error 403 Forbidden",
+            "Permission denied",
+            "No space left on device",
+            "Cannot load nvcuda.dll",
+        ] {
+            assert!(!ConvertError::Failed(message.into()).needs_other_build());
+        }
+        assert!(!ConvertError::Stopped.needs_other_build());
+        assert!(!ConvertError::NoSpace.needs_other_build());
     }
 
     #[test]

@@ -1,0 +1,145 @@
+name: FFmpeg Lite
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main, rebrand-binaries]
+    paths:
+      - '.github/workflows/ffmpeg-lite.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: git make diffutils mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-lame mingw-w64-ucrt-x86_64-libxml2 mingw-w64-ucrt-x86_64-pkgconf
+      - name: Build LGPL media tools
+        run: |
+          set -eux
+          git clone --depth 1 --branch n7.1.3 https://github.com/FFmpeg/FFmpeg.git ffmpeg
+          cd ffmpeg
+          ./configure --prefix="$PWD/out" --disable-debug --disable-doc --disable-ffplay --disable-indevs --disable-outdevs --enable-indev=lavfi --disable-postproc --disable-network --disable-autodetect --enable-small --enable-libmp3lame --enable-libxml2 --enable-static --disable-shared --pkg-config-flags=--static
+          make -j4
+          make install
+          mkdir -p ../package
+          cp out/bin/ffmpeg.exe out/bin/ffprobe.exe ../package/
+          cp COPYING.LGPLv2.1 ../package/
+          git rev-parse HEAD > ../package/source-commit.txt
+          cp config.h ../package/
+          cd ../package
+          ./ffmpeg.exe -version
+          ./ffprobe.exe -version
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 1 -c:a libmp3lame test.mp3
+          ./ffprobe.exe -v error -show_streams test.mp3
+          ./ffmpeg.exe -v error -f lavfi -i testsrc2=size=320x240:rate=25 -t 1 -c:v mpeg4 video.mp4
+          ./ffmpeg.exe -v error -i video.mp4 -i test.mp3 -c:v copy -c:a aac merged.mp4
+          ./ffmpeg.exe -v error -i merged.mp4 -f null -
+          ./ffmpeg.exe -v error -i test.mp3 -c:a flac test.flac
+          ./ffmpeg.exe -v error -i test.flac -c:a aac test.m4a
+          ./ffmpeg.exe -v error -i merged.mp4 -c copy merged.mkv
+          ./ffmpeg.exe -v error -i merged.mkv -f null -
+          rm test.mp3 video.mp4 merged.mp4 test.flac test.m4a merged.mkv
+          # Stream-copy at high resolutions, without requiring a GPU or long encodes.
+          for size in 3840x2160 7680x4320; do
+            ./ffmpeg.exe -v error -f lavfi -i "color=size=$size:rate=1" -frames:v 1 -c:v mpeg4 high.mp4
+            ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 1 -c:a aac high.m4a
+            ./ffmpeg.exe -v error -i high.mp4 -i high.m4a -map 0:v:0 -map 1:a:0 -c copy high-merged.mp4
+            test "$(./ffprobe.exe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x high-merged.mp4 | tr -d '\r')" = "$size"
+            ./ffprobe.exe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 high-merged.mp4 | grep aac
+            rm high.mp4 high.m4a high-merged.mp4
+          done
+          # Generate a WebM fixture with the native Opus encoder; verify decoding.
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 2 -strict experimental -c:a opus audio.webm
+          ./ffmpeg.exe -v error -i audio.webm -f null -
+          # Local HLS and DASH packaging and reconstruction (no external service).
+          ./ffmpeg.exe -hide_banner -demuxers | grep -E ' D +dash '
+          mkdir -p hls dash
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 6 -c:a aac -f hls -hls_time 2 -hls_list_size 0 hls/index.m3u8
+          ./ffmpeg.exe -v error -i hls/index.m3u8 -c copy hls.m4a
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 6 -c:a aac -f dash -seg_duration 2 dash/index.mpd
+          # Use explicit file: base URLs and native Windows paths for local DASH.
+          ls -l dash
+          dash_base="file:$(cygpath -am "$PWD/dash")/"
+          sed -i "s|<Period |<BaseURL>$dash_base</BaseURL>\n\t<Period |" dash/index.mpd
+          cat dash/index.mpd
+          ./ffmpeg.exe -v debug -protocol_whitelist file,crypto,data -i "$(cygpath -am "$PWD/dash/index.mpd")" -c copy dash.m4a
+          for file in hls.m4a dash.m4a; do
+            ./ffmpeg.exe -v error -i "$file" -f null -
+            ./ffprobe.exe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file" | grep aac
+          done
+          rm -rf hls dash audio.webm hls.m4a dash.m4a
+          # Record FFmpeg's own CPU time and peak memory for a longer local merge.
+          ./ffmpeg.exe -v error -f lavfi -i testsrc2=size=1920x1080:rate=25 -t 30 -c:v mpeg4 -q:v 4 bench.mp4
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 30 -c:a aac bench.m4a
+          ./ffmpeg.exe -v info -benchmark -i bench.mp4 -i bench.m4a -map 0:v:0 -map 1:a:0 -c copy bench-merged.mp4 2> benchmark.txt
+          cat benchmark.txt
+          ./ffmpeg.exe -v error -i bench-merged.mp4 -f null -
+          rm bench.mp4 bench.m4a bench-merged.mp4
+          # Sustained merge benchmark with a substantial synthetic input.
+          ./ffmpeg.exe -v error -f lavfi -i testsrc2=size=1920x1080:rate=30 -t 120 -c:v mpeg4 -q:v 2 large.mp4
+          ./ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 120 -c:a aac large.m4a
+          du -h large.mp4 large.m4a > large-benchmark.txt
+          ./ffmpeg.exe -v info -benchmark -i large.mp4 -i large.m4a -map 0:v:0 -map 1:a:0 -c copy large-merged.mp4 2>> large-benchmark.txt
+          ./ffprobe.exe -v error -show_entries stream=codec_type,codec_name,duration -of json large-merged.mp4 >> large-benchmark.txt
+          ./ffmpeg.exe -v error -i large-merged.mp4 -f null -
+          cat large-benchmark.txt
+          rm large.mp4 large.m4a large-merged.mp4
+          # Capture dependency information for packaging review.
+          objdump -p ffmpeg.exe | grep 'DLL Name' > dependencies.txt
+          objdump -p ffprobe.exe | grep 'DLL Name' >> dependencies.txt
+          cat dependencies.txt
+          # Bundle the recursive UCRT64 runtime dependency closure.
+          shopt -s nullglob
+          queue=(ffmpeg.exe ffprobe.exe)
+          for ((i=0; i<${#queue[@]}; i++)); do
+            objdump -p "${queue[i]}" > imports.tmp
+            while read -r dll; do
+              if [[ -f "/ucrt64/bin/$dll" && ! -f "$dll" ]]; then
+                cp "/ucrt64/bin/$dll" .
+                queue+=("$dll")
+              fi
+            done < <(awk '/DLL Name:/ {print $3}' imports.tmp)
+          done
+          rm imports.tmp
+          printf '%s\n' "${queue[@]}" > bundled-runtime.txt
+          cat bundled-runtime.txt
+          mkdir -p runtime-licenses
+          for dll in *.dll; do
+            pkg=$(pacman -Qoq "/ucrt64/bin/$dll")
+            mkdir -p "runtime-licenses/$pkg"
+            pacman -Q "$pkg" > "runtime-licenses/$pkg/version.txt"
+            if [[ -d "/ucrt64/share/licenses/$pkg" ]]; then
+              cp -r "/ucrt64/share/licenses/$pkg/." "runtime-licenses/$pkg/"
+            fi
+          done
+          sha256sum *.exe *.dll > SHA256SUMS
+          du -h *.exe
+      - name: Verify standalone Windows executables
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          Push-Location package
+          try {
+            & .\ffmpeg.exe -version
+            if ($LASTEXITCODE -ne 0) { throw 'Standalone ffmpeg failed' }
+            & .\ffprobe.exe -version
+            if ($LASTEXITCODE -ne 0) { throw 'Standalone ffprobe failed' }
+            & .\ffmpeg.exe -v error -f lavfi -i sine=frequency=440 -t 2 -c:a libmp3lame standalone.mp3
+            if ($LASTEXITCODE -ne 0) { throw 'Standalone encode failed' }
+            & .\ffprobe.exe -v error -show_streams standalone.mp3
+            if ($LASTEXITCODE -ne 0) { throw 'Standalone probe failed' }
+            Remove-Item standalone.mp3
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-lite-experimental
+          path: package/
+          if-no-files-found: error

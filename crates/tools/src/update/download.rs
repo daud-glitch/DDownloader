@@ -590,4 +590,58 @@ Connection: close
             "the download went on after it was cancelled"
         );
     }
+
+    /// Stop flag during a verified fetch: the engine download ends as Cancelled and the partial
+    /// file is kept for resume (FFmpeg fallback install uses the same path).
+    #[tokio::test]
+    async fn a_stop_flag_cancels_a_verified_fetch() {
+        use std::io::{BufRead, BufReader, Write};
+        use std::sync::atomic::AtomicBool;
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/stop.bin", listener.local_addr().unwrap());
+        std::thread::spawn(move || {
+            for conn in listener.incoming().flatten() {
+                let mut reader = BufReader::new(&conn);
+                let mut line = String::new();
+                while reader.read_line(&mut line).is_ok_and(|n| n > 2) {
+                    line.clear();
+                }
+                let mut out = &conn;
+                let _ = out.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 50000000\r\n\r\n");
+                let chunk = [3u8; 2048];
+                for _ in 0..4000 {
+                    if out.write_all(&chunk).and_then(|_| out.flush()).is_err() {
+                        break;
+                    }
+                    std::thread::sleep(Duration::from_millis(20));
+                }
+            }
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let part = dir.path().join("stop.bin");
+        let stop = std::sync::Arc::new(AtomicBool::new(false));
+        let net = crate::net(mdm_engine::Proxy::None);
+        let task = tokio::spawn({
+            let part = part.clone();
+            let stop = stop.clone();
+            async move {
+                crate::fetch_verified_cancellable(
+                    &url,
+                    &part,
+                    [0; 32],
+                    &net,
+                    None,
+                    Some(stop.as_ref()),
+                )
+                .await
+            }
+        });
+        tokio::time::sleep(Duration::from_millis(400)).await;
+        stop.store(true, Ordering::SeqCst);
+        let err = task.await.unwrap().expect_err("stop flag");
+        assert!(
+            matches!(err, Error::Download(mdm_engine::Error::Cancelled)),
+            "{err:?}"
+        );
+    }
 }

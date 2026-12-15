@@ -142,9 +142,9 @@ pub fn hls(
                 range: range.take(),
                 key: key_for(&key, sequence),
             });
-            sequence += 1;
+            sequence = sequence.checked_add(1).ok_or(Unlisted::NoPieces)?;
         } else if let Some(v) = line.strip_prefix("#EXT-X-MEDIA-SEQUENCE:") {
-            sequence = v.trim().parse().unwrap_or(0);
+            sequence = v.trim().parse().map_err(|_| Unlisted::NoPieces)?;
         } else if let Some(v) = line.strip_prefix("#EXT-X-KEY:") {
             let a = attributes(v);
             match a.get("METHOD").map(String::as_str) {
@@ -165,17 +165,19 @@ pub fn hls(
                 .get("URI")
                 .and_then(|u| join(u))
                 .ok_or(Unlisted::NoPieces)?;
-            let part = a.get("BYTERANGE").and_then(|r| byte_range(r, 0));
+            let part = match a.get("BYTERANGE") {
+                Some(r) => Some(byte_range(r, 0).ok_or(Unlisted::NoPieces)?),
+                None => None,
+            };
             pieces.push(Piece {
                 url: with_query(url, extra_query),
                 range: part,
                 key: key_for(&key, sequence),
             });
         } else if let Some(v) = line.strip_prefix("#EXT-X-BYTERANGE:") {
-            if let Some(r) = byte_range(v, range_end) {
-                range_end = r.0 + r.1;
-                range = Some(r);
-            }
+            let r = byte_range(v, range_end).ok_or(Unlisted::NoPieces)?;
+            range_end = r.0.checked_add(r.1).ok_or(Unlisted::NoPieces)?;
+            range = Some(r);
         } else if line.starts_with("#EXT-X-ENDLIST") {
             ended = true;
         } else if line.starts_with("#EXT-X-STREAM-INF") {
@@ -193,10 +195,13 @@ pub fn hls(
 
 /// `<length>[@<offset>]`: (offset, length), the offset `after` when left out.
 fn byte_range(s: &str, after: u64) -> Option<(u64, u64)> {
-    let (len, at) = match s.trim().split_once('@') {
+    let (len, at): (u64, u64) = match s.trim().split_once('@') {
         Some((l, o)) => (l.trim().parse().ok()?, o.trim().parse().ok()?),
         None => (s.trim().parse().ok()?, after),
     };
+    if len == 0 || at.checked_add(len).is_none() {
+        return None;
+    }
     Some((at, len))
 }
 
@@ -219,12 +224,18 @@ pub fn dash(format: &Value) -> Option<Vec<Piece>> {
                 (Some(r), _) => {
                     let start = r.get("start")?.as_u64()?;
                     let end = r.get("end")?.as_u64()?;
-                    Some((start, end.checked_sub(start)?))
+                    let len = end.checked_sub(start)?;
+                    if len == 0 {
+                        return None;
+                    }
+                    Some((start, len))
                 }
                 (None, Some(r)) => {
                     let (a, b) = r.split_once('-')?;
                     let (a, b): (u64, u64) = (a.trim().parse().ok()?, b.trim().parse().ok()?);
-                    Some((a, b.checked_sub(a)? + 1))
+                    let len = b.checked_sub(a)?.checked_add(1)?;
+                    a.checked_add(len)?;
+                    Some((a, len))
                 }
                 (None, None) => None,
             };
@@ -241,12 +252,16 @@ pub fn dash(format: &Value) -> Option<Vec<Piece>> {
 /// AES-128-CBC with `key` and `iv` over `data`, then its PKCS#7 padding taken off as yt-dlp's
 /// `unpad_pkcs7` does (by the last byte). None: not whole blocks, or no such key.
 pub fn decrypt(data: &[u8], key: &[u8; 16], iv: &[u8; 16]) -> Option<Vec<u8>> {
+    decrypt_owned(data.to_vec(), key, iv)
+}
+
+// Reuse the downloaded segment allocation rather than copying it before decryption.
+fn decrypt_owned(mut buf: Vec<u8>, key: &[u8; 16], iv: &[u8; 16]) -> Option<Vec<u8>> {
     use aws_lc_rs::cipher::{AES_128, DecryptingKey, DecryptionContext, UnboundCipherKey};
-    if data.is_empty() || !data.len().is_multiple_of(16) {
+    if buf.is_empty() || !buf.len().is_multiple_of(16) {
         return None;
     }
     let k = DecryptingKey::cbc(UnboundCipherKey::new(&AES_128, key).ok()?).ok()?;
-    let mut buf = data.to_vec();
     let n = k
         .decrypt(&mut buf, DecryptionContext::Iv128((*iv).into()))
         .ok()?
@@ -735,7 +750,7 @@ async fn fetch_piece(run: &Run, c: usize, i: usize, piece: &Piece) -> Result<(),
     let data = match &piece.key {
         Some(k) => {
             let key = key_of(run, &k.uri).await?;
-            decrypt(&body, &key, &k.iv)
+            decrypt_owned(body, &key, &k.iv)
                 .ok_or_else(|| PieceError::Dead("the piece can't be decrypted".into()))?
         }
         None => body,
@@ -879,6 +894,7 @@ mod tests {
             .unwrap();
         assert_ne!(sealed[..16], plain[..16]);
         assert_eq!(decrypt(&sealed, &key, &iv).unwrap(), plain);
+        assert_eq!(decrypt_owned(sealed.clone(), &key, &iv).unwrap(), plain);
         // The wrong IV spoils the first block only (CBC); not whole blocks: none.
         let wrong = decrypt(&sealed, &key, &sequence_iv(41)).unwrap();
         assert_ne!(wrong[..16], plain[..16]);
@@ -886,5 +902,24 @@ mod tests {
         assert_eq!(decrypt(&sealed[..15], &key, &iv), None);
         assert_eq!(iv_of("0x1"), Some(sequence_iv(1)));
         assert_eq!(iv_of("12"), None);
+    }
+}
+
+#[cfg(test)]
+mod ddmedia_range_tests {
+    use super::*;
+
+    #[test]
+    fn rejects_invalid_hls_ranges_and_sequences() {
+        let base = Url::parse("https://example.com/video.m3u8").unwrap();
+        for tag in [
+            "#EXT-X-BYTERANGE:0@0",
+            "#EXT-X-BYTERANGE:2@18446744073709551615",
+            "#EXT-X-MEDIA-SEQUENCE:invalid",
+            "#EXT-X-MEDIA-SEQUENCE:18446744073709551615",
+        ] {
+            let playlist = format!("#EXTM3U\n{tag}\nsegment.ts\n#EXT-X-ENDLIST\n");
+            assert!(hls(&playlist, &base, None, None).is_err());
+        }
     }
 }

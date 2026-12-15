@@ -187,6 +187,12 @@ impl Jobs {
             (f <= 1.0).then(|| format!("{:.0}", f * 100.0))
         };
         if let Some(r) = self.converting.as_ref().filter(|r| r.work.id == id) {
+            let f = f32::from_bits(r.progress.load(Ordering::Relaxed));
+            // 3.x: Lite lacked a capability and DDM is getting the full FFmpeg build.
+            if f >= 2.5 {
+                // i18n: a download's status in the list: conversion needs a fuller FFmpeg; DDM is downloading it
+                return Some(crate::i18n::t("Getting full FFmpeg...").to_owned());
+            }
             return Some(match pct(r) {
                 Some(p) => crate::i18n::fmt(
                     // i18n: a download's status in the list: its file is being converted (to MP3, an MP4 for phones…); {percent} how far, a number
@@ -319,7 +325,7 @@ impl Jobs {
         let (tx, rx) = std::sync::mpsc::channel();
         let progress = Arc::new(AtomicU32::new(2.0f32.to_bits()));
         let stop = Arc::new(AtomicBool::new(false));
-        let job = mdm_tools::convert::Job {
+        let mut job = mdm_tools::convert::Job {
             ffmpeg: exe,
             input: work.file.clone(),
             target: work.convert.unwrap_or(Target::Phone),
@@ -330,11 +336,58 @@ impl Jobs {
         std::thread::Builder::new()
             .name("ddm-convert".into())
             .spawn(move || {
-                let res = mdm_tools::convert::convert(
+                let mut res = mdm_tools::convert::convert(
                     &job,
                     &|f| p.store(f.to_bits(), Ordering::Relaxed),
                     &s,
                 );
+                if cfg!(windows)
+                    && res.as_ref().is_err_and(ConvertError::needs_other_build)
+                    && !s.load(Ordering::Relaxed)
+                    && let Some(dir) = mdm_tools::tools_dir()
+                    && mdm_tools::chosen::chosen(&dir, mdm_tools::chosen::Helper::Ffmpeg).is_none()
+                {
+                    // Above 1.0: status shows a note instead of a percent (see `status`).
+                    p.store(3.0f32.to_bits(), Ordering::Relaxed);
+                    // The build that lacked the capability is not chosen again.
+                    let _ = mdm_tools::ffmpeg::mark_incompatible(&dir, &job.ffmpeg);
+                    let install_progress = mdm_tools::update::Progress::default();
+                    let full = match tokio::runtime::Runtime::new() {
+                        Ok(rt) => rt.block_on(mdm_tools::ffmpeg::ensure_full(
+                            &dir,
+                            &crate::settings::own_net(),
+                            Some(&install_progress),
+                            Some(&s),
+                        )),
+                        Err(e) => Err(mdm_tools::Error::Missing(format!(
+                            "a runtime for the FFmpeg fallback installation: {e}"
+                        ))),
+                    };
+                    match full {
+                        Ok(full) if full.exe != job.ffmpeg && !s.load(Ordering::Relaxed) => {
+                            crate::videodlg::tools_changed(None);
+                            job.ffmpeg = full.exe;
+                            p.store(2.0f32.to_bits(), Ordering::Relaxed);
+                            res = mdm_tools::convert::convert(
+                                &job,
+                                &|f| p.store(f.to_bits(), Ordering::Relaxed),
+                                &s,
+                            );
+                        }
+                        Err(mdm_tools::Error::Download(mdm_engine::Error::Cancelled)) => {
+                            res = Err(ConvertError::Stopped);
+                        }
+                        Err(why) => {
+                            res = Err(ConvertError::Failed(format!(
+                                "FFmpeg fallback installation failed: {why}"
+                            )));
+                        }
+                        Ok(_) => {}
+                    }
+                    if s.load(Ordering::Relaxed) && res.is_err() {
+                        res = Err(ConvertError::Stopped);
+                    }
+                }
                 if let Ok(d) = &res {
                     tracing::info!(
                         "convert: {} ({}, {})",
