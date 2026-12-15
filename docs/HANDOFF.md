@@ -23,8 +23,15 @@ automatic fallback. Do not publish tags or website deploys without approval.
 - Ported FFmpeg Lite / `ensure_full` / defer-helpers / media tests / installer LiteDir from main.
 - Cargo.toml + `mdm.iss` AppVersion set to **1.0.0**.
 
+## GitHub build
+
+- Branch pushed: `integrate/rebrand-media` (`fc37acc`)
+- Release `workflow_dispatch` (artifacts only, no publish): run `49457380529`
+- URL: https://github.com/daud-glitch/DDownloader/actions/runs/49457380529
+- Expect: `DDownloader-1.0.0-setup.exe` (+ portable/x64) with FFmpeg Lite when Lite job succeeds
+
 ## Next
 
-1. Finish local release build (`target/build-local.bat`).
-2. Launch and confirm Remote in toolbar.
-3. Generate `DDownloader-1.0.0-setup.exe` (Inno); Lite optional if artifact available.
+1. Wait for Release run success; download `windows` artifacts.
+2. Install/launch and confirm Remote toolbar button.
+3. No public tag/publish without approval.
