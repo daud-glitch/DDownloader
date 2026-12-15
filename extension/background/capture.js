@@ -24,7 +24,7 @@ async function handOff(d) {
 
 // Colab's runtime proxy uses an ephemeral token tied to the browser's partitioned session.
 // Only the actual proxy transfer URL is left to the browser: a normal file linked from a Colab
-// notebook must still be capturable by DDM (#603).
+// notebook must still be capturable by DDownloader (#603).
 function colabRuntimeProxy(...urls) {
   return urls.some((value) => {
     if (!value) return false;
@@ -44,7 +44,7 @@ function colabRuntimeProxy(...urls) {
 
 // The file name to offer the app the download under (`{name}`), or why Options leave it to
 // the browser (`{left, name}`), or null: the browser keeps it and there is nothing to say (not a
-// web address, paused, Alt held, a form that can't be posted again, DDM not reached).
+// web address, paused, Alt held, a form that can't be posted again, DDownloader not reached).
 async function candidate(item, url) {
   if (!/^https?:/i.test(url)) return null; // blob:, data:, file: stay the browser's
   const { paused } = await ext.storage.local.get({ paused: false });
@@ -52,7 +52,7 @@ async function candidate(item, url) {
   // The Chrome Web Store's copy is in this browser too and takes it: never both.
   if ((await copyState(COPY_DOWNLOAD_MS)).dormant) return null;
   // An Alt-click is the next download of that link's, however slow its server is to answer (half
-  // a minute), and that one only: a plain click on the same link afterwards is DDM's again.
+  // a minute), and that one only: a plain click on the same link afterwards is DDownloader's again.
   forget(bypass, 30000);
   const first = firstUrl(item);
   const held = [item.url, url, first].filter((u) => bypass.has(u));
@@ -78,7 +78,7 @@ async function candidate(item, url) {
   return { name };
 }
 
-// Why it stays with the browser, said (the status page, DDM's log).
+// Why it stays with the browser, said (the status page, DDownloader's log).
 function leftAlone(c, item, url) {
   if (c && c.left) noteLeft(c.left, c.name, firstUrl(item) || url, item.incognito, false).catch(() => {});
 }

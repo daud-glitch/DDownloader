@@ -1,5 +1,5 @@
 //! The cloud services' synced folders on this computer: a file put there is uploaded by the
-//! service's own app (OneDrive, Google Drive for desktop, Dropbox, iCloud Drive), which DDM
+//! service's own app (OneDrive, Google Drive for desktop, Dropbox, iCloud Drive), which DDownloader
 //! never talks to. Found where each app keeps its folder on each system: Windows' OneDrive
 //! variables, Google Drive's drive (its `.shortcut-targets-by-id` folder) or mirrored folder,
 //! Dropbox's own `info.json`, iCloud for Windows' folder; macOS's `~/Library/CloudStorage` and

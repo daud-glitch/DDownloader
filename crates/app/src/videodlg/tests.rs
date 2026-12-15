@@ -171,7 +171,7 @@ fn a_site_that_refused_is_named() {
     assert_eq!(lookup_error_at(refused, true, None, "not a page"), refused);
 }
 
-/// #229: yt-dlp's refusals and its trouble with a browser's cookies, in DDM's words, saying
+/// #229: yt-dlp's refusals and its trouble with a browser's cookies, in DDownloader's words, saying
 /// which cookies it had.
 #[test]
 fn cookie_and_sign_in_errors_in_plain_words() {
@@ -195,7 +195,7 @@ fn cookie_and_sign_in_errors_in_plain_words() {
     } else {
         // No app-bound encryption elsewhere: yt-dlp's own words.
         assert!(
-            said.starts_with("DDM couldn't read Chrome's cookies: "),
+            said.starts_with("DDownloader couldn't read Chrome's cookies: "),
             "{said}"
         );
     }
@@ -216,7 +216,7 @@ fn cookie_and_sign_in_errors_in_plain_words() {
             false,
             Some(&chrome)
         )
-        .starts_with("DDM can't read Chrome's cookies while Chrome is open")
+        .starts_with("DDownloader can't read Chrome's cookies while Chrome is open")
     );
     assert!(
         lookup_error(
@@ -224,7 +224,7 @@ fn cookie_and_sign_in_errors_in_plain_words() {
             false,
             Some(&firefox)
         )
-        .starts_with("DDM found no cookies of Firefox")
+        .starts_with("DDownloader found no cookies of Firefox")
     );
     let keyring = lookup_error(
         "yt-dlp failed: Sign in (failed to read from keyring)",

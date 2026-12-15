@@ -14,7 +14,7 @@ impl OptionsDialog {
             ui,
             o + vec2(30.0, 112.0),
             !reg.custom,
-            // i18n: Options → Regional: dates and times written the way of DDM's language (the system's region's own way when that is in the same language)
+            // i18n: Options → Regional: dates and times written the way of DDownloader's language (the system's region's own way when that is in the same language)
             "As the language and the system's region write them",
             true,
         );

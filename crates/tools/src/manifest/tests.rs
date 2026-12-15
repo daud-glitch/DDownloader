@@ -26,7 +26,7 @@ fn fixture(case: &str, file: &str) -> String {
 ///   `vcodec`, `acodec`, `filesize`, `filesize_approx`, `tbr`, `protocol` (each kept only
 ///   where yt-dlp gave it, nulls included). Formats keep yt-dlp's order.
 ///
-/// yt-dlp 2026.10.26 (the Windows `yt-dlp.exe` DDM installs), on 2026-11-09. Each case ran
+/// yt-dlp 2026.10.26 (the Windows `yt-dlp.exe` DDownloader installs), on 2026-11-09. Each case ran
 /// `yt-dlp --ignore-config --no-update --proxy "" -J --no-playlist <address>` (`group` also
 /// had `-v`, for its log; it changes nothing in the answer). Port 8093 is `mdm-labserver`;
 /// 8094 served the streams `capture.py` lists (`STREAMS`), then with Python's `http.server`,
@@ -41,7 +41,7 @@ fn fixture(case: &str, file: &str) -> String {
 /// ```
 ///
 /// With yt-dlp 2026.10.26 it writes these files byte for byte. A newer yt-dlp may answer
-/// otherwise: then `streams_are_read_as_yt_dlp_lists_them` says where DDM's reading and
+/// otherwise: then `streams_are_read_as_yt_dlp_lists_them` says where DDownloader's reading and
 /// yt-dlp's part.
 const CORPUS: [(&str, &str, &str); 9] = [
     // An audio rendition group, two variants with sound in it (the lab server's).
@@ -102,7 +102,7 @@ const CORPUS: [(&str, &str, &str); 9] = [
     ),
 ];
 
-/// What DDM reads of each stream is what yt-dlp listed: the same title, duration, formats in
+/// What DDownloader reads of each stream is what yt-dlp listed: the same title, duration, formats in
 /// the same order (IDs, heights, frame rates, codecs present, bitrates) and sizes, exactly
 /// (the duration is yt-dlp's `int(sum(EXTINF))`, summed in the same order, and the size the
 /// same `tbr × duration × 125`: no tolerance), the same subtitle languages; so the same
@@ -266,7 +266,7 @@ fn what_is_left_to_yt_dlp() {
 }
 
 /// Two variants of one height, the same size and different frame rates: which one
-/// `resolve::choices` shows depends on the order, and DDM's isn't proven to be yt-dlp's
+/// `resolve::choices` shows depends on the order, and DDownloader's isn't proven to be yt-dlp's
 /// there.
 #[test]
 fn ties_that_matter_are_left_to_yt_dlp() {

@@ -14,7 +14,7 @@ pub(super) enum Sub {
     /// General → Keys...: the keys a click is held with, and "Also take files the browser
     /// would open".
     Keys(KeysEdit),
-    /// General → Customize DDM menu items... → Edit...: the browsers' right-click items shown
+    /// General → Customize DDownloader menu items... → Edit...: the browsers' right-click items shown
     /// (`mdm_ipc::capture::MENU_ITEMS`' order).
     Menu([bool; 5]),
     /// General → Test browser integration...: the checks, as found when it opened.
@@ -28,7 +28,7 @@ pub(super) enum Sub {
     Account(AccountEdit),
     /// Remote → Pair a device...: the code shown, until a device pairs or it is closed.
     Pair,
-    /// Remote → Pair with DDM... (LAN Boost): until it is closed.
+    /// Remote → Pair with DDownloader... (LAN Boost): until it is closed.
     PairLan,
     /// General → Add browser...: (the name it is listed by, as typed; its program).
     AddBrowser(String, String),
@@ -313,7 +313,7 @@ impl OptionsDialog {
                 let out = window(
                     ctx,
                     "opt-keys",
-                    // i18n: window title: the keys that force or prevent downloading with DDM
+                    // i18n: window title: the keys that force or prevent downloading with DDownloader
                     "Keys",
                     [440.0, 246.0],
                     false,
@@ -330,7 +330,7 @@ impl OptionsDialog {
                 let out = window(
                     ctx,
                     "opt-menu",
-                    // i18n: window title: the commands DDM adds to the browsers' right-click menu
+                    // i18n: window title: the commands DDownloader adds to the browsers' right-click menu
                     "Browser menu items",
                     [400.0, 214.0],
                     false,
@@ -521,7 +521,7 @@ impl OptionsDialog {
                                 && winui::button_light(
                                     ui,
                                     r(o, set_up_at.0, y, set_up_at.1, 25.0),
-                                    // i18n: button in Test browser integration: register DDM's helper with the browsers
+                                    // i18n: button in Test browser integration: register DDownloader's helper with the browsers
                                     "Set it up",
                                     ButtonKind::Normal,
                                     false,
@@ -543,7 +543,7 @@ impl OptionsDialog {
                                 if winui::button_light(
                                     ui,
                                     r(o, x, y, w, 25.0),
-                                    // i18n: button in Test browser integration when no browser's extension has connected: opens the window that adds DDM's extension to the browsers installed
+                                    // i18n: button in Test browser integration when no browser's extension has connected: opens the window that adds DDownloader's extension to the browsers installed
                                     "Add to your browser...",
                                     ButtonKind::Normal,
                                     false,

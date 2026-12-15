@@ -377,7 +377,7 @@ impl FileInfo {
                     // While the address is asked (#3): what is going on, the size in its place
                     // as soon as it answers (the window is up meanwhile, nothing waits for it).
                     None => (
-                        // i18n: Download File Info, where the file's size will show: DDM is asking the server for the file's name and size (short: the column is about 90 pixels wide)
+                        // i18n: Download File Info, where the file's size will show: DDownloader is asking the server for the file's name and size (short: the column is about 90 pixels wide)
                         crate::i18n::t("Checking...").to_owned(),
                         Some(
                             // i18n: Download File Info: tooltip over "Checking..." where the size will show

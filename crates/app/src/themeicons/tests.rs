@@ -11,7 +11,7 @@ fn every_need_has_one_id_and_metro_has_them_all() {
     for (need, _) in NEEDS {
         assert!(metro.has(need), "metro lacks {need}");
         let (_, f) = metro.file(need, 16.0).unwrap();
-        // One colour, to be tinted: Fluent's drawings recoloured white, DDM's own pictures
+        // One colour, to be tinted: Fluent's drawings recoloured white, DDownloader's own pictures
         // made white where they are grey.
         assert!(f.mono, "{need}");
         if f.png {
@@ -21,7 +21,7 @@ fn every_need_has_one_id_and_metro_has_them_all() {
         let text = std::str::from_utf8(&f.bytes).unwrap();
         assert!(!text.contains("#212121"), "{need} keeps Fluent's ink");
     }
-    // DDM's own Hide to the notification area, where Fluent has none of that meaning: a
+    // DDownloader's own Hide to the notification area, where Fluent has none of that meaning: a
     // picture at every size; its torrent icons are drawings at Fluent's weight.
     for px in [16.0, 24.0, 32.0, 48.0] {
         assert!(metro.file("ui-to-tray", px).unwrap().1.png, "{px}");
@@ -91,7 +91,7 @@ fn era_sets_have_every_picture_but_the_title_bars_glyphs() {
     }
 }
 
-/// Every file in a built-in set's folders is named for a need DDM asks for, and is in the
+/// Every file in a built-in set's folders is named for a need DDownloader asks for, and is in the
 /// program (the lists above match the folders).
 #[test]
 fn every_built_in_icon_file_is_a_need_and_carried() {
@@ -171,7 +171,7 @@ fn adwaita_mixes_pictures_and_symbolic_icons() {
             let f = f.unwrap();
             if f.png {
                 assert!(f.bytes.starts_with(b"\x89PNG"), "{need} {px}");
-                // DDM's own Hide to the notification area: one colour, as GNOME's toolbar.
+                // DDownloader's own Hide to the notification area: one colour, as GNOME's toolbar.
                 assert_eq!(f.mono, *need == "ui-to-tray", "{need} {px}");
                 if f.mono {
                     assert_white(&f.bytes, need);
@@ -211,7 +211,7 @@ fn breeze_has_every_need_and_keeps_its_colours() {
         assert!(set.has(need), "breeze lacks {need}");
         for px in [16.0, 32.0] {
             let (_, f) = set.file(need, px).unwrap();
-            // DDM's own: the PDF in colour, Hide to the notification area in one colour.
+            // DDownloader's own: the PDF in colour, Hide to the notification area in one colour.
             if f.png {
                 assert!(matches!(*need, "ft-pdf" | "ui-to-tray"), "{need}");
                 assert_eq!(f.mono, *need == "ui-to-tray", "{need}");

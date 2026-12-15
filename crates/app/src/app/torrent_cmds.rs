@@ -6,7 +6,7 @@ use super::*;
 /// A torrent's folder, looked at beside the window (#743).
 pub(super) enum TorrentChecked {
     /// A torrent a paired device sent (#141), to add: `there`, files of its names are in its
-    /// folder already (DDM never writes into them unasked: it isn't added); else whether the
+    /// folder already (DDownloader never writes into them unasked: it isn't added); else whether the
     /// folder holds others' files (`torrent_preexisting`).
     Sent {
         add: Box<crate::torrentdlg::TorrentAdd>,
@@ -338,7 +338,7 @@ impl App {
             item.note(crate::i18n::fmt(
                 // i18n: event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
                 crate::i18n::t(
-                    "Through {service}: the service downloads the torrent, then DDM its files",
+                    "Through {service}: the service downloads the torrent, then DDownloader its files",
                 ),
                 &[("service", service.name())],
             ));
@@ -429,7 +429,7 @@ impl App {
         self.add_torrent_here(add, preexisting);
     }
 
-    /// [`Self::add_torrent_with`] in DDM's own torrent session (never through a debrid account:
+    /// [`Self::add_torrent_with`] in DDownloader's own torrent session (never through a debrid account:
     /// Watch now streams it). Returns the new download's id.
     pub(super) fn add_torrent_here(
         &mut self,

@@ -322,7 +322,7 @@ impl OptionsDialog {
         if !can {
             // i18n: tooltip of the greyed metered-connection setting (Options → Connection) on macOS
             let why =
-                crate::i18n::t("Not on this system yet: DDM can't tell a metered connection here");
+                crate::i18n::t("Not on this system yet: DDownloader can't tell a metered connection here");
             check.on_hover_text(why).on_disabled_hover_text(why);
         }
         let on = can && self.s.network.metered_hold;

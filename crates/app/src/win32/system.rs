@@ -6,7 +6,7 @@ use super::*;
 
 /// The address a connection to `dst` would leave from (PAC's `myIpAddress`), asked of the
 /// routing table (GetBestRoute2). No socket is opened: a UDP socket, the usual way to ask, is a
-/// listening socket to Windows' firewall, which would ask the user about DDM. Installed as the
+/// listening socket to Windows' firewall, which would ask the user about DDownloader. Installed as the
 /// engine's lookup at start (`mdm_engine::net::set_source_lookup`); unix.rs has none (the
 /// engine's UDP way raises no prompt there).
 pub fn source_address(dst: std::net::IpAddr) -> Option<std::net::IpAddr> {

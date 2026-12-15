@@ -19,7 +19,7 @@ const HELLO_EVERY: Duration = Duration::from_secs(300);
 /// The computer's addresses are looked at this often (a changed one: a hello).
 const ADDRESSES_EVERY: Duration = Duration::from_secs(10);
 
-/// The nonces of the last hellos sent: their echo (a broadcast comes back) is this DDM's own.
+/// The nonces of the last hellos sent: their echo (a broadcast comes back) is this DDownloader's own.
 const OWN_KEPT: usize = 16;
 
 /// The private IPv4 addresses of this computer.
@@ -63,7 +63,7 @@ impl Here {
         let _ = self.sock.send_to(bytes, to).await;
     }
 
-    /// A hello to every target, tagged for every paired DDM. False when there is nothing to
+    /// A hello to every target, tagged for every paired DDownloader. False when there is nothing to
     /// say yet (no listener, nothing paired).
     async fn hello(&mut self, inner: &Inner) -> bool {
         let Some(port) = inner.port() else {
@@ -133,7 +133,7 @@ impl Here {
                 ) {
                     packet::Verdict::Ignored => return,
                     packet::Verdict::OffTime(tagged) => {
-                        // Its clock is off, or this was played back: that DDM is asked its time.
+                        // Its clock is off, or this was played back: that DDownloader is asked its time.
                         for i in tagged {
                             inner.off_time(&peers[i].id, SocketAddr::new(ip, port));
                         }
@@ -141,7 +141,7 @@ impl Here {
                     }
                     packet::Verdict::Taken(tagged) => tagged,
                 };
-                // Believed once that DDM answered there (`Inner::announced`).
+                // Believed once that DDownloader answered there (`Inner::announced`).
                 for &i in &tagged {
                     inner.on_time(&peers[i].id);
                     inner.announced(&peers[i].id, SocketAddr::new(ip, port));

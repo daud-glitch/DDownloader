@@ -1,6 +1,6 @@
 //! A finished file's SHA-256, read from the disk at low priority: throttled while downloads
 //! share the disk, cancelled at once when its download goes, and resumable (the hash's state at
-//! a block boundary, [`Midstate`], is kept with the list: a hash that DDM's exit cut short goes
+//! a block boundary, [`Midstate`], is kept with the list: a hash that DDownloader's exit cut short goes
 //! on from there at the next start, when the file is still the same).
 //!
 //! The compression is sha2's (with the processor's SHA extensions where it has them); the state

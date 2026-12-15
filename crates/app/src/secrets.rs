@@ -37,7 +37,7 @@ mod vault;
 pub use self::memory::*;
 pub use self::vault::*;
 
-/// The keychain's name for DDM's entries (Credential Manager's targets start with it; Secret
+/// The keychain's name for DDownloader's entries (Credential Manager's targets start with it; Secret
 /// Service's `service` attribute; the macOS keychain's service).
 pub const SERVICE: &str = "DDownloader";
 /// What the settings hold in a secret's place.
@@ -52,7 +52,7 @@ pub enum Kept {
     Keychain,
     /// A portable copy: in its own settings.
     Portable,
-    /// The keyring is locked (DDM never unlocks it): in the settings.
+    /// The keyring is locked (DDownloader never unlocks it): in the settings.
     Locked,
     /// No keychain answered: in the settings.
     Missing,
@@ -130,7 +130,7 @@ fn scope() -> String {
 }
 
 /// The service's name: `SERVICE`, or a test's own (`MDM_KEYCHAIN_SERVICE=DDM-test-…`; only names
-/// of that form, so a test never writes DDM's real entries).
+/// of that form, so a test never writes DDownloader's real entries).
 fn service() -> String {
     std::env::var("MDM_KEYCHAIN_SERVICE")
         .ok()
@@ -138,7 +138,7 @@ fn service() -> String {
         .unwrap_or_else(|| SERVICE.to_owned())
 }
 
-/// Where LAN Boost keeps a paired DDM's key (crate::lan): DDM's service, an account apart from
+/// Where LAN Boost keeps a paired DDownloader's key (crate::lan): DDownloader's service, an account apart from
 /// the sign-ins' (`lan-<scope>/<id>`: their sweep, which looks at `<scope>/` only, never deletes
 /// it; `--forget-sign-ins` does, with the rest). None for a portable copy, which writes nothing
 /// outside its folder.
@@ -215,7 +215,7 @@ pub fn is_prepared() -> bool {
 }
 
 /// `--forget-sign-ins` (the Windows uninstaller runs it when the user chose to remove the data
-/// too): every entry of DDM's service goes, whichever data folder wrote it. Nothing else is
+/// too): every entry of DDownloader's service goes, whichever data folder wrote it. Nothing else is
 /// touched.
 pub fn forget_all() -> std::process::ExitCode {
     match Vault::new(Box::new(System), &service(), "", true, false).forget_all() {

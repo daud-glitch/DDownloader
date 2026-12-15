@@ -33,7 +33,7 @@ struct ListFile {
     #[serde(default)]
     version: u32,
     /// The files of the downloads started early behind a Download File Info not answered yet
-    /// ([`unanswered`]): never rows of the list; removed at the next start if DDM ended first.
+    /// ([`unanswered`]): never rows of the list; removed at the next start if DDownloader ended first.
     #[serde(default)]
     unanswered: Vec<PathBuf>,
 }
@@ -47,16 +47,16 @@ pub struct Loaded {
     pub columns: Option<Layout>,
     pub settings: Settings,
     pub queues: Vec<Queue>,
-    /// Files of downloads whose Download File Info was still open when DDM ended: to remove.
+    /// Files of downloads whose Download File Info was still open when DDownloader ended: to remove.
     pub unanswered: Vec<PathBuf>,
     /// The list was read whole from its own file (not empty, nor an older generation in its
-    /// place): what DDM's own files on disk can be told apart by (leftovers, `crate::leftovers`).
+    /// place): what DDownloader's own files on disk can be told apart by (leftovers, `crate::leftovers`).
     pub whole: bool,
 }
 
 /// The files of the downloads started early behind Download File Info, its answer not given yet
 /// (`Item::provisional`): their state and part files, and the file itself when it finished behind
-/// the dialog. Written with the list in their rows' place, so that a list read after DDM ended
+/// the dialog. Written with the list in their rows' place, so that a list read after DDownloader ended
 /// with the dialog open has no row of theirs, and their files can go.
 fn unanswered(items: &[Item]) -> Vec<PathBuf> {
     items
@@ -349,7 +349,7 @@ fn write(p: &Path, json: &[u8]) -> std::io::Result<()> {
 }
 
 /// Saves the list on a thread of its own. The write ends with a flush to the disk, which waited
-/// for every byte a big download had written meanwhile: on the window's thread it froze DDM for
+/// for every byte a big download had written meanwhile: on the window's thread it froze DDownloader for
 /// seconds (a crash report caught it: "freeze in store::save"). The newest list waiting replaces
 /// an older one not yet written. Any file the window keeps saving goes the same way
 /// ([`Saver::writing`]): Windows holding every write on C: for a shadow copy held the window
@@ -435,7 +435,7 @@ impl Saver {
             .take()
     }
 
-    /// Wait until nothing is waiting or being written (DDM closing).
+    /// Wait until nothing is waiting or being written (DDownloader closing).
     pub fn flush(&self) {
         let (lock, cv) = &*self.shared;
         let mut s = lock.lock().unwrap_or_else(|e| e.into_inner());
@@ -463,7 +463,7 @@ mod tests {
 
     /// The owner's report (0.6.5): a download showed in the list as Download File Info opened.
     /// One started early behind the dialog (`Item::provisional`) is no row of the saved list;
-    /// only its files are written, so that a list read after DDM ended with the dialog open
+    /// only its files are written, so that a list read after DDownloader ended with the dialog open
     /// (a crash) has nothing of it but the files to remove. Once answered, it is a row.
     #[test]
     fn a_download_waiting_for_download_file_info_is_no_row_of_the_saved_list() {
@@ -676,7 +676,7 @@ mod tests {
         let s = load_from(&p, empty()).settings;
         assert_eq!(s.auto_types, mdm_ipc::capture::DEFAULT_AUTO_TYPES);
         assert!(
-            mdm_ipc::capture::type_listed(&s.auto_types, "DDM-0.3.0.dmg")
+            mdm_ipc::capture::type_listed(&s.auto_types, "DDownloader-0.3.0.dmg")
                 && mdm_ipc::capture::type_listed(&s.auto_types, "mdm_0.3.0_amd64.deb")
         );
         let edited = format!("{old} NZB");

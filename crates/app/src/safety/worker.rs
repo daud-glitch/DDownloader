@@ -36,7 +36,7 @@ pub enum Update {
         content: Option<Content>,
         mismatch: Option<Mismatch>,
     },
-    /// A hash under way: its state to keep (DDM may close before it ends).
+    /// A hash under way: its state to keep (DDownloader may close before it ends).
     Partial {
         id: u64,
         state: Midstate,

@@ -12,7 +12,7 @@
   const P = globalThis.HTMLMediaElement && globalThis.HTMLMediaElement.prototype;
   if (!P || typeof P.play !== "function") return;
   // Once per page, whichever copy of the extension came first (two copies: the store's and one
-  // loaded from DDM's folder).
+  // loaded from DDownloader's folder).
   const MARK = Symbol.for("ddm.media");
   if (P[MARK]) return;
   try {
@@ -69,7 +69,7 @@
   const realPlay = P.play;
   const play = function play() {
     try {
-      // Told at once too (not playing yet): video.js asks DDM meanwhile whether the button may show.
+      // Told at once too (not playing yet): video.js asks DDownloader meanwhile whether the button may show.
       if (outside(this)) {
         watch(this);
         tell(this, "state");

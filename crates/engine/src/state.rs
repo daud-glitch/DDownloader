@@ -49,7 +49,7 @@ pub struct ResumeState {
         skip_serializing_if = "std::ops::Not::not"
     )]
     pub asked_as_mdm: bool,
-    /// The first run asked as DDM itself (`agent::OWN_USER_AGENT`): the server hung up on the
+    /// The first run asked as DDownloader itself (`agent::OWN_USER_AGENT`): the server hung up on the
     /// browser's User-Agent without answering. A resume asks the same way.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub asked_as_own: bool,
@@ -230,7 +230,7 @@ pub fn state_path(dest: &Path) -> PathBuf {
 }
 
 /// A download's state and part files under their former names, newest first: `<dest>.mdm.json`
-/// and `<dest>.mdm.part` (DDownloader up to 0.6.5, and Mister Download Manager, whose code DDM's
+/// and `<dest>.mdm.part` (DDownloader up to 0.6.5, and Mister Download Manager, whose code DDownloader's
 /// is), then `.idmnext.json` and `.idmnext.part` (the app's first codename).
 fn legacy_pairs(dest: &Path) -> [(PathBuf, PathBuf); 2] {
     use crate::naming::{beside, legacy_part_path};

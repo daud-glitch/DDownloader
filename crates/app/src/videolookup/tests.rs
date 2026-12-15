@@ -116,7 +116,7 @@ fn each_look_up_keeps_its_own_context() {
     assert_eq!(ready.choices[0].size, Some(60 * 2500 * 125), "estimated");
     assert!(ready.choices.iter().all(|c| !c.audio), "videos");
     assert_eq!(l.poll(&b.token, now).state, lookup::PENDING, "its own");
-    // The choice takes the look-up's context and DDM's selector for that place.
+    // The choice takes the look-up's context and DDownloader's selector for that place.
     let p = l
         .pick(&pick(&a.token, 1, Some("firefox-container-1")), false, now)
         .unwrap();
@@ -405,8 +405,8 @@ fn a_look_up_ended_without_an_answer_is_failed() {
     assert!(!info.pending());
 }
 
-/// DDM's reading of a stream and yt-dlp's run at once: yt-dlp starts at once however slow
-/// the stream's server, the first answer takes the menu and stays, DDM's reading wins
+/// DDownloader's reading of a stream and yt-dlp's run at once: yt-dlp starts at once however slow
+/// the stream's server, the first answer takes the menu and stays, DDownloader's reading wins
 /// against a yt-dlp that failed; yt-dlp's answer is kept for the download either way.
 #[test]
 fn the_two_readings_run_at_once() {
@@ -443,7 +443,7 @@ fn the_two_readings_run_at_once() {
     };
     let fresh = || (Shared::default(), InfoSlot::new(Instant::now()));
 
-    // DDM's reading first: the menu's; yt-dlp's kept for the download.
+    // DDownloader's reading first: the menu's; yt-dlp's kept for the download.
     let (found, info) = fresh();
     settle(
         &found,
@@ -459,7 +459,7 @@ fn the_two_readings_run_at_once() {
     assert_eq!(title(&found), "mine");
     assert!(!info.pending());
 
-    // yt-dlp first: its answer, which DDM's later reading doesn't replace.
+    // yt-dlp first: its answer, which DDownloader's later reading doesn't replace.
     let (found, info) = fresh();
     settle(
         &found,
@@ -474,7 +474,7 @@ fn the_two_readings_run_at_once() {
     assert_eq!(title(&found), "yt-dlp's", "stays");
     drop(info);
 
-    // yt-dlp failed first: DDM's reading still brings the video.
+    // yt-dlp failed first: DDownloader's reading still brings the video.
     let (found, info) = fresh();
     settle(
         &found,
@@ -722,7 +722,7 @@ fn a_choice_must_be_one_offered() {
 }
 
 /// What isn't a video to choose from is said: a list, nothing to download, yt-dlp's error
-/// (in DDM's words when it has some).
+/// (in DDownloader's words when it has some).
 #[test]
 fn lists_and_failures_are_said() {
     let mut l = Lookups::default();
@@ -768,7 +768,7 @@ fn lists_and_failures_are_said() {
 }
 
 /// The choice opens Download video with that quality chosen, named after the page that
-/// played it, with the subtitles the window preselects; Download Now adds it with DDM's
+/// played it, with the subtitles the window preselects; Download Now adds it with DDownloader's
 /// selector and the look-up's own yt-dlp answer (nothing looked up again). Another quality
 /// chosen there, or another page, goes without it.
 #[test]
@@ -811,7 +811,7 @@ fn the_choice_opens_download_video_with_its_quality() {
     assert_eq!(add.page.as_str(), SRC);
     assert_eq!(
         add.selector, "b[height=720]",
-        "DDM's own, never the browser's"
+        "DDownloader's own, never the browser's"
     );
     assert_eq!(add.dest, folder.join("A talk_ in Lisbon.mp4"));
     assert_eq!(add.size, Some(60 * 2500 * 125));

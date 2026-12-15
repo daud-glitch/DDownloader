@@ -20,7 +20,7 @@ use aws_lc_rs::agreement;
 
 use crate::keys::{digest, mac};
 
-/// The largest certificate authority taken (DDM's own is about 600 bytes).
+/// The largest certificate authority taken (DDownloader's own is about 600 bytes).
 pub const CA_MOST: usize = 4096;
 
 /// One side's key pair, for one pairing only.
@@ -86,7 +86,7 @@ pub fn opens(commit: &[u8], revealed: &Side, nonce: &[u8]) -> bool {
     crate::keys::same(&commitment(revealed, nonce), commit)
 }
 
-/// Whether `der` is a certificate authority as DDM makes one: one small, self-signed X.509
+/// Whether `der` is a certificate authority as DDownloader makes one: one small, self-signed X.509
 /// certificate allowed to sign others, nothing after it.
 pub fn ca_ok(der: &[u8]) -> bool {
     if der.is_empty() || der.len() > CA_MOST {
@@ -159,7 +159,7 @@ pub fn shown(code: &str) -> String {
 mod tests {
     use super::*;
 
-    /// A certificate authority as DDM makes one (its own, self-signed), or a leaf.
+    /// A certificate authority as DDownloader makes one (its own, self-signed), or a leaf.
     pub(crate) fn ca(name: &str, is_ca: bool) -> Vec<u8> {
         let mut p = rcgen::CertificateParams::new(Vec::<String>::new()).unwrap();
         p.distinguished_name
@@ -310,15 +310,15 @@ mod tests {
 
     #[test]
     fn only_a_small_self_signed_authority_is_taken() {
-        assert!(ca_ok(&ca("DDM", true)));
+        assert!(ca_ok(&ca("DDownloader", true)));
         assert!(!ca_ok(&ca("leaf", false)), "not a CA");
         assert!(!ca_ok(b""), "empty");
         assert!(!ca_ok(&[0x30; 100]), "not a certificate");
-        let mut long = ca("DDM", true);
+        let mut long = ca("DDownloader", true);
         long.extend_from_slice(&[0; 8]);
         assert!(!ca_ok(&long), "something after it");
         assert!(!ca_ok(&vec![0x30; CA_MOST + 1]), "too big");
-        // DDM's own authority, as the remote control makes it.
+        // DDownloader's own authority, as the remote control makes it.
         let dir = tempfile::tempdir().unwrap();
         let id = mdm_remote::certs::identity(dir.path(), &["127.0.0.1".to_owned()]).unwrap();
         assert!(ca_ok(&id.ca), "{} bytes", id.ca.len());

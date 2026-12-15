@@ -71,7 +71,7 @@ impl Grabs {
         }
     }
 
-    /// What the saver has in hand, written now (DDM is closing: its thread may not get to it).
+    /// What the saver has in hand, written now (DDownloader is closing: its thread may not get to it).
     pub fn flush(&self) {
         self.saver.flush();
     }
@@ -833,7 +833,7 @@ impl App {
         }
     }
 
-    /// DDM is closing: a grab under way stops (what it found and where it stood are kept, to
+    /// DDownloader is closing: a grab under way stops (what it found and where it stood are kept, to
     /// continue from at the next start), and the projects are written now.
     pub(super) fn grab_exit(&mut self) {
         if let Some((id, c)) = self.grabs.crawl.take() {
@@ -910,7 +910,7 @@ impl App {
 }
 
 /// The page at an offline copy's top that opens its start page; a file of that name that isn't
-/// one DDM made is left alone.
+/// one DDownloader made is left alone.
 fn write_shortcut(at: &Path, name: &str, address: &str, start: &Path) {
     if let Ok(old) = std::fs::read_to_string(at)
         && !offline::is_start_page(&old)

@@ -1,9 +1,9 @@
-//! Which listed files DDM's engine downloads, into which place in the gallery's folder, and why
+//! Which listed files DDownloader's engine downloads, into which place in the gallery's folder, and why
 //! gallery-dl keeps the others.
 
 use super::*;
 
-/// Why gallery-dl downloads a listed file itself rather than DDM's engine (#769).
+/// Why gallery-dl downloads a listed file itself rather than DDownloader's engine (#769).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) enum Why {
     /// A video it hands to yt-dlp (`ytdl:`).
@@ -18,7 +18,7 @@ pub(super) enum Why {
     Outside,
     /// gallery-dl gave no address for it (its line came without one).
     Unlisted,
-    /// DDM's engine couldn't download it (its words).
+    /// DDownloader's engine couldn't download it (its words).
     Refused(String),
 }
 
@@ -32,12 +32,12 @@ impl Why {
             Why::NoExtension => "its type comes from the server".into(),
             Why::Outside => "its place is outside the gallery's folder".into(),
             Why::Unlisted => "gallery-dl gave no address for it".into(),
-            Why::Refused(e) => format!("DDM's downloader couldn't download it: {e}"),
+            Why::Refused(e) => format!("DDownloader's downloader couldn't download it: {e}"),
         }
     }
 }
 
-/// A listed file as DDM's engine downloads it (#769).
+/// A listed file as DDownloader's engine downloads it (#769).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct EngineFile {
     pub url: Url,
@@ -48,7 +48,7 @@ pub struct EngineFile {
     pub headers: Vec<(String, String)>,
 }
 
-/// Listed file `l` as DDM's engine downloads it into `folder` for the gallery at `page`, or why
+/// Listed file `l` as DDownloader's engine downloads it into `folder` for the gallery at `page`, or why
 /// gallery-dl downloads it itself.
 pub(super) fn classify(l: &Listed, folder: &Path, page: &Url) -> Result<EngineFile, Why> {
     let dest = within(folder, &l.path).ok_or(Why::Outside)?;

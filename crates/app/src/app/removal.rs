@@ -1,5 +1,5 @@
 //! Downloads taken off the list, with their files or without: the files deleted beside the window
-//! (#743), the folders DDM made for them pruned, and Delete's questions.
+//! (#743), the folders DDownloader made for them pruned, and Delete's questions.
 
 use super::*;
 
@@ -199,7 +199,7 @@ impl Removing {
 /// One download's Delete with its files, handed from the window's thread to beside it
 /// (`App::remove_download`, `App::delete_beside`, #743): its files ([`replacement`]: a video's
 /// yt-dlp leftovers and pieces folders too), its finished file when it was finished (a failure to
-/// remove that one is said), its name for that message, and the folder DDM made for it, removed
+/// remove that one is said), its name for that message, and the folder DDownloader made for it, removed
 /// once empty ([`Prune`]).
 pub(super) struct Deleting {
     pub(super) removal: Removal,
@@ -208,13 +208,13 @@ pub(super) struct Deleting {
     pub(super) prune: Option<Prune>,
 }
 
-/// The folders DDM made for downloads as they started, beside the window (`StartLook`): which
+/// The folders DDownloader made for downloads as they started, beside the window (`StartLook`): which
 /// download, and the topmost folder that wasn't there. Taken into the rows by the window
 /// (`App::take_made`).
 pub(super) static MADE_FOLDERS: std::sync::Mutex<Vec<(u64, PathBuf)>> =
     std::sync::Mutex::new(Vec::new());
 
-/// A folder DDM made for a download (`made`) and the folder its files were in (`folder`, inside
+/// A folder DDownloader made for a download (`made`) and the folder its files were in (`folder`, inside
 /// it): once they are gone, the empty ones from `folder` up to `made` go too ([`prune_made`]).
 /// Never one of `keep` (the downloads folder, the categories', the user's own).
 pub(super) struct Prune {
@@ -379,7 +379,7 @@ impl App {
         }
     }
 
-    /// The folders never removed with a download, though DDM may have made them: the downloads
+    /// The folders never removed with a download, though DDownloader may have made them: the downloads
     /// folder, every category's, Options' temporary folder and the user's own (home, Desktop,
     /// Downloads, Documents).
     pub(super) fn kept_folders(&self) -> Vec<PathBuf> {
@@ -421,7 +421,7 @@ impl App {
         keep
     }
 
-    /// What of `item`'s folder goes with it once its files are gone: the folder DDM made for it,
+    /// What of `item`'s folder goes with it once its files are gone: the folder DDownloader made for it,
     /// if it made one (`Item::made_dir`), only while empty.
     pub(super) fn prune_for(&self, item: &Item) -> Option<Prune> {
         let made = item.made_dir.clone()?;
@@ -496,7 +496,7 @@ pub(super) fn waits_for(
 }
 
 /// Download `id` is about to write in `folder`: the topmost of it and its parents that isn't
-/// there yet is DDM's to make, and to remove again once empty (`Item::made_dir`). Reads the disk:
+/// there yet is DDownloader's to make, and to remove again once empty (`Item::made_dir`). Reads the disk:
 /// beside the window.
 pub(super) fn note_made(id: u64, folder: Option<&std::path::Path>) {
     let Some(mut dir) = folder else {
@@ -518,7 +518,7 @@ pub(super) fn note_made(id: u64, folder: Option<&std::path::Path>) {
     }
 }
 
-/// Remove `folder` and its parents up to `made` (a folder DDM made), each only while it is empty
+/// Remove `folder` and its parents up to `made` (a folder DDownloader made), each only while it is empty
 /// and isn't one of `keep`; nothing when `folder` isn't `made` or inside it. Beside the window.
 pub(super) fn prune_made(folder: &std::path::Path, made: &std::path::Path, keep: &[PathBuf]) {
     use crate::deferred_rename::{path_is_at_or_inside_dir, paths_refer_to_same_dir};

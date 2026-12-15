@@ -173,7 +173,7 @@ pub fn section_date(changelog: &str, version: &str) -> Option<String> {
 
 /// Whether the What's new note is due at this start: the version whose notes were last shown
 /// (`seen`, empty before the first) is another one than `current`, older; with none seen, only
-/// for a DDM that ran before (`ran_before`: an update from a version without the note), never on
+/// for a DDownloader that ran before (`ran_before`: an update from a version without the note), never on
 /// a first start.
 pub fn whats_new_due(seen: &str, current: &str, ran_before: bool) -> bool {
     if seen == current {
@@ -451,7 +451,7 @@ mod tests {
     /// 1.1.5's notes on GitHub (`gh release view v1.1.5`), as release.yml made them: the Mac
     /// builds' invitation, the CHANGELOG section; and the "Thanks to" a release with contributors
     /// ends with (tools/contributors.py thanks_markdown).
-    const BODY_115: &str = "**On a Mac?** The `-experimental` files are fresh builds for Mac (Apple Silicon and Intel) that we haven't tried ourselves yet. Want to be among the first? Give them a go and tell us how it went in an [issue](https://www.ddownloader.tech/issues).\n\n- **Verified Metalink downloads:** open a `.metalink` or `.meta4` address in **Add URL** and DDM\n  reads its publisher-provided file address, alternate mirrors and strongest checksum. If the\n  first server cannot answer, DDM can continue with a mirror only when that checksum makes the\n  switch safe; credentials never go to another mirror.\n- **HTTP/2 downloads:** HTTPS downloads negotiate HTTP/2 when the server offers it, and keep the\n  existing HTTP/1.1 path as a reliable fallback.\n";
+    const BODY_115: &str = "**On a Mac?** The `-experimental` files are fresh builds for Mac (Apple Silicon and Intel) that we haven't tried ourselves yet. Want to be among the first? Give them a go and tell us how it went in an [issue](https://www.ddownloader.tech/issues).\n\n- **Verified Metalink downloads:** open a `.metalink` or `.meta4` address in **Add URL** and DDownloader\n  reads its publisher-provided file address, alternate mirrors and strongest checksum. If the\n  first server cannot answer, DDownloader can continue with a mirror only when that checksum makes the\n  switch safe; credentials never go to another mirror.\n- **HTTP/2 downloads:** HTTPS downloads negotiate HTTP/2 when the server offers it, and keep the\n  existing HTTP/1.1 path as a reliable fallback.\n";
     const THANKS: &str = "\n\n## Thanks to\n\nThe people who made this release possible with a pull request, an issue or a comment:\n\n<a href=\"https://github.com/someone\"><img src=\"https://avatars.githubusercontent.com/u/1?v=4&s=64\" width=\"32\" height=\"32\" alt=\"@someone\"></a>\n\n@someone\n";
 
     #[test]

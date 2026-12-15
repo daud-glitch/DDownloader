@@ -231,7 +231,7 @@ fn a_drive_links_cookies_go_to_drives_own_hosts_only() {
 fn drive_gets_a_browsers_agent_and_only_drive() {
     let u = |s: &str| Url::parse(s).unwrap();
     let browser = Some(sites::gdrive::USER_AGENT);
-    // DDM's automatic agent (the default browser's, #668), by default.
+    // DDownloader's automatic agent (the default browser's, #668), by default.
     let auto = Options::default();
     assert!(auto.automatic_agent && auto.site_agent());
     for drive in [
@@ -267,7 +267,7 @@ fn drive_gets_a_browsers_agent_and_only_drive() {
             None
         );
     }
-    // DDM's former agent, asked with when a browser's is refused (#372), still gets it.
+    // DDownloader's former agent, asked with when a browser's is refused (#372), still gets it.
     let mut fallback = Options::default();
     fallback.speak_as(crate::agent::IE11_USER_AGENT.to_owned());
     assert!(fallback.site_agent());

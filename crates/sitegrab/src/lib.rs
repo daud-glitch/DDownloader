@@ -1,6 +1,6 @@
 //! Site grabber: from a start address, explores a web site's pages breadth-first, a few levels
 //! deep, and collects the files they link to (pictures, videos, documents…), for the app to
-//! download. IDM's "Site grabber" does the same (behaviour only; DDM's own code).
+//! download. IDM's "Site grabber" does the same (behaviour only; DDownloader's own code).
 //!
 //! - [`extract`] reads a page's and a style sheet's links (pure).
 //! - [`filter`] decides what is explored and what is collected (pure).
@@ -115,7 +115,7 @@ impl Spec {
 }
 
 /// A grab's starting point: what it collects and how deep it goes (IDM's site grabber offers
-/// such templates; these are DDM's own).
+/// such templates; these are DDownloader's own).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Template {
     #[default]

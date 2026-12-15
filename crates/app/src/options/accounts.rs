@@ -40,7 +40,7 @@ impl OptionsDialog {
                         if vault.unread(&format!("debrid/{}", a.id))
                             && vault.kept() == crate::secrets::Kept::Locked
                         {
-                            // i18n: Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDM never unlocks it
+                            // i18n: Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDownloader never unlocks it
                             crate::i18n::t("in the locked keyring").to_owned()
                         } else {
                             // i18n: Options → Accounts: the account's sign-in can't be read (signed out, or the settings came from another computer)
@@ -156,7 +156,7 @@ impl OptionsDialog {
             ui,
             o + vec2(21.0, 324.0),
             &mut self.s.debrid_torrents,
-            // i18n: Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDM then downloads the files from it (no connections to peers)
+            // i18n: Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDownloader then downloads the files from it (no connections to peers)
             "Send torrents and magnet links to the first account instead of to peers",
             self.s.debrid_on,
         );
@@ -167,7 +167,7 @@ impl OptionsDialog {
             o.y + 358.0,
             // i18n: Options → Accounts: what these accounts are, and the services' rule against sharing
             crate::i18n::t(
-                "A debrid service downloads a file host's link with your own paid account and gives DDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.",
+                "A debrid service downloads a file host's link with your own paid account and gives DDownloader a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.",
             ),
             LIGHT_TEXT(),
             o.x + 404.0,
@@ -312,7 +312,7 @@ pub(super) fn account_dialog(
             &crate::i18n::fmt(
                 // i18n: Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
                 crate::i18n::t(
-                    "Type this code at {page} and allow DDM; waiting for you (the code expires in {time}).",
+                    "Type this code at {page} and allow DDownloader; waiting for you (the code expires in {time}).",
                 ),
                 &[
                     ("page", &crate::i18n::ltr(page)),
@@ -336,7 +336,7 @@ pub(super) fn account_dialog(
                 o.y + 120.0,
                 // i18n: Options → Add an account: under "Sign in in the browser", before it is pressed: what happens then
                 crate::i18n::t(
-                    "The service's page opens in your browser, and a code shows here: type it there and allow DDM.",
+                    "The service's page opens in your browser, and a code shows here: type it there and allow DDownloader.",
                 ),
                 winui::LIGHT_DISABLED(),
                 o.x + 406.0,

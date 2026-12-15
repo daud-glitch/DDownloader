@@ -47,7 +47,7 @@ impl ConfirmDelete {
                 let text = if n == 1 && self.unfinished {
                     crate::i18n::t(
                         "The selected download is not complete. Are you sure you want to delete
-it from DDM list of downloads?",
+it from DDownloader list of downloads?",
                     )
                     .to_owned()
                 } else if n == 1 {
@@ -55,7 +55,7 @@ it from DDM list of downloads?",
                     let name = self.name.clone();
                     crate::i18n::fmt(
                         crate::i18n::t(
-                            "Are you sure you want to delete \"{name}\" from DDM list of downloads?",
+                            "Are you sure you want to delete \"{name}\" from DDownloader list of downloads?",
                         ),
                         // A file name keeps its own direction (an Arabic one reads right to left).
                         &[("name", &crate::i18n::isolate(&name))],
@@ -67,8 +67,8 @@ it from DDM list of downloads?",
                         // i18n: never shown for a single download
                         &crate::i18n::tn(
                             n,
-                            "Are you sure you want to delete {n} download from DDM list of downloads?",
-                            "Are you sure you want to delete these {n} downloads from DDM list of downloads?",
+                            "Are you sure you want to delete {n} download from DDownloader list of downloads?",
+                            "Are you sure you want to delete these {n} downloads from DDownloader list of downloads?",
                         ),
                         &[("n", &crate::i18n::integer(n))],
                     )

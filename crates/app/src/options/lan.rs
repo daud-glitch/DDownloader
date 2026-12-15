@@ -1,11 +1,11 @@
-//! Options → Remote, LAN Boost (crates/lan): Pair with DDM..., the window that pairs this DDM with
+//! Options → Remote, LAN Boost (crates/lan): Pair with DDownloader..., the window that pairs this DDownloader with
 //! another one on the home network: each lists the other while both windows are open, one is
 //! picked, both show the same code, and Pair is clicked on both.
 
 use super::*;
 
 impl OptionsDialog {
-    /// With Remote → Pair with DDM... open (`/show options:lanpair`); `to`: the DDM of that
+    /// With Remote → Pair with DDownloader... open (`/show options:lanpair`); `to`: the DDownloader of that
     /// name is picked once listed (`options:lanpair:NAME`, screenshots).
     pub fn with_lan_pairing(mut self, to: Option<String>) -> Self {
         self.page = REMOTE_PAGE;
@@ -14,8 +14,8 @@ impl OptionsDialog {
         self
     }
 
-    /// Remote → Pair with DDM...: LAN Boost starts as the page says (Cancel puts it back), and
-    /// this DDM shows itself to the others whose window is open.
+    /// Remote → Pair with DDownloader...: LAN Boost starts as the page says (Cancel puts it back), and
+    /// this DDownloader shows itself to the others whose window is open.
     pub(super) fn pair_lan(&mut self) {
         if let Some(l) = &self.lan {
             let mut s = self.s.clone();
@@ -29,7 +29,7 @@ impl OptionsDialog {
         self.sub = Some(Sub::PairLan);
     }
 
-    /// The Pair with DDM window. False when it closes.
+    /// The Pair with DDownloader window. False when it closes.
     pub(super) fn lan_pair_window(&mut self, ctx: &egui::Context) -> bool {
         let Some(lan) = self.lan.clone() else {
             return false;
@@ -44,8 +44,8 @@ impl OptionsDialog {
         let out = window(
             ctx,
             "opt-lan-pair",
-            // i18n: window title: Options → Remote → Pair with DDM... (LAN Boost: pairs this DDM with another computer's DDM on the home network; keep DDM as it is)
-            "Pair with DDM",
+            // i18n: window title: Options → Remote → Pair with DDownloader... (LAN Boost: pairs this DDownloader with another computer's DDownloader on the home network; keep DDownloader as it is)
+            "Pair with DDownloader",
             [340.0, 250.0],
             false,
             LIGHT_BG(),
@@ -76,15 +76,15 @@ impl OptionsDialog {
                         };
                         line(
                             24.0,
-                            // i18n: Options → Remote → Pair with DDM: what to do on the other computer; "Pair with DDM" is this window's own title there
-                            crate::i18n::t("Open Pair with DDM on the other computer too."),
+                            // i18n: Options → Remote → Pair with DDownloader: what to do on the other computer; "Pair with DDownloader" is this window's own title there
+                            crate::i18n::t("Open Pair with DDownloader on the other computer too."),
                             LIGHT_TEXT(),
                         );
                         if found.is_empty() {
                             line(
                                 62.0,
-                                // i18n: Options → Remote → Pair with DDM: no other DDM found yet
-                                crate::i18n::t("Looking for DDMs on this network..."),
+                                // i18n: Options → Remote → Pair with DDownloader: no other DDownloader found yet
+                                crate::i18n::t("Looking for DDownloader apps on this network..."),
                                 LIGHT_DISABLED(),
                             );
                         }
@@ -107,7 +107,7 @@ impl OptionsDialog {
                     mdm_lan::PairView::Joining(name) => line(
                         24.0,
                         &crate::i18n::fmt(
-                            // i18n: Options → Remote → Pair with DDM: connecting to the computer picked; {device} = its name
+                            // i18n: Options → Remote → Pair with DDownloader: connecting to the computer picked; {device} = its name
                             crate::i18n::t("Connecting to {device}..."),
                             &[("device", &crate::i18n::isolate(&name))],
                         ),
@@ -123,7 +123,7 @@ impl OptionsDialog {
                         line(
                             24.0,
                             &crate::i18n::fmt(
-                                // i18n: Options → Remote → Pair with DDM: compare the code shown with the other computer's; {device} = its name
+                                // i18n: Options → Remote → Pair with DDownloader: compare the code shown with the other computer's; {device} = its name
                                 crate::i18n::t("{device} shows this code too:"),
                                 &[("device", &who)],
                             ),
@@ -144,7 +144,7 @@ impl OptionsDialog {
                             line(
                                 124.0,
                                 &crate::i18n::fmt(
-                                    // i18n: Options → Remote → Pair with DDM: Pair was clicked here; waiting for the other computer's click; {device} = its name
+                                    // i18n: Options → Remote → Pair with DDownloader: Pair was clicked here; waiting for the other computer's click; {device} = its name
                                     crate::i18n::t("Waiting for {device}..."),
                                     &[("device", &who)],
                                 ),
@@ -155,7 +155,7 @@ impl OptionsDialog {
                                 line(
                                     124.0,
                                     &crate::i18n::fmt(
-                                        // i18n: Options → Remote → Pair with DDM: the other computer clicked Pair already; {device} = its name
+                                        // i18n: Options → Remote → Pair with DDownloader: the other computer clicked Pair already; {device} = its name
                                         crate::i18n::t("{device} is ready."),
                                         &[("device", &who)],
                                     ),
@@ -165,7 +165,7 @@ impl OptionsDialog {
                             if winui::button_light(
                                 ui,
                                 r(o, 60.0, 150.0, 106.0, 23.0),
-                                // i18n: Options → Remote → Pair with DDM: button: the codes match, pair the two computers
+                                // i18n: Options → Remote → Pair with DDownloader: button: the codes match, pair the two computers
                                 "Pair",
                                 ButtonKind::Default,
                                 false,
@@ -180,7 +180,7 @@ impl OptionsDialog {
                         if winui::button_light(
                             ui,
                             r(o, 174.0, 150.0, 106.0, 23.0),
-                            // i18n: Options → Remote → Pair with DDM: button: the other computer shows another code (stops this pairing)
+                            // i18n: Options → Remote → Pair with DDownloader: button: the other computer shows another code (stops this pairing)
                             "Codes differ",
                             ButtonKind::Normal,
                             false,
@@ -193,7 +193,7 @@ impl OptionsDialog {
                     mdm_lan::PairView::Paired(name) => line(
                         24.0,
                         &crate::i18n::fmt(
-                            // i18n: Options → Remote → Pair with DDM: done; {device} = the other computer's name
+                            // i18n: Options → Remote → Pair with DDownloader: done; {device} = the other computer's name
                             crate::i18n::t("{device} is paired."),
                             &[("device", &crate::i18n::isolate(&name))],
                         ),
@@ -201,17 +201,17 @@ impl OptionsDialog {
                     ),
                     mdm_lan::PairView::Failed(why) => {
                         let text = match why {
-                            // i18n: Options → Remote → Pair with DDM: the other computer cancelled, or closed its window
+                            // i18n: Options → Remote → Pair with DDownloader: the other computer cancelled, or closed its window
                             mdm_lan::pair::Failure::Refused => {
                                 crate::i18n::t("The other computer cancelled.")
                             }
-                            // i18n: Options → Remote → Pair with DDM: the other computer couldn't be reached
+                            // i18n: Options → Remote → Pair with DDownloader: the other computer couldn't be reached
                             mdm_lan::pair::Failure::Unreachable => {
                                 crate::i18n::t("The other computer can't be reached.")
                             }
-                            // i18n: Options → Remote → Pair with DDM: Pair wasn't clicked on both computers in time
+                            // i18n: Options → Remote → Pair with DDownloader: Pair wasn't clicked on both computers in time
                             mdm_lan::pair::Failure::TimedOut => crate::i18n::t("The code ran out."),
-                            // i18n: Options → Remote → Pair with DDM: the person clicked Codes differ; the computers weren't paired
+                            // i18n: Options → Remote → Pair with DDownloader: the person clicked Codes differ; the computers weren't paired
                             mdm_lan::pair::Failure::Mismatch => {
                                 crate::i18n::t("The codes differ: not paired.")
                             }
@@ -220,7 +220,7 @@ impl OptionsDialog {
                         if winui::button_light(
                             ui,
                             r(o, 14.0, 54.0, 100.0, 21.0),
-                            // i18n: Options → Remote → Pair with DDM: button: start pairing again
+                            // i18n: Options → Remote → Pair with DDownloader: button: start pairing again
                             "Try again",
                             ButtonKind::Normal,
                             false,
@@ -234,7 +234,7 @@ impl OptionsDialog {
                         line(
                             24.0,
                             &crate::i18n::fmt(
-                                // i18n: Options → Remote → Pair with DDM: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
+                                // i18n: Options → Remote → Pair with DDownloader: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
                                 crate::i18n::t("Too many tries. Pairing is locked for {time}."),
                                 &[(
                                     "time",

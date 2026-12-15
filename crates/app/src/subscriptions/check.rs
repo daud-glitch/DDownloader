@@ -95,11 +95,11 @@ async fn check(job: &Job) -> Res<Answer> {
     }
 }
 
-/// yt-dlp, or why there is none (DDM gets it by itself: the check waits for it).
+/// yt-dlp, or why there is none (DDownloader gets it by itself: the check waits for it).
 fn tools(job: &Job) -> Res<&PathBuf> {
     job.ytdlp.as_ref().ok_or((
         Problem::NoTools,
-        // i18n: Subscriptions window: a check waits for the video tools DDM is getting
+        // i18n: Subscriptions window: a check waits for the video tools DDownloader is getting
         crate::i18n::t("Waiting for the video tools").to_owned(),
     ))
 }

@@ -22,7 +22,7 @@ pub fn to_trash(files: &[PathBuf]) -> bool {
         if run(Command::new("trash").args(files)) {
             return true;
         }
-        // The Finder moves them as a person would (it may ask once to let DDM drive it).
+        // The Finder moves them as a person would (it may ask once to let DDownloader drive it).
         let list: Vec<String> = files
             .iter()
             .map(|f| {

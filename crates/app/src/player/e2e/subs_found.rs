@@ -119,7 +119,7 @@ async fn subtitles_found_saved_and_shown_in_the_playing_player() {
         .await;
     let tracks = probe.get("track-list").await.unwrap_or(Value::Null);
     assert!(sub_langs(&tracks, true).is_empty(), "{tracks}");
-    // Its right-click menu (a player that reads DDM's menu.conf): Find subtitles is in it.
+    // Its right-click menu (a player that reads DDownloader's menu.conf): Find subtitles is in it.
     match probe.get("menu-data").await.filter(|v| !v.is_null()) {
         Some(menu) => assert!(menu.to_string().contains("ddm-find-subs"), "{menu}"),
         None => eprintln!("this player has no menu-data: its right-click menu isn't checked"),

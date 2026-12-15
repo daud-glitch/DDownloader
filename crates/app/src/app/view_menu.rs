@@ -15,7 +15,7 @@ impl App {
         // i18n: View → Theme: opens the theme picker (every theme's picture, the accent colour, the toolbar's icons, the density)
         items.push(I("&Choose a theme...", Cmd::ThemePicker, true, false));
         items.push(Sep);
-        // i18n: View → Theme: DDM's own look, the default (the classic download manager's layout, Windows 11's controls)
+        // i18n: View → Theme: DDownloader's own look, the default (the classic download manager's layout, Windows 11's controls)
         items.push(Radio("Classic", Cmd::Theme("classic"), true, on("classic")));
         // i18n: View → Theme: the system's own colours (its accent colour, its high contrast)
         items.push(Radio("Native", Cmd::Theme("native"), true, on("native")));
@@ -64,7 +64,7 @@ impl App {
         items.push(I("Export this theme…", Cmd::ExportTheme, true, false));
         // i18n: View → Theme: opens the folder where theme files go (TOML or JSON)
         items.push(I("Open themes folder", Cmd::OpenThemesFolder, true, false));
-        // i18n: View menu: submenu choosing DDM's look (colours, sizes, icons): Classic, Native…
+        // i18n: View menu: submenu choosing DDownloader's look (colours, sizes, icons): Classic, Native…
         Sub("Theme", true, items)
     }
 
@@ -80,7 +80,7 @@ impl App {
                 MenuEntry::Radio(label, Cmd::InterfaceSize(p), true, p == now)
             })
             .collect();
-        // i18n: View menu: submenu choosing how large DDM draws its windows and text (100 % to 200 %), as a browser's zoom
+        // i18n: View menu: submenu choosing how large DDownloader draws its windows and text (100 % to 200 %), as a browser's zoom
         MenuEntry::Sub("&Interface size", true, items)
     }
 
@@ -209,14 +209,14 @@ impl App {
         #[allow(unused_mut)]
         let mut items = vec![
             Radio(
-                // i18n: View → Tray icon: DDM's icon in the notification area in full colour, the default (a style's name)
+                // i18n: View → Tray icon: DDownloader's icon in the notification area in full colour, the default (a style's name)
                 "&3D style",
                 Cmd::TrayIcon(Some(TrayStyle::ThreeD)),
                 true,
                 style == Some(TrayStyle::ThreeD),
             ),
             Radio(
-                // i18n: View → Tray icon: DDM's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
+                // i18n: View → Tray icon: DDownloader's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
                 "&Flat style",
                 Cmd::TrayIcon(Some(TrayStyle::Classic)),
                 true,
@@ -238,7 +238,7 @@ impl App {
                 s.tray_speed,
             ),
             I(
-                // i18n: View → DDM tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
+                // i18n: View → DDownloader tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
                 "&Notify when downloads complete",
                 Cmd::ToggleNotify,
                 // Windows' notifications come from the icon; elsewhere the desktop's own.
@@ -250,14 +250,14 @@ impl App {
         // Linux's docks have no common way to show a program's progress, so there is no item.
         #[cfg(windows)]
         items.push(I(
-            // i18n: View → Tray icon: a check item; every running download's progress as one bar on DDM's taskbar button (Windows)
+            // i18n: View → Tray icon: a check item; every running download's progress as one bar on DDownloader's taskbar button (Windows)
             "Show progress on the &taskbar button",
             Cmd::ToggleTaskbarProgress,
             true,
             s.taskbar_progress,
         ));
         // i18n: View menu: submenu with the notification-area (tray) icon's settings
-        Sub("DDM &tray icon", true, items)
+        Sub("DDownloader &tray icon", true, items)
     }
 
     /// The toolbar's icons for the theme in use: those chosen for it (View → Toolbar, the theme
@@ -389,22 +389,22 @@ impl App {
                     match why {
                         // i18n: View → Draw with: a greyed note under "… didn't start here"; why: no graphics card here has a driver for that graphics system ("it")
                         Why::NoAdapter => off("No graphics card here has a driver for it"),
-                        // i18n: View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDM started again with OpenGL
+                        // i18n: View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDownloader started again with OpenGL
                         Why::NoFirstFrame => off("Its first frame didn't show within 10 seconds"),
-                        // i18n: View → Draw with: a greyed note under "… didn't start here"; why: DDM crashed or was closed while starting with it
+                        // i18n: View → Draw with: a greyed note under "… didn't start here"; why: DDownloader crashed or was closed while starting with it
                         Why::EndedEarly => off("Its last start ended before its first frame"),
                         // i18n: View → Draw with: a greyed note under "… didn't start here"; why: the graphics card stopped working twice (a driver update or reset)
                         Why::LostTwice => off("The graphics card was lost twice in 10 minutes"),
-                        // i18n: View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDM's log
+                        // i18n: View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDownloader's log
                         Why::Other => off("It couldn't start: the log says why"),
                     }
                 }
-                // i18n: View → Draw with: a greyed note under the choices; the choice takes effect when DDM is started again
-                None => off("Applies the next time DDM starts"),
+                // i18n: View → Draw with: a greyed note under the choices; the choice takes effect when DDownloader is started again
+                None => off("Applies the next time DDownloader starts"),
             };
             items.push(last);
         }
-        // i18n: View menu: submenu choosing what draws DDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
+        // i18n: View menu: submenu choosing what draws DDownloader's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
         Sub("Draw with", true, items)
     }
 

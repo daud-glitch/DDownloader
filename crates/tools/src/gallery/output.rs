@@ -1,4 +1,4 @@
-//! gallery-dl's output read line by line: a file listed for DDM's engine, one saved, one already
+//! gallery-dl's output read line by line: a file listed for DDownloader's engine, one saved, one already
 //! there.
 
 use super::*;

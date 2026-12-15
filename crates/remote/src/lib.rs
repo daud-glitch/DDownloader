@@ -1,15 +1,15 @@
 //! DDownloader's remote control (#141): a phone or another computer on the local
 //! network adds downloads and torrents, sees the list and controls it, from a small web page
-//! DDM serves over HTTPS. Off by default (Options → Remote).
+//! DDownloader serves over HTTPS. Off by default (Options → Remote).
 //!
 //! * One command path: every request becomes an [`mdm_ipc::Command`] marked `remote`, handed to
 //!   the app through its command channel ([`mdm_ipc::Sink`]) and answered by the app as the
 //!   automation API is: downloads added this way get the categories, queues, limits, adapter
 //!   and kill switch of any other.
-//! * Paired devices only: a code shown in DDM pairs a device ([`pairing`]), which gets a token of
+//! * Paired devices only: a code shown in DDownloader pairs a device ([`pairing`]), which gets a token of
 //!   its own ([`devices`]), removable in Options.
 //! * Local network only: one listener per local network address ([`addrs`]), never all at once.
-//! * HTTPS with certificates from DDM's own authority, made once and held to local names
+//! * HTTPS with certificates from DDownloader's own authority, made once and held to local names
 //!   ([`certs`]), which a phone may install to trust the page and install it as an app that its
 //!   share sheet sends links to ([`share`]); plain `http://` is redirected ([`tls`]).
 //! * Files sent to the paired devices (Send to phone) are offered on their page, saved from an
@@ -85,7 +85,7 @@ pub struct PageTexts {
 }
 
 /// The app's translations for the page: given the browser's languages (`de-DE,de,en`), the
-/// texts in the best one DDM has.
+/// texts in the best one DDownloader has.
 pub type Texts = Arc<dyn Fn(&str) -> PageTexts + Send + Sync>;
 
 /// The remote control: one per app, cheap to clone.
@@ -188,7 +188,7 @@ impl Remote {
         self.inner.state.lock().unwrap().fingerprint.clone()
     }
 
-    /// DDM's own certificate authority (DER), once it is made: what a paired DDM trusts this
+    /// DDownloader's own certificate authority (DER), once it is made: what a paired DDownloader trusts this
     /// one's certificate by.
     pub fn authority(&self) -> Option<Arc<Vec<u8>>> {
         self.inner.state.lock().unwrap().ca.clone()

@@ -1,4 +1,4 @@
-//! A gallery download's own thread: gallery-dl's listing and DDM's engine's downloads of it, then
+//! A gallery download's own thread: gallery-dl's listing and DDownloader's engine's downloads of it, then
 //! gallery-dl for what is left, and the run's end.
 
 use super::*;
@@ -15,7 +15,7 @@ pub(super) struct Run {
     pub(super) ask: Ask,
     /// The browser's arguments for gallery-dl (`FromBrowser::args`).
     pub(super) theirs: Vec<String>,
-    /// The User-Agent gallery-dl asks with (the browser's, else DDM's): the engine's too.
+    /// The User-Agent gallery-dl asks with (the browser's, else DDownloader's): the engine's too.
     pub(super) agent: String,
     pub(super) engine: Option<crate::streams::Engine>,
     pub(super) shared: Arc<Mutex<Shared>>,
@@ -96,7 +96,7 @@ impl Run {
         };
         match self.gallery_dl_downloads(rate, listed) {
             Pass::Stopped => self.end_stopped(),
-            // Not started: what DDM's engine saved stays saved, and is said so.
+            // Not started: what DDownloader's engine saved stays saved, and is said so.
             Pass::Failed(e) => self.end(listed, Some(e)),
             Pass::Ended { ok, failure: said } => {
                 self.end(listed, failure.or_else(|| (!ok).then_some(said)))
@@ -155,7 +155,7 @@ impl Run {
         sh.left.push(path);
     }
 
-    /// gallery-dl lists the gallery's files, and DDM's engine downloads them as they come,
+    /// gallery-dl lists the gallery's files, and DDownloader's engine downloads them as they come,
     /// several at once (#769); a file the engine can't download is left to gallery-dl.
     fn list_and_fetch(&self, engine: &crate::streams::Engine) -> Listing {
         let Ok(page) = Url::parse(&self.url) else {
@@ -192,7 +192,7 @@ impl Run {
             sh.files = Files::default();
             sh.left.clear();
             return Listing::Unable(format!(
-                "This gallery-dl can't list the files for DDM's downloader ({said}): it downloads them itself"
+                "This gallery-dl can't list the files for DDownloader's downloader ({said}): it downloads them itself"
             ));
         }
         // It printed the files it would save, but none's address: it downloads them itself.
@@ -200,7 +200,7 @@ impl Run {
             sh.files = Files::default();
             sh.left.clear();
             return Listing::Unable(
-                "gallery-dl listed no addresses for DDM's downloader: it downloads the files itself"
+                "gallery-dl listed no addresses for DDownloader's downloader: it downloads the files itself"
                     .into(),
             );
         }
@@ -215,7 +215,7 @@ impl Run {
         Listing::Done { left, failure }
     }
 
-    /// DDM's engine downloads the files gallery-dl lists (`rx`, its lines as it prints them)
+    /// DDownloader's engine downloads the files gallery-dl lists (`rx`, its lines as it prints them)
     /// into the gallery's folder, as they come, several at once, until they are all in (#769):
     /// a file already there is counted, one the engine can't download left to gallery-dl. What
     /// it saw of the listing; None when Stop came (each file under way keeps where it got to).
@@ -311,9 +311,9 @@ impl Run {
     }
 
     /// gallery-dl downloads the gallery's files itself, at most `rate` bytes/s: all of them, or
-    /// those DDM's engine left it (`listed`), skipping every file already there. After a
-    /// listing, only its lines naming a file left to it are counted: the others are DDM's,
-    /// counted already, and a line naming one in a way DDM doesn't know (a release writing the
+    /// those DDownloader's engine left it (`listed`), skipping every file already there. After a
+    /// listing, only its lines naming a file left to it are counted: the others are DDownloader's,
+    /// counted already, and a line naming one in a way DDownloader doesn't know (a release writing the
     /// console's code page) is left to the look on the disk at the end (`end`).
     fn gallery_dl_downloads(&self, rate: Option<u64>, listed: bool) -> Pass {
         let mut ours = download_args(&self.folder, &self.ask, rate);

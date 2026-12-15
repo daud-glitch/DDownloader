@@ -217,7 +217,7 @@ async fn exchange(inner: &Arc<Inner>, found: &Found) -> Result<(), Failure> {
     }
 }
 
-/// Tells the DDM at `addr` that the pairing with it is cancelled (the window closed here, or
+/// Tells the DDownloader at `addr` that the pairing with it is cancelled (the window closed here, or
 /// the codes differ), signed with the pair's `key` once there is one.
 pub(crate) fn cancel(inner: &Arc<Inner>, addr: SocketAddr, key: Option<[u8; 32]>) {
     let id = inner.me.id.clone();

@@ -54,7 +54,7 @@ impl Batch {
         }
     }
 
-    /// The clipboard's text as the address, when it is one DDM downloads and the box is still
+    /// The clipboard's text as the address, when it is one DDownloader downloads and the box is still
     /// empty (nothing typed meanwhile).
     fn fill_from_clipboard(&mut self, clip: &str) {
         let clip = clip.trim();
@@ -484,7 +484,7 @@ mod tests {
     }
 
     /// #661: the clipboard's address comes a frame or more after the window opens: it fills
-    /// an empty box only, and only with an address DDM downloads.
+    /// an empty box only, and only with an address DDownloader downloads.
     #[test]
     fn the_clipboard_fills_only_an_empty_box() {
         let mut b = batch("");

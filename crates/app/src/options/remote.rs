@@ -7,7 +7,7 @@ use super::*;
 pub(super) const REMOTE_PAGE: usize = 11;
 
 impl OptionsDialog {
-    /// Remote's port as typed, or the one saved when it isn't a port DDM takes.
+    /// Remote's port as typed, or the one saved when it isn't a port DDownloader takes.
     pub(super) fn remote_port(&self) -> u16 {
         self.port
             .trim()
@@ -36,10 +36,10 @@ impl OptionsDialog {
     }
 
     /// Remote (#141, ours): phones and computers on the local network add and control
-    /// downloads from a page DDM serves, once paired with a code shown here.
+    /// downloads from a page DDownloader serves, once paired with a code shown here.
     pub(super) fn remote_page(&mut self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();
-        // i18n: Options page title: control DDM from a phone or another computer on the local network
+        // i18n: Options page title: control DDownloader from a phone or another computer on the local network
         let title = crate::i18n::mark("Remote control");
         header(ui, o, Icon::PageRemote, title);
         let adapters = self.adapters_now();
@@ -48,15 +48,15 @@ impl OptionsDialog {
             o + vec2(21.0, 92.0),
             &mut self.s.remote_on,
             // i18n: Options → Remote check box (off by default)
-            "Let phones and computers on the local network control DDM",
+            "Let phones and computers on the local network control DDownloader",
             true,
         );
         winui::checkbox_light(
             ui,
             o + vec2(21.0, 114.0),
             &mut self.s.lan_boost,
-            // i18n: Options → Remote check box (off by default): LAN Boost, other computers' DDMs on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDM as they are
-            "LAN Boost: share downloads with your other DDMs",
+            // i18n: Options → Remote check box (off by default): LAN Boost, other computers' DDownloader apps on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDownloader as they are
+            "LAN Boost: share downloads with your other DDownloader apps",
             true,
         );
         // The address and port serve both.
@@ -66,7 +66,7 @@ impl OptionsDialog {
             &p,
             o.x + 21.0,
             o.y + 153.0,
-            // i18n: Options → Remote: label before the choice of the address DDM listens on
+            // i18n: Options → Remote: label before the choice of the address DDownloader listens on
             crate::i18n::t("Listen on:"),
             color,
         );
@@ -191,12 +191,12 @@ impl OptionsDialog {
             ),
             None | Some(Status::Off) => (
                 // i18n: Options → Remote → Status: the remote control is off
-                crate::i18n::t("Off: nothing on the network can reach DDM.").to_owned(),
+                crate::i18n::t("Off: nothing on the network can reach DDownloader.").to_owned(),
                 true,
             ),
             Some(Status::Listening(_)) if lan_only => (
-                // i18n: Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDM as they are
-                crate::i18n::t("LAN Boost is on: only your paired DDMs can reach DDM.").to_owned(),
+                // i18n: Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDownloader as they are
+                crate::i18n::t("LAN Boost is on: only your paired DDownloader apps can reach DDownloader.").to_owned(),
                 true,
             ),
             Some(Status::Listening(_)) => (
@@ -269,7 +269,7 @@ impl OptionsDialog {
                 winui::full_on_hover(ui, rect, "opt-remote-cert", &label);
             }
         }
-        // The paired devices: phones and computers, then the DDMs (LAN Boost).
+        // The paired devices: phones and computers, then the DDownloader apps (LAN Boost).
         text(
             &p,
             o.x + 21.0,
@@ -293,7 +293,7 @@ impl OptionsDialog {
             .iter()
             .map(|d| vec![d.name.clone(), when(d.added), when(d.seen)])
             .collect();
-        // A paired DDM by its computer's name (its Last seen says Online while it is, or that its
+        // A paired DDownloader by its computer's name (its Last seen says Online while it is, or that its
         // clock is too far off for it to be found).
         rows.extend(peers.iter().map(|d| {
             vec![
@@ -301,12 +301,12 @@ impl OptionsDialog {
                 when(d.added),
                 if let Some(n) = d.clock_off {
                     crate::i18n::fmt(
-                        // i18n: Options → Remote → Paired devices, Last seen column: a paired DDM's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
+                        // i18n: Options → Remote → Paired devices, Last seen column: a paired DDownloader's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
                         crate::i18n::t("Clock off by {n} min"),
                         &[("n", &n.to_string())],
                     )
                 } else if d.online {
-                    // i18n: Options → Remote → Paired devices, Last seen column: a paired DDM is on the network now
+                    // i18n: Options → Remote → Paired devices, Last seen column: a paired DDownloader is on the network now
                     crate::i18n::t("Online").to_owned()
                 } else {
                     when(d.seen)
@@ -322,7 +322,7 @@ impl OptionsDialog {
                 (crate::i18n::mark("Device"), 120.0),
                 // i18n: column title: when the device was paired
                 (crate::i18n::mark("Paired"), 256.0),
-                // i18n: column title: when the device last reached DDM
+                // i18n: column title: when the device last reached DDownloader
                 (crate::i18n::mark("Last seen"), 392.0),
             ],
             &rows,
@@ -358,13 +358,13 @@ impl OptionsDialog {
             winui::button_light(
                 ui,
                 r(o, 154.0, 400.0, 130.0, 21.0),
-                // i18n: Options → Remote button: pairs this DDM with another computer's DDM on the home network (LAN Boost); keep DDM as it is
-                "Pair with DDM...",
+                // i18n: Options → Remote button: pairs this DDownloader with another computer's DDownloader on the home network (LAN Boost); keep DDownloader as it is
+                "Pair with DDownloader...",
                 kind(boost),
                 false,
             ),
             !boost,
-            // i18n: why Options → Remote → Pair with DDM... is greyed; keep "LAN Boost" as it is
+            // i18n: why Options → Remote → Pair with DDownloader... is greyed; keep "LAN Boost" as it is
             "Turn on LAN Boost first.",
         )
         .clicked();
@@ -383,7 +383,7 @@ impl OptionsDialog {
         if pair_ddm && boost {
             self.pair_lan();
         }
-        // Unpaired at once (not on OK): a lost phone, or a DDM, is refused from its next
+        // Unpaired at once (not on OK): a lost phone, or a DDownloader, is refused from its next
         // request on.
         if remove && let Some(i) = sel {
             match (i.checked_sub(devices.len()), &self.remote, &self.lan) {
@@ -403,7 +403,7 @@ impl OptionsDialog {
             o.y + 438.0,
             // i18n: Options → Remote, at the bottom of the page
             crate::i18n::t(
-                "Only paired devices see or change anything. The first time, the phone's browser warns about DDM's own certificate: its fingerprint is the one above.",
+                "Only paired devices see or change anything. The first time, the phone's browser warns about DDownloader's own certificate: its fingerprint is the one above.",
             ),
             LIGHT_TEXT(),
             o.x + 406.0,
@@ -451,7 +451,7 @@ impl OptionsDialog {
                         o.y + 30.0,
                         // i18n: Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
                         crate::i18n::t(
-                            "DDM can't be reached on the network now: Options → Remote says why.",
+                            "DDownloader can't be reached on the network now: Options → Remote says why.",
                         ),
                         crate::theme::colors().error_strong,
                         o.x + 346.0,
@@ -466,7 +466,7 @@ impl OptionsDialog {
                 if let Some(name) = &paired {
                     let line = crate::i18n::fmt(
                         // i18n: Options → Remote → Pair a device: done; {device} = the name it was given
-                        crate::i18n::t("{device} is paired. It can control DDM now."),
+                        crate::i18n::t("{device} is paired. It can control DDownloader now."),
                         &[("device", &crate::i18n::isolate(name))],
                     );
                     winui::paragraph(

@@ -5,7 +5,7 @@ use super::*;
 
 /// Options → File types defaults (IDM 6.42), shared with the browser host (mdm_ipc::capture).
 pub use mdm_ipc::capture::{DEFAULT_AUTO_TYPES, DEFAULT_EXCLUDED_SITES};
-/// The browsers IDM 6.42 lists, plus Firefox's forks DDM tells apart (#41; capture::browser_named),
+/// The browsers IDM 6.42 lists, plus Firefox's forks DDownloader tells apart (#41; capture::browser_named),
 /// all captured on.
 pub const BROWSERS: [&str; 12] = [
     "Apple Safari",          // not translated: a product name

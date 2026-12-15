@@ -101,7 +101,7 @@ impl Vault {
     /// A reference read from the settings: its secret, or "" when it can't be read now (the
     /// reference is then kept for the next save). The list is read before the window opens:
     /// once the keychain didn't answer (none, or none within the Secret Service's 5 s), the
-    /// other references aren't asked this session, so DDM waits for it once, not once each.
+    /// other references aren't asked this session, so DDownloader waits for it once, not once each.
     pub fn open(&self, stored: &str) -> String {
         let Some(target) = Target::parse(stored) else {
             tracing::warn!("sign-ins: a keychain reference that doesn't read");

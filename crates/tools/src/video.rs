@@ -6,7 +6,7 @@
 //! download chosen in the browser's quality menu, which takes the look-up the menu was made from
 //! ([`Preloaded`]): the page is then read once for the menu and the download together.
 //!
-//! The bytes come down through DDM's engine (#769, [`crate::streams`]): yt-dlp chooses the
+//! The bytes come down through DDownloader's engine (#769, [`crate::streams`]): yt-dlp chooses the
 //! formats, the engine downloads each stream into the file yt-dlp looks for, then yt-dlp merges
 //! them, saves the subtitles and the metadata as after its own download. What the engine can't
 //! download (a live stream, RTMP…) yt-dlp downloads itself, as before.
@@ -61,7 +61,7 @@ pub struct Progress {
     /// Subtitles that didn't come with the video, once it is done (#68): the video is saved all
     /// the same.
     pub sub_problems: Vec<SubProblem>,
-    /// While DDM's engine downloads the streams (#769): its segments, connections and server.
+    /// While DDownloader's engine downloads the streams (#769): its segments, connections and server.
     pub engine: Option<crate::streams::View>,
     /// Why yt-dlp downloads this one itself (#769), once a run has found out.
     pub helper: Option<crate::streams::Helper>,
@@ -84,7 +84,7 @@ impl VideoJob {
     /// choice was shown with (every stream), so the progress starts from the whole. `browser`:
     /// what the browser's request for the page carried (proc::FromBrowser). `subs`: the
     /// subtitles to save with it (#68; none for a sound alone, which has no picture to put them
-    /// on). `engine`: DDM's engine, which downloads the streams yt-dlp finds (#769; its options'
+    /// on). `engine`: DDownloader's engine, which downloads the streams yt-dlp finds (#769; its options'
     /// speed limit is the download's); without it, or for what it can't download, yt-dlp does.
     #[allow(clippy::too_many_arguments)]
     pub fn start(

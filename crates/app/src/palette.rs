@@ -8,7 +8,7 @@
 //!   sizes, row heights). Where a window puts its controls stays the window's layout.
 //! - [`IconStyle`]: how the toolbar's and Options' outline icons are inked.
 //!
-//! [`CLASSIC`] is DDM's own look (IDM's classic layout, Windows 11 controls, accent #0078D4),
+//! [`CLASSIC`] is DDownloader's own look (IDM's classic layout, Windows 11 controls, accent #0078D4),
 //! written out with the exact values the painters had before themes: the default, unchanged.
 
 use std::borrow::Cow;
@@ -57,7 +57,7 @@ impl Theme {
     }
 }
 
-/// The classic look, DDM's default.
+/// The classic look, DDownloader's default.
 pub static CLASSIC: Theme = Theme {
     id: Cow::Borrowed("classic"),
     name: Cow::Borrowed("Classic"),

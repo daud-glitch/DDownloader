@@ -8,10 +8,10 @@
 //! The windows always open: when the chosen way can't start (no driver for it, a virtual
 //! machine, Remote Desktop), the other is tried, and the reason is logged. A start with the
 //! system's API that ends before its first frame (a crash or a kill inside the driver) is
-//! remembered, and so is one whose first frame doesn't come within [`FIRST_FRAME_WITHIN`] (DDM
+//! remembered, and so is one whose first frame doesn't come within [`FIRST_FRAME_WITHIN`] (DDownloader
 //! starts again, with OpenGL): the next starts draw with OpenGL until that API is chosen again,
-//! and View → Draw with says why. A graphics card lost while DDM runs (a driver update or reset)
-//! starts DDM again; a second loss soon after counts as the API failing. The same code does all
+//! and View → Draw with says why. A graphics card lost while DDownloader runs (a driver update or reset)
+//! starts DDownloader again; a second loss soon after counts as the API failing. The same code does all
 //! of this on every system: only [`GPU`] and the backend in `gpu::options` differ.
 //!
 //! Testing overrides, in this order: `/renderer <name>` on the command line, then
@@ -101,7 +101,7 @@ pub fn chosen(setting: Option<Api>) -> Api {
         .unwrap_or(DEFAULT)
 }
 
-/// How long a watched start with the system's API may take to its first frame before DDM starts
+/// How long a watched start with the system's API may take to its first frame before DDownloader starts
 /// again with OpenGL (a driver stuck in its first present, a window that never shows). Generous:
 /// a slow computer just after it starts (#57) can take seconds.
 #[cfg(gpu)]
@@ -168,7 +168,7 @@ pub fn run<A: eframe::App + 'static>(
         {
             let _ = std::fs::write(f, "");
         }
-        // A watched start must show its first frame in time, or DDM starts again.
+        // A watched start must show its first frame in time, or DDownloader starts again.
         #[cfg(gpu)]
         if n == 0 && plan.watched {
             if let Ok(mut c) = CLOCK.lock() {
@@ -193,7 +193,7 @@ pub fn run<A: eframe::App + 'static>(
             Box::new(move |cc| {
                 let make = make.borrow_mut().take().ok_or("the app was already made")?;
                 started(cc, attempt, why_not);
-                // Making the app is DDM's own work, not the API's: off the first frame's clock.
+                // Making the app is DDownloader's own work, not the API's: off the first frame's clock.
                 own_work_begin();
                 let app = make(cc);
                 own_work_end();
@@ -276,7 +276,7 @@ fn started(cc: &eframe::CreationContext<'_>, attempt: Attempt, why: String) {
     // The crash reports say it, and why ("OpenGL on Intel(R) UHD Graphics 620 (4.6.0 - Build …)
     // — Direct3D 12 failed here before: …").
     crate::crash::renderer(&format!("{detail} — {why}"));
-    // Errors are logged, not panics, and a lost graphics card starts DDM again.
+    // Errors are logged, not panics, and a lost graphics card starts DDownloader again.
     #[cfg(gpu)]
     if let Some(rs) = &cc.wgpu_render_state {
         gpu::watch_device(&rs.device);
@@ -285,7 +285,7 @@ fn started(cc: &eframe::CreationContext<'_>, attempt: Attempt, why: String) {
 }
 
 /// `/show renderer-lost` (off-screen test copies): the system's API's device lost on purpose
-/// (DDM starts again).
+/// (DDownloader starts again).
 #[cfg(gpu)]
 pub fn test_device_lost() {
     gpu::lose_device();

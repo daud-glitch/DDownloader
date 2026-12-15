@@ -1,5 +1,5 @@
-//! DDM's crash and freeze reports, built the way Firefox, Chrome (Crashpad) and Sentry build
-//! theirs: the app never writes its own dump. A second DDM process, the monitor, waits beside it;
+//! DDownloader's crash and freeze reports, built the way Firefox, Chrome (Crashpad) and Sentry build
+//! theirs: the app never writes its own dump. A second DDownloader process, the monitor, waits beside it;
 //! when the app crashes (a native exception or signal), panics, or its window stops answering, it
 //! asks, and the monitor writes a minidump of every thread from outside. The monitor then reads
 //! the dump with the release's symbols into a report (`report.rs`) and offers to copy it for the
@@ -12,7 +12,7 @@
 //! - `report`: the report's text and the problem's signature.
 //! - `link`: where the report goes on the website (the guide that says how to send it).
 //! - `symbols`: the release's symbols, fetched on demand.
-//! - `logs`: the log DDM keeps in release builds too, and its last lines.
+//! - `logs`: the log DDownloader keeps in release builds too, and its last lines.
 
 pub mod analyze;
 pub mod client;
@@ -26,7 +26,7 @@ pub mod symbols;
 
 pub use crash_handler;
 
-/// The argument that starts DDM as the monitor: `--crash-monitor <socket> --data <dir> --parent
+/// The argument that starts DDownloader as the monitor: `--crash-monitor <socket> --data <dir> --parent
 /// <pid>`.
 pub const MONITOR_ARG: &str = "--crash-monitor";
 

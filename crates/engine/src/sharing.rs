@@ -1,4 +1,4 @@
-//! What this DDM's running downloads can give another computer's DDM (LAN Boost): each one
+//! What this DDownloader's running downloads can give another computer's DDownloader (LAN Boost): each one
 //! registers its file while its connections run, and [`of`] finds it by the file's path (the
 //! one the download list knows): its size, addresses and validators, the parts of it on the disk
 //! that its main server sent ([`Running::held`]: what other servers sent isn't passed on before
@@ -22,7 +22,7 @@ pub struct Facts {
     pub modified: Option<String>,
 }
 
-/// A running download, as another DDM may read it.
+/// A running download, as another DDownloader may read it.
 pub trait Running: Send + Sync {
     fn facts(&self) -> Facts;
     /// The ranges `[from, to)` written to the disk from its main server, in order, merged.

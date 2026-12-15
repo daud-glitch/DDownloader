@@ -5,7 +5,7 @@ use super::*;
 
 /// Downloads → "When an address is already in the list:" (`settings.duplicate_action`).
 pub const DUPLICATE: [&str; 4] = [
-    // i18n: Options → Downloads: what DDM does when an address already in the list is added again: ask each time
+    // i18n: Options → Downloads: what DDownloader does when an address already in the list is added again: ask each time
     crate::i18n::mark("Ask what to do"),
     // i18n: Options → Downloads: an address already in the list added again: added as a new download whose file gets a number ("file (1).zip")
     crate::i18n::mark("Add it again, with a numbered file name"),
@@ -186,7 +186,7 @@ impl OptionsDialog {
             ui,
             o + vec2(24.0, 266.0),
             &mut s.queue_panel_batch,
-            // i18n: Options → Downloads: checkbox; after Batch download (and lists of links), DDM asks which queue they go to
+            // i18n: Options → Downloads: checkbox; after Batch download (and lists of links), DDownloader asks which queue they go to
             "Ask for the queue after a batch download",
             true,
             until,
@@ -274,7 +274,7 @@ impl OptionsDialog {
                 &[("browser", &browser)],
             ),
             None if mdm_engine::agent::looked_for() => crate::i18n::t(
-                "Your default browser isn't one DDM knows: a current Chrome's User-Agent",
+                "Your default browser isn't one DDownloader knows: a current Chrome's User-Agent",
             )
             .to_owned(),
             None => crate::i18n::t("Looking for your default browser...").to_owned(),
@@ -285,7 +285,7 @@ impl OptionsDialog {
             ui,
             o + vec2(auto_x, 378.0),
             &mut self.ua_auto,
-            // i18n: checkbox: the User-Agent is the default browser's, which DDM finds itself
+            // i18n: checkbox: the User-Agent is the default browser's, which DDownloader finds itself
             "Automatic",
             true,
         )

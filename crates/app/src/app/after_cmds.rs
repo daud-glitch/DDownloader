@@ -144,11 +144,11 @@ impl App {
                 let Some(item) = self.item(id) else { return };
                 match offered {
                     Some(Ok(_)) => item.note(crate::i18n::t(
-                        // i18n: a download's log: its file is offered to the paired phone, whose DDM page saves it
-                        "Sent to the paired phone: its DDM page saves it",
+                        // i18n: a download's log: its file is offered to the paired phone, whose DDownloader page saves it
+                        "Sent to the paired phone: its DDownloader page saves it",
                     )),
                     _ => item.note(crate::i18n::t(
-                        // i18n: a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDM's window and tab
+                        // i18n: a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDownloader's window and tab
                         "Not sent: pair a phone first (Options, Remote)",
                     )),
                 }
@@ -313,7 +313,7 @@ impl App {
             I("Automatically...", Cmd::After(Act::Rules), true, false),
         ]);
         let mut send: Vec<MenuEntry<Cmd>> = vec![
-            // i18n: Send to: the phones paired with DDM (Options → Remote), whose page offers the file to save
+            // i18n: Send to: the phones paired with DDownloader (Options → Remote), whose page offers the file to save
             I(
                 "Phone",
                 Cmd::After(Act::Send(SendTo::Phone)),

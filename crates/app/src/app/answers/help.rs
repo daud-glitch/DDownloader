@@ -1,6 +1,6 @@
 //! The Help menu's windows and what the first start asks, answered: the language, the
 //! browser extension, What's new once after an update, About, the updates (the one that
-//! closed DDM to install, and Update now), Keyboard shortcuts, Tell a friend.
+//! closed DDownloader to install, and Update now), Keyboard shortcuts, Tell a friend.
 
 use super::*;
 
@@ -29,7 +29,7 @@ impl App {
                 }
             }
         }
-        // The video helpers aren't offered: DDM gets them by itself (autohelpers.rs).
+        // The video helpers aren't offered: DDownloader gets them by itself (autohelpers.rs).
         if let Some(q) = &mut self.shown_existing
             && !matches!(q.show(ctx), Outcome::Open)
         {
@@ -124,7 +124,7 @@ impl App {
                 .collect();
             match d.show(ctx, &self.rt, &mut weekly, &running) {
                 Outcome::Open => {}
-                // Update now: the new copy is going in place; DDM saves and closes for it,
+                // Update now: the new copy is going in place; DDownloader saves and closes for it,
                 // within a bound whatever holds it.
                 Outcome::Done(true) => {
                     self.updates = None;

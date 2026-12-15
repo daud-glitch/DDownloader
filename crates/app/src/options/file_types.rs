@@ -1,4 +1,4 @@
-//! Options → File types: the extensions DDM takes from the browser, and the sites and addresses it
+//! Options → File types: the extensions DDownloader takes from the browser, and the sites and addresses it
 //! leaves to it.
 
 use super::*;
@@ -6,13 +6,13 @@ use super::*;
 impl OptionsDialog {
     pub(super) fn file_types(&mut self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();
-        // i18n: Options → File types: the page's title: which downloads DDM takes from the browsers
-        header(ui, o, Icon::PageFileTypes, "Downloads DDM takes");
+        // i18n: Options → File types: the page's title: which downloads DDownloader takes from the browsers
+        header(ui, o, Icon::PageFileTypes, "Downloads DDownloader takes");
         text(
             &p,
             o.x + 21.0,
             o.y + 103.0,
-            // i18n: Options → File types: over the list of file extensions DDM takes from the browsers
+            // i18n: Options → File types: over the list of file extensions DDownloader takes from the browsers
             crate::i18n::t("Take these file types from the browsers:"),
             LIGHT_TEXT(),
         );
@@ -101,7 +101,7 @@ impl OptionsDialog {
         {
             self.sub = Some(Sub::Addresses(self.s.excluded_addresses.join("\n")));
         }
-        // DDM's: a receipt or an icon isn't worth a download window.
+        // DDownloader's: a receipt or an icon isn't worth a download window.
         let label = crate::i18n::t("Don't take files smaller than (KB, 0 = any size):");
         // Before its box: a longer translation is cut with "..." and shown whole on hover.
         let (rect, cut) = winui::label_into(

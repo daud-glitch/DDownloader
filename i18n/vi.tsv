@@ -15,7 +15,7 @@
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	Are you sure you want to delete {n} download from DDM list of downloads?|Are you sure you want to delete these {n} downloads from DDM list of downloads?	Bạn có chắc muốn xóa {n} mục tải xuống này khỏi danh sách tải xuống của DDM không?
+@plural	Are you sure you want to delete {n} download from DDownloader list of downloads?|Are you sure you want to delete these {n} downloads from DDownloader list of downloads?	Bạn có chắc muốn xóa {n} mục tải xuống này khỏi danh sách tải xuống của DDownloader không?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -106,7 +106,7 @@
 #, machine
 @plural	{n} download complete|{n} downloads complete	Đã tải xuống xong {n} tệp
 #. count in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDM resumes after restarting; {n} how many
+#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDownloader resumes after restarting; {n} how many
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download will pause and resume after the restart.|{n} downloads will pause and resume after the restart.	{n} lượt tải xuống sẽ tạm dừng và tiếp tục sau khi khởi động lại.
@@ -247,7 +247,7 @@
 	"{what}" isn't an IP address.	“{what}” không phải là địa chỉ IP.
 #. message or event log entry in the main window
 #. View → Toolbar: the buttons' icons as glossy, shaded, colourful pictures
-#. View → Tray icon: DDM's icon in the notification area in full colour, the default (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area in full colour, the default (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&3D style	Kiểu &3D
@@ -267,7 +267,7 @@
 #, machine
 	&Delete	&Xóa
 #. message or event log entry in the main window
-#. View → Tray icon: DDM's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Flat style	Kiểu &phẳng
@@ -286,7 +286,7 @@
 #, machine
 	&New queue	&Hàng đợi mới
 #. message or event log entry in the main window
-#. View → DDM tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
+#. View → DDownloader tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Notify when downloads complete	&Thông báo khi tải xuống hoàn tất
@@ -359,13 +359,13 @@
 #, machine
 	<< Hide details	<< Ẩn chi tiết
 #. text in the Options window
-#. Options → General → Customize DDM menu items: when the browsers' menus change
+#. Options → General → Customize DDownloader menu items: when the browsers' menus change
 #, machine
 	A browser changes its menu when you next switch to it.	Trình duyệt sẽ đổi menu khi bạn chuyển sang trình duyệt đó vào lần tới.
 #. text in network.rs
-#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDM holds its downloads to {speed}
+#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDownloader holds its downloads to {speed}
 #, machine
-	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDM leaves it room and downloads at {speed}. It takes everything back when the line is free.	Một cuộc gọi, luồng phát hoặc trò chơi đang dùng kết nối của bạn: độ trễ tăng thêm {ms} ms, nên DDM nhường chỗ cho nó và tải xuống ở {speed}. DDM sẽ lấy lại toàn bộ khi đường truyền rảnh.
+	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDownloader leaves it room and downloads at {speed}. It takes everything back when the line is free.	Một cuộc gọi, luồng phát hoặc trò chơi đang dùng kết nối của bạn: độ trễ tăng thêm {ms} ms, nên DDownloader nhường chỗ cho nó và tải xuống ở {speed}. DDownloader sẽ lấy lại toàn bộ khi đường truyền rảnh.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. a subscription's settings: the day after "Only after" can't be read
 #, machine
@@ -373,7 +373,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives DDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Dịch vụ debrid tải xuống liên kết từ dịch vụ lưu trữ tệp bằng tài khoản trả phí của bạn rồi cung cấp cho DDM một liên kết trực tiếp. Chỉ sử dụng tài khoản của riêng bạn: chia sẻ tài khoản hoặc các liên kết của tài khoản sẽ vi phạm điều khoản dịch vụ và có thể khiến tài khoản bị đình chỉ. Các lượt tải xuống mà trình duyệt đã bắt đầu vẫn giữ nguyên.
+	A debrid service downloads a file host's link with your own paid account and gives DDownloader a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Dịch vụ debrid tải xuống liên kết từ dịch vụ lưu trữ tệp bằng tài khoản trả phí của bạn rồi cung cấp cho DDownloader một liên kết trực tiếp. Chỉ sử dụng tài khoản của riêng bạn: chia sẻ tài khoản hoặc các liên kết của tài khoản sẽ vi phạm điều khoản dịch vụ và có thể khiến tài khoản bị đình chỉ. Các lượt tải xuống mà trình duyệt đã bắt đầu vẫn giữ nguyên.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -447,7 +447,7 @@
 #, machine
 	A single-file torrent keeps its name	Torrent một tệp giữ nguyên tên
 #. text in the Add torrent window
-#. Add trackers: DDM never contacts a tracker on this computer or the local network
+#. Add trackers: DDownloader never contacts a tracker on this computer or the local network
 #, machine
 	A tracker on this computer or the local network is never contacted: {line}	Trình theo dõi trên máy tính này hoặc mạng cục bộ không bao giờ được liên hệ: {line}
 #. text in a dialog box
@@ -529,7 +529,7 @@
 #, machine
 	Add browser	Thêm trình duyệt
 #. text in the Options window
-#. Options → General: button that adds a browser (its program) to the browsers DDM takes downloads from
+#. Options → General: button that adds a browser (its program) to the browsers DDownloader takes downloads from
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Add browser...	Thêm trình duyệt...
@@ -592,7 +592,7 @@
 #, machine
 	Add to queue:	Thêm vào hàng đợi:
 #. button in the Options window
-#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDM's extension to the browsers installed
+#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDownloader's extension to the browsers installed
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Add to your browser...	Thêm vào trình duyệt của bạn...
@@ -630,9 +630,9 @@
 #, machine
 	Added.	Đã thêm.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link or .torrent file was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link or .torrent file was added; DDownloader reads the torrent's files first
 #, machine
-	Added. DDM is reading the torrent: it joins the list in a moment.	Đã thêm. DDM đang đọc torrent: nó sẽ tham gia danh sách trong giây lát.
+	Added. DDownloader is reading the torrent: it joins the list in a moment.	Đã thêm. DDownloader đang đọc torrent: nó sẽ tham gia danh sách trong giây lát.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. Subscriptions window, State column: a new item being added to the list
 #, machine
@@ -775,7 +775,7 @@
 #, machine
 	Already reported as issue #{number}: {title}	Đã báo cáo là sự cố #{number}: {title}
 #. checkbox in crashui.rs
-#. crash report window: checkbox; the .dmp file holds what DDM had in memory
+#. crash report window: checkbox; the .dmp file holds what DDownloader had in memory
 #, machine
 	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords	Đính kèm dữ liệu sự cố (.dmp): có thể chứa địa chỉ, cookie và mật khẩu
 #. text in a dialog box
@@ -838,7 +838,7 @@
 #, machine
 	Anguilla	Anguilla
 #. text in network.rs
-#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDM leaves it room
+#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDownloader leaves it room
 #, machine
 	Another app needs the line	Ứng dụng khác cần đường truyền
 #. text in the Options window
@@ -921,7 +921,7 @@
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Are you sure you want to delete "{name}" from DDM list of downloads?	Bạn có chắc chắn muốn xóa "{name}" khỏi danh sách tải xuống của DDM không?
+	Are you sure you want to delete "{name}" from DDownloader list of downloads?	Bạn có chắc chắn muốn xóa "{name}" khỏi danh sách tải xuống của DDownloader không?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -946,7 +946,7 @@
 #, machine
 	As the browser sends them: name=value; name2=value2	Như trình duyệt gửi: name=value; name2=value2
 #. option (radio button) in the Options window
-#. Options → Regional: dates and times written the way of DDM's language (the system's region's own way when that is in the same language)
+#. Options → Regional: dates and times written the way of DDownloader's language (the system's region's own way when that is in the same language)
 #, machine
 	As the language and the system's region write them	Theo cách viết của ngôn ngữ và khu vực hệ thống
 #. text in the theme picker (View → Theme → Choose a theme...)
@@ -965,7 +965,7 @@
 #, machine
 	Ask for the quality next time	Lần sau hỏi chất lượng
 #. text in the Options window
-#. Options → Downloads: checkbox; after Batch download (and lists of links), DDM asks which queue they go to
+#. Options → Downloads: checkbox; after Batch download (and lists of links), DDownloader asks which queue they go to
 #, machine
 	Ask for the queue after a batch download	Hỏi hàng đợi sau khi tải xuống hàng loạt
 #. checkbox in the Options window
@@ -976,7 +976,7 @@
 #, machine
 	Ask it with:	Hỏi bằng:
 #. text in the Options window
-#. Options → Downloads: what DDM does when an address already in the list is added again: ask each time
+#. Options → Downloads: what DDownloader does when an address already in the list is added again: ask each time
 #, machine
 	Ask what to do	Hỏi cách xử lý
 #. message or event log entry in the main window
@@ -1012,7 +1012,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	At {time}	Lúc {time}
-#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Site grabber: a file type to collect
 #. Link grabber: a filter button: links to sound files (music)
 #. the DDownloader Player's right-click menu: the submenu of the video's sound tracks
@@ -1050,7 +1050,7 @@
 #, machine
 	Austria	Áo
 #. checkbox in the Options window; text in the Options window
-#. checkbox: the User-Agent is the default browser's, which DDM finds itself
+#. checkbox: the User-Agent is the default browser's, which DDownloader finds itself
 #, machine
 	Automatic	Tự động
 #. text in remote.rs
@@ -1188,7 +1188,7 @@
 #, machine
 	Browser integration isn't set up on this computer, so no browser can reach DDownloader yet.	Tích hợp trình duyệt chưa được thiết lập trên máy tính này, vì vậy chưa có trình duyệt nào có thể truy cập DDownloader.
 #. window title in the Options window
-#. window title: the commands DDM adds to the browsers' right-click menu
+#. window title: the commands DDownloader adds to the browsers' right-click menu
 #, machine
 	Browser menu items	Mục menu trình duyệt
 #. page title in the Options window
@@ -1199,12 +1199,12 @@
 #. a country's name (where a download's server is)
 #, machine
 	Brunei	Brunei
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Buffering...	Đang đệm...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video: {percent} of the wait done
 #, machine
 	Buffering... {percent}	Đang đệm... {percent}
@@ -1267,9 +1267,9 @@
 #, machine
 	Can't be cancelled now.	Không thể hủy lúc này.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the update's progress once Cancel is greyed out: DDM closes and starts again by itself
+#. Check for updates, under the update's progress once Cancel is greyed out: DDownloader closes and starts again by itself
 #, machine
-	Can't be cancelled now. DDM restarts when done.	Không thể hủy lúc này. DDM sẽ khởi động lại khi xong.
+	Can't be cancelled now. DDownloader restarts when done.	Không thể hủy lúc này. DDownloader sẽ khởi động lại khi xong.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1352,7 +1352,7 @@
 #. link after "Windows' power options don't allow wake timers": opens Power Options' advanced settings, where it can be changed
 #, machine
 	Change	Thay đổi
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the video's chapters
 #, machine
 	Chapters	Chương
@@ -1386,7 +1386,7 @@
 #, machine
 	Check for updates	Kiểm tra bản cập nhật
 #. checkbox in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. check box in the update window: look for a new version every time DDM starts
+#. check box in the update window: look for a new version every time DDownloader starts
 #, machine
 	Check for updates at every start	Kiểm tra bản cập nhật mỗi khi khởi động
 #. button in the Subscriptions window (Tasks → Subscriptions...)
@@ -1398,9 +1398,9 @@
 #, machine
 	Check on VirusTotal	Kiểm tra trên VirusTotal
 #. text in the Options window
-#. tooltip of the close-setting: checked keeps DDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+#. tooltip of the close-setting: checked keeps DDownloader running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps DDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDM	Khi chọn tùy chọn này, đóng cửa sổ sẽ giữ DDM chạy: chương trình sẽ ẩn vào vùng thông báo nếu có, hoặc thu nhỏ xuống thanh tác vụ nếu không, và các lượt tải xuống sẽ tiếp tục; nếu không chọn, đóng cửa sổ sẽ thoát DDM.
+	Checked, closing the window keeps DDownloader running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDownloader	Khi chọn tùy chọn này, đóng cửa sổ sẽ giữ DDownloader chạy: chương trình sẽ ẩn vào vùng thông báo nếu có, hoặc thu nhỏ xuống thanh tác vụ nếu không, và các lượt tải xuống sẽ tiếp tục; nếu không chọn, đóng cửa sổ sẽ thoát DDownloader.
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -1438,7 +1438,7 @@
 #, machine
 	Checking {percent}	Đang kiểm tra {percent}
 #. text in the Checksum window; text in a dialog box; text in safety.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the Link grabber window
-#. Download File Info, where the file's size will show: DDM is asking the server for the file's name and size (short: the column is about 90 pixels wide)
+#. Download File Info, where the file's size will show: DDownloader is asking the server for the file's name and size (short: the column is about 90 pixels wide)
 #. File Properties → Safety, while the finished file is being looked at
 #. Subscriptions window, Last check column: being checked now
 #. the trailing ... means it is still going on: keep it
@@ -1487,7 +1487,7 @@
 #, machine
 	Choose how far to follow links and which files to collect.	Chọn mức độ theo liên kết và những tệp cần thu thập.
 #. text in remote.rs
-#. remote control page (on a phone): the video's quality is chosen in DDM's Download video window on the computer
+#. remote control page (on a phone): the video's quality is chosen in DDownloader's Download video window on the computer
 #, machine
 	Choose on the computer	Chọn trên máy tính
 #. text in the Options window
@@ -1542,7 +1542,7 @@
 #, machine
 	Client	Ứng dụng khách
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Clock off by {n} min	Đồng hồ lệch {n} phút
@@ -1591,7 +1591,7 @@
 #, machine
 	Code:	Mã:
 #. button in the Options window
-#. Options → Remote → Pair with DDM: button: the other computer shows another code (stops this pairing)
+#. Options → Remote → Pair with DDownloader: button: the other computer shows another code (stops this pairing)
 #, machine
 	Codes differ	Mã không khớp
 #. checkbox in the Site grabber window (Tasks → Run site grabber)
@@ -1660,7 +1660,7 @@
 #, machine
 	Congo	Congo
 #. text in the Options window
-#. Options → Remote → Pair with DDM: connecting to the computer picked; {device} = its name
+#. Options → Remote → Pair with DDownloader: connecting to the computer picked; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connecting to {device}...	Đang kết nối với {device}...
@@ -1806,7 +1806,7 @@
 #, machine
 	Couldn't move it: {error}	Không thể di chuyển: {error}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: the server's answer wasn't what DDM expects
+#. Check for updates: why it couldn't check: the server's answer wasn't what DDownloader expects
 #, machine
 	Couldn't read the update server's answer.	Không thể đọc phản hồi của máy chủ cập nhật.
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
@@ -1899,18 +1899,18 @@
 #, machine
 	DDownloader can't open its window: this system lacks {libraries}.	DDownloader không thể mở cửa sổ: hệ thống này thiếu {libraries}.
 #. text in crashui.rs
-#. crash report window heading: DDM crashed and is gone
+#. crash report window heading: DDownloader crashed and is gone
 #, machine
 	DDownloader closed unexpectedly	DDownloader đã đóng đột ngột
 #. text in crashui.rs
 #, machine
 	DDownloader crash report	Báo cáo sự cố DDownloader
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
 #, machine
 	DDownloader downloads this file in order while you watch or listen.	DDownloader tải xuống tệp này theo thứ tự trong khi bạn xem hoặc nghe.
 #. text in crashui.rs
-#. crash report window heading: an internal error, DDM still running
+#. crash report window heading: an internal error, DDownloader still running
 #, machine
 	DDownloader hit an internal error	DDownloader gặp lỗi nội bộ
 #. text in wake.rs
@@ -1919,7 +1919,7 @@
 #, machine
 	DDownloader is running the queue "{queue}"	DDownloader đang chạy hàng đợi "{queue}"
 #. text in crashui.rs
-#. crash report window heading: DDM's window doesn't answer (frozen)
+#. crash report window heading: DDownloader's window doesn't answer (frozen)
 #, machine
 	DDownloader stopped responding	DDownloader đã ngừng phản hồi
 #. text in crashui.rs
@@ -1931,7 +1931,7 @@
 #, machine
 	DDownloader {version} is available	DDownloader {version} đã có sẵn
 #. text in helpers.rs
-#. Video helpers: {version} = the version of DDM's own copy
+#. Video helpers: {version} = the version of DDownloader's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	DDownloader's own copy, version {version}	Bản sao riêng của DDownloader, phiên bản {version}
@@ -1939,11 +1939,11 @@
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
 	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Cửa sổ X11 của DDownloader cần {libraries}, nhưng hệ thống này không có các thư viện đó nên cửa sổ sẽ mở trên Wayland, nơi các menu có thể mở lệch khỏi tiêu đề của chúng.
-#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Archives: group box title: DDM's own video and sound player
+#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Archives: group box title: DDownloader's own video and sound player
 #, machine
 	DDownloader Player	Trình phát DDownloader Player
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it couldn't be installed, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -1972,99 +1972,99 @@
 	Day, month, year	Ngày, tháng, năm
 #. text in gallerydlg.rs
 #, machine
-	DDM can download this gallery's files.	DDM có thể tải xuống các tệp của thư viện ảnh này.
+	DDownloader can download this gallery's files.	DDownloader có thể tải xuống các tệp của thư viện ảnh này.
 #. text in the Options window
 #. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
 #, machine
-	DDM can't be reached on the network now: Options → Remote says why.	Không thể truy cập DDM trên mạng ngay bây giờ: Tùy chọn → Điều khiển từ xa cho biết lý do.
+	DDownloader can't be reached on the network now: Options → Remote says why.	Không thể truy cập DDownloader trên mạng ngay bây giờ: Tùy chọn → Điều khiển từ xa cho biết lý do.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {folder} is DDM's folder, like "C:\\Program Files\\DDownloader"
+#. Update now failed (headline); {folder} is DDownloader's folder, like "C:\\Program Files\\DDownloader"
 #, machine
-	DDM can't change its folder ({folder}).	DDM không thể thay đổi thư mục của mình ({folder}).
+	DDownloader can't change its folder ({folder}).	DDownloader không thể thay đổi thư mục của mình ({folder}).
 #. text in gallerydlg.rs
 #, machine
-	DDM can't read this address as a gallery. Add it as a file instead (Add URL).	DDM không thể đọc địa chỉ này như một thư viện ảnh. Hãy thêm nó dưới dạng tệp (Thêm URL).
+	DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).	DDownloader không thể đọc địa chỉ này như một thư viện ảnh. Hãy thêm nó dưới dạng tệp (Thêm URL).
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
-	DDM can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	DDM không thể đọc cookie của {browser} khi {browser} đang mở. Hãy đóng {browser} rồi tra cứu lại trang, hoặc chọn Firefox trong Tùy chọn → Đăng nhập trang web.
+	DDownloader can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	DDownloader không thể đọc cookie của {browser} khi {browser} đang mở. Hãy đóng {browser} rồi tra cứu lại trang, hoặc chọn Firefox trong Tùy chọn → Đăng nhập trang web.
 #. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one DDM downloads (not http, https, ftp or magnet)
+#. remote control page (on a phone): the address typed isn't one DDownloader downloads (not http, https, ftp or magnet)
 #, machine
-	DDM cannot download this address.	DDM không thể tải xuống địa chỉ này.
+	DDownloader cannot download this address.	DDownloader không thể tải xuống địa chỉ này.
 #. text in remote.rs
 #. remote control page (on a phone): adding a download failed
 #, machine
-	DDM could not add it.	DDM không thể thêm nó.
+	DDownloader could not add it.	DDownloader không thể thêm nó.
 #. text in remote.rs
 #. remote control page (on a phone): an action failed
 #, machine
-	DDM could not do it.	DDM không thể thực hiện nó.
+	DDownloader could not do it.	DDownloader không thể thực hiện nó.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates: headline when the check got no answer (the reason under it)
 #, machine
-	DDM couldn't check for updates	DDM không thể kiểm tra bản cập nhật
+	DDownloader couldn't check for updates	DDownloader không thể kiểm tra bản cập nhật
 #. text in the Download video window
 #. the Download video window (Linux, macOS): the key to the browser's cookies is in the system's keyring (GNOME Keyring, KWallet, the macOS keychain), which didn't give it; {browser} = its name
 #, machine
-	DDM couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDM không lấy được khóa cookie của {browser} từ chuỗi khóa của hệ thống. Hãy mở khóa chuỗi khóa rồi tra cứu lại trang.
+	DDownloader couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDownloader không lấy được khóa cookie của {browser} từ chuỗi khóa của hệ thống. Hãy mở khóa chuỗi khóa rồi tra cứu lại trang.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options; {browser} = its name, {error} = yt-dlp's words
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	DDM couldn't read {browser}'s cookies: {error}	DDM không thể đọc cookie của {browser}: {error}
+	DDownloader couldn't read {browser}'s cookies: {error}	DDownloader không thể đọc cookie của {browser}: {error}
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached while pairing
+#. remote control page (on a phone): DDownloader can't be reached while pairing
 #, machine
-	DDM does not answer. Check that it is running and on the same network.	DDM không trả lời. Kiểm tra xem nó có đang chạy và trên cùng một mạng không.
+	DDownloader does not answer. Check that it is running and on the same network.	DDownloader không trả lời. Kiểm tra xem nó có đang chạy và trên cùng một mạng không.
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached now; the page keeps trying by itself
+#. remote control page (on a phone): DDownloader can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
 #, machine
-	DDM does not answer. Trying again...	DDM không trả lời. Đang thử lại...
+	DDownloader does not answer. Trying again...	DDownloader không trả lời. Đang thử lại...
 #. text in the Download video window
 #. the Download video window: the browser chosen in Options has no cookies on this computer (not installed, or another profile); {browser} = its name
 #, machine
-	DDM found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDM không tìm thấy cookie nào của {browser} trên máy tính này. Hãy kiểm tra trình duyệt và hồ sơ của nó trong Tùy chọn → Đăng nhập trang web.
+	DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDownloader không tìm thấy cookie nào của {browser} trên máy tính này. Hãy kiểm tra trình duyệt và hồ sơ của nó trong Tùy chọn → Đăng nhập trang web.
 #. text in remote.rs
-#. remote control page (on a phone): what was shared holds no address DDM downloads
+#. remote control page (on a phone): what was shared holds no address DDownloader downloads
 #, machine
-	DDM found no link in what was shared.	DDM không tìm thấy liên kết nào trong nội dung được chia sẻ.
+	DDownloader found no link in what was shared.	DDownloader không tìm thấy liên kết nào trong nội dung được chia sẻ.
 #. text in remote.rs
-#. remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): DDownloader is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	DDM is in this phone's share menu: in any app, tap Share, then DDownloader.	DDM có trong menu chia sẻ của điện thoại này: trong bất kỳ ứng dụng nào, hãy nhấn Chia sẻ, rồi nhấn DDownloader.
+	DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.	DDownloader có trong menu chia sẻ của điện thoại này: trong bất kỳ ứng dụng nào, hãy nhấn Chia sẻ, rồi nhấn DDownloader.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link shared was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link shared was added; DDownloader reads the torrent's files first
 #, machine
-	DDM is reading the torrent: it joins the list in a moment.	DDM đang đọc torrent: nó sẽ sớm xuất hiện trong danh sách.
+	DDownloader is reading the torrent: it joins the list in a moment.	DDownloader đang đọc torrent: nó sẽ sớm xuất hiện trong danh sách.
 #. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in DDM; "Pair a device" is DDM's button
+#. remote control page (on a phone): no pairing code is shown in DDownloader; "Pair a device" is DDownloader's button
 #, machine
-	DDM shows no code now. Click Pair a device there first.	DDM không hiển thị mã nào bây giờ. Nhấp vào Ghép nối thiết bị ở đó trước.
+	DDownloader shows no code now. Click Pair a device there first.	DDownloader không hiển thị mã nào bây giờ. Nhấp vào Ghép nối thiết bị ở đó trước.
 #. text in extension.rs
 #. a check of Test browser integration: Options → General → Take downloads from web browsers is ticked
 #, machine
-	DDM takes downloads from web browsers	DDM tiếp nhận bản tải xuống từ trình duyệt web
+	DDownloader takes downloads from web browsers	DDownloader tiếp nhận bản tải xuống từ trình duyệt web
 #. message or event log entry in the main window
 #. the kind of file View → Theme → Export this theme writes
 #, machine
-	DDM themes	Chủ đề DDM
+	DDownloader themes	Chủ đề DDownloader
 #. text in a dialog box
 #, machine
-	DDM watches the line's delay while it downloads	DDM theo dõi độ trễ của đường truyền khi đang tải xuống
+	DDownloader watches the line's delay while it downloads	DDownloader theo dõi độ trễ của đường truyền khi đang tải xuống
 #. text in remote.rs
 #. remote control page (on a phone): after "Ask for the quality next time"
 #, machine
-	DDM will ask for the quality of the next video.	DDM sẽ hỏi chất lượng của video tiếp theo.
+	DDownloader will ask for the quality of the next video.	DDownloader sẽ hỏi chất lượng của video tiếp theo.
 #. text in the Options window
-#. Options → General: label before Edit...: which of DDM's commands the browsers' right-click menu shows
+#. Options → General: label before Edit...: which of DDownloader's commands the browsers' right-click menu shows
 #, machine
-	DDM's commands in the browsers' right-click menu	Lệnh của DDM trong menu chuột phải của trình duyệt
+	DDownloader's commands in the browsers' right-click menu	Lệnh của DDownloader trong menu chuột phải của trình duyệt
 #. text in the Options window
-#. Options → General: label before Edit...: DDM's download button over videos and sound players in web pages
+#. Options → General: label before Edit...: DDownloader's download button over videos and sound players in web pages
 #, machine
-	DDM's download button over videos in browsers	Nút tải xuống của DDM trên video trong trình duyệt
+	DDownloader's download button over videos in browsers	Nút tải xuống của DDownloader trên video trong trình duyệt
 #. page title in the Options window
 #, machine
 	Debrid service accounts	Tài khoản dịch vụ debrid
@@ -2261,17 +2261,17 @@
 #, machine
 	Download all	Tải xuống tất cả
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all images with DDM	Tải xuống tất cả hình ảnh bằng DDM
+	Download all images with DDownloader	Tải xuống tất cả hình ảnh bằng DDownloader
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all links with DDM	Tải xuống tất cả liên kết bằng DDM
+	Download all links with DDownloader	Tải xuống tất cả liên kết bằng DDownloader
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all videos and audio with DDM	Tải xuống tất cả video và âm thanh bằng DDM
+	Download all videos and audio with DDownloader	Tải xuống tất cả video và âm thanh bằng DDownloader
 #. button in network.rs; text in network.rs
 #. button: start a download that waits for the network (metered, cheap hours, a cap) now
 #, machine
@@ -2328,9 +2328,9 @@
 #, machine
 	Download selected	Tải xuống mục đã chọn
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on selected text (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on selected text (as the browser extension names it)
 #, machine
-	Download selected links with DDM	Tải xuống các liên kết đã chọn bằng DDM
+	Download selected links with DDownloader	Tải xuống các liên kết đã chọn bằng DDownloader
 #. text in a download's progress window
 #. tab title: how the download is going
 #, machine
@@ -2351,9 +2351,9 @@
 #, machine
 	Download video from a page	Tải xuống video từ một trang
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
 #, machine
-	Download with DDM	Tải xuống bằng DDM
+	Download with DDownloader	Tải xuống bằng DDownloader
 #. text in a download's progress window
 #. button of a download the site's bot check (Cloudflare) refused: open its address in the web browser, which downloads the file itself (and keeps it); the same words as the right-click item
 #, machine
@@ -2389,10 +2389,10 @@
 #, machine
 	Downloading and verifying the gallery helper...	Đang tải xuống và xác minh trình hỗ trợ thư viện ảnh...
 #. text in helpers.rs
-#. Video helpers: DDM's own yt-dlp is being downloaded
+#. Video helpers: DDownloader's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading DDM's own copy...	Đang tải xuống bản sao của DDM...
+	Downloading DDownloader's own copy...	Đang tải xuống bản sao của DDownloader...
 #. text in gallerydlg.rs
 #. in Download a gallery, before gallery-dl is installed
 #, machine
@@ -2418,9 +2418,9 @@
 #, machine
 	Downloads	Tải xuống
 #. page title in the Options window
-#. Options → File types: the page's title: which downloads DDM takes from the browsers
+#. Options → File types: the page's title: which downloads DDownloader takes from the browsers
 #, machine
-	Downloads DDM takes	Bản tải xuống DDM tiếp nhận
+	Downloads DDownloader takes	Bản tải xuống DDownloader tiếp nhận
 #. text in the tray icon's menu
 #. tray menu: a submenu of the downloads now running; choosing one shows its progress window
 #, machine
@@ -2523,11 +2523,11 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDM removes leftover part files by itself (see the Downloads menu).	Để trống: mỗi bản tải xuống ghi vào một tệp từng phần cạnh tệp của nó,\ntệp này trở thành tệp chính khi xong. Nếu chọn thư mục ở đây, các tệp từng phần\nsẽ nằm ở đó. DDM tự xóa các tệp từng phần còn sót lại (xem menu Tải xuống).
+	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDownloader removes leftover part files by itself (see the Downloads menu).	Để trống: mỗi bản tải xuống ghi vào một tệp từng phần cạnh tệp của nó,\ntệp này trở thành tệp chính khi xong. Nếu chọn thư mục ở đây, các tệp từng phần\nsẽ nằm ở đó. DDownloader tự xóa các tệp từng phần còn sót lại (xem menu Tải xuống).
 #. text in crashui.rs
-#. crash report window button: end the frozen DDM and start it again
+#. crash report window button: end the frozen DDownloader and start it again
 #, machine
-	End and restart DDM	Kết thúc và khởi động lại DDM
+	End and restart DDownloader	Kết thúc và khởi động lại DDownloader
 #. text in a download's progress window
 #. checkbox (progress window's When done tab, the Scheduler): end the dial-up connection once the download or the queue is done
 #, machine
@@ -2863,7 +2863,7 @@
 #. window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the DDownloader Player)
 #, machine
 	Find subtitles	Tìm phụ đề
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -2880,7 +2880,7 @@
 #, machine
 	Finding subtitles...	Đang tìm phụ đề...
 #. text in a download's progress window
-#. progress window, a gallery's line: DDM is finding the files the gallery holds, which it then downloads
+#. progress window, a gallery's line: DDownloader is finding the files the gallery holds, which it then downloads
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Finding the gallery's files...	Đang tìm các tệp của thư viện ảnh...
@@ -2907,9 +2907,9 @@
 #, machine
 	First file:	Tệp đầu tiên:
 #. text in remote.rs
-#. remote control page (on an Android phone): before the steps installing DDM's certificate
+#. remote control page (on an Android phone): before the steps installing DDownloader's certificate
 #, machine
-	First, let this phone trust your DDM (once):	Trước tiên, hãy để điện thoại này tin cậy DDM của bạn (một lần):
+	First, let this phone trust your DDownloader (once):	Trước tiên, hãy để điện thoại này tin cậy DDownloader của bạn (một lần):
 #. text in the Download video window
 #. a note in Download video while FLAC is chosen: FLAC keeps the site's (already lossy) sound exactly, it can't make it better, the file is only bigger
 #, machine
@@ -2934,7 +2934,7 @@
 #, machine
 	For example:  {address}	Ví dụ: {address}
 #. text in the Add torrent window
-#. Torrent settings, under the switch that makes DDM open magnet links and .torrent files (macOS, Linux)
+#. Torrent settings, under the switch that makes DDownloader open magnet links and .torrent files (macOS, Linux)
 #, machine
 	For your account only. Another app set as the default stays first.	Chỉ dành cho tài khoản của bạn. Một ứng dụng khác được đặt làm mặc định vẫn được ưu tiên.
 #. text in the Add torrent window
@@ -2945,7 +2945,7 @@
 #, machine
 	Forget every statistic counted so far? This can't be undone.	Xóa mọi số liệu thống kê đã đếm cho đến nay? Không thể hoàn tác thao tác này.
 #. text in remote.rs
-#. remote control page (on a phone): menu command: unpair this phone or computer from DDM
+#. remote control page (on a phone): menu command: unpair this phone or computer from DDownloader
 #, machine
 	Forget this device	Quên thiết bị này
 #. text in remote.rs
@@ -3037,7 +3037,7 @@
 #, machine
 	from the command line	từ dòng lệnh
 #. text in a download's progress window
-#. a connection's state when it receives from another computer's DDM on the home network (LAN Boost): {device} = that computer's name
+#. a connection's state when it receives from another computer's DDownloader on the home network (LAN Boost): {device} = that computer's name
 #, machine
 	From {device}	Từ {device}
 #. text in a download's progress window
@@ -3053,7 +3053,7 @@
 #. text in the Batch download window
 #, machine
 	From:	Từ:
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the video fills the screen (ticked while it does)
 #, machine
 	Full screen	Toàn màn hình
@@ -3103,14 +3103,14 @@
 #, machine
 	Get a key	Nhận khóa
 #. text in remote.rs
-#. remote control page (on a phone): button: download DDM's own certificate (to install it on the phone)
+#. remote control page (on a phone): button: download DDownloader's own certificate (to install it on the phone)
 #, machine
-	Get DDM's certificate	Lấy chứng chỉ của DDM
+	Get DDownloader's certificate	Lấy chứng chỉ của DDownloader
 #. button in the Options window
 #, machine
 	Get System	Lấy Hệ thống
 #. text in after.rs; text in autohelpers.rs; text in the Download video window
-#. Download video, while DDM gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
+#. Download video, while DDownloader gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Getting ready...	Đang chuẩn bị...
@@ -3132,7 +3132,7 @@
 #, machine
 	Gibraltar	Gibraltar
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: GitHub (where DDM's releases are) refuses too many checks from one network for a while
+#. Check for updates: why it couldn't check: GitHub (where DDownloader's releases are) refuses too many checks from one network for a while
 #, machine
 	The update server is limiting checks right now. Try again in an hour.	GitHub đang giới hạn lượt kiểm tra. Hãy thử lại sau một giờ.
 #. checkbox in the Options window
@@ -3230,11 +3230,11 @@
 #, machine
 	Help	Trợ giúp
 #. window title in helpers.rs
-#. window title: where DDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
+#. window title: where DDownloader takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
 #, machine
 	Helpers	Trợ giúp
 #. button in gallerydlg.rs; button in the Download video window
-#. button in Download video: where DDM takes yt-dlp and ffmpeg from
+#. button in Download video: where DDownloader takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Helpers...	Trợ giúp...
@@ -3272,7 +3272,7 @@
 #, machine
 	Hindi	Tiếng Hindi
 #. text in the Options window
-#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDM download a clicked link whatever its type, as the browser's right-click command "Download with DDM" does
+#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDownloader download a clicked link whatever its type, as the browser's right-click command "Download with DDownloader" does
 #, machine
 	Hold these keys while clicking a link to have DDownloader download it, whatever its type:	Giữ các phím này khi nhấp vào liên kết để DDownloader tải xuống liên kết đó, bất kể loại tệp:
 #. text in the Options window
@@ -3367,11 +3367,11 @@
 #, machine
 	In its details, turn on Show in Share Sheet, and name it DDownloader.	Trong phần chi tiết, bật Hiển thị trong Bảng chia sẻ và đặt tên là DDownloader.
 #. text in remote.rs
-#. remote control page (on an iPhone): making a Shortcut that sends links to DDM; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
+#. remote control page (on an iPhone): making a Shortcut that sends links to DDownloader; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
 #, machine
 	In Shortcuts, make a shortcut with the action Open URLs, set to this address followed by Shortcut Input:	Trong Phím tắt, tạo một phím tắt với hành động Mở URL, đặt thành địa chỉ này theo sau là Đầu vào phím tắt:
 #. text in remote.rs
-#. remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
+#. remote control page (on an Android phone that trusts DDownloader): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
 #, machine
 	In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.	Trong menu của trình duyệt, nhấn Cài đặt ứng dụng (hoặc Thêm vào màn hình chính). Sau đó, trong bất kỳ ứng dụng nào, nhấn Chia sẻ, rồi nhấn DDownloader.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -3385,7 +3385,7 @@
 #, machine
 	In the list	Trong danh sách
 #. text in the Options window
-#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDM never unlocks it
+#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDownloader never unlocks it
 #, machine
 	in the locked keyring	trong chuỗi khóa bị khóa
 #. text in standard windows
@@ -3412,7 +3412,7 @@
 #, machine
 	Info hash	Mã băm thông tin
 #. text in remote.rs
-#. remote control page (on a phone): button: install DDM's page as an app on the phone
+#. remote control page (on a phone): button: install DDownloader's page as an app on the phone
 #, machine
 	Install	Cài đặt
 #. text in extracting archives (a download's log, the Archive password window)
@@ -3420,21 +3420,21 @@
 #, machine
 	Install 7-Zip (free), then right-click the download and choose Extract.	Cài đặt 7-Zip (miễn phí), sau đó bấm chuột phải vào bản tải xuống và chọn Giải nén.
 #. checkbox in the Options window
-#. Options → Archives → DDownloader Player: checkbox; DDM installs its player by itself and keeps it up to date
+#. Options → Archives → DDownloader Player: checkbox; DDownloader installs its player by itself and keeps it up to date
 #, machine
 	Install and keep up to date	Cài đặt và luôn cập nhật
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
 #, machine
 	Install DDownloader Player to play this.	Cài đặt DDownloader Player để phát nội dung này.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
 #, machine
 	Install DDownloader Player to play this. Your system asks for your password.	Cài đặt DDownloader Player để phát nội dung này. Hệ thống sẽ yêu cầu mật khẩu của bạn.
 #. text in remote.rs
-#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): the phone offers to install DDownloader's page as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.	Cài đặt DDM trên điện thoại này. Sau đó, trong bất kỳ ứng dụng nào, nhấn Chia sẻ, rồi nhấn DDownloader.
+	Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.	Cài đặt DDownloader trên điện thoại này. Sau đó, trong bất kỳ ứng dụng nào, nhấn Chia sẻ, rồi nhấn DDownloader.
 #. link (opens a web page) in extension.rs
 #. link in the browser extension's window: the tutorial that adds it without the browser's store
 #, machine
@@ -3443,23 +3443,23 @@
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
 	Install it from Download page.	Hãy cài đặt từ Trang tải xuống.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
 #, machine
 	Install it with Homebrew (brew install mpv), then press Play again.	Hãy cài đặt bằng Homebrew (brew install mpv), rồi nhấn Phát lần nữa.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. the DDownloader Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window on Linux when DDownloader can't install the system's package itself: "mpv" is the package's name, not translated
 #, machine
 	Install the "mpv" package, then press Play again.	Hãy cài đặt gói “mpv”, rồi nhấn Phát lần nữa.
 #. button in gallerydlg.rs
-#. button in Download a gallery: download and install the free helper program DDM lists a gallery's files with
+#. button in Download a gallery: download and install the free helper program DDownloader lists a gallery's files with
 #, machine
 	Install the gallery helper	Cài đặt trình hỗ trợ thư viện ảnh
 #. text in unix.rs
-#. Linux, after a missing library's name, on a distribution DDM doesn't know
+#. Linux, after a missing library's name, on a distribution DDownloader doesn't know
 #, machine
 	Install what's missing from your distribution's packages.	Cài đặt các gói còn thiếu từ bản phân phối của bạn.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window while it is installed; a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -3535,11 +3535,11 @@
 #. text in network.rs
 #. "Why is it slow?" when nothing slows it; {speed} its speed
 #, machine
-	It gets {speed}. Your line, the server and DDM all have room.	Tốc độ đạt {speed}. Đường truyền của bạn, máy chủ và DDM đều còn dư khả năng.
+	It gets {speed}. Your line, the server and DDownloader all have room.	Tốc độ đạt {speed}. Đường truyền của bạn, máy chủ và DDownloader đều còn dư khả năng.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared while DDM can't be reached (the phone away from home)
+#. remote control page (on a phone): a link shared while DDownloader can't be reached (the phone away from home)
 #, machine
-	It goes to DDM as soon as this phone is on the same network as the computer.	Nội dung sẽ được gửi tới DDM ngay khi điện thoại này cùng mạng với máy tính.
+	It goes to DDownloader as soon as this phone is on the same network as the computer.	Nội dung sẽ được gửi tới DDownloader ngay khi điện thoại này cùng mạng với máy tính.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -3555,7 +3555,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive DDM extracts	nó không phải là tệp lưu trữ mà DDM giải nén
+	it is not an archive DDownloader extracts	nó không phải là tệp lưu trữ mà DDownloader giải nén
 #. text in network.rs
 #. "Why is it slow?" headline
 #, machine
@@ -3676,9 +3676,9 @@
 #, machine
 	Keep it	Giữ lại
 #. text in the Options window
-#. checkbox: closing keeps DDM running, in the notification area when available or else the taskbar, instead of quitting
+#. checkbox: closing keeps DDownloader running, in the notification area when available or else the taskbar, instead of quitting
 #, machine
-	Keep running when closing the window	Giữ DDM chạy khi đóng cửa sổ
+	Keep running when closing the window	Giữ DDownloader chạy khi đóng cửa sổ
 #. checkbox in the Add torrent window
 #, machine
 	Keep sharing torrents after they finish	Tiếp tục chia sẻ torrent sau khi hoàn tất
@@ -3706,7 +3706,7 @@
 #. event log entry: a torrent watched without saving was kept (Keep it): it becomes a normal download in the usual folder
 #, machine
 	Kept	Đã giữ lại
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown on the DDownloader Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
 #, machine
 	Kept in your downloads	Đã giữ lại trong mục tải xuống của bạn
@@ -3718,13 +3718,13 @@
 #, machine
 	Keyboard shortcuts	Phím tắt
 #. window title in the Options window
-#. window title: the keys that force or prevent downloading with DDM
+#. window title: the keys that force or prevent downloading with DDownloader
 #, machine
 	Keys	Phím
 #. text in the Options window
-#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDM download it
+#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDownloader download it
 #, machine
-	Keys that leave a link to the browser, or give it to DDM	Phím để giao liên kết cho trình duyệt hoặc cho DDM
+	Keys that leave a link to the browser, or give it to DDownloader	Phím để giao liên kết cho trình duyệt hoặc cho DDownloader
 #. button in the Options window
 #. the trailing ... means it opens a window: keep it
 #, machine
@@ -3754,13 +3754,13 @@
 #, machine
 	L&ine style	Kiểu đường &nét
 #. text in the Options window
-#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDM as they are
+#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost is on: only your paired DDMs can reach DDM.	LAN Boost đang bật: chỉ các DDM đã ghép nối của bạn mới truy cập được DDM.
+	LAN Boost is on: only your paired DDownloader apps can reach DDownloader.	LAN Boost đang bật: chỉ các DDownloader đã ghép nối của bạn mới truy cập được DDownloader.
 #. text in the Options window
-#. Options → Remote check box (off by default): LAN Boost, other computers' DDMs on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDM as they are
+#. Options → Remote check box (off by default): LAN Boost, other computers' DDownloader apps on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost: share downloads with your other DDMs	LAN Boost: chia sẻ tệp tải xuống với các DDM khác của bạn
+	LAN Boost: share downloads with your other DDownloader apps	LAN Boost: chia sẻ tệp tải xuống với các DDownloader khác của bạn
 #. text in langpick.rs; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title (the interface language)
 #. Find subtitles window: label before the drop-down of the subtitles' language
@@ -3779,7 +3779,7 @@
 #, machine
 	Larger than (KB):	Lớn hơn (KB):
 #. message or event log entry in the main window
-#. RSS: a feed bigger than DDM reads (5 MB)
+#. RSS: a feed bigger than DDownloader reads (5 MB)
 #, machine
 	larger than a feed can be	lớn hơn kích thước nguồn cấp dữ liệu có thể có
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -3790,7 +3790,7 @@
 #, machine
 	Last file:	Tệp cuối cùng:
 #. text in the Options window
-#. column title: when the device last reached DDM
+#. column title: when the device last reached DDownloader
 #, machine
 	Last seen	Lần cuối nhìn thấy
 #. text in a download's Properties window
@@ -3819,7 +3819,7 @@
 #, machine
 	Leave out addresses like:	Bỏ qua các địa chỉ như:
 #. text in a dialog box
-#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDM yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
+#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDownloader yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
 #, machine
 	Leave room for other apps	Nhường chỗ cho ứng dụng khác
 #. text in the Options window
@@ -3849,15 +3849,15 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control DDM	Cho phép điện thoại và máy tính trên mạng cục bộ điều khiển DDM
+	Let phones and computers on the local network control DDownloader	Cho phép điện thoại và máy tính trên mạng cục bộ điều khiển DDownloader
 #. checkbox in the Options window
 #. Options → Advanced / Socks: a SOCKS proxy looks the servers' names up itself (DNS through the proxy: SOCKS 4a, SOCKS 5 with remote names)
 #, machine
 	Let the proxy look up the servers' names (DNS through the proxy)	Để proxy tra cứu tên máy chủ (DNS qua proxy)
 #. text in remote.rs
-#. remote control page (on an iPhone): before the button getting DDM's certificate
+#. remote control page (on an iPhone): before the button getting DDownloader's certificate
 #, machine
-	Let this iPhone trust your DDM (once):	Để iPhone này tin cậy DDM của bạn (một lần):
+	Let this iPhone trust your DDownloader (once):	Để iPhone này tin cậy DDownloader của bạn (một lần):
 #. option (radio button) in the Batch download window
 #. the * in the address runs through letters
 #, machine
@@ -3943,7 +3943,7 @@
 #, machine
 	List the rest	Liệt kê phần còn lại
 #. text in the Options window
-#. Options → Remote: label before the choice of the address DDM listens on
+#. Options → Remote: label before the choice of the address DDownloader listens on
 #, machine
 	Listen on:	Nghe trên:
 #. text in playlistdlg.rs
@@ -4023,10 +4023,10 @@
 #, machine
 	Look up the new address first	Tra cứu địa chỉ mới trước
 #. text in the Options window
-#. Options → Remote → Pair with DDM: no other DDM found yet
+#. Options → Remote → Pair with DDownloader: no other DDownloader found yet
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Looking for DDMs on this network...	Đang tìm DDM trên mạng này...
+	Looking for DDownloader apps on this network...	Đang tìm DDownloader trên mạng này...
 #. text in the Add torrent window
 #. while a magnet link's file list is fetched, before any peer is found
 #. the trailing ... means it is still going on: keep it
@@ -4212,7 +4212,7 @@
 #, machine
 	Minimize	Thu nhỏ
 #. text in the Options window
-#. checkbox: the Minimize button hides DDM's windows to the notification area (system tray) instead of the taskbar
+#. checkbox: the Minimize button hides DDownloader's windows to the notification area (system tray) instead of the taskbar
 #, machine
 	Minimize to the notification area	Thu nhỏ vào vùng thông báo
 #. text in the Options window
@@ -4503,11 +4503,11 @@
 #, machine
 	No addresses yet	Chưa có địa chỉ nào
 #. text in extension.rs
-#. a check of Test browser integration (Linux, macOS): DDM found no browser it can connect to (one installed as a Flatpak isn't found)
+#. a check of Test browser integration (Linux, macOS): DDownloader found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser DDM can connect to was found	Không tìm thấy trình duyệt nào mà DDM có thể kết nối
+	No browser DDownloader can connect to was found	Không tìm thấy trình duyệt nào mà DDownloader có thể kết nối
 #. text in extension.rs
-#. a check of Test browser integration: no browser's extension has reached DDM
+#. a check of Test browser integration: no browser's extension has reached DDownloader
 #, machine
 	No browser's extension has connected yet	Chưa có tiện ích mở rộng trình duyệt nào kết nối
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -4518,7 +4518,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	No connection. Next try {time}.	Không có kết nối. Lần thử tiếp theo: {time}.
-#. text in torrent downloads; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in torrent downloads; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. an error: the app has no folder for its own data
 #, machine
 	no data folder	không có thư mục dữ liệu
@@ -4630,9 +4630,9 @@
 #, machine
 	No subtitles found	Không tìm thấy phụ đề
 #. text in the Options window
-#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in DDM's settings, which only you can read.	Không có chuỗi khóa hệ thống nào phản hồi, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của DDM, chỉ bạn mới có thể đọc.
+	No system keyring answered, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	Không có chuỗi khóa hệ thống nào phản hồi, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của DDownloader, chỉ bạn mới có thể đọc.
 #. message or event log entry in the main window
 #. event log entry: Add trackers changed nothing, the torrent had them all
 #, machine
@@ -4715,7 +4715,7 @@
 #, machine
 	Not a regular expression: {error}	Không phải biểu thức chính quy: {error}
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: what the site sent isn't a subtitle file DDM keeps (SRT, ASS, VTT)
+#. Find subtitles: what the site sent isn't a subtitle file DDownloader keeps (SRT, ASS, VTT)
 #, machine
 	Not a subtitle file	Không phải tệp phụ đề
 #. text in the Add torrent window
@@ -4767,7 +4767,7 @@
 #. value in a column's filter list in the download list
 #, machine
 	Not in a queue	Không có trong hàng đợi
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
 #, machine
 	not installed	chưa được cài đặt
@@ -4785,17 +4785,17 @@
 	Not on media shorter than (seconds):	Không hiện trên nội dung ngắn hơn (giây):
 #. text in the Options window; text in the Scheduler window
 #, machine
-	Not on this system yet: DDM can't tell a metered connection here	Chưa có trên hệ thống này: DDM không thể nhận biết kết nối có tính phí ở đây
+	Not on this system yet: DDownloader can't tell a metered connection here	Chưa có trên hệ thống này: DDownloader không thể nhận biết kết nối có tính phí ở đây
 #. text in a dialog box
 #. tooltip of the greyed "Only while I'm using the computer" (Speed Limiter settings) on Linux and macOS
 #, machine
-	Not on this system yet: DDM can't tell here whether you are using the computer, so the limit applies all the time	Chưa có trên hệ thống này: DDM không thể biết ở đây bạn có đang dùng máy tính hay không, nên giới hạn luôn được áp dụng
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+	Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time	Chưa có trên hệ thống này: DDownloader không thể biết ở đây bạn có đang dùng máy tính hay không, nên giới hạn luôn được áp dụng
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown briefly on the DDownloader Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
 #, machine
 	Not saved. Press K to keep it.	Chưa lưu. Nhấn K để giữ lại.
 #. message or event log entry in the main window
-#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDM's window and tab
+#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDownloader's window and tab
 #, machine
 	Not sent: pair a phone first (Options, Remote)	Chưa gửi: hãy ghép nối điện thoại trước (Tùy chọn, Từ xa)
 #. text in debrid.rs
@@ -4842,7 +4842,7 @@
 #, machine
 	Nothing to watch yet	Chưa có gì để xem
 #. text in safety.rs
-#. File Properties → Safety: nothing is wrong with the file as far as DDM can tell, and it wasn't looked up on VirusTotal (the button beside does that)
+#. File Properties → Safety: nothing is wrong with the file as far as DDownloader can tell, and it wasn't looked up on VirusTotal (the button beside does that)
 #, machine
 	Nothing unusual found	Không phát hiện điều gì bất thường
 #. text in the Scheduler window
@@ -4853,18 +4853,18 @@
 #, machine
 	Notify	Thông báo
 #. text in the tray icon's menu
-#. tray menu (and View → DDM tray icon): a check item; a small, quiet notification when a download completes
+#. tray menu (and View → DDownloader tray icon): a check item; a small, quiet notification when a download completes
 #, machine
 	Notify when downloads complete	Thông báo khi tải xuống hoàn tất
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	November	Tháng Mười Một
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDM's total speed meanwhile, {ms} the line's delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDownloader's total speed meanwhile, {ms} the line's delay above its quickest
 #, machine
 	Now: another app needs the line (+{ms} ms), downloads at {speed}	Hiện tại: ứng dụng khác cần đường truyền (+{ms} ms), đang tải xuống ở {speed}
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDM takes everything; {ms} its delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDownloader takes everything; {ms} its delay above its quickest
 #, machine
 	Now: the line is free (+{ms} ms), downloads take it all	Hiện tại: đường truyền rảnh (+{ms} ms), tải xuống dùng toàn bộ
 #. text in the Site grabber window (Tasks → Run site grabber)
@@ -4890,7 +4890,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach DDM.	Tắt: không có gì trên mạng có thể truy cập DDM.
+	Off: nothing on the network can reach DDownloader.	Tắt: không có gì trên mạng có thể truy cập DDownloader.
 #. text in the Options window
 #, machine
 	Offer to download links copied to the clipboard	Đề xuất tải xuống các liên kết đã sao chép vào bảng tạm
@@ -4917,7 +4917,7 @@
 #. text in remote.rs
 #. remote control page (opened on a computer): what sends links there
 #, machine
-	On a computer, DDM's browser extension sends links and videos to DDM.	Trên máy tính, tiện ích mở rộng trình duyệt của DDM gửi liên kết và video tới DDM.
+	On a computer, DDownloader's browser extension sends links and videos to DDownloader.	Trên máy tính, tiện ích mở rộng trình duyệt của DDownloader gửi liên kết và video tới DDownloader.
 #. text in the Options window
 #. Options → Connection: checkbox before a number box (megabytes): on a metered connection (counted or charged data), bigger files wait for another connection
 #, machine
@@ -4935,7 +4935,7 @@
 #, machine
 	On macOS, only an administrator can schedule a wake	Trên macOS, chỉ quản trị viên mới có thể lên lịch đánh thức
 #. text in remote.rs
-#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDM's dialog, tab and button
+#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDownloader's dialog, tab and button
 #, machine
 	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.	Trên máy tính, mở Tùy chọn, sau đó Điều khiển từ xa và nhấp vào Ghép nối thiết bị. Nhập mã mà nó hiển thị.
 #. text in the Options window
@@ -4965,7 +4965,7 @@
 #, machine
 	OneDrive for work or school	OneDrive cho cơ quan hoặc trường học
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM is on the network now
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader is on the network now
 #, machine
 	Online	Trực tuyến
 #. text in a download's Properties window
@@ -5006,13 +5006,13 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about DDM's own certificate: its fingerprint is the one above.	Chỉ các thiết bị đã ghép nối mới có thể xem hoặc thay đổi bất cứ điều gì. Lần đầu tiên, trình duyệt của điện thoại cảnh báo về chứng chỉ của DDM: dấu vân tay của nó là dấu vân tay ở trên.
+	Only paired devices see or change anything. The first time, the phone's browser warns about DDownloader's own certificate: its fingerprint is the one above.	Chỉ các thiết bị đã ghép nối mới có thể xem hoặc thay đổi bất cứ điều gì. Lần đầu tiên, trình duyệt của điện thoại cảnh báo về chứng chỉ của DDownloader: dấu vân tay của nó là dấu vân tay ở trên.
 #. option (radio button) in the Scheduler window
 #. Scheduler → Data plan: what waits for the cheap hours: only the downloads chosen with right-click → Wait for cheap hours
 #, machine
 	Only the files I choose	Chỉ các tệp tôi chọn
 #. text in playlistdlg.rs
-#. in Download video, a list longer than DDM lists: only its first {n} videos are shown
+#. in Download video, a list longer than DDownloader lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Only the first {n} videos are listed.	Chỉ {n} video đầu tiên được liệt kê.
@@ -5031,7 +5031,7 @@
 	Open anyway	Vẫn mở
 #. text in the tray icon's menu
 #, machine
-	Open DDM	Mở DDM
+	Open DDownloader	Mở DDownloader
 #. button in crashui.rs; button in a dialog box; text in the File missing window (a finished download whose file was deleted or moved); button in torrentfiles.rs
 #. crash report window button: show the report's file in its folder
 #. button in File missing: open the folder the file was saved in
@@ -5046,9 +5046,9 @@
 #, machine
 	Open Metalink file	Mở tệp Metalink
 #. text in the Options window
-#. Options → Remote → Pair with DDM: what to do on the other computer; "Pair with DDM" is this window's own title there
+#. Options → Remote → Pair with DDownloader: what to do on the other computer; "Pair with DDownloader" is this window's own title there
 #, machine
-	Open Pair with DDM on the other computer too.	Hãy mở Ghép nối với DDM trên máy tính kia nữa.
+	Open Pair with DDownloader on the other computer too.	Hãy mở Ghép nối với DDownloader trên máy tính kia nữa.
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 #, machine
@@ -5103,7 +5103,7 @@
 #, machine
 	Open {file}?	Mở {file}?
 #. message or event log entry in the main window
-#. a download's log: its file was opened though DDM warned about it
+#. a download's log: its file was opened though DDownloader warned about it
 #, machine
 	Opened anyway after a safety warning	Đã mở dù có cảnh báo an toàn
 #. message or event log entry in the main window
@@ -5185,8 +5185,8 @@
 #, machine
 	Pages waiting: {n}	Trang đang chờ: {n}
 #. text in the Options window; text in remote.rs
-#. Options → Remote → Pair with DDM: button: the codes match, pair the two computers
-#. remote control page (on a phone): button: pair this phone with DDM
+#. Options → Remote → Pair with DDownloader: button: the codes match, pair the two computers
+#. remote control page (on a phone): button: pair this phone with DDownloader
 #, machine
 	Pair	Ghép nối
 #. window title in the Options window
@@ -5201,20 +5201,20 @@
 #. text in remote.rs
 #. remote control page (on a phone): a link shared before this phone was paired
 #, machine
-	Pair this phone with DDM first: the link goes once it is paired.	Hãy ghép nối điện thoại này với DDM trước: liên kết sẽ được gửi sau khi ghép nối.
+	Pair this phone with DDownloader first: the link goes once it is paired.	Hãy ghép nối điện thoại này với DDownloader trước: liên kết sẽ được gửi sau khi ghép nối.
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
 	Pair with DDownloader	Ghép nối với DDownloader
 #. window title in the Options window
-#. window title: Options → Remote → Pair with DDM... (LAN Boost: pairs this DDM with another computer's DDM on the home network; keep DDM as it is)
+#. window title: Options → Remote → Pair with DDownloader... (LAN Boost: pairs this DDownloader with another computer's DDownloader on the home network; keep DDownloader as it is)
 #, machine
-	Pair with DDM	Ghép nối với DDM
+	Pair with DDownloader	Ghép nối với DDownloader
 #. button in the Options window
-#. Options → Remote button: pairs this DDM with another computer's DDM on the home network (LAN Boost); keep DDM as it is
+#. Options → Remote button: pairs this DDownloader with another computer's DDownloader on the home network (LAN Boost); keep DDownloader as it is
 #. the trailing ... means it opens a window: keep it
 #, machine
-	Pair with DDM...	Ghép nối với DDM...
+	Pair with DDownloader...	Ghép nối với DDownloader...
 #. text in the Options window
 #. column title: when the device was paired
 #, machine
@@ -5250,7 +5250,7 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDM removes\nleftovers by itself. Empty it to write next to each file again.	Các tệp từng phần nằm ở đây cho đến khi tải xuống xong. Nếu ở ổ đĩa\nkhác với thư mục của bản tải xuống, tệp sẽ được sao chép sang. DDM tự xóa\ncác tệp còn sót lại. Để trống để ghi cạnh từng tệp như trước.
+	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDownloader removes\nleftovers by itself. Empty it to write next to each file again.	Các tệp từng phần nằm ở đây cho đến khi tải xuống xong. Nếu ở ổ đĩa\nkhác với thư mục của bản tải xuống, tệp sẽ được sao chép sang. DDownloader tự xóa\ncác tệp còn sót lại. Để trống để ghi cạnh từng tệp như trước.
 #. text in the Batch download window; text in a dialog box; text in the Options window; label in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: label of the box for the person's OpenSubtitles password
 #, machine
@@ -5290,7 +5290,7 @@
 #. Link grabber: where links came from: the clipboard (pasted with Ctrl+V)
 #, machine
 	Pasted	Đã dán
-#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. verb: pause the download
 #. remote control page (on a phone): button: pause a download
 #. Subscriptions window: button that pauses the selected subscription (no checks, no downloads)
@@ -5366,13 +5366,13 @@
 #. a way of asking a DNS, in its name in messages: "Cloudflare (plain DNS)"
 #, machine
 	plain DNS	DNS thuần túy
-#. text in library.rs; button in the Options window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in library.rs; button in the Options window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Library: an album page's button that plays it from its first track
 #. verb: plays the sound
 #. the DDownloader Player's right-click menu: plays the paused video
 #, machine
 	Play	Phát
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. button of the DDownloader Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
 #, machine
 	Play in browser	Phát trong trình duyệt
@@ -5384,7 +5384,7 @@
 #. Library: a show page's button that plays its next episode; {episode} is "S01E03"
 #, machine
 	Play {episode}	Phát {episode}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
 #, machine
 	Playlist	Danh sách phát
@@ -5635,11 +5635,11 @@
 #, machine
 	Remember the last folder chosen for {category}	Nhớ thư mục đã chọn gần nhất cho {category}
 #. text in the Options window
-#. tab title: control DDM from a phone or another computer on the local network
+#. tab title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote	Điều khiển từ xa
 #. text in the Options window
-#. Options page title: control DDM from a phone or another computer on the local network
+#. Options page title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote control	Điều khiển từ xa
 #. button in the Options window; text in remote.rs; button in rssdlg.rs; button in the Subscriptions window (Tasks → Subscriptions...)
@@ -5699,9 +5699,9 @@
 #, machine
 	Reset...	Đặt lại...
 #. text in crashui.rs
-#. crash report window button: start DDM again
+#. crash report window button: start DDownloader again
 #, machine
-	Restart DDM	Khởi động lại DDM
+	Restart DDownloader	Khởi động lại DDownloader
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Khôi phục các danh mục tích hợp
@@ -5844,7 +5844,7 @@
 #, machine
 	Saudi Arabia	Ả Rập Xê Út
 #. text in remote.rs
-#. remote control page (on a phone): button: save a file DDM sent to the phone
+#. remote control page (on a phone): button: save a file DDownloader sent to the phone
 #, machine
 	Save	Lưu
 #. text in the Link grabber window
@@ -5973,7 +5973,7 @@
 #, machine
 	Send to	Gửi đến
 #. text in the Options window
-#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDM then downloads the files from it (no connections to peers)
+#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDownloader then downloads the files from it (no connections to peers)
 #, machine
 	Send torrents and magnet links to the first account instead of to peers	Gửi torrent và liên kết magnet đến tài khoản đầu tiên thay vì đến các đồng đẳng
 #. text in after.rs
@@ -5984,7 +5984,7 @@
 #. remote control page (on a phone): a link shared from another app is being sent
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Sending to DDM...	Đang gửi tới DDM...
+	Sending to DDownloader...	Đang gửi tới DDownloader...
 #. text in after.rs
 #. a download's status in the list: its file is being copied into a cloud service's folder (OneDrive…) or another folder; {percent} how far, a number
 #, machine
@@ -5999,15 +5999,15 @@
 #, machine
 	Sent	Đã gửi
 #. text in remote.rs
-#. remote control page (on a phone): a link shared from another app reached DDM
+#. remote control page (on a phone): a link shared from another app reached DDownloader
 #, machine
-	Sent to DDM	Đã gửi tới DDM
+	Sent to DDownloader	Đã gửi tới DDownloader
 #. message or event log entry in the main window
-#. a download's log: its file is offered to the paired phone, whose DDM page saves it
+#. a download's log: its file is offered to the paired phone, whose DDownloader page saves it
 #, machine
-	Sent to the paired phone: its DDM page saves it	Đã gửi tới điện thoại đã ghép nối: trang DDM của nó sẽ lưu tệp
+	Sent to the paired phone: its DDownloader page saves it	Đã gửi tới điện thoại đã ghép nối: trang DDownloader của nó sẽ lưu tệp
 #. text in remote.rs
-#. remote control page (on a phone): heading of the files DDM sent to this phone (right-click → Send to phone on the computer)
+#. remote control page (on a phone): heading of the files DDownloader sent to this phone (right-click → Send to phone on the computer)
 #, machine
 	Sent to this phone	Đã gửi tới điện thoại này
 #. message or event log entry in the main window
@@ -6048,8 +6048,8 @@
 #, machine
 	Set a socks5:// proxy in Options → Proxy / Socks first	Trước tiên, hãy đặt proxy socks5:// trong Tùy chọn → Proxy / Socks
 #. button in extension.rs; button in the Options window
-#. button in the browser extension's window: register DDM's helper with the browsers
-#. button in Test browser integration: register DDM's helper with the browsers
+#. button in the browser extension's window: register DDownloader's helper with the browsers
+#. button in Test browser integration: register DDownloader's helper with the browsers
 #, machine
 	Set it up	Thiết lập
 #. message or event log entry in the main window
@@ -6080,7 +6080,7 @@
 #, machine
 	SHA-256:	SHA-256:
 #. text in remote.rs
-#. remote control page (on a phone): menu command: how to send links to DDM from the phone's other apps (its share menu)
+#. remote control page (on a phone): menu command: how to send links to DDownloader from the phone's other apps (its share menu)
 #, machine
 	Share from other apps	Chia sẻ từ ứng dụng khác
 #. text in a download's progress window
@@ -6163,7 +6163,7 @@
 #, machine
 	Show the grabber's downloads	Hiển thị các bản tải xuống của trình lấy trang web
 #. text in the Options window
-#. Options → General → Customize DDM menu items: over the commands to tick
+#. Options → General → Customize DDownloader menu items: over the commands to tick
 #, machine
 	Show these commands in the browsers' right-click menu:	Hiện các lệnh này trong menu chuột phải của trình duyệt:
 #. text in a download's progress window
@@ -6423,7 +6423,7 @@
 #, machine
 	Start at	Bắt đầu lúc
 #. text in the Options window
-#. Options → General: checkbox; DDM starts when the computer starts (the user signs in)
+#. Options → General: checkbox; DDownloader starts when the computer starts (the user signs in)
 #, machine
 	Start DDownloader with the computer	Khởi động DDownloader cùng máy tính
 #. button in a dialog box; button in the Download video window
@@ -6464,23 +6464,23 @@
 #, machine
 	Started	Đã bắt đầu
 #. text in the Options window
-#. the same tooltip where no notification area (system tray) shows DDM's icon (some Linux desktops): its window starts minimized instead
+#. the same tooltip where no notification area (system tray) shows DDownloader's icon (some Linux desktops): its window starts minimized instead
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	Khởi động cùng máy tính, ứng dụng sẽ khởi động ở chế độ thu nhỏ: vùng thông báo không hiển thị biểu tượng ở đây
 #. text in the Options window
-#. tooltip of "Start DDownloader with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Start DDownloader with the computer": started with the computer, DDownloader's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	Khởi động cùng máy tính, nó sẽ đợi trong vùng thông báo
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces from the peers
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Starting...	Đang bắt đầu...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
 #, machine
 	Starting... {percent}	Đang bắt đầu... {percent}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
 #, machine
 	Starting... {percent} · {wait}	Đang bắt đầu... {percent} · {wait}
@@ -6597,7 +6597,7 @@
 #. window title (Tasks → Subscriptions…): channels, playlists and podcasts whose new items download by themselves
 #, machine
 	Subscriptions	Các đăng ký
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. a subscription's settings: the subtitles chosen in Download video saved with each video
 #. a torrent's file: subtitles whose language its name doesn't say
 #. label before the list of a video's subtitle languages
@@ -6618,7 +6618,7 @@
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused (too many requests).	Không thể tải xuống phụ đề bằng tiếng {language}: {site} đã từ chối (quá nhiều yêu cầu).
 #. text in the download list (sizes, speeds, status)
-#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDM
+#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDownloader
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused its automatic translation.	Không thể tải xuống phụ đề {language}: {site} từ chối bản dịch tự động.
@@ -6638,9 +6638,9 @@
 #, machine
 	Sunday	Chủ Nhật
 #. link (opens a web page) in the Options window; link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDM as it is
+#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDownloader as it is
 #, machine
-	Support DDM	Ủng hộ DDM
+	Support DDownloader	Ủng hộ DDownloader
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6719,15 +6719,15 @@
 #, machine
 	Take all the speed	Dùng toàn bộ tốc độ
 #. text in the Options window
-#. Options → General: group box over the list of web browsers whose downloads DDM takes
+#. Options → General: group box over the list of web browsers whose downloads DDownloader takes
 #, machine
 	Take downloads from these browsers:	Tiếp nhận bản tải xuống từ các trình duyệt này:
 #. text in the Options window
-#. Options → General: checkbox; downloads started in web browsers are handed to DDM (off: the browsers keep them all)
+#. Options → General: checkbox; downloads started in web browsers are handed to DDownloader (off: the browsers keep them all)
 #, machine
 	Take downloads from web browsers	Tiếp nhận bản tải xuống từ trình duyệt web
 #. text in the Options window
-#. Options → File types: over the list of file extensions DDM takes from the browsers
+#. Options → File types: over the list of file extensions DDownloader takes from the browsers
 #, machine
 	Take these file types from the browsers:	Tiếp nhận các loại tệp này từ trình duyệt:
 #. text in countries.rs
@@ -6818,17 +6818,17 @@
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	Các chất lượng tốt nhất, MP3, Opus và FLAC cần ffmpeg: cài đặt bằng trình quản lý gói của hệ thống (hoặc Homebrew).
 #. text in the settings
-#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
+#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDownloader can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 #, machine
 	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks	proxy của trình duyệt (tiện ích VPN hoặc proxy) yêu cầu đăng nhập mà chỉ tiện ích đó có: hãy dùng ứng dụng VPN riêng hoặc chọn bộ điều hợp mạng của ứng dụng đó trong Tùy chọn → Proxy / Socks
 #. text in extension.rs
-#. a check of Test browser integration: the browsers find DDM's helper program
+#. a check of Test browser integration: the browsers find DDownloader's helper program
 #, machine
 	The browsers can find DDownloader	Các trình duyệt có thể tìm thấy DDownloader
 #. text in remote.rs
 #. remote control page (on a phone): what the certificate is, said plainly
 #, machine
-	The certificate was made by DDM on your computer. It vouches only for addresses on your home network.	Chứng chỉ do DDM tạo trên máy tính của bạn. Nó chỉ xác nhận các địa chỉ trong mạng gia đình của bạn.
+	The certificate was made by DDownloader on your computer. It vouches only for addresses on your home network.	Chứng chỉ do DDownloader tạo trên máy tính của bạn. Nó chỉ xác nhận các địa chỉ trong mạng gia đình của bạn.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -6842,7 +6842,7 @@
 #, machine
 	the code expired: sign in again	mã đã hết hạn: đăng nhập lại
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair wasn't clicked on both computers in time
+#. Options → Remote → Pair with DDownloader: Pair wasn't clicked on both computers in time
 #, machine
 	The code ran out.	Mã đã hết hạn.
 #. text in the Options window
@@ -6904,7 +6904,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while DDM runs.	Không thể lưu danh sách tải xuống: {error}. Các thay đổi được giữ lại khi DDM chạy.
+	The download list could not be saved: {error}. Changes are kept while DDownloader runs.	Không thể lưu danh sách tải xuống: {error}. Các thay đổi được giữ lại khi DDownloader chạy.
 #. text in a dialog box
 #, machine
 	The download queue is done.	Hàng đợi tải xuống đã hoàn tất.
@@ -7022,7 +7022,7 @@
 #, machine
 	the Metalink lists no files	Metalink không liệt kê tệp nào
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: it lists more files than DDM takes (10,000)
+#. why a Metalink can't be used: it lists more files than DDownloader takes (10,000)
 #, machine
 	the Metalink lists too many files	Metalink liệt kê quá nhiều tệp
 #. text in the Add Metalink window (a Metalink's files to download)
@@ -7083,7 +7083,7 @@
 #. a magnet link's lookup ran out of time: the peers that answered had no file list
 #, machine
 	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.	Các máy ngang hàng đã trả lời có thể chưa có danh sách tệp. Hãy tra cứu lại sau, khi có nhiều người chia sẻ torrent này hơn.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't play, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -7127,7 +7127,7 @@
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	The selected download is not complete. Are you sure you want to delete\nit from DDM list of downloads?	Bản tải xuống đã chọn chưa hoàn tất. Bạn có chắc chắn muốn xóa\nbản tải xuống này khỏi danh sách tải xuống của DDM không?
+	The selected download is not complete. Are you sure you want to delete\nit from DDownloader list of downloads?	Bản tải xuống đã chọn chưa hoàn tất. Bạn có chắc chắn muốn xóa\nbản tải xuống này khỏi danh sách tải xuống của DDownloader không?
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the server answered the start page with an error; {status} is its number (404)
 #, machine
@@ -7160,7 +7160,7 @@
 #, machine
 	The server sends it over one connection	Máy chủ gửi tệp qua một kết nối
 #. text in network.rs
-#. "Why is it slow?" headline: the server gives this download no more, whatever DDM does
+#. "Why is it slow?" headline: the server gives this download no more, whatever DDownloader does
 #, machine
 	The server sends no faster	Máy chủ không gửi nhanh hơn
 #. text in errors.rs
@@ -7172,14 +7172,14 @@
 #. text in the Options window
 #. Options → Add an account: under "Sign in in the browser", before it is pressed: what happens then
 #, machine
-	The service's page opens in your browser, and a code shows here: type it there and allow DDM.	Trang của dịch vụ mở trong trình duyệt của bạn và một mã hiện ở đây: hãy nhập mã đó ở đó và cho phép DDM.
+	The service's page opens in your browser, and a code shows here: type it there and allow DDownloader.	Trang của dịch vụ mở trong trình duyệt của bạn và một mã hiện ở đây: hãy nhập mã đó ở đó và cho phép DDownloader.
 #. text in the Download video window
-#. the Download video window and the browser's quality menu: the site changed and DDM's video tools (yt-dlp) can't read the video yet, even after updating themselves
+#. the Download video window and the browser's quality menu: the site changed and DDownloader's video tools (yt-dlp) can't read the video yet, even after updating themselves
 #, machine
-	The site changed and DDM can't read this video yet. Try again later.	Trang web đã thay đổi và DDM chưa đọc được video này. Hãy thử lại sau.
+	The site changed and DDownloader can't read this video yet. Try again later.	Trang web đã thay đổi và DDownloader chưa đọc được video này. Hãy thử lại sau.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #, machine
-	The site changed: DDM can't read it.	Trang web đã thay đổi: DDM không đọc được.
+	The site changed: DDownloader can't read it.	Trang web đã thay đổi: DDownloader không đọc được.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. {time} = a time of day (keep the braces as they are)
 #, machine
@@ -7195,15 +7195,15 @@
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though the browser's extension passed the page's cookies
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with your browser's cookies for this page. Try again later, or from another browser.	Cơ chế kiểm tra bot của trang web (Cloudflare) đã từ chối DDM, kể cả khi có cookie trình duyệt của bạn cho trang này. Hãy thử lại sau, hoặc dùng trình duyệt khác.
+	The site's bot check (Cloudflare) refused DDownloader, even with your browser's cookies for this page. Try again later, or from another browser.	Cơ chế kiểm tra bot của trang web (Cloudflare) đã từ chối DDownloader, kể cả khi có cookie trình duyệt của bạn cho trang này. Hãy thử lại sau, hoặc dùng trình duyệt khác.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though it had the cookies of the browser chosen in Options; {browser} = its name
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	Cơ chế kiểm tra bot của trang web (Cloudflare) đã từ chối DDM, kể cả khi có cookie của {browser}. Hãy dùng nút Tải xuống video phía trên video trong {browser}, hoặc thử lại trang sau.
+	The site's bot check (Cloudflare) refused DDownloader, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	Cơ chế kiểm tra bot của trang web (Cloudflare) đã từ chối DDownloader, kể cả khi có cookie của {browser}. Hãy dùng nút Tải xuống video phía trên video trong {browser}, hoặc thử lại trang sau.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away and no browser cookies were used
 #, machine
-	The site's bot check (Cloudflare) refused DDM. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	Cơ chế kiểm tra bot của trang web (Cloudflare) đã từ chối DDM. Nếu trang mở được trong trình duyệt của bạn, hãy chọn trình duyệt đó trong Tùy chọn → Đăng nhập trang web → Cookie cho các trang web video rồi tra cứu lại trang, hoặc dùng nút Tải xuống video phía trên video.
+	The site's bot check (Cloudflare) refused DDownloader. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	Cơ chế kiểm tra bot của trang web (Cloudflare) đã từ chối DDownloader. Nếu trang mở được trong trình duyệt của bạn, hãy chọn trình duyệt đó trong Tùy chọn → Đăng nhập trang web → Cookie cho các trang web video rồi tra cứu lại trang, hoặc dùng nút Tải xuống video phía trên video.
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the start page is one robots.txt keeps robots from
 #, machine
@@ -7225,9 +7225,9 @@
 #, machine
 	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).	Không thể tải ký hiệu xuống: một số dòng trong báo cáo hiển thị địa chỉ thay vì tên (các nhà phát triển vẫn có thể đọc được).
 #. text in the Options window
-#. Options → Accounts (Linux): the system keyring is locked (DDM never unlocks it: that would ask for its password), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts (Linux): the system keyring is locked (DDownloader never unlocks it: that would ask for its password), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and DDM doesn't unlock it, so sign-ins and passwords are kept in DDM's settings, which only you can read.	Chuỗi khóa hệ thống bị khóa và DDM không mở khóa, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của DDM, chỉ bạn mới có thể đọc.
+	The system keyring is locked and DDownloader doesn't unlock it, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	Chuỗi khóa hệ thống bị khóa và DDownloader không mở khóa, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của DDownloader, chỉ bạn mới có thể đọc.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -7271,7 +7271,7 @@
 #, machine
 	The update couldn't be installed. Nothing changed.	Không thể cài đặt bản cập nhật. Không có gì thay đổi.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline): the downloaded file isn't the one DDM's publisher signed
+#. Update now failed (headline): the downloaded file isn't the one DDownloader's publisher signed
 #, machine
 	The update failed its safety check and wasn't installed.	Bản cập nhật không vượt qua kiểm tra an toàn và chưa được cài đặt.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -7298,7 +7298,7 @@
 #, machine
 	The update to {to} didn't finish. You still have {version}.	Bản cập nhật lên {to} chưa hoàn tất. Bạn vẫn đang dùng {version}.
 #. message or event log entry in the main window
-#. the kind of file View → Theme → Add a theme file lists: DDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
+#. the kind of file View → Theme → Add a theme file lists: DDownloader's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
 #, machine
 	Themes and colour schemes	Chủ đề và bảng màu
 #. text in the Options window
@@ -7369,7 +7369,7 @@
 #, machine
 	This date has passed: the queue will not start	Ngày này đã qua: hàng đợi sẽ không bắt đầu
 #. text in remote.rs
-#. remote control page (on a phone): label of the box naming this phone (shown in DDM's list of paired devices)
+#. remote control page (on a phone): label of the box naming this phone (shown in DDownloader's list of paired devices)
 #, machine
 	This device's name	Tên thiết bị này
 #. text in the speed graphs (a download's progress window, the main window's status bar)
@@ -7396,7 +7396,7 @@
 #. text in after.rs
 #. why a file couldn't be converted: it isn't a video or sound file ffmpeg reads (damaged, or another kind)
 #, machine
-	This file isn't a video or sound file DDM can read	Tệp này không phải tệp video hoặc âm thanh mà DDM đọc được
+	This file isn't a video or sound file DDownloader can read	Tệp này không phải tệp video hoặc âm thanh mà DDownloader đọc được
 #. text in a dialog box
 #, machine
 	This folder does not exist:	Thư mục này không tồn tại:
@@ -7468,7 +7468,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed (headline): the new version's release lacks this copy's file
 #, machine
-	This release has no file for your copy of DDM.	Bản phát hành này không có tệp cho bản DDM của bạn.
+	This release has no file for your copy of DDownloader.	Bản phát hành này không có tệp cho bản DDownloader của bạn.
 #. text in errors.rs
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
@@ -7549,7 +7549,7 @@
 #. message or event log entry in the main window
 #. event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
 #, machine
-	Through {service}: the service downloads the torrent, then DDM its files	Qua {service}: dịch vụ tải xuống torrent, sau đó DDM tải xuống các tệp của nó
+	Through {service}: the service downloads the torrent, then DDownloader its files	Qua {service}: dịch vụ tải xuống torrent, sau đó DDownloader tải xuống các tệp của nó
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	Thursday	Thứ Năm
@@ -7643,7 +7643,7 @@
 #, machine
 	too many redirects	quá nhiều chuyển hướng
 #. text in the Options window
-#. Options → Remote → Pair with DDM: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
+#. Options → Remote → Pair with DDownloader: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Too many tries. Pairing is locked for {time}.	Quá nhiều lần thử. Việc ghép nối bị khóa trong {time}.
@@ -7716,8 +7716,8 @@
 #. a country's name (where a download's server is)
 #, machine
 	Trinidad and Tobago	Trinidad và Tobago
-#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Remote → Pair with DDM: button: start pairing again
+#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Remote → Pair with DDownloader: button: start pairing again
 #. button in Download video: try at once to get what it needs for videos (it was offline)
 #. button: try the update again after it failed
 #. button of the DDownloader Player window: install it again after a failure
@@ -7794,7 +7794,7 @@
 #, machine
 	Turn on "Show features for web developers".	Bật “Show features for web developers”.
 #. tooltip (why a control is greyed) in the Options window
-#. why Options → Remote → Pair with DDM... is greyed; keep "LAN Boost" as it is
+#. why Options → Remote → Pair with DDownloader... is greyed; keep "LAN Boost" as it is
 #, machine
 	Turn on LAN Boost first.	Hãy bật LAN Boost trước.
 #. text in extension.rs
@@ -7857,7 +7857,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow DDM; waiting for you (the code expires in {time}).	Nhập mã này tại {page} và cho phép DDM; đang chờ bạn (mã sẽ hết hạn sau {time}).
+	Type this code at {page} and allow DDownloader; waiting for you (the code expires in {time}).	Nhập mã này tại {page} và cho phép DDownloader; đang chờ bạn (mã sẽ hết hạn sau {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -7961,9 +7961,9 @@
 #, machine
 	Use another program...	Sử dụng chương trình khác...
 #. button in helpers.rs
-#. Video helpers: button: go back to the copy DDM downloads and checks itself
+#. Video helpers: button: go back to the copy DDownloader downloads and checks itself
 #, machine
-	Use DDM's own copy	Sử dụng bản sao của DDM
+	Use DDownloader's own copy	Sử dụng bản sao của DDownloader
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
@@ -8192,7 +8192,7 @@
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): waiting in a queue for its turn
 #. a download's status (state it is in, not a command): waiting in a queue
-#. Subscriptions window, Last check column: waiting for the video tools DDM is getting
+#. Subscriptions window, Last check column: waiting for the video tools DDownloader is getting
 #, machine
 	Waiting	Đang chờ
 #. text in network.rs
@@ -8201,16 +8201,16 @@
 #, machine
 	Waiting for cheap hours, from {time}.	Đang chờ giờ giá rẻ, từ {time}.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared waits on the phone until DDM can be reached
+#. remote control page (on a phone): a link shared waits on the phone until DDownloader can be reached
 #, machine
-	Waiting for DDM	Đang chờ DDM
+	Waiting for DDownloader	Đang chờ DDownloader
 #. text in the Options window
 #. Options → Remote → Pair a device: how long the code stays valid; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Waiting for the device. The code works for {time}.	Đang chờ thiết bị. Mã có hiệu lực trong {time}.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
-#. Subscriptions window: a check waits for the video tools DDM is getting
+#. Subscriptions window: a check waits for the video tools DDownloader is getting
 #, machine
 	Waiting for the video tools	Đang chờ công cụ video
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -8222,7 +8222,7 @@
 #, machine
 	Waiting for your password...	Đang chờ mật khẩu của bạn...
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair was clicked here; waiting for the other computer's click; {device} = its name
+#. Options → Remote → Pair with DDownloader: Pair was clicked here; waiting for the other computer's click; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Waiting for {device}...	Đang chờ {device}...
@@ -8235,7 +8235,7 @@
 #, machine
 	Waiting to send	Đang chờ gửi
 #. text in autohelpers.rs
-#. a video download's log entry: DDM is still getting what it needs for videos (it was offline); the video starts by itself once that is done
+#. a video download's log entry: DDownloader is still getting what it needs for videos (it was offline); the video starts by itself once that is done
 #, machine
 	Waiting until everything is ready: the video then starts by itself	Đang chờ mọi thứ sẵn sàng: sau đó video sẽ tự bắt đầu
 #. text in network.rs
@@ -8386,9 +8386,9 @@
 #, machine
 	Windows allows wake timers only while plugged in	Windows chỉ cho phép hẹn giờ đánh thức khi cắm điện
 #. text in the Options window
-#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDM's settings, encrypted so that only this Windows account can read them
+#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDownloader's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDM's settings, encrypted for your Windows account.	Trình quản lý Thông tin xác thực của Windows không phản hồi, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của DDM, được mã hóa cho tài khoản Windows của bạn.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDownloader's settings, encrypted for your Windows account.	Trình quản lý Thông tin xác thực của Windows không phản hồi, vì vậy thông tin đăng nhập và mật khẩu được giữ trong cài đặt của DDownloader, được mã hóa cho tài khoản Windows của bạn.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -8420,7 +8420,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
-	Wrong code. Show a new code in DDM and try again.	Sai mã. Hiển thị mã mới trong DDM và thử lại.
+	Wrong code. Show a new code in DDownloader and try again.	Sai mã. Hiển thị mã mới trong DDownloader và thử lại.
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
@@ -8451,7 +8451,7 @@
 #, machine
 	You have the latest version of DDownloader ({version}).	Bạn đang dùng phiên bản mới nhất của DDownloader ({version}).
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the new version's line, when DDM was installed by the Linux system's package manager (pacman, ...), which DDM can't update itself
+#. Check for updates, under the new version's line, when DDownloader was installed by the Linux system's package manager (pacman, ...), which DDownloader can't update itself
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	You have version {version}, from your system's package manager: update it there.	Bạn đang dùng phiên bản {version}, từ trình quản lý gói của hệ thống: hãy cập nhật tại đó.
@@ -8470,7 +8470,7 @@
 	Your connection is full	Kết nối của bạn đã đầy
 #. text in the Options window
 #, machine
-	Your default browser isn't one DDM knows: a current Chrome's User-Agent	Trình duyệt mặc định không nằm trong danh sách trình duyệt DDM nhận diện: User-Agent của Chrome hiện tại
+	Your default browser isn't one DDownloader knows: a current Chrome's User-Agent	Trình duyệt mặc định không nằm trong danh sách trình duyệt DDownloader nhận diện: User-Agent của Chrome hiện tại
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -8492,10 +8492,10 @@
 #, machine
 	Your line has room, but this server gives it {speed} however many connections ask.	Đường truyền của bạn còn dư, nhưng máy chủ này chỉ cho {speed} dù có bao nhiêu kết nối yêu cầu.
 #. text in helpers.rs
-#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDM can use
+#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDownloader can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: DDM needs {oldest} or newer	Chương trình của bạn ({version}) đã quá cũ: DDM cần {oldest} trở lên
+	Your own program ({version}) is too old: DDownloader needs {oldest} or newer	Chương trình của bạn ({version}) đã quá cũ: DDownloader cần {oldest} trở lên
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -8552,7 +8552,7 @@
 #. text in the Download video window
 #. the Download video window: Chrome 127 and later (and Edge, Brave) on Windows encrypt their cookies so only they can read them; {browser} = its name
 #, machine
-	{browser} keeps its cookies locked to itself on Windows, so DDM can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} khóa cookie của mình trên Windows, nên DDM không thể đọc được. Hãy chọn Firefox trong Tùy chọn → Đăng nhập trang web, hoặc dùng nút Tải xuống video phía trên video trong {browser}.
+	{browser} keeps its cookies locked to itself on Windows, so DDownloader can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} khóa cookie của mình trên Windows, nên DDownloader không thể đọc được. Hãy chọn Firefox trong Tùy chọn → Đăng nhập trang web, hoặc dùng nút Tải xuống video phía trên video trong {browser}.
 #. text in extension.rs
 #. a check of Test browser integration: {browser} is a browser's name
 #, machine
@@ -8569,7 +8569,7 @@
 #. text in extension.rs
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	{browser}: the extension {version} loaded from DDM's folder connected	{browser}: đã kết nối tiện ích mở rộng {version} tải từ thư mục của DDM
+	{browser}: the extension {version} loaded from DDownloader's folder connected	{browser}: đã kết nối tiện ích mở rộng {version} tải từ thư mục của DDownloader
 #. text in whereis.rs
 #. the tooltip of where a download's server is: {cdn} is a content delivery network's name (Cloudflare…)
 #, machine
@@ -8589,19 +8589,19 @@
 #, machine
 	{count}, {speed}	{count}, {speed}
 #. text in the Options window
-#. Options → Remote → Pair with DDM: done; {device} = the other computer's name
+#. Options → Remote → Pair with DDownloader: done; {device} = the other computer's name
 #, machine
 	{device} is paired.	Đã ghép nối với {device}.
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control DDM now.	{device} đã được ghép nối. Giờ đây, nó có thể điều khiển DDM.
+	{device} is paired. It can control DDownloader now.	{device} đã được ghép nối. Giờ đây, nó có thể điều khiển DDownloader.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: the other computer clicked Pair already; {device} = its name
+#. Options → Remote → Pair with DDownloader: the other computer clicked Pair already; {device} = its name
 #, machine
 	{device} is ready.	{device} đã sẵn sàng.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: compare the code shown with the other computer's; {device} = its name
+#. Options → Remote → Pair with DDownloader: compare the code shown with the other computer's; {device} = its name
 #, machine
 	{device} shows this code too:	{device} cũng hiển thị mã này:
 #. text in remote.rs
@@ -8638,11 +8638,11 @@
 #, machine
 	{file} could not be read to check it	Không thể đọc {file} để kiểm tra
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: one of its files has no address DDM downloads from; {file} = that file's name
+#. why a Metalink can't be used: one of its files has no address DDownloader downloads from; {file} = that file's name
 #, machine
 	{file} in the Metalink has no HTTP, HTTPS or FTP address	{file} trong Metalink không có địa chỉ HTTP, HTTPS hoặc FTP
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {file} is one of DDM's files
+#. Update now failed (headline); {file} is one of DDownloader's files
 #, machine
 	{file} is in use by another program. Nothing changed.	{file} đang được chương trình khác sử dụng. Không có gì thay đổi.
 #. text in a dialog box
@@ -8651,7 +8651,7 @@
 #. text in the File missing window (a finished download whose file was deleted or moved)
 #. File missing window: {file} = the downloaded file's name; it finished, but another program deleted or moved it since. Redownload, Locate..., Open folder and Cancel are its buttons
 #, machine
-	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDM where it is now.	{file} không còn ở nơi đã lưu: nó đã bị xóa hoặc di chuyển sau khi tải xong. Hãy tải xuống lại, hoặc chỉ cho DDM biết hiện nó ở đâu.
+	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDownloader where it is now.	{file} không còn ở nơi đã lưu: nó đã bị xóa hoặc di chuyển sau khi tải xong. Hãy tải xuống lại, hoặc chỉ cho DDownloader biết hiện nó ở đâu.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -8739,7 +8739,7 @@
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	{name} is a 7z or RAR archive. DDM extracts those with 7-Zip, which isn't installed.	{name} là tệp lưu trữ 7z hoặc RAR. DDM giải nén các tệp này bằng 7-Zip, nhưng 7-Zip chưa được cài đặt.
+	{name} is a 7z or RAR archive. DDownloader extracts those with 7-Zip, which isn't installed.	{name} là tệp lưu trữ 7z hoặc RAR. DDownloader giải nén các tệp này bằng 7-Zip, nhưng 7-Zip chưa được cài đặt.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in Archive password: {name} is the archive's file name
 #. {name} = a file name (keep the braces as they are)
@@ -8751,10 +8751,10 @@
 #, machine
 	{name} isn't offered as {how}.	{name} không được cung cấp dưới dạng {how}.
 #. text in errors.rs
-#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDM can use
+#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDownloader can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: DDM needs {oldest} or newer	{name} {version} đã quá cũ: DDM cần {oldest} trở lên
+	{name} {version} is too old: DDownloader needs {oldest} or newer	{name} {version} đã quá cũ: DDownloader cần {oldest} trở lên
 #. text in the Options window
 #. a number of connections the app learned by itself for a server
 #. {n} = a number (keep the braces as they are)
@@ -8777,7 +8777,7 @@
 #, machine
 	{n} of {total} links ticked	Đã chọn {n} trên {total} liên kết
 #. text in the download list (sizes, speeds, status)
-#. a torrent's status while the user's debrid service downloads it, before DDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
+#. a torrent's status while the user's debrid service downloads it, before DDownloader gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
 #, machine
 	{percent} at {service}	{percent} trên {service}
 #. text in the Statistics window (Downloads → Statistics)
@@ -8788,9 +8788,9 @@
 #, machine
 	{problem} ({cause})	{problem} ({cause})
 #. text in errors.rs
-#. a debrid service's error: too many requests; DDM waits and retries
+#. a debrid service's error: too many requests; DDownloader waits and retries
 #, machine
-	{service} asks to slow down; DDM will try again in a minute	{service} yêu cầu giảm tốc độ; DDM sẽ thử lại sau một phút
+	{service} asks to slow down; DDownloader will try again in a minute	{service} yêu cầu giảm tốc độ; DDownloader sẽ thử lại sau một phút
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 #, machine
@@ -8800,7 +8800,7 @@
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} không thể tải torrent này: không có ai chia sẻ hoặc không thể đọc liên kết
 #. text in errors.rs
 #, machine
-	{service} can't reach this file host right now; DDM will try again later	{service} hiện không thể truy cập máy chủ lưu trữ tệp này; DDM sẽ thử lại sau
+	{service} can't reach this file host right now; DDownloader will try again later	{service} hiện không thể truy cập máy chủ lưu trữ tệp này; DDownloader sẽ thử lại sau
 #. text in errors.rs
 #. a debrid service's error: it isn't answering
 #, machine
@@ -8839,7 +8839,7 @@
 	{service}: this needs a premium account	{service}: cần tài khoản Premium
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; DDM will try again	{service}: quá nhiều lượt tải xuống cùng lúc thông qua tài khoản của bạn; DDM sẽ thử lại
+	{service}: too many downloads at once through your account; DDownloader will try again	{service}: quá nhiều lượt tải xuống cùng lúc thông qua tài khoản của bạn; DDownloader sẽ thử lại
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -8854,7 +8854,7 @@
 #, machine
 	{site} didn't answer	{site} không phản hồi
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: a subtitle site ({site}) asked DDM to wait (too many requests)
+#. Find subtitles: a subtitle site ({site}) asked DDownloader to wait (too many requests)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	{site} is busy	{site} đang bận
@@ -8910,7 +8910,7 @@
 #, machine
 	{title}: already in the list	{title}: đã có trong danh sách
 #. message or event log entry in the main window
-#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDM never writes into them unasked)
+#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDownloader never writes into them unasked)
 #, machine
 	{title}: not added: files of its names are already in {folder}	{title}: không được thêm: đã có tệp cùng tên trong {folder}
 #. message or event log entry in the main window
@@ -9033,7 +9033,7 @@ extension	Audio only {type}	Chỉ âm thanh {type}
 #, machine
 extension	Audio only, original {type}	Chỉ âm thanh, gốc {type}
 #. text in the browser extension
-#. the name this browser gets in the other DDM's list of paired devices
+#. the name this browser gets in the other DDownloader's list of paired devices
 #, machine
 extension	Browser extension	Tiện ích mở rộng trình duyệt
 #. text in the browser extension
@@ -9066,7 +9066,7 @@ extension	Close	Đóng
 #, machine
 extension	Could not look it up	Không thể tìm kiếm
 #. text in the browser extension
-#. pairing failed: the other DDM didn't answer
+#. pairing failed: the other DDownloader didn't answer
 #, machine
 extension	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.	Không thể kết nối. Hãy mở địa chỉ của nó trong trình duyệt này, tiếp tục qua cảnh báo bảo mật, rồi thử lại.
 #. text in the browser extension
@@ -9112,7 +9112,7 @@ extension	DDownloader runs on Windows, Mac and Linux computers. Install it on on
 #. text in the browser extension
 #. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
 #, machine
-extension	DDM is getting ready for videos. Try again in a moment.	DDM đang chuẩn bị cho video. Hãy thử lại sau giây lát.
+extension	DDownloader is getting ready for videos. Try again in a moment.	DDownloader đang chuẩn bị cho video. Hãy thử lại sau giây lát.
 #. text in the browser extension
 #. item in the right-click menu of the extension's toolbar button: leave this site's downloads to the browser from now on
 #, machine
@@ -9120,7 +9120,7 @@ extension	Don't take downloads from this site	Không tiếp nhận bản tải x
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all images with DDM	Tải xuống tất cả hình ảnh bằng DDM
+extension	Download all images with DDownloader	Tải xuống tất cả hình ảnh bằng DDownloader
 #. text in the browser extension
 #. a button in the extension's toolbar panel: sends every link in the current tab to DDownloader's link grabber
 #, machine
@@ -9128,11 +9128,11 @@ extension	Download all links from this page	Tải xuống tất cả liên kết
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the links of the whole page; keep the name DDownloader as it is
 #, machine
-extension	Download all links with DDM	Tải xuống tất cả liên kết bằng DDM
+extension	Download all links with DDownloader	Tải xuống tất cả liên kết bằng DDownloader
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all videos and audio with DDM	Tải xuống tất cả video và âm thanh bằng DDM
+extension	Download all videos and audio with DDownloader	Tải xuống tất cả video và âm thanh bằng DDownloader
 #. text in the browser extension
 #. the label of the download button shown on a music site's, a podcast's or a radio's player bar (a sound playing with no video to point at); keep it short, like 'Download video'
 #, machine
@@ -9144,7 +9144,7 @@ extension	Download DDownloader	Tải xuống DDownloader
 #. text in the browser extension
 #. command in the browser's right-click menu on selected text: download the links in the selection; keep the name DDownloader as it is
 #, machine
-extension	Download selected links with DDM	Tải xuống các liên kết đã chọn bằng DDM
+extension	Download selected links with DDownloader	Tải xuống các liên kết đã chọn bằng DDownloader
 #. text in the browser extension
 #. label of a switch on the extension's options page, under More: the app downloads through the same proxy as this browser (one a VPN or proxy extension set)
 #, machine
@@ -9160,7 +9160,7 @@ extension	Download video from this page	Tải xuống video từ trang này
 #. text in the browser extension
 #. command in the browser's right-click menu on a link, picture, video or sound; keep the name DDownloader as it is
 #, machine
-extension	Download with DDM	Tải xuống bằng DDM
+extension	Download with DDownloader	Tải xuống bằng DDownloader
 #. text in the browser extension
 #. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the browser doesn't run the extension in private (incognito) windows
 #, machine
@@ -9174,7 +9174,7 @@ extension	Downloads go to another DDownloader	Bản tải xuống chuyển đế
 #, machine
 extension	Downloads go to the DDownloader at {address}.	Các bản tải xuống được gửi đến DDownloader tại {address}.
 #. text in the browser extension
-#. the toolbar button's status while downloads go to another DDM
+#. the toolbar button's status while downloads go to another DDownloader
 #, machine
 extension	Downloads go to {address}	Tải xuống chuyển đến {address}
 #. text in the browser extension
@@ -9324,9 +9324,9 @@ extension	Open DDownloader's Options	Mở Tùy chọn của DDownloader
 #. text in the browser extension
 #. last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name DDownloader as it is
 #, machine
-extension	Open in DDM…	Mở trong DDM…
+extension	Open in DDownloader…	Mở trong DDownloader…
 #. text in the browser extension
-#. button: open the other DDM's address in a tab (to accept its certificate once)
+#. button: open the other DDownloader's address in a tab (to accept its certificate once)
 #, machine
 extension	Open it	Mở
 #. text in the browser extension
@@ -9358,11 +9358,11 @@ extension	Open the video's own page and try there	Hãy mở trang riêng của v
 #, machine
 extension	Original {type}	{type} gốc
 #. text in the browser extension
-#. button: pair this browser with the other DDM using the code
+#. button: pair this browser with the other DDownloader using the code
 #, machine
 extension	Pair	Ghép nối
 #. text in the browser extension
-#. placeholder of the box for the 8-digit code the other DDM shows
+#. placeholder of the box for the 8-digit code the other DDownloader shows
 #, machine
 extension	Pairing code	Mã ghép nối
 #. text in the browser extension
@@ -9418,23 +9418,23 @@ extension	Sends the files, links and videos you download in your browser to the 
 #. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name DDownloader as it is
 #, machine
-extension	Sent to DDM	Đã gửi đến DDM
+extension	Sent to DDownloader	Đã gửi đến DDownloader
 #. text in the browser extension
 #. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name DDownloader as it is
 #, machine
 extension	Something is blocking DDownloader	Có thứ đang chặn DDownloader
 #. text in the browser extension
-#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDM as it is
+#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDownloader as it is
 #, machine
-extension	Starting as soon as DDM is ready…	Sẽ bắt đầu ngay khi DDM sẵn sàng…
+extension	Starting as soon as DDownloader is ready…	Sẽ bắt đầu ngay khi DDownloader sẵn sàng…
 #. text in the browser extension
 #. a button in the extension's toolbar panel: opens the extension's status page
 #, machine
 extension	Status and help	Trạng thái và trợ giúp
 #. text in the browser extension
-#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of DDownloader)
+#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDownloader as it is (the short name of DDownloader)
 #, machine
-extension	Support DDM	Ủng hộ DDM
+extension	Support DDownloader	Ủng hộ DDownloader
 #. text in the browser extension
 #. in the menu of qualities under the download button over a video: the user picked a quality from the list the page gave, and the app's own look-up of the video doesn't offer it, so nothing was downloaded; the app's list is shown under it
 #, machine
@@ -9464,7 +9464,7 @@ extension	The last download couldn't go to DDownloader	Bản tải xuống gần
 #, machine
 extension	The site sent too much sign-in data. Sign out of the site and back in, then try again.	Trang web đã gửi quá nhiều dữ liệu đăng nhập. Hãy đăng xuất khỏi trang web rồi đăng nhập lại, sau đó thử lại.
 #. text in the browser extension
-#. pairing failed: the other DDM shows no pairing code; Pair a device is its button
+#. pairing failed: the other DDownloader shows no pairing code; Pair a device is its button
 #, machine
 extension	There's no code to enter yet: click Pair a device there first.	Chưa có mã để nhập: hãy nhấp Ghép nối thiết bị ở đó trước.
 #. text in the browser extension
@@ -9544,7 +9544,7 @@ extension	Wait a moment, then try again.	Đợi một lát, sau đó thử lại
 #, machine
 extension	When it's off, downloads stay in the browser. The extension's button has the same switch.	Khi tắt, các bản tải xuống ở lại trong trình duyệt. Nút của tiện ích có cùng công tắc này.
 #. text in the browser extension
-#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDM…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
+#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDownloader…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
 #, machine
 extension	Whole playlist…	Toàn bộ danh sách phát…
 #. text in the browser extension
@@ -9671,7 +9671,7 @@ key	Up / Down	Mũi tên lên / Mũi tên xuống
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About DDM	&Giới thiệu DDM
+menu	&About DDownloader	&Giới thiệu DDownloader
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9745,7 +9745,7 @@ menu	&Exit	&Thoát
 #, machine
 menu	&Import	&Nhập
 #. menu command in the main window
-#. View menu: submenu choosing how large DDM draws its windows and text (100 % to 200 %), as a browser's zoom
+#. View menu: submenu choosing how large DDownloader draws its windows and text (100 % to 200 %), as a browser's zoom
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	&Interface size	Kích thước &giao diện
@@ -9917,9 +9917,9 @@ menu	Adwaita	Adwaita
 #, machine
 menu	Aero	Aero
 #. menu command in the main window
-#. View → Draw with: a greyed note under the choices; the choice takes effect when DDM is started again
+#. View → Draw with: a greyed note under the choices; the choice takes effect when DDownloader is started again
 #, machine
-menu	Applies the next time DDM starts	Có hiệu lực vào lần khởi động DDM tiếp theo
+menu	Applies the next time DDownloader starts	Có hiệu lực vào lần khởi động DDownloader tiếp theo
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 #, machine
@@ -10012,7 +10012,7 @@ menu	Check for &updates...	Kiểm tra &cập nhật...
 #, machine
 menu	Choose c&olumns...	Chọn &cột...
 #. menu command in the main window
-#. View → Theme: DDM's own look, the default (the classic download manager's layout, Windows 11's controls)
+#. View → Theme: DDownloader's own look, the default (the classic download manager's layout, Windows 11's controls)
 #, machine
 menu	Classic	Cổ điển
 #. menu command in the main window
@@ -10045,12 +10045,12 @@ menu	Cu&t	Cắ&t
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	DDM &Home Page	Trang chủ DDM (&H)
+menu	DDownloader &Home Page	Trang chủ DDownloader (&H)
 #. menu command in the main window
 #. View menu: submenu with the notification-area (tray) icon's settings
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	DDM &tray icon	DDM &Biểu tượng khay
+menu	DDownloader &tray icon	DDownloader &Biểu tượng khay
 #. menu command in the main window; menu command in the Site grabber window (Tasks → Run site grabber)
 #. verb: deletes the category
 #. verb: deletes the queue
@@ -10085,7 +10085,7 @@ menu	Download in order	Tải xuống theo thứ tự
 #, machine
 menu	Download with the browser	Tải xuống bằng trình duyệt
 #. menu command in the main window
-#. View menu: submenu choosing what draws DDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
+#. View menu: submenu choosing what draws DDownloader's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
 #, machine
 menu	Draw with	Vẽ bằng
 #. menu command in the main window
@@ -10181,15 +10181,15 @@ menu	Hide drop target	Ẩn mục tiêu thả
 #, machine
 menu	High contrast	Độ tương phản cao
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDM's log
+#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDownloader's log
 #, machine
 menu	It couldn't start: the log says why	Không thể khởi động: nhật ký cho biết lý do
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDM started again with OpenGL
+#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDownloader started again with OpenGL
 #, machine
 menu	Its first frame didn't show within 10 seconds	Khung hình đầu tiên không hiển thị trong vòng 10 giây
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: DDM crashed or was closed while starting with it
+#. View → Draw with: a greyed note under "… didn't start here"; why: DDownloader crashed or was closed while starting with it
 #, machine
 menu	Its last start ended before its first frame	Lần khởi động gần nhất kết thúc trước khi khung hình đầu tiên xuất hiện
 #. menu command in the main window
@@ -10197,7 +10197,7 @@ menu	Its last start ended before its first frame	Lần khởi động gần nh�
 #, machine
 menu	Keep it	Giữ lại
 #. menu command in the main window
-#. Downloads → Speed Limiter, a check item: DDM yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
+#. Downloads → Speed Limiter, a check item: DDownloader yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
 #, machine
 menu	Leave room for other apps	Nhường chỗ cho ứng dụng khác
 #. menu command in the main window
@@ -10290,7 +10290,7 @@ menu	OpenGL	OpenGL
 #, machine
 menu	Other folder...	Thư mục khác...
 #. menu command in the main window
-#. Send to: the phones paired with DDM (Options → Remote), whose page offers the file to save
+#. Send to: the phones paired with DDownloader (Options → Remote), whose page offers the file to save
 #, machine
 menu	Phone	Điện thoại
 #. menu command in the main window
@@ -10400,13 +10400,13 @@ menu	Send to	Gửi đến
 menu	Show &drop target	Hiển thị mục tiêu &kéo thả
 #. menu command in the main window
 #, machine
-menu	Show DDM	Hiển thị DDM
+menu	Show DDownloader	Hiển thị DDownloader
 #. menu command in the main window
 #. right-click menu of a download: opens its progress window (or brings it back from the notification area)
 #, machine
 menu	Show progress	Hiển thị tiến trình
 #. menu command in the main window
-#. View → Tray icon: a check item; every running download's progress as one bar on DDM's taskbar button (Windows)
+#. View → Tray icon: a check item; every running download's progress as one bar on DDownloader's taskbar button (Windows)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Show progress on the &taskbar button	Hiện tiến độ trên nút &thanh tác vụ
@@ -10444,10 +10444,10 @@ menu	Stop converting and sending	Dừng chuyển đổi và gửi
 #, machine
 menu	Stop Download	Dừng tải xuống
 #. menu command in the main window
-#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDM as it is
+#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDownloader as it is
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Su&pport DDM	Ủng hộ &DDM
+menu	Su&pport DDownloader	Ủng hộ &DDownloader
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10462,7 +10462,7 @@ menu	The &theme's own icons	Biểu tượng &riêng của chủ đề
 #, machine
 menu	The graphics card was lost twice in 10 minutes	Cạc đồ họa bị mất hai lần trong 10 phút
 #. menu command in the main window
-#. View menu: submenu choosing DDM's look (colours, sizes, icons): Classic, Native…
+#. View menu: submenu choosing DDownloader's look (colours, sizes, icons): Classic, Native…
 #, machine
 menu	Theme	Chủ đề
 #. menu command in the main window
@@ -10606,6 +10606,6 @@ update step	Download	Tải xuống
 #, machine
 update step	Install	Cài đặt
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. a step of an update, shown in a row with the others: DDM closes and the new version starts
+#. a step of an update, shown in a row with the others: DDownloader closes and the new version starts
 #, machine
 update step	Restart	Khởi động lại

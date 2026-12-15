@@ -1,6 +1,6 @@
-//! The subtitle written beside its video, as players and DDM's own player look for it:
+//! The subtitle written beside its video, as players and DDownloader's own player look for it:
 //! `<video name>.<lang>.srt` ("Movie.2010.1080p.en.srt", "Show.S01E02.pt-BR.ass"). A file of
-//! that name the person has (DDM didn't write it) is never replaced: the new one takes the next
+//! that name the person has (DDownloader didn't write it) is never replaced: the new one takes the next
 //! free name ("Movie.en.2.srt").
 
 use std::path::{Path, PathBuf};
@@ -26,7 +26,7 @@ pub fn path_for(video: &Path, lang: &str, format: super::Format) -> PathBuf {
     nth(video, lang, format.ext(), 1)
 }
 
-/// Write `sub` beside `video` (a temporary file renamed into place). `ours`: whether DDM wrote
+/// Write `sub` beside `video` (a temporary file renamed into place). `ours`: whether DDownloader wrote
 /// the file at a path before (it may be replaced). The same text already there is kept as it is.
 /// Returns where it is.
 pub fn save(

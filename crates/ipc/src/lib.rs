@@ -110,7 +110,7 @@ pub struct Command {
     pub exit: bool,
     /// `/startup` (beyond IDM): started with the session (Options → General → Launch on
     /// startup, or the installer's "Start when Windows starts", #226), or by the browser's native
-    /// host for a download it hands over: DDM starts in the notification area, its window hidden.
+    /// host for a download it hands over: DDownloader starts in the notification area, its window hidden.
     /// Changes nothing in a running app.
     pub startup: bool,
     /// `/show <window>` (beyond IDM): the running app opens one of its windows by name, for
@@ -224,7 +224,7 @@ impl Command {
 
 /// The answer to a browser's download the app leaves to that browser (`Command::browser_waits`)
 /// because the user chose "Download with the browser" for its address a moment ago, after the
-/// site's bot check turned DDM away (#376). The native host passes it on as the reply's
+/// site's bot check turned DDownloader away (#376). The native host passes it on as the reply's
 /// `declined`, and the extension lets the browser keep the download (an older one, which knows
 /// no such code, does the same).
 pub const HANDED_BACK: &str = "handed-back";
@@ -325,13 +325,13 @@ struct Envelope {
     cmd: Command,
 }
 
-/// The environment variable `DDM_<name>`, else `MDM_<name>`, its name in DDownloader up to 0.6.5
-/// (and in the scripts, services and containers set up then): the settings a person gives DDM
+/// The environment variable `DDownloader_<name>`, else `MDM_<name>`, its name in DDownloader up to 0.6.5
+/// (and in the scripts, services and containers set up then): the settings a person gives DDownloader
 /// by its environment, `DATA_DIR` and a server's (`DOWNLOADS`, `REMOTE…`, docs/server.md), the
 /// log's detail (`LOG`), native Wayland (`WAYLAND`). Developers' and tests' switches keep their
 /// `MDM_` names only.
 pub fn env_var_os(name: &str) -> Option<std::ffi::OsString> {
-    std::env::var_os(format!("DDM_{name}")).or_else(|| std::env::var_os(format!("MDM_{name}")))
+    std::env::var_os(format!("DDownloader_{name}")).or_else(|| std::env::var_os(format!("MDM_{name}")))
 }
 
 /// [`env_var_os`] as text (None when it isn't valid Unicode).
@@ -342,7 +342,7 @@ pub fn env_var(name: &str) -> Option<String> {
 /// The data folder a headless run was given (`--data`, #157), before anything reads it.
 static DATA_DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
-/// Use `dir` as the data folder from now on (over `DDM_DATA_DIR`): `--headless --data <dir>`.
+/// Use `dir` as the data folder from now on (over `DDownloader_DATA_DIR`): `--headless --data <dir>`.
 pub fn set_data_dir(dir: PathBuf) {
     let _ = DATA_DIR.set(dir);
 }
@@ -351,7 +351,7 @@ pub fn set_data_dir(dir: PathBuf) {
 /// log). The folders of the names before it (`dannexdownloadmanager`, the program's until it was
 /// renamed, then the codename `idmnext`) are moved here once.
 ///
-/// `DDM_DATA_DIR` (or `MDM_DATA_DIR`, [`env_var_os`]) overrides it (a separate instance with its
+/// `DDownloader_DATA_DIR` (or `MDM_DATA_DIR`, [`env_var_os`]) overrides it (a separate instance with its
 /// own list and channel: a server, tests, screenshots). Portable mode: a writable `data` folder
 /// next to the program holds it all.
 ///
@@ -790,7 +790,7 @@ pub fn random_token() -> String {
 }
 
 /// The argument every startup entry passes (the Run key, the XDG autostart entry, the
-/// LaunchAgent, the installer's), and the browser's native host when it starts DDM: DDM starts in
+/// LaunchAgent, the installer's), and the browser's native host when it starts DDownloader: DDownloader starts in
 /// the notification area ([`Command::startup`]).
 pub const STARTUP: &str = "/startup";
 

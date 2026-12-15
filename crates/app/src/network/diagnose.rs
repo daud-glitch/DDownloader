@@ -1,4 +1,4 @@
-//! "Why is it slow?": what holds a download back, from what DDM measured, not guessed: each of
+//! "Why is it slow?": what holds a download back, from what DDownloader measured, not guessed: each of
 //! its connections' speeds and states as the engine reports them, the server's answers (a
 //! refused connection, a file served without ranges), the limits in force, the line's delay
 //! (the latency probe), the best speed this line has given all downloads together, the time
@@ -48,7 +48,7 @@ pub struct Facts {
     pub running: bool,
     /// It waits for the network (metered, cheap hours, a cap).
     pub held: Option<Reason>,
-    /// A file download through DDM's engine: its connections are known.
+    /// A file download through DDownloader's engine: its connections are known.
     pub engine: bool,
     pub torrent: Option<Swarm>,
     /// Its speed now, and all downloads' together, bytes/s.
@@ -68,7 +68,7 @@ pub struct Facts {
     /// the limit for all downloads together.
     pub own_limit: Option<u64>,
     pub all_limit: Option<u64>,
-    /// "Leave room for other apps" holds DDM back now.
+    /// "Leave room for other apps" holds DDownloader back now.
     pub yielding: Option<Yielding>,
     /// The best speed all downloads together kept up on this line lately.
     pub line_best: Option<u64>,
@@ -88,7 +88,7 @@ pub enum Finding {
     Starting,
     OwnLimit(u64),
     AllLimit(u64),
-    /// Another app needs the line (a call, a stream): DDM leaves it room.
+    /// Another app needs the line (a call, a stream): DDownloader leaves it room.
     OtherApps {
         limit: u64,
         queue: Duration,
@@ -143,7 +143,7 @@ pub fn diagnose(f: &Facts) -> Vec<(Finding, Option<Fix>)> {
         return vec![(Finding::NotRunning, None)];
     }
     let mut out: Vec<(Finding, Option<Fix>)> = Vec::new();
-    // The limits DDM sets itself: certain, and one click lifts them. Measured under a limit, a
+    // The limits DDownloader sets itself: certain, and one click lifts them. Measured under a limit, a
     // download reads 75 to 100 % of it (the lab: 76 % of 300 KB/s over two seconds, its
     // connections starting and waiting in turn).
     if let Some(l) = f.own_limit.filter(|l| f.rate >= *l as f64 * 0.7) {
@@ -167,7 +167,7 @@ pub fn diagnose(f: &Facts) -> Vec<(Finding, Option<Fix>)> {
     if let Some(s) = f.torrent.filter(|s| s.live < 4) {
         out.push((Finding::FewPeers(s), Some(Fix::AddTrackers)));
     }
-    // Something found above holds it already (a limit of DDM's own, the disk).
+    // Something found above holds it already (a limit of DDownloader's own, the disk).
     let held_by_ddm = !out.is_empty();
     let line_full = |total: f64| f.line_best.is_some_and(|b| total >= b as f64 * 0.75);
     let line = || Finding::Line {
@@ -231,7 +231,7 @@ pub fn diagnose(f: &Facts) -> Vec<(Finding, Option<Fix>)> {
                 }
                 Some(Sample::Refused) => {}
                 // Without a sample: every connection open, all about as slow, well under what
-                // the line gives, and no limit of DDM's own holding them (that makes them alike
+                // the line gives, and no limit of DDownloader's own holding them (that makes them alike
                 // too).
                 None => {
                     let similar = similar(&receiving);
@@ -356,7 +356,7 @@ mod tests {
             ..running()
         };
         assert_eq!(main(&f).1, Some(Fix::TakeAllSpeed));
-        // Held alike by DDM's own limit, its connections don't say the server limits them.
+        // Held alike by DDownloader's own limit, its connections don't say the server limits them.
         let f = Facts {
             conns: conns(&[300, 310, 290, 305]),
             max_conns: 4,

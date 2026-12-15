@@ -109,7 +109,7 @@ impl App {
                     ctx.set_zoom_factor(z);
                 }
             }
-            // The system's graphics API's device lost on purpose (Direct3D, Vulkan, Metal); DDM
+            // The system's graphics API's device lost on purpose (Direct3D, Vulkan, Metal); DDownloader
             // starts again (renderer.rs).
             #[cfg(gpu)]
             "renderer-lost" if crate::offscreen() => crate::renderer::test_device_lost(),
@@ -323,7 +323,7 @@ impl App {
                     "theme" => "Theme",
                     "size" => "&Interface size",
                     "toolbar" => "Toolbar",
-                    "tray" => "DDM &tray icon",
+                    "tray" => "DDownloader &tray icon",
                     "export" => "E&xport",
                     "import" => "&Import",
                     _ => "",
@@ -438,8 +438,8 @@ impl App {
                 if tab == "pair" {
                     self.options = self.options.take().map(|o| o.with_pairing());
                 }
-                // Remote → Pair with DDM... (LAN Boost's screenshots).
-                // "lanpair:NAME": the DDM of that name picked once listed.
+                // Remote → Pair with DDownloader... (LAN Boost's screenshots).
+                // "lanpair:NAME": the DDownloader of that name picked once listed.
                 if let Some(rest) = tab.strip_prefix("lanpair") {
                     let to = rest.strip_prefix(':').map(str::to_owned);
                     self.options = self.options.take().map(|o| o.with_lan_pairing(to));

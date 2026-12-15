@@ -1,4 +1,4 @@
-//! `ddownloader --headless` (#157): DDM on a server (a NAS, Docker, Unraid), without a
+//! `ddownloader --headless` (#157): DDownloader on a server (a NAS, Docker, Unraid), without a
 //! window. The same app runs (its list, queues, Scheduler, limits, torrents, the automation API
 //! and the remote control), driven by a loop instead of the window's frames; downloads come from
 //! the remote control's page, the browser extension pointed at it, or the command line.
@@ -8,14 +8,14 @@
 //!
 //! | Flag | Environment | |
 //! |---|---|---|
-//! | `--data <dir>` | `DDM_DATA_DIR` | the data folder (list, settings, certificate, devices) |
-//! | `--downloads <dir>` | `DDM_DOWNLOADS` | where downloads go (each category's folder inside) |
-//! | `--port <n>` | `DDM_REMOTE_PORT` | the remote control's port (8463) |
-//! | `--listen <addr>` | `DDM_REMOTE_LISTEN` | where it listens: "" every local network address |
-//! | `--hosts <names>` | `DDM_REMOTE_HOSTS` | names besides addresses it answers to (a NAS's) |
-//! | | `DDM_REMOTE_URL` | the page's address as people open it (a container's isn't) |
+//! | `--data <dir>` | `DDownloader_DATA_DIR` | the data folder (list, settings, certificate, devices) |
+//! | `--downloads <dir>` | `DDownloader_DOWNLOADS` | where downloads go (each category's folder inside) |
+//! | `--port <n>` | `DDownloader_REMOTE_PORT` | the remote control's port (8463) |
+//! | `--listen <addr>` | `DDownloader_REMOTE_LISTEN` | where it listens: "" every local network address |
+//! | `--hosts <names>` | `DDownloader_REMOTE_HOSTS` | names besides addresses it answers to (a NAS's) |
+//! | | `DDownloader_REMOTE_URL` | the page's address as people open it (a container's isn't) |
 //!
-//! The remote control is on (that is the point); `DDM_REMOTE=off` turns it off. With no device
+//! The remote control is on (that is the point); `DDownloader_REMOTE=off` turns it off. With no device
 //! paired yet, a pairing code is printed at start; `ddownloader-cli pair` prints
 //! another.
 
@@ -30,7 +30,7 @@ pub fn asked(args: &[String]) -> bool {
     args.iter().any(|a| a == "--headless")
 }
 
-/// The value of `--name <value>` or `--name=<value>`, else the environment's `DDM_<var>` (or
+/// The value of `--name <value>` or `--name=<value>`, else the environment's `DDownloader_<var>` (or
 /// `MDM_<var>`, `mdm_ipc::env_var`).
 fn setting(args: &[String], name: &str, var: &str) -> Option<String> {
     let flag = format!("--{name}");
@@ -178,7 +178,7 @@ pub fn main(args: Vec<String>) -> ExitCode {
     ExitCode::SUCCESS
 }
 
-/// The folder, made if it isn't there, and a file written in it: a folder DDM can't write fails
+/// The folder, made if it isn't there, and a file written in it: a folder DDownloader can't write fails
 /// at start, not at each download.
 fn writable(dir: &std::path::Path) -> std::io::Result<()> {
     std::fs::create_dir_all(dir)?;
@@ -188,10 +188,10 @@ fn writable(dir: &std::path::Path) -> std::io::Result<()> {
 }
 
 /// What to do when a folder belongs to another user: Docker makes a folder it mounts that isn't
-/// there yet (`-v /srv/mdm-config:/config`) as root's, and DDM runs as another user.
+/// there yet (`-v /srv/mdm-config:/config`) as root's, and DDownloader runs as another user.
 fn not_ours(e: &std::io::Error) -> &'static str {
     if e.kind() == std::io::ErrorKind::PermissionDenied {
-        "\nIt belongs to another user: make it before the first start, owned by the user DDM runs \
+        "\nIt belongs to another user: make it before the first start, owned by the user DDownloader runs \
          as (`mkdir`, then `chown` it or give Docker that user with `--user`)."
     } else {
         ""
@@ -202,12 +202,12 @@ fn not_ours(e: &std::io::Error) -> &'static str {
 /// once said (or when it is off).
 fn tell(app: &mut crate::app::App) -> bool {
     let Some(remote) = app.remote.clone() else {
-        println!("The remote control is off (DDM_REMOTE=off).");
+        println!("The remote control is off (DDownloader_REMOTE=off).");
         return true;
     };
     match remote.status() {
         mdm_remote::Status::Off => {
-            println!("The remote control is off (DDM_REMOTE=off).");
+            println!("The remote control is off (DDownloader_REMOTE=off).");
             true
         }
         mdm_remote::Status::Listening(_) => {

@@ -1,5 +1,5 @@
 //! What happens to a finished download's file after it is downloaded (beyond IDM): converted
-//! (MP3, M4A, an MP4 any phone plays, a smaller video; `mdm_tools::convert` with DDM's ffmpeg),
+//! (MP3, M4A, an MP4 any phone plays, a smaller video; `mdm_tools::convert` with DDownloader's ffmpeg),
 //! sent to the paired phone (the remote control's page offers it) or into a cloud service's
 //! synced folder on this computer (OneDrive, Google Drive, Dropbox, iCloud Drive: their own
 //! app uploads it). By hand from the list's right-click menu, or by itself when a download of a

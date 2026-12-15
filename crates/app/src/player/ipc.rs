@@ -1,5 +1,5 @@
 //! The player's JSON IPC (mpv's `--input-ipc-server`: a named pipe on Windows, a Unix socket
-//! elsewhere; one JSON message a line). DDM hears which file plays, where it is in it, the volume
+//! elsewhere; one JSON message a line). DDownloader hears which file plays, where it is in it, the volume
 //! and the player's own "keep" key, and tells it what to show.
 
 use std::time::{Duration, Instant};

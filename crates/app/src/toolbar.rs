@@ -47,7 +47,7 @@ pub fn label(icon: Icon) -> &'static str {
 }
 
 /// The buttons as the user arranged them (`saved`, by id): those it names in its order (each
-/// once; an id DDM doesn't know is left out), then any it doesn't name, shown, in their first
+/// once; an id DDownloader doesn't know is left out), then any it doesn't name, shown, in their first
 /// order (a button added since, or none arranged: every button).
 pub fn arrange(saved: &[(String, bool)]) -> Vec<(Icon, bool)> {
     let mut out: Vec<(Icon, bool)> = Vec::with_capacity(BUTTONS.len());
@@ -335,7 +335,7 @@ mod tests {
     }
 
     /// Grabber's place: after Stop Queue in the first order; at the end of a list saved before
-    /// it was a button (DDM 0.6.0's eleven, arranged), shown, the rest as they were saved.
+    /// it was a button (DDownloader 0.6.0's eleven, arranged), shown, the rest as they were saved.
     #[test]
     fn grabber_joins_a_list_saved_before_it_at_the_end_shown() {
         let first = arrange(&[]);

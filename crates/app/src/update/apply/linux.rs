@@ -18,7 +18,7 @@ use super::{
 };
 
 /// The .tar.gz: unpacked beside the programs and swapped in all or nothing; in a folder this
-/// user can't change (/opt), unpacked in DDM's own folder and swapped by the administrator.
+/// user can't change (/opt), unpacked in DDownloader's own folder and swapped by the administrator.
 pub(super) fn tar_gz(file: &Path, here: &Here, sh: &Shared) -> Result<Next, Failure> {
     let dir = &here.dir;
     let need = size_of(file).saturating_mul(3);
@@ -96,7 +96,7 @@ pub(super) fn app_image(file: &Path, sh: &Shared) -> Result<Next, Failure> {
 /// pkexec) asks, the package tool installs it with what it needs, and the new copy starts. The
 /// prompt closed: nothing is installed, and the window says so. Without pkexec, a prompt that
 /// can't show (no polkit agent), or a package tool that failed, the package opens in the
-/// system's installer from Downloads: Ubuntu's App Center (a snap) can't read DDM's hidden data
+/// system's installer from Downloads: Ubuntu's App Center (a snap) can't read DDownloader's hidden data
 /// folder, so opened from there it showed and installed nothing.
 pub(super) fn package(
     install: Install,

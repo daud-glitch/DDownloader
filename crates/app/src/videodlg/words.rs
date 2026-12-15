@@ -75,19 +75,19 @@ pub(crate) fn lookup_error(
         return if lower.contains("could not copy chrome cookie database") {
             // i18n: the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
             named(
-                "DDM can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.",
+                "DDownloader can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.",
             )
         } else if lower.contains("could not find") {
             // i18n: the Download video window: the browser chosen in Options has no cookies on this computer (not installed, or another profile); {browser} = its name
             named(
-                "DDM found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.",
+                "DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.",
             )
         } else if cfg!(windows)
             && (lower.contains("decrypt") || lower.contains("unknown cookie version"))
         {
             // i18n: the Download video window: Chrome 127 and later (and Edge, Brave) on Windows encrypt their cookies so only they can read them; {browser} = its name
             named(
-                "{browser} keeps its cookies locked to itself on Windows, so DDM can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.",
+                "{browser} keeps its cookies locked to itself on Windows, so DDownloader can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.",
             )
         } else if ["keyring", "secretstorage", "kwallet", "decrypt"]
             .iter()
@@ -95,12 +95,12 @@ pub(crate) fn lookup_error(
         {
             // i18n: the Download video window (Linux, macOS): the key to the browser's cookies is in the system's keyring (GNOME Keyring, KWallet, the macOS keychain), which didn't give it; {browser} = its name
             named(
-                "DDM couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.",
+                "DDownloader couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.",
             )
         } else {
             crate::i18n::fmt(
                 // i18n: the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options; {browser} = its name, {error} = yt-dlp's words
-                crate::i18n::t("DDM couldn't read {browser}'s cookies: {error}"),
+                crate::i18n::t("DDownloader couldn't read {browser}'s cookies: {error}"),
                 &[("browser", browser), ("error", e)],
             )
         };
@@ -114,15 +114,15 @@ pub(crate) fn lookup_error(
         if store.is_some() {
             // i18n: the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though it had the cookies of the browser chosen in Options; {browser} = its name
             return named(
-                "The site's bot check (Cloudflare) refused DDM, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.",
+                "The site's bot check (Cloudflare) refused DDownloader, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.",
             );
         }
         if sent {
             // i18n: the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though the browser's extension passed the page's cookies
-            "The site's bot check (Cloudflare) refused DDM, even with your browser's cookies for this page. Try again later, or from another browser."
+            "The site's bot check (Cloudflare) refused DDownloader, even with your browser's cookies for this page. Try again later, or from another browser."
         } else {
             // i18n: the Download video window: the site's bot check (Cloudflare) turned yt-dlp away and no browser cookies were used
-            "The site's bot check (Cloudflare) refused DDM. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video."
+            "The site's bot check (Cloudflare) refused DDownloader. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video."
         }
     } else if lower.contains("drm") {
         // i18n: the Download video window: the page's video is copy-protected
@@ -155,7 +155,7 @@ pub(crate) fn lookup_error(
 
 /// Why the site won't give the video, in plain words, from yt-dlp's lowercased error `lower`:
 /// removed, private, for members or signed-in adults only, not in this country, not started yet,
-/// or the site changed in a way DDM's video tools can't read yet (they update by themselves:
+/// or the site changed in a way DDownloader's video tools can't read yet (they update by themselves:
 /// [`ytdlp_after_failure`]). `signed_in`: the look-up had the browser's cookies (the extension's,
 /// or those of the browser Options names). None for anything else.
 pub(crate) fn video_reason(lower: &str, signed_in: bool) -> Option<String> {
@@ -216,8 +216,8 @@ pub(crate) fn video_reason(lower: &str, signed_in: bool) -> Option<String> {
         // i18n: the Download video window and the browser's quality menu: a premiere or a live stream that hasn't started yet
         "This video hasn't started yet. Try again once it plays."
     } else if tools_outdated(lower) {
-        // i18n: the Download video window and the browser's quality menu: the site changed and DDM's video tools (yt-dlp) can't read the video yet, even after updating themselves
-        "The site changed and DDM can't read this video yet. Try again later."
+        // i18n: the Download video window and the browser's quality menu: the site changed and DDownloader's video tools (yt-dlp) can't read the video yet, even after updating themselves
+        "The site changed and DDownloader can't read this video yet. Try again later."
     } else if has(&[
         "video unavailable",
         "this video is unavailable",

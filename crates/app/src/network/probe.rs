@@ -1,4 +1,4 @@
-//! The round-trip probe behind "Leave room for other apps": twice a second while DDM downloads,
+//! The round-trip probe behind "Leave room for other apps": twice a second while DDownloader downloads,
 //! one TCP handshake to the server it downloads from (or the gateway, or the DNS server, when
 //! no server of its own is known: torrents), closed at once with a reset. A handshake is a few
 //! dozen bytes each way; its time is the round trip, and the part above the quickest one seen is
@@ -6,7 +6,7 @@
 //!
 //! TCP rather than ping or a DNS question: no privileges, nothing Windows' firewall asks about
 //! (a UDP socket is a listening one to it, `mdm_engine::dns`), and through the chosen network
-//! adapter like every connection of DDM's (`net::tcp_connect`).
+//! adapter like every connection of DDownloader's (`net::tcp_connect`).
 
 use std::collections::{HashMap, VecDeque};
 use std::net::SocketAddr;

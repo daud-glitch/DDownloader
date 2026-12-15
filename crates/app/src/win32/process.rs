@@ -27,7 +27,7 @@ fn wide(name: &str) -> Vec<u16> {
     name.encode_utf16().chain(Some(0)).collect()
 }
 
-/// Who may open the exit event: its owner (the user whose DDM it is) and the system, fully;
+/// Who may open the exit event: its owner (the user whose DDownloader it is) and the system, fully;
 /// administrators, to set it and wait on it (an all-users uninstaller elevated as another
 /// account). Nobody else.
 const EXIT_EVENT_ACCESS: &str = "D:(A;;GA;;;OW)(A;;GA;;;SY)(A;;0x00100002;;;BA)";
@@ -331,7 +331,7 @@ pub fn gl_driver(gl: &eframe::glow::Context) -> String {
     format!("{renderer} ({version})")
 }
 
-/// End process `pid` (a frozen DDM the user chose to close from the crash report).
+/// End process `pid` (a frozen DDownloader the user chose to close from the crash report).
 pub fn end_process(pid: u32) -> bool {
     use windows_sys::Win32::Foundation::CloseHandle;
     use windows_sys::Win32::System::Threading::{OpenProcess, PROCESS_TERMINATE, TerminateProcess};
@@ -373,7 +373,7 @@ mod exit_signal_tests {
     use std::sync::mpsc::channel;
     use std::time::Duration;
 
-    /// A name no other test, copy or DDM uses.
+    /// A name no other test, copy or DDownloader uses.
     fn test_name(what: &str) -> String {
         format!(
             "Local\\DDownloader.Exit.test-{what}-{}-{}",

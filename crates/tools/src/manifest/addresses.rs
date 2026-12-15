@@ -19,7 +19,7 @@ pub(super) fn title_of(url: &Url) -> Option<String> {
     (!title.trim().is_empty()).then_some(title)
 }
 
-/// Characters an address may hold as it is (RFC 3986), so that yt-dlp's and DDM's readings of
+/// Characters an address may hold as it is (RFC 3986), so that yt-dlp's and DDownloader's readings of
 /// it can't differ.
 pub(super) fn plain_address(s: &str) -> bool {
     !s.is_empty()

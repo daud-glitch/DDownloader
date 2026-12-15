@@ -1,6 +1,6 @@
 //! DDownloader updating itself: how this copy was installed (this module), the
 //! release file that replaces it fetched and checked against the release's SHA256SUMS.txt, whose
-//! signature by DDM's release key ([`crate::signed_by_mdm`]) is checked first ([`download`]), and
+//! signature by DDownloader's release key ([`crate::signed_by_mdm`]) is checked first ([`download`]), and
 //! the new files put in place all or nothing ([`place`]). Running it is the app's
 //! (`crates/app/src/update/`): it has to close itself to do it.
 
@@ -13,7 +13,7 @@ pub use place::*;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-/// How this copy of DDM was installed: what an update replaces, and how.
+/// How this copy of DDownloader was installed: what an update replaces, and how.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Install {
     /// Windows, the setup program.
@@ -30,7 +30,7 @@ pub enum Install {
     /// Linux, the plain programs.
     TarGz,
     /// Linux, a package of another package manager (pacman, …): that package manager updates
-    /// it, never DDM.
+    /// it, never DDownloader.
     System,
     /// Built here: never updated from a release.
     Source,
@@ -154,8 +154,8 @@ impl Install {
 
 /// Linux: which package manager's package `exe` is, asking each whether it owns the file
 /// (`owns(program, arguments)`: it ran and said yes). The .deb's (dpkg), the .rpm's (rpm), or
-/// another's (pacman; a program in /usr/bin none of them owns): those DDM leaves to the system's
-/// updates. Else the plain programs (.tar.gz), which DDM replaces itself. A path that isn't
+/// another's (pacman; a program in /usr/bin none of them owns): those DDownloader leaves to the system's
+/// updates. Else the plain programs (.tar.gz), which DDownloader replaces itself. A path that isn't
 /// UTF-8 is never one of the packages'.
 fn linux_package(exe: &Path, owns: &dyn Fn(&str, &[&str]) -> bool) -> Install {
     let Some(path) = exe.to_str() else {
@@ -292,14 +292,14 @@ mod tests {
         let exe = Path::new("/usr/bin/ddownloader");
         assert_eq!(linux_package(exe, &owner("dpkg-query")), Install::Deb);
         assert_eq!(linux_package(exe, &owner("rpm")), Install::Rpm);
-        // An Arch package (pacman), or in /usr/bin with no package manager DDM knows: the
+        // An Arch package (pacman), or in /usr/bin with no package manager DDownloader knows: the
         // system's.
         assert_eq!(linux_package(exe, &owner("pacman")), Install::System);
         assert_eq!(linux_package(exe, &owner("none")), Install::System);
         // On Debian with rpm's tools installed too: still the .deb's.
         let both = |tool: &str, _: &[&str]| tool == "dpkg-query" || tool == "rpm";
         assert_eq!(linux_package(exe, &both), Install::Deb);
-        // The .tar.gz unpacked in the home folder, /opt or /usr/local: DDM's own to replace.
+        // The .tar.gz unpacked in the home folder, /opt or /usr/local: DDownloader's own to replace.
         let nobody = |_: &str, _: &[&str]| false;
         let home = Path::new("/home/me/DDownloader/ddownloader");
         assert_eq!(linux_package(home, &nobody), Install::TarGz);
@@ -311,7 +311,7 @@ mod tests {
             linux_package(Path::new("/usr/local/bin/ddownloader"), &nobody),
             Install::TarGz
         );
-        // DDM updates neither another package manager's copy nor a build of its own.
+        // DDownloader updates neither another package manager's copy nor a build of its own.
         assert!(Install::System.assets("1.0.0").is_empty());
     }
 

@@ -4,7 +4,7 @@
 //! closes, unless the person chose Keep it (the progress window's button, or K in the player):
 //! then it becomes a normal download in the usual folder.
 //!
-//! The torrents being watched are written down (`player/watching.json`), so a DDM closed or
+//! The torrents being watched are written down (`player/watching.json`), so a DDownloader closed or
 //! crashed meanwhile cleans up at its next start: what wasn't kept goes, what was is moved.
 
 use std::path::{Path, PathBuf};
@@ -113,7 +113,7 @@ pub fn unsaved(hash: &str) -> bool {
     get(hash).is_some_and(|w| !w.kept)
 }
 
-/// Every torrent written down (DDM's start cleans them up).
+/// Every torrent written down (DDownloader's start cleans them up).
 pub fn all() -> Vec<Watched> {
     with(|l| l.clone())
 }

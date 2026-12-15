@@ -1,4 +1,4 @@
-//! The Library (beyond IDM): the finished videos and music DDM downloaded (plain downloads,
+//! The Library (beyond IDM): the finished videos and music DDownloader downloaded (plain downloads,
 //! videos, torrents' files), organized the way people think: Continue watching (started, not
 //! finished, the most recent first, how far along), Series (by show and season, the next
 //! episode offered), Movies, Music (by album), Recently added. One click plays in the DDownloader
@@ -49,8 +49,8 @@ pub use words::Shelf;
 use crate::app::player::memory;
 use crate::model::{Item, Status};
 
-/// Without the Library shown, its thread starts this long after DDM (the tree's count needs it;
-/// DDM's start doesn't wait for it).
+/// Without the Library shown, its thread starts this long after DDownloader (the tree's count needs it;
+/// DDownloader's start doesn't wait for it).
 const START_AFTER: Duration = Duration::from_secs(15);
 
 /// How often the downloads are looked at for changes: often while the Library shows.

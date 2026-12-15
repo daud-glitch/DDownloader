@@ -1,5 +1,5 @@
 //! A magnet link's metadata lookup as it goes (#92): the sources asked, the peers they gave, how
-//! many answered; what the window shows while it waits, and DDM's log once it ends.
+//! many answered; what the window shows while it waits, and DDownloader's log once it ends.
 
 use crate::*;
 
@@ -18,7 +18,7 @@ pub struct Lookup {
 /// What a lookup has got so far (`Lookup::status`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct LookupStatus {
-    /// The trackers asked (those DDM may contact, `trackers`).
+    /// The trackers asked (those DDownloader may contact, `trackers`).
     pub trackers: usize,
     /// Whether the DHT is asked (Torrent settings, no proxy).
     pub dht: bool,
@@ -69,7 +69,7 @@ impl Lookup {
     }
 }
 
-/// A lookup's counts, for DDM's log: never which torrent (a crash report carries the log's end,
+/// A lookup's counts, for DDownloader's log: never which torrent (a crash report carries the log's end,
 /// and names no download).
 pub(crate) fn lookup_summary(s: &LookupStatus) -> String {
     format!(

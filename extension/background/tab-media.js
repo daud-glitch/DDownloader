@@ -9,7 +9,7 @@
 // and sound files (a <video>'s or <audio>'s own file, or a large whole file a player fetched). The
 // download button over a video, and the right-click menu on one, send the stream its frame loaded
 // first (`streamFor`): a player that plays from a blob: has no address of its own, and yt-dlp
-// reads the manifest (qualities, separate audio). "Download all videos and audio with DDM" adds
+// reads the manifest (qualities, separate audio). "Download all videos and audio with DDownloader" adds
 // the files the tab played (`playedFiles`). Segments and byte ranges are pieces of a stream, never
 // kept. Bounded: MEDIA_MAX per tab, MEDIA_TABS tabs; forgotten when the tab goes to another page
 // or closes.
@@ -510,7 +510,7 @@ function drmKey(a) {
 
 // Is a manifest's text a copy-protected stream's? An HLS playlist with a DRM key (drmKey), a DASH
 // manifest with ContentProtection (Widevine, PlayReady, FairPlay, or CENC's own scheme: the
-// pieces are encrypted). No tool may break that, and DDM doesn't try (#drm).
+// pieces are encrypted). No tool may break that, and DDownloader doesn't try (#drm).
 function manifestProtected(text) {
   const s = String(text || "");
   if (/<(?:\w+:)?ContentProtection\b/.test(s)) return true;

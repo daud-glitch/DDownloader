@@ -129,8 +129,8 @@ macro_rules! builtin_files {
 static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
     let mut sets = HashMap::new();
     // Microsoft's Fluent UI System Icons (MIT, assets/themes/metro/icons/LICENSE), recoloured
-    // white to be tinted; the magnet and the torrent file are DDM's own at their weight, Hide
-    // to the notification area DDM's own one-colour picture.
+    // white to be tinted; the magnet and the torrent file are DDownloader's own at their weight, Hide
+    // to the notification area DDownloader's own one-colour picture.
     let metro = builtin_files!("metro";
         16: ["cat-all.svg", "cat-compressed.svg", "cat-documents.svg", "cat-finished.svg",
             "cat-folder-open.svg", "cat-folder.svg", "cat-music.svg", "cat-programs.svg",
@@ -162,7 +162,7 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
     sets.insert("metro".to_owned(), Arc::new(Set::from_files(metro, true)));
     // GNOME's adwaita-icon-theme 51.0 (LGPL-3, assets/themes/adwaita/icons/LICENSE), its files
     // as GNOME ships them: colour pictures at 16 pixels and drawings above, one-colour symbolic
-    // icons tinted. The PDF, torrent-file and Hide to the notification area icons are DDM's
+    // icons tinted. The PDF, torrent-file and Hide to the notification area icons are DDownloader's
     // own, in its style.
     let adwaita = builtin_files!("adwaita";
         16: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
@@ -205,7 +205,7 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
     // KDE's breeze-icons 6.31 (LGPL-3.0-or-later, assets/themes/breeze/icons/LICENSE), its files
     // as KDE ships them: colour drawings for files and categories, one-colour icons (its
     // ColorScheme-Text ones) in the theme's ink, their highlight and warning colours kept. The
-    // PDF and Hide to the notification area icons are DDM's own, in its style.
+    // PDF and Hide to the notification area icons are DDownloader's own, in its style.
     let breeze = builtin_files!("breeze";
         16: ["cat-all-symbolic.svg", "cat-compressed.svg", "cat-documents.svg",
             "cat-finished-symbolic.svg", "cat-folder-open-symbolic.svg", "cat-folder-symbolic.svg",
@@ -244,8 +244,8 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
         "breeze".to_owned(),
         Arc::new(Set::from_files(breeze, false)),
     );
-    // The era themes' sets (#45): pictures drawn for DDM in the manner of Windows XP, Windows 7
-    // and Mac OS X, in colour, at 16, 24, 32 and 48 pixels. The title bar's buttons are DDM's own
+    // The era themes' sets (#45): pictures drawn for DDownloader in the manner of Windows XP, Windows 7
+    // and Mac OS X, in colour, at 16, 24, 32 and 48 pixels. The title bar's buttons are DDownloader's own
     // vector glyphs (drawn by `winui::caption`), but for Hide to the notification area.
     let luna = builtin_files!("luna";
         16: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",

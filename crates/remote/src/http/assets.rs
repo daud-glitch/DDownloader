@@ -1,6 +1,6 @@
-//! The page's own files, built into DDM: the page (also at `/share`, where a phone's share
+//! The page's own files, built into DDownloader: the page (also at `/share`, where a phone's share
 //! sheet opens it), its scripts and style, the icons, the installed app's manifest and service
-//! worker, and the authority's certificate a phone installs to trust DDM (`/ca.crt`).
+//! worker, and the authority's certificate a phone installs to trust DDownloader (`/ca.crt`).
 
 use std::sync::Arc;
 
@@ -137,7 +137,7 @@ pub(super) fn routes(router: Router<Arc<State>>) -> Router<Arc<State>> {
     router
 }
 
-/// The authority's certificate, which a phone installs to trust DDM's page (it is public: it
+/// The authority's certificate, which a phone installs to trust DDownloader's page (it is public: it
 /// proves nothing to anyone but the phone that installs it).
 async fn certificate(s: axum::extract::State<Arc<State>>) -> Response {
     let ca = s.inner.state.lock().unwrap().ca.clone();

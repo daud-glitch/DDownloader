@@ -1,9 +1,9 @@
-//! DDM's engine for a video's streams (#769): the formats yt-dlp chose downloaded into the files it
+//! DDownloader's engine for a video's streams (#769): the formats yt-dlp chose downloaded into the files it
 //! looks for, and what the engine's part of a run ended with.
 
 use super::*;
 
-/// DDM's engine for a video's streams (#769): the engine itself, the arguments yt-dlp chooses
+/// DDownloader's engine for a video's streams (#769): the engine itself, the arguments yt-dlp chooses
 /// the formats with (`choose`), and the download's engine part under way.
 pub(crate) struct ByEngine {
     pub(super) engine: crate::streams::Engine,

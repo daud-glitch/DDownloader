@@ -1,4 +1,4 @@
-//! The release file fetched as DDM downloads: its engine's several connections, each resuming
+//! The release file fetched as DDownloader downloads: its engine's several connections, each resuming
 //! when cut off; a try the network ends tried again, resuming; a try gone quiet stopped and
 //! resumed; the signed checksum list first, the file checked against it.
 
@@ -87,7 +87,7 @@ where
 }
 
 /// Download `url` into `path` and accept it only when its SHA-256 is `expected`, as robustly as
-/// DDM downloads: through its own engine (several connections at once, each resuming when cut
+/// DDownloader downloads: through its own engine (several connections at once, each resuming when cut
 /// off, with [`CONNECTION_RETRIES`]), a try that fails on the network tried again after a pause
 /// up to `tries` times, resuming where it stopped, and a try with no byte for `stall` stopped
 /// and tried again. `on` hears of each try.
@@ -147,9 +147,9 @@ async fn watch_stall(
     }
 }
 
-/// Fetch release file `name` from `assets` (name, download address) into `dir` with DDM's own
+/// Fetch release file `name` from `assets` (name, download address) into `dir` with DDownloader's own
 /// engine and connection settings (`net`: Options' proxy, DNS and network adapter), after
-/// checking the release's SHA256SUMS.txt is signed by DDM's key, and check the file against it
+/// checking the release's SHA256SUMS.txt is signed by DDownloader's key, and check the file against it
 /// ([`download`]: tried again when the network cuts it off, the list too). Returns the file. A
 /// file of that name already in `dir` that matches the signed list (an update downloaded before
 /// whose setup didn't finish) is taken as it is; one cut off resumes.
@@ -328,7 +328,7 @@ Connection: close
             (setup, "mdm-SHA256SUMS.txt"),
         ]);
         let dir = tempfile::tempdir().unwrap();
-        // Through DDM's own engine, as the app fetches it.
+        // Through DDownloader's own engine, as the app fetches it.
         let net = crate::net(mdm_engine::Proxy::None);
         let progress = Progress::default();
         let file = fetch_fixture(&assets(&base), zip, dir.path(), &net, &progress)

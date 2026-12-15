@@ -29,13 +29,13 @@ pub struct Options {
     /// The download's User-Agent: by default the automatic one (`agent::automatic`, the default
     /// browser's), else the user's or the one a browser handed over.
     pub user_agent: String,
-    /// `user_agent` is DDM's automatic one, not one the user set or a browser handed over: a
+    /// `user_agent` is DDownloader's automatic one, not one the user set or a browser handed over: a
     /// site that wants an agent of its own (Google Drive's hosts, `sites::user_agent`) gets it.
     /// [`Options::speak_as`] sets another agent and clears this.
     pub automatic_agent: bool,
     /// Asked with instead of `user_agent` when the server refuses the first request with 403
     /// (#372): a browser's User-Agent on a connection that isn't a browser's trips some sites'
-    /// bot checks (Cloudflare, seen on a public PDF), while DDM's own passes. Set when
+    /// bot checks (Cloudflare, seen on a public PDF), while DDownloader's own passes. Set when
     /// `user_agent` is the browser's. A later 403 is left to the download.
     pub agent_fallback: Option<String>,
     /// From the browser: the address its own download of this file ended at, its redirects
@@ -101,7 +101,7 @@ pub struct Options {
     /// Certificates (DER) trusted besides the system's for FTPS and HTTPS (tests' own CA).
     pub extra_roots: Vec<Vec<u8>>,
     /// Certificates (DER) trusted instead of the system's and `extra_roots`, when there are
-    /// some: another DDM's own authority, for the connections to that DDM alone (they carry its
+    /// some: another DDownloader's own authority, for the connections to that DDownloader alone (they carry its
     /// pair's token, which no other certificate may get).
     pub trust_only: Vec<Vec<u8>>,
     /// Send every request as POST with this body, the Content-Type coming from the headers (a
@@ -119,7 +119,7 @@ pub struct Options {
     /// quarantine attribute — stays with the finished file.
     pub on_file_created: Option<FileHook>,
     /// From the browser: the MIME type its own download had. A web page where it had another
-    /// type is the server refusing DDM (a firewall's "The requested URL was rejected"), an error
+    /// type is the server refusing DDownloader (a firewall's "The requested URL was rejected"), an error
     /// and never saved as the file (#533, `expects_other_file`).
     pub expected_type: Option<String>,
     /// The most one request asks for (bytes): every request, the first one too, is a range of
@@ -130,13 +130,13 @@ pub struct Options {
     pub request_cap: Option<u64>,
     /// Look for other servers with this file while it downloads, and fetch parts from those
     /// proven the same file beside the main address (`crate::sources`; Options → Connection,
-    /// "Use other servers with the same file"). Off unless asked: DDM's own fetches and the
+    /// "Use other servers with the same file"). Off unless asked: DDownloader's own fetches and the
     /// engine's tests download from their address alone.
     pub multi_source: bool,
     /// The user's country (two letters, upper case): other servers there are looked at first.
     pub country: Option<String>,
     /// More ways to find other servers with the file ([`crate::sources::Finder`]): another
-    /// computer's DDM on the home network that has it, say.
+    /// computer's DDownloader on the home network that has it, say.
     pub finders: Vec<Arc<dyn crate::sources::Finder>>,
     /// Tests: a disk whose flush takes this long and holds every write to the file meanwhile
     /// (as NTFS does, #361). None: the real disk.
@@ -243,7 +243,7 @@ impl Options {
     }
 
     /// A site's own User-Agent may replace this download's (`request_agent`): the agent is the
-    /// automatic one, or DDM's former one (#372's fallback, D-007), as before #668.
+    /// automatic one, or DDownloader's former one (#372's fallback, D-007), as before #668.
     pub(super) fn site_agent(&self) -> bool {
         self.automatic_agent || self.user_agent == crate::agent::IE11_USER_AGENT
     }

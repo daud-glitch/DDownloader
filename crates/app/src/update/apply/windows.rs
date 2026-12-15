@@ -1,4 +1,4 @@
-//! Windows: the setup (run silently, DDM brought back when it doesn't finish) and the zips (the
+//! Windows: the setup (run silently, DDownloader brought back when it doesn't finish) and the zips (the
 //! programs swapped in their folder, all or nothing).
 
 use std::path::Path;
@@ -24,10 +24,10 @@ const EXE_VAR: &str = "MDM_UPDATE_EXE";
 #[cfg_attr(not(windows), allow(dead_code))]
 pub const SETUP_SHELL: &str = "/d /c start \"\" /wait \"%MDM_UPDATE_SETUP%\" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /relaunch=1 & if errorlevel 1 start \"\" \"%MDM_UPDATE_EXE%\" /updated";
 
-/// The setup closes DDM itself if it still runs (/exit), installs where it was (the same install
+/// The setup closes DDownloader itself if it still runs (/exit), installs where it was (the same install
 /// mode, asking for the administrator when that was everyone's), and starts it again
 /// (/relaunch, tools/installer/mdm.iss). Run through a shell that starts this copy again when
-/// the setup doesn't finish (its password prompt declined, an error): DDM isn't left closed,
+/// the setup doesn't finish (its password prompt declined, an error): DDownloader isn't left closed,
 /// and says so (`Pending`).
 pub(super) fn setup(file: &Path, here: &Here, sh: &Shared) -> Result<Next, Failure> {
     no_return(sh, Phase::Replacing)?;
@@ -109,7 +109,7 @@ mod tests {
             SETUP_SHELL.ends_with(" & if errorlevel 1 start \"\" \"%MDM_UPDATE_EXE%\" /updated")
         );
         assert!(SETUP_SHELL.contains(SETUP_VAR) && SETUP_SHELL.contains(EXE_VAR));
-        // The setup starts DDM with the same switch (tools/installer/mdm.iss).
+        // The setup starts DDownloader with the same switch (tools/installer/mdm.iss).
         let iss = include_str!("../../../../../tools/installer/mdm.iss");
         assert!(iss.contains("Parameters: \"/updated\""));
         assert!(iss.contains("{param:relaunch|0}"));

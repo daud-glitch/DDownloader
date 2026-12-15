@@ -60,7 +60,7 @@ pub fn listed_store_id() -> Option<&'static str> {
 }
 
 /// The Chromium extensions the native host serves: unpacked, and each store's once it has an ID
-/// (before its listing is public, so an install from the store reaches DDM at once).
+/// (before its listing is public, so an install from the store reaches DDownloader at once).
 pub fn chromium_ids() -> Vec<&'static str> {
     std::iter::once(UNPACKED_ID)
         .chain(store_id())
@@ -90,7 +90,7 @@ pub fn help_doc(why: &str) -> String {
 
 /// Which copy of the extension a browser started the host for, by the caller it names (a
 /// Chromium extension's ID, Firefox's add-on ID): `store` (the Chrome Web Store's), `unpacked`
-/// (the bundled one, loaded from DDM's folder), `edge-store` and `opera-store` once those stores
+/// (the bundled one, loaded from DDownloader's folder), `edge-store` and `opera-store` once those stores
 /// give theirs, `firefox`; "" for none of ours. Safari's has no caller to name (the host's
 /// `--safari`): `safari`.
 pub fn copy_of(id: &str) -> &'static str {
@@ -335,7 +335,7 @@ mod tests {
         let both = seen_with(lines, "Google Chrome", "0.6.5", "store", 20401).unwrap();
         assert_eq!(both.len(), 2);
         assert_eq!(current_copies(both.clone()).len(), 2);
-        // The copy from DDM's folder not seen for long while the store's is: no longer listed.
+        // The copy from DDownloader's folder not seen for long while the store's is: no longer listed.
         let later = seen_with(both, "Google Chrome", "0.6.6", "store", 20401 + 31).unwrap();
         assert_eq!(current_copies(later), vec![chrome("0.6.6", "store", 20432)]);
         assert_eq!(seen_with(Vec::new(), "", "0.6.5", "store", 1), None);

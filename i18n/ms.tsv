@@ -15,7 +15,7 @@
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	Are you sure you want to delete {n} download from DDM list of downloads?|Are you sure you want to delete these {n} downloads from DDM list of downloads?	Adakah anda mahu memadamkan {n} muat turun daripada senarai muat turun DDM?
+@plural	Are you sure you want to delete {n} download from DDownloader list of downloads?|Are you sure you want to delete these {n} downloads from DDownloader list of downloads?	Adakah anda mahu memadamkan {n} muat turun daripada senarai muat turun DDownloader?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -106,7 +106,7 @@
 #, machine
 @plural	{n} download complete|{n} downloads complete	{n} muat turun selesai
 #. count in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDM resumes after restarting; {n} how many
+#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDownloader resumes after restarting; {n} how many
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download will pause and resume after the restart.|{n} downloads will pause and resume after the restart.	{n} muat turun akan dijeda dan disambung semula selepas dimulakan semula.
@@ -247,7 +247,7 @@
 	"{what}" isn't an IP address.	"{what}" bukan alamat IP.
 #. message or event log entry in the main window
 #. View → Toolbar: the buttons' icons as glossy, shaded, colourful pictures
-#. View → Tray icon: DDM's icon in the notification area in full colour, the default (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area in full colour, the default (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&3D style	Gaya &3D
@@ -267,7 +267,7 @@
 #, machine
 	&Delete	&Padam
 #. message or event log entry in the main window
-#. View → Tray icon: DDM's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Flat style	Gaya &rata
@@ -286,7 +286,7 @@
 #, machine
 	&New queue	Giliran &baharu
 #. message or event log entry in the main window
-#. View → DDM tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
+#. View → DDownloader tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Notify when downloads complete	&Maklumkan apabila muat turun selesai
@@ -359,13 +359,13 @@
 #, machine
 	<< Hide details	<< Sembunyikan butiran
 #. text in the Options window
-#. Options → General → Customize DDM menu items: when the browsers' menus change
+#. Options → General → Customize DDownloader menu items: when the browsers' menus change
 #, machine
 	A browser changes its menu when you next switch to it.	Pelayar menukar menunya apabila anda beralih kepadanya pada kali seterusnya.
 #. text in network.rs
-#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDM holds its downloads to {speed}
+#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDownloader holds its downloads to {speed}
 #, machine
-	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDM leaves it room and downloads at {speed}. It takes everything back when the line is free.	Panggilan, strim atau permainan sedang menggunakan sambungan anda: kelewatannya meningkat sebanyak {ms} ms, jadi DDM memberi ruang dan memuat turun pada {speed}. Ia mengambil semula semuanya apabila talian kosong.
+	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDownloader leaves it room and downloads at {speed}. It takes everything back when the line is free.	Panggilan, strim atau permainan sedang menggunakan sambungan anda: kelewatannya meningkat sebanyak {ms} ms, jadi DDownloader memberi ruang dan memuat turun pada {speed}. Ia mengambil semula semuanya apabila talian kosong.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. a subscription's settings: the day after "Only after" can't be read
 #, machine
@@ -373,7 +373,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives DDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Perkhidmatan debrid memuat turun fail daripada pautan hos fail menggunakan akaun berbayar anda sendiri, kemudian memberikan pautan terus kepada DDM. Gunakan akaun anda sendiri sahaja: berkongsi akaun atau pautannya melanggar syarat perkhidmatan dan boleh menyebabkan akaun digantung. Muat turun yang telah dimulakan oleh pelayar kekal seperti sedia kala.
+	A debrid service downloads a file host's link with your own paid account and gives DDownloader a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Perkhidmatan debrid memuat turun fail daripada pautan hos fail menggunakan akaun berbayar anda sendiri, kemudian memberikan pautan terus kepada DDownloader. Gunakan akaun anda sendiri sahaja: berkongsi akaun atau pautannya melanggar syarat perkhidmatan dan boleh menyebabkan akaun digantung. Muat turun yang telah dimulakan oleh pelayar kekal seperti sedia kala.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -447,7 +447,7 @@
 #, machine
 	A single-file torrent keeps its name	Torrent fail tunggal mengekalkan namanya
 #. text in the Add torrent window
-#. Add trackers: DDM never contacts a tracker on this computer or the local network
+#. Add trackers: DDownloader never contacts a tracker on this computer or the local network
 #, machine
 	A tracker on this computer or the local network is never contacted: {line}	Penjejak pada komputer ini atau rangkaian tempatan tidak pernah dihubungi: {line}
 #. text in a dialog box
@@ -529,7 +529,7 @@
 #, machine
 	Add browser	Tambah pelayar
 #. text in the Options window
-#. Options → General: button that adds a browser (its program) to the browsers DDM takes downloads from
+#. Options → General: button that adds a browser (its program) to the browsers DDownloader takes downloads from
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Add browser...	Tambah pelayar...
@@ -592,7 +592,7 @@
 #, machine
 	Add to queue:	Tambah pada giliran:
 #. button in the Options window
-#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDM's extension to the browsers installed
+#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDownloader's extension to the browsers installed
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Add to your browser...	Tambah pada pelayar anda...
@@ -630,9 +630,9 @@
 #, machine
 	Added.	Ditambah.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link or .torrent file was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link or .torrent file was added; DDownloader reads the torrent's files first
 #, machine
-	Added. DDM is reading the torrent: it joins the list in a moment.	Ditambah. DDM sedang membaca torrent: ia akan menyertai senarai sebentar lagi.
+	Added. DDownloader is reading the torrent: it joins the list in a moment.	Ditambah. DDownloader sedang membaca torrent: ia akan menyertai senarai sebentar lagi.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. Subscriptions window, State column: a new item being added to the list
 #, machine
@@ -775,7 +775,7 @@
 #, machine
 	Already reported as issue #{number}: {title}	Telah dilaporkan sebagai isu #{number}: {title}
 #. checkbox in crashui.rs
-#. crash report window: checkbox; the .dmp file holds what DDM had in memory
+#. crash report window: checkbox; the .dmp file holds what DDownloader had in memory
 #, machine
 	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords	Lampirkan juga data ranap (.dmp): ia mungkin mengandungi alamat, kuki dan kata laluan
 #. text in a dialog box
@@ -838,7 +838,7 @@
 #, machine
 	Anguilla	Anguilla
 #. text in network.rs
-#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDM leaves it room
+#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDownloader leaves it room
 #, machine
 	Another app needs the line	Aplikasi lain memerlukan talian
 #. text in the Options window
@@ -921,7 +921,7 @@
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Are you sure you want to delete "{name}" from DDM list of downloads?	Adakah anda pasti mahu memadamkan "{name}" daripada senarai muat turun DDM?
+	Are you sure you want to delete "{name}" from DDownloader list of downloads?	Adakah anda pasti mahu memadamkan "{name}" daripada senarai muat turun DDownloader?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -946,7 +946,7 @@
 #, machine
 	As the browser sends them: name=value; name2=value2	Seperti yang dihantar oleh pelayar: name=value; name2=value2
 #. option (radio button) in the Options window
-#. Options → Regional: dates and times written the way of DDM's language (the system's region's own way when that is in the same language)
+#. Options → Regional: dates and times written the way of DDownloader's language (the system's region's own way when that is in the same language)
 #, machine
 	As the language and the system's region write them	Seperti yang ditulis oleh bahasa dan rantau sistem
 #. text in the theme picker (View → Theme → Choose a theme...)
@@ -965,7 +965,7 @@
 #, machine
 	Ask for the quality next time	Tanya kualiti pada kali seterusnya
 #. text in the Options window
-#. Options → Downloads: checkbox; after Batch download (and lists of links), DDM asks which queue they go to
+#. Options → Downloads: checkbox; after Batch download (and lists of links), DDownloader asks which queue they go to
 #, machine
 	Ask for the queue after a batch download	Tanya baris gilir selepas muat turun kelompok
 #. checkbox in the Options window
@@ -976,7 +976,7 @@
 #, machine
 	Ask it with:	Tanya menggunakan:
 #. text in the Options window
-#. Options → Downloads: what DDM does when an address already in the list is added again: ask each time
+#. Options → Downloads: what DDownloader does when an address already in the list is added again: ask each time
 #, machine
 	Ask what to do	Tanya apa yang perlu dilakukan
 #. message or event log entry in the main window
@@ -1012,7 +1012,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	At {time}	Pada {time}
-#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Site grabber: a file type to collect
 #. Link grabber: a filter button: links to sound files (music)
 #. the DDownloader Player's right-click menu: the submenu of the video's sound tracks
@@ -1050,7 +1050,7 @@
 #, machine
 	Austria	Austria
 #. checkbox in the Options window; text in the Options window
-#. checkbox: the User-Agent is the default browser's, which DDM finds itself
+#. checkbox: the User-Agent is the default browser's, which DDownloader finds itself
 #, machine
 	Automatic	Automatik
 #. text in remote.rs
@@ -1188,7 +1188,7 @@
 #, machine
 	Browser integration isn't set up on this computer, so no browser can reach DDownloader yet.	Penyepaduan penyemak imbas tidak disediakan pada komputer ini, jadi tiada penyemak imbas boleh mencapai DDownloader lagi.
 #. window title in the Options window
-#. window title: the commands DDM adds to the browsers' right-click menu
+#. window title: the commands DDownloader adds to the browsers' right-click menu
 #, machine
 	Browser menu items	Item menu pelayar
 #. page title in the Options window
@@ -1199,12 +1199,12 @@
 #. a country's name (where a download's server is)
 #, machine
 	Brunei	Brunei
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Buffering...	Menimbal...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video: {percent} of the wait done
 #, machine
 	Buffering... {percent}	Menimbal... {percent}
@@ -1267,9 +1267,9 @@
 #, machine
 	Can't be cancelled now.	Tidak boleh dibatalkan sekarang.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the update's progress once Cancel is greyed out: DDM closes and starts again by itself
+#. Check for updates, under the update's progress once Cancel is greyed out: DDownloader closes and starts again by itself
 #, machine
-	Can't be cancelled now. DDM restarts when done.	Tidak boleh dibatalkan sekarang. DDM dimulakan semula apabila selesai.
+	Can't be cancelled now. DDownloader restarts when done.	Tidak boleh dibatalkan sekarang. DDownloader dimulakan semula apabila selesai.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1352,7 +1352,7 @@
 #. link after "Windows' power options don't allow wake timers": opens Power Options' advanced settings, where it can be changed
 #, machine
 	Change	Ubah
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the video's chapters
 #, machine
 	Chapters	Bab
@@ -1386,7 +1386,7 @@
 #, machine
 	Check for updates	Semak kemas kini
 #. checkbox in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. check box in the update window: look for a new version every time DDM starts
+#. check box in the update window: look for a new version every time DDownloader starts
 #, machine
 	Check for updates at every start	Semak kemas kini pada setiap permulaan
 #. button in the Subscriptions window (Tasks → Subscriptions...)
@@ -1398,9 +1398,9 @@
 #, machine
 	Check on VirusTotal	Semak di VirusTotal
 #. text in the Options window
-#. tooltip of the close-setting: checked keeps DDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+#. tooltip of the close-setting: checked keeps DDownloader running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps DDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDM	Jika ditandai, DDM terus berjalan apabila tetingkap ditutup: DDM disembunyikan di kawasan pemberitahuan jika tersedia, atau diminimumkan ke bar tugas jika tidak, dan muat turun diteruskan; jika tidak ditandai, DDM akan ditutup
+	Checked, closing the window keeps DDownloader running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDownloader	Jika ditandai, DDownloader terus berjalan apabila tetingkap ditutup: DDownloader disembunyikan di kawasan pemberitahuan jika tersedia, atau diminimumkan ke bar tugas jika tidak, dan muat turun diteruskan; jika tidak ditandai, DDownloader akan ditutup
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -1438,7 +1438,7 @@
 #, machine
 	Checking {percent}	Sedang menyemak {percent}
 #. text in the Checksum window; text in a dialog box; text in safety.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the Link grabber window
-#. Download File Info, where the file's size will show: DDM is asking the server for the file's name and size (short: the column is about 90 pixels wide)
+#. Download File Info, where the file's size will show: DDownloader is asking the server for the file's name and size (short: the column is about 90 pixels wide)
 #. File Properties → Safety, while the finished file is being looked at
 #. Subscriptions window, Last check column: being checked now
 #. the trailing ... means it is still going on: keep it
@@ -1487,7 +1487,7 @@
 #, machine
 	Choose how far to follow links and which files to collect.	Pilih sejauh mana pautan diikuti dan fail yang hendak dikumpul.
 #. text in remote.rs
-#. remote control page (on a phone): the video's quality is chosen in DDM's Download video window on the computer
+#. remote control page (on a phone): the video's quality is chosen in DDownloader's Download video window on the computer
 #, machine
 	Choose on the computer	Pilih pada komputer
 #. text in the Options window
@@ -1542,7 +1542,7 @@
 #, machine
 	Client	Klien
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Clock off by {n} min	Jam tersasar {n} min
@@ -1591,7 +1591,7 @@
 #, machine
 	Code:	Kod:
 #. button in the Options window
-#. Options → Remote → Pair with DDM: button: the other computer shows another code (stops this pairing)
+#. Options → Remote → Pair with DDownloader: button: the other computer shows another code (stops this pairing)
 #, machine
 	Codes differ	Kod berbeza
 #. checkbox in the Site grabber window (Tasks → Run site grabber)
@@ -1660,7 +1660,7 @@
 #, machine
 	Congo	Congo
 #. text in the Options window
-#. Options → Remote → Pair with DDM: connecting to the computer picked; {device} = its name
+#. Options → Remote → Pair with DDownloader: connecting to the computer picked; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connecting to {device}...	Menyambung ke {device}...
@@ -1806,7 +1806,7 @@
 #, machine
 	Couldn't move it: {error}	Tidak dapat memindahkannya: {error}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: the server's answer wasn't what DDM expects
+#. Check for updates: why it couldn't check: the server's answer wasn't what DDownloader expects
 #, machine
 	Couldn't read the update server's answer.	Tidak dapat membaca jawapan pelayan kemas kini.
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
@@ -1899,18 +1899,18 @@
 #, machine
 	DDownloader can't open its window: this system lacks {libraries}.	DDownloader tidak dapat membuka tetingkapnya: sistem ini tiada {libraries}.
 #. text in crashui.rs
-#. crash report window heading: DDM crashed and is gone
+#. crash report window heading: DDownloader crashed and is gone
 #, machine
 	DDownloader closed unexpectedly	DDownloader ditutup secara tidak dijangka
 #. text in crashui.rs
 #, machine
 	DDownloader crash report	Laporan ranap DDownloader
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
 #, machine
 	DDownloader downloads this file in order while you watch or listen.	DDownloader memuat turun fail ini mengikut urutan semasa anda menonton atau mendengar.
 #. text in crashui.rs
-#. crash report window heading: an internal error, DDM still running
+#. crash report window heading: an internal error, DDownloader still running
 #, machine
 	DDownloader hit an internal error	DDownloader mengalami ralat dalaman
 #. text in wake.rs
@@ -1919,7 +1919,7 @@
 #, machine
 	DDownloader is running the queue "{queue}"	DDownloader sedang menjalankan baris gilir "{queue}"
 #. text in crashui.rs
-#. crash report window heading: DDM's window doesn't answer (frozen)
+#. crash report window heading: DDownloader's window doesn't answer (frozen)
 #, machine
 	DDownloader stopped responding	DDownloader berhenti bertindak balas
 #. text in crashui.rs
@@ -1931,7 +1931,7 @@
 #, machine
 	DDownloader {version} is available	DDownloader {version} tersedia
 #. text in helpers.rs
-#. Video helpers: {version} = the version of DDM's own copy
+#. Video helpers: {version} = the version of DDownloader's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	DDownloader's own copy, version {version}	Salinan DDownloader sendiri, versi {version}
@@ -1939,11 +1939,11 @@
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
 	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Tetingkap X11 DDownloader memerlukan {libraries}, yang tiada pada sistem ini: tetingkap dibuka melalui Wayland, yang menyebabkan menunya mungkin muncul jauh daripada tajuknya.
-#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Archives: group box title: DDM's own video and sound player
+#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Archives: group box title: DDownloader's own video and sound player
 #, machine
 	DDownloader Player	DDownloader Player
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it couldn't be installed, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -1972,99 +1972,99 @@
 	Day, month, year	Hari, bulan, tahun
 #. text in gallerydlg.rs
 #, machine
-	DDM can download this gallery's files.	DDM boleh memuat turun fail galeri ini.
+	DDownloader can download this gallery's files.	DDownloader boleh memuat turun fail galeri ini.
 #. text in the Options window
 #. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
 #, machine
-	DDM can't be reached on the network now: Options → Remote says why.	DDM tidak dapat dicapai pada rangkaian sekarang: Pilihan → Jauh menyatakan sebabnya.
+	DDownloader can't be reached on the network now: Options → Remote says why.	DDownloader tidak dapat dicapai pada rangkaian sekarang: Pilihan → Jauh menyatakan sebabnya.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {folder} is DDM's folder, like "C:\\Program Files\\DDownloader"
+#. Update now failed (headline); {folder} is DDownloader's folder, like "C:\\Program Files\\DDownloader"
 #, machine
-	DDM can't change its folder ({folder}).	DDM tidak dapat mengubah folder miliknya ({folder}).
+	DDownloader can't change its folder ({folder}).	DDownloader tidak dapat mengubah folder miliknya ({folder}).
 #. text in gallerydlg.rs
 #, machine
-	DDM can't read this address as a gallery. Add it as a file instead (Add URL).	DDM tidak dapat membaca alamat ini sebagai galeri. Tambahkan sebagai fail (Tambah URL).
+	DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).	DDownloader tidak dapat membaca alamat ini sebagai galeri. Tambahkan sebagai fail (Tambah URL).
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
-	DDM can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	DDM tidak dapat membaca kuki {browser} semasa {browser} dibuka. Tutup {browser} dan cari halaman itu semula, atau pilih Firefox dalam Pilihan → Log Masuk Tapak.
+	DDownloader can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	DDownloader tidak dapat membaca kuki {browser} semasa {browser} dibuka. Tutup {browser} dan cari halaman itu semula, atau pilih Firefox dalam Pilihan → Log Masuk Tapak.
 #. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one DDM downloads (not http, https, ftp or magnet)
+#. remote control page (on a phone): the address typed isn't one DDownloader downloads (not http, https, ftp or magnet)
 #, machine
-	DDM cannot download this address.	DDM tidak dapat memuat turun alamat ini.
+	DDownloader cannot download this address.	DDownloader tidak dapat memuat turun alamat ini.
 #. text in remote.rs
 #. remote control page (on a phone): adding a download failed
 #, machine
-	DDM could not add it.	DDM tidak dapat menambahnya.
+	DDownloader could not add it.	DDownloader tidak dapat menambahnya.
 #. text in remote.rs
 #. remote control page (on a phone): an action failed
 #, machine
-	DDM could not do it.	DDM tidak dapat melakukannya.
+	DDownloader could not do it.	DDownloader tidak dapat melakukannya.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates: headline when the check got no answer (the reason under it)
 #, machine
-	DDM couldn't check for updates	DDM tidak dapat menyemak kemas kini
+	DDownloader couldn't check for updates	DDownloader tidak dapat menyemak kemas kini
 #. text in the Download video window
 #. the Download video window (Linux, macOS): the key to the browser's cookies is in the system's keyring (GNOME Keyring, KWallet, the macOS keychain), which didn't give it; {browser} = its name
 #, machine
-	DDM couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDM tidak dapat memperoleh kunci kuki {browser} daripada rantai kunci sistem. Buka kunci rantai kunci itu dan cari halaman itu semula.
+	DDownloader couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDownloader tidak dapat memperoleh kunci kuki {browser} daripada rantai kunci sistem. Buka kunci rantai kunci itu dan cari halaman itu semula.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options; {browser} = its name, {error} = yt-dlp's words
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	DDM couldn't read {browser}'s cookies: {error}	DDM tidak dapat membaca kuki {browser}: {error}
+	DDownloader couldn't read {browser}'s cookies: {error}	DDownloader tidak dapat membaca kuki {browser}: {error}
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached while pairing
+#. remote control page (on a phone): DDownloader can't be reached while pairing
 #, machine
-	DDM does not answer. Check that it is running and on the same network.	DDM tidak menjawab. Semak bahawa ia sedang berjalan dan pada rangkaian yang sama.
+	DDownloader does not answer. Check that it is running and on the same network.	DDownloader tidak menjawab. Semak bahawa ia sedang berjalan dan pada rangkaian yang sama.
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached now; the page keeps trying by itself
+#. remote control page (on a phone): DDownloader can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
 #, machine
-	DDM does not answer. Trying again...	DDM tidak menjawab. Mencuba lagi...
+	DDownloader does not answer. Trying again...	DDownloader tidak menjawab. Mencuba lagi...
 #. text in the Download video window
 #. the Download video window: the browser chosen in Options has no cookies on this computer (not installed, or another profile); {browser} = its name
 #, machine
-	DDM found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDM tidak menemui kuki {browser} pada komputer ini. Semak pelayar dan profilnya dalam Pilihan → Log Masuk Tapak.
+	DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDownloader tidak menemui kuki {browser} pada komputer ini. Semak pelayar dan profilnya dalam Pilihan → Log Masuk Tapak.
 #. text in remote.rs
-#. remote control page (on a phone): what was shared holds no address DDM downloads
+#. remote control page (on a phone): what was shared holds no address DDownloader downloads
 #, machine
-	DDM found no link in what was shared.	DDM tidak menemui pautan dalam yang dikongsi.
+	DDownloader found no link in what was shared.	DDownloader tidak menemui pautan dalam yang dikongsi.
 #. text in remote.rs
-#. remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): DDownloader is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	DDM is in this phone's share menu: in any app, tap Share, then DDownloader.	DDM ada dalam menu kongsi telefon ini: dalam mana-mana aplikasi, ketik Share, kemudian DDownloader.
+	DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.	DDownloader ada dalam menu kongsi telefon ini: dalam mana-mana aplikasi, ketik Share, kemudian DDownloader.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link shared was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link shared was added; DDownloader reads the torrent's files first
 #, machine
-	DDM is reading the torrent: it joins the list in a moment.	DDM sedang membaca torrent: ia akan masuk ke senarai sebentar lagi.
+	DDownloader is reading the torrent: it joins the list in a moment.	DDownloader sedang membaca torrent: ia akan masuk ke senarai sebentar lagi.
 #. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in DDM; "Pair a device" is DDM's button
+#. remote control page (on a phone): no pairing code is shown in DDownloader; "Pair a device" is DDownloader's button
 #, machine
-	DDM shows no code now. Click Pair a device there first.	DDM tidak menunjukkan kod sekarang. Klik Pasangkan peranti di sana dahulu.
+	DDownloader shows no code now. Click Pair a device there first.	DDownloader tidak menunjukkan kod sekarang. Klik Pasangkan peranti di sana dahulu.
 #. text in extension.rs
 #. a check of Test browser integration: Options → General → Take downloads from web browsers is ticked
 #, machine
-	DDM takes downloads from web browsers	DDM mengambil muat turun daripada pelayar web
+	DDownloader takes downloads from web browsers	DDownloader mengambil muat turun daripada pelayar web
 #. message or event log entry in the main window
 #. the kind of file View → Theme → Export this theme writes
 #, machine
-	DDM themes	Tema DDM
+	DDownloader themes	Tema DDownloader
 #. text in a dialog box
 #, machine
-	DDM watches the line's delay while it downloads	DDM memantau kelewatan talian semasa memuat turun
+	DDownloader watches the line's delay while it downloads	DDownloader memantau kelewatan talian semasa memuat turun
 #. text in remote.rs
 #. remote control page (on a phone): after "Ask for the quality next time"
 #, machine
-	DDM will ask for the quality of the next video.	DDM akan menanyakan kualiti video seterusnya.
+	DDownloader will ask for the quality of the next video.	DDownloader akan menanyakan kualiti video seterusnya.
 #. text in the Options window
-#. Options → General: label before Edit...: which of DDM's commands the browsers' right-click menu shows
+#. Options → General: label before Edit...: which of DDownloader's commands the browsers' right-click menu shows
 #, machine
-	DDM's commands in the browsers' right-click menu	Perintah DDM dalam menu klik kanan pelayar
+	DDownloader's commands in the browsers' right-click menu	Perintah DDownloader dalam menu klik kanan pelayar
 #. text in the Options window
-#. Options → General: label before Edit...: DDM's download button over videos and sound players in web pages
+#. Options → General: label before Edit...: DDownloader's download button over videos and sound players in web pages
 #, machine
-	DDM's download button over videos in browsers	Butang muat turun DDM pada video dalam pelayar
+	DDownloader's download button over videos in browsers	Butang muat turun DDownloader pada video dalam pelayar
 #. page title in the Options window
 #, machine
 	Debrid service accounts	Akaun perkhidmatan debrid
@@ -2261,17 +2261,17 @@
 #, machine
 	Download all	Muat turun semua
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all images with DDM	Muat turun semua imej dengan DDM
+	Download all images with DDownloader	Muat turun semua imej dengan DDownloader
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all links with DDM	Muat turun semua pautan dengan DDM
+	Download all links with DDownloader	Muat turun semua pautan dengan DDownloader
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all videos and audio with DDM	Muat turun semua video dan audio dengan DDM
+	Download all videos and audio with DDownloader	Muat turun semua video dan audio dengan DDownloader
 #. button in network.rs; text in network.rs
 #. button: start a download that waits for the network (metered, cheap hours, a cap) now
 #, machine
@@ -2328,9 +2328,9 @@
 #, machine
 	Download selected	Muat turun yang dipilih
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on selected text (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on selected text (as the browser extension names it)
 #, machine
-	Download selected links with DDM	Muat turun pautan terpilih dengan DDM
+	Download selected links with DDownloader	Muat turun pautan terpilih dengan DDownloader
 #. text in a download's progress window
 #. tab title: how the download is going
 #, machine
@@ -2351,9 +2351,9 @@
 #, machine
 	Download video from a page	Muat turun video daripada halaman
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
 #, machine
-	Download with DDM	Muat turun dengan DDM
+	Download with DDownloader	Muat turun dengan DDownloader
 #. text in a download's progress window
 #. button of a download the site's bot check (Cloudflare) refused: open its address in the web browser, which downloads the file itself (and keeps it); the same words as the right-click item
 #, machine
@@ -2389,10 +2389,10 @@
 #, machine
 	Downloading and verifying the gallery helper...	Memuat turun dan mengesahkan pembantu galeri...
 #. text in helpers.rs
-#. Video helpers: DDM's own yt-dlp is being downloaded
+#. Video helpers: DDownloader's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading DDM's own copy...	Sedang memuat turun salinan DDM sendiri...
+	Downloading DDownloader's own copy...	Sedang memuat turun salinan DDownloader sendiri...
 #. text in gallerydlg.rs
 #. in Download a gallery, before gallery-dl is installed
 #, machine
@@ -2418,9 +2418,9 @@
 #, machine
 	Downloads	Muat Turun
 #. page title in the Options window
-#. Options → File types: the page's title: which downloads DDM takes from the browsers
+#. Options → File types: the page's title: which downloads DDownloader takes from the browsers
 #, machine
-	Downloads DDM takes	Muat turun yang DDM ambil
+	Downloads DDownloader takes	Muat turun yang DDownloader ambil
 #. text in the tray icon's menu
 #. tray menu: a submenu of the downloads now running; choosing one shows its progress window
 #, machine
@@ -2523,11 +2523,11 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDM removes leftover part files by itself (see the Downloads menu).	Kosong: setiap muat turun ditulis ke dalam fail separa di sebelah failnya, yang\nmenjadi fail itu apabila selesai. Folder di sini menyimpan fail separa sebagai ganti.\nDDM mengalih keluar fail separa yang tertinggal dengan sendirinya (lihat menu Muat Turun).
+	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDownloader removes leftover part files by itself (see the Downloads menu).	Kosong: setiap muat turun ditulis ke dalam fail separa di sebelah failnya, yang\nmenjadi fail itu apabila selesai. Folder di sini menyimpan fail separa sebagai ganti.\nDDownloader mengalih keluar fail separa yang tertinggal dengan sendirinya (lihat menu Muat Turun).
 #. text in crashui.rs
-#. crash report window button: end the frozen DDM and start it again
+#. crash report window button: end the frozen DDownloader and start it again
 #, machine
-	End and restart DDM	Tamatkan dan mulakan semula DDM
+	End and restart DDownloader	Tamatkan dan mulakan semula DDownloader
 #. text in a download's progress window
 #. checkbox (progress window's When done tab, the Scheduler): end the dial-up connection once the download or the queue is done
 #, machine
@@ -2863,7 +2863,7 @@
 #. window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the DDownloader Player)
 #, machine
 	Find subtitles	Cari sari kata
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -2880,7 +2880,7 @@
 #, machine
 	Finding subtitles...	Mencari sari kata...
 #. text in a download's progress window
-#. progress window, a gallery's line: DDM is finding the files the gallery holds, which it then downloads
+#. progress window, a gallery's line: DDownloader is finding the files the gallery holds, which it then downloads
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Finding the gallery's files...	Mencari fail galeri...
@@ -2907,9 +2907,9 @@
 #, machine
 	First file:	Fail pertama:
 #. text in remote.rs
-#. remote control page (on an Android phone): before the steps installing DDM's certificate
+#. remote control page (on an Android phone): before the steps installing DDownloader's certificate
 #, machine
-	First, let this phone trust your DDM (once):	Pertama, biarkan telefon ini mempercayai DDM anda (sekali sahaja):
+	First, let this phone trust your DDownloader (once):	Pertama, biarkan telefon ini mempercayai DDownloader anda (sekali sahaja):
 #. text in the Download video window
 #. a note in Download video while FLAC is chosen: FLAC keeps the site's (already lossy) sound exactly, it can't make it better, the file is only bigger
 #, machine
@@ -2934,7 +2934,7 @@
 #, machine
 	For example:  {address}	Contoh: {address}
 #. text in the Add torrent window
-#. Torrent settings, under the switch that makes DDM open magnet links and .torrent files (macOS, Linux)
+#. Torrent settings, under the switch that makes DDownloader open magnet links and .torrent files (macOS, Linux)
 #, machine
 	For your account only. Another app set as the default stays first.	Untuk akaun anda sahaja. Apl lain yang ditetapkan sebagai lalai kekal diutamakan.
 #. text in the Add torrent window
@@ -2945,7 +2945,7 @@
 #, machine
 	Forget every statistic counted so far? This can't be undone.	Adakah anda mahu melupakan semua statistik yang dikira setakat ini? Tindakan ini tidak boleh dibuat asal.
 #. text in remote.rs
-#. remote control page (on a phone): menu command: unpair this phone or computer from DDM
+#. remote control page (on a phone): menu command: unpair this phone or computer from DDownloader
 #, machine
 	Forget this device	Lupakan peranti ini
 #. text in remote.rs
@@ -3037,7 +3037,7 @@
 #, machine
 	from the command line	daripada baris perintah
 #. text in a download's progress window
-#. a connection's state when it receives from another computer's DDM on the home network (LAN Boost): {device} = that computer's name
+#. a connection's state when it receives from another computer's DDownloader on the home network (LAN Boost): {device} = that computer's name
 #, machine
 	From {device}	Daripada {device}
 #. text in a download's progress window
@@ -3053,7 +3053,7 @@
 #. text in the Batch download window
 #, machine
 	From:	Daripada:
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the video fills the screen (ticked while it does)
 #, machine
 	Full screen	Skrin penuh
@@ -3103,14 +3103,14 @@
 #, machine
 	Get a key	Dapatkan kunci
 #. text in remote.rs
-#. remote control page (on a phone): button: download DDM's own certificate (to install it on the phone)
+#. remote control page (on a phone): button: download DDownloader's own certificate (to install it on the phone)
 #, machine
-	Get DDM's certificate	Dapatkan sijil DDM
+	Get DDownloader's certificate	Dapatkan sijil DDownloader
 #. button in the Options window
 #, machine
 	Get System	Dapatkan Sistem
 #. text in after.rs; text in autohelpers.rs; text in the Download video window
-#. Download video, while DDM gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
+#. Download video, while DDownloader gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Getting ready...	Sedang bersedia...
@@ -3132,7 +3132,7 @@
 #, machine
 	Gibraltar	Gibraltar
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: GitHub (where DDM's releases are) refuses too many checks from one network for a while
+#. Check for updates: why it couldn't check: GitHub (where DDownloader's releases are) refuses too many checks from one network for a while
 #, machine
 	The update server is limiting checks right now. Try again in an hour.	GitHub sedang mengehadkan semakan sekarang. Cuba lagi dalam satu jam.
 #. checkbox in the Options window
@@ -3230,11 +3230,11 @@
 #, machine
 	Help	Bantuan
 #. window title in helpers.rs
-#. window title: where DDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
+#. window title: where DDownloader takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
 #, machine
 	Helpers	Pembantu
 #. button in gallerydlg.rs; button in the Download video window
-#. button in Download video: where DDM takes yt-dlp and ffmpeg from
+#. button in Download video: where DDownloader takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Helpers...	Pembantu...
@@ -3272,7 +3272,7 @@
 #, machine
 	Hindi	Hindi
 #. text in the Options window
-#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDM download a clicked link whatever its type, as the browser's right-click command "Download with DDM" does
+#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDownloader download a clicked link whatever its type, as the browser's right-click command "Download with DDownloader" does
 #, machine
 	Hold these keys while clicking a link to have DDownloader download it, whatever its type:	Tahan kekunci ini semasa mengklik pautan supaya DDownloader memuat turunnya, tanpa mengira jenisnya:
 #. text in the Options window
@@ -3367,11 +3367,11 @@
 #, machine
 	In its details, turn on Show in Share Sheet, and name it DDownloader.	Dalam butirannya, hidupkan Show in Share Sheet, dan namakannya DDownloader.
 #. text in remote.rs
-#. remote control page (on an iPhone): making a Shortcut that sends links to DDM; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
+#. remote control page (on an iPhone): making a Shortcut that sends links to DDownloader; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
 #, machine
 	In Shortcuts, make a shortcut with the action Open URLs, set to this address followed by Shortcut Input:	Dalam Shortcuts, buat pintasan dengan tindakan Open URLs, ditetapkan kepada alamat ini diikuti Shortcut Input:
 #. text in remote.rs
-#. remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
+#. remote control page (on an Android phone that trusts DDownloader): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
 #, machine
 	In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.	Dalam menu pelayar, ketik Install app (atau Add to Home screen). Kemudian, dalam mana-mana aplikasi, ketik Share, kemudian DDownloader.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -3385,7 +3385,7 @@
 #, machine
 	In the list	Dalam senarai
 #. text in the Options window
-#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDM never unlocks it
+#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDownloader never unlocks it
 #, machine
 	in the locked keyring	dalam rantai kunci yang terkunci
 #. text in standard windows
@@ -3412,7 +3412,7 @@
 #, machine
 	Info hash	Cincangan maklumat
 #. text in remote.rs
-#. remote control page (on a phone): button: install DDM's page as an app on the phone
+#. remote control page (on a phone): button: install DDownloader's page as an app on the phone
 #, machine
 	Install	Pasang
 #. text in extracting archives (a download's log, the Archive password window)
@@ -3420,21 +3420,21 @@
 #, machine
 	Install 7-Zip (free), then right-click the download and choose Extract.	Pasang 7-Zip (percuma), kemudian klik kanan muat turun dan pilih Ekstrak.
 #. checkbox in the Options window
-#. Options → Archives → DDownloader Player: checkbox; DDM installs its player by itself and keeps it up to date
+#. Options → Archives → DDownloader Player: checkbox; DDownloader installs its player by itself and keeps it up to date
 #, machine
 	Install and keep up to date	Pasang dan sentiasa kemas kini
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
 #, machine
 	Install DDownloader Player to play this.	Pasang DDownloader Player untuk memainkan ini.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
 #, machine
 	Install DDownloader Player to play this. Your system asks for your password.	Pasang DDownloader Player untuk memainkan ini. Sistem anda akan meminta kata laluan.
 #. text in remote.rs
-#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): the phone offers to install DDownloader's page as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.	Pasang DDM pada telefon ini. Kemudian, dalam mana-mana aplikasi, ketik Share, kemudian DDownloader.
+	Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.	Pasang DDownloader pada telefon ini. Kemudian, dalam mana-mana aplikasi, ketik Share, kemudian DDownloader.
 #. link (opens a web page) in extension.rs
 #. link in the browser extension's window: the tutorial that adds it without the browser's store
 #, machine
@@ -3443,23 +3443,23 @@
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
 	Install it from Download page.	Pasangnya daripada Halaman muat turun.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
 #, machine
 	Install it with Homebrew (brew install mpv), then press Play again.	Pasangnya dengan Homebrew (brew install mpv), kemudian tekan Play semula.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. the DDownloader Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window on Linux when DDownloader can't install the system's package itself: "mpv" is the package's name, not translated
 #, machine
 	Install the "mpv" package, then press Play again.	Pasang pakej “mpv”, kemudian tekan Play semula.
 #. button in gallerydlg.rs
-#. button in Download a gallery: download and install the free helper program DDM lists a gallery's files with
+#. button in Download a gallery: download and install the free helper program DDownloader lists a gallery's files with
 #, machine
 	Install the gallery helper	Pasang pembantu galeri
 #. text in unix.rs
-#. Linux, after a missing library's name, on a distribution DDM doesn't know
+#. Linux, after a missing library's name, on a distribution DDownloader doesn't know
 #, machine
 	Install what's missing from your distribution's packages.	Pasang apa yang tiada daripada pakej pengedaran anda.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window while it is installed; a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -3535,11 +3535,11 @@
 #. text in network.rs
 #. "Why is it slow?" when nothing slows it; {speed} its speed
 #, machine
-	It gets {speed}. Your line, the server and DDM all have room.	Ia mendapat {speed}. Talian anda, pelayan dan DDM semuanya ada ruang.
+	It gets {speed}. Your line, the server and DDownloader all have room.	Ia mendapat {speed}. Talian anda, pelayan dan DDownloader semuanya ada ruang.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared while DDM can't be reached (the phone away from home)
+#. remote control page (on a phone): a link shared while DDownloader can't be reached (the phone away from home)
 #, machine
-	It goes to DDM as soon as this phone is on the same network as the computer.	Ia pergi ke DDM sebaik sahaja telefon ini berada pada rangkaian yang sama dengan komputer.
+	It goes to DDownloader as soon as this phone is on the same network as the computer.	Ia pergi ke DDownloader sebaik sahaja telefon ini berada pada rangkaian yang sama dengan komputer.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -3555,7 +3555,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive DDM extracts	ia bukan jenis arkib yang boleh diekstrak oleh DDM
+	it is not an archive DDownloader extracts	ia bukan jenis arkib yang boleh diekstrak oleh DDownloader
 #. text in network.rs
 #. "Why is it slow?" headline
 #, machine
@@ -3676,7 +3676,7 @@
 #, machine
 	Keep it	Simpan
 #. text in the Options window
-#. checkbox: closing keeps DDM running, in the notification area when available or else the taskbar, instead of quitting
+#. checkbox: closing keeps DDownloader running, in the notification area when available or else the taskbar, instead of quitting
 #, machine
 	Keep running when closing the window	Terus berjalan apabila tetingkap ditutup
 #. checkbox in the Add torrent window
@@ -3706,7 +3706,7 @@
 #. event log entry: a torrent watched without saving was kept (Keep it): it becomes a normal download in the usual folder
 #, machine
 	Kept	Disimpan
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown on the DDownloader Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
 #, machine
 	Kept in your downloads	Disimpan dalam muat turun anda
@@ -3718,13 +3718,13 @@
 #, machine
 	Keyboard shortcuts	Pintasan papan kekunci
 #. window title in the Options window
-#. window title: the keys that force or prevent downloading with DDM
+#. window title: the keys that force or prevent downloading with DDownloader
 #, machine
 	Keys	Kekunci
 #. text in the Options window
-#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDM download it
+#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDownloader download it
 #, machine
-	Keys that leave a link to the browser, or give it to DDM	Kekunci untuk membiarkan pautan kepada pelayar, atau memberikannya kepada DDM
+	Keys that leave a link to the browser, or give it to DDownloader	Kekunci untuk membiarkan pautan kepada pelayar, atau memberikannya kepada DDownloader
 #. button in the Options window
 #. the trailing ... means it opens a window: keep it
 #, machine
@@ -3754,13 +3754,13 @@
 #, machine
 	L&ine style	Gaya &garisan
 #. text in the Options window
-#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDM as they are
+#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost is on: only your paired DDMs can reach DDM.	LAN Boost dihidupkan: hanya DDM berpasangan anda boleh mencapai DDM.
+	LAN Boost is on: only your paired DDownloader apps can reach DDownloader.	LAN Boost dihidupkan: hanya DDownloader berpasangan anda boleh mencapai DDownloader.
 #. text in the Options window
-#. Options → Remote check box (off by default): LAN Boost, other computers' DDMs on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDM as they are
+#. Options → Remote check box (off by default): LAN Boost, other computers' DDownloader apps on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost: share downloads with your other DDMs	LAN Boost: kongsi muat turun dengan DDM anda yang lain
+	LAN Boost: share downloads with your other DDownloader apps	LAN Boost: kongsi muat turun dengan DDownloader anda yang lain
 #. text in langpick.rs; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title (the interface language)
 #. Find subtitles window: label before the drop-down of the subtitles' language
@@ -3779,7 +3779,7 @@
 #, machine
 	Larger than (KB):	Lebih besar daripada (KB):
 #. message or event log entry in the main window
-#. RSS: a feed bigger than DDM reads (5 MB)
+#. RSS: a feed bigger than DDownloader reads (5 MB)
 #, machine
 	larger than a feed can be	lebih besar daripada saiz suapan yang boleh dibaca
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -3790,7 +3790,7 @@
 #, machine
 	Last file:	Fail terakhir:
 #. text in the Options window
-#. column title: when the device last reached DDM
+#. column title: when the device last reached DDownloader
 #, machine
 	Last seen	Terakhir dilihat
 #. text in a download's Properties window
@@ -3819,7 +3819,7 @@
 #, machine
 	Leave out addresses like:	Kecualikan alamat seperti:
 #. text in a dialog box
-#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDM yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
+#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDownloader yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
 #, machine
 	Leave room for other apps	Beri ruang untuk aplikasi lain
 #. text in the Options window
@@ -3849,15 +3849,15 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control DDM	Benarkan telefon dan komputer pada rangkaian tempatan mengawal DDM
+	Let phones and computers on the local network control DDownloader	Benarkan telefon dan komputer pada rangkaian tempatan mengawal DDownloader
 #. checkbox in the Options window
 #. Options → Advanced / Socks: a SOCKS proxy looks the servers' names up itself (DNS through the proxy: SOCKS 4a, SOCKS 5 with remote names)
 #, machine
 	Let the proxy look up the servers' names (DNS through the proxy)	Biarkan proksi mencari nama pelayan (DNS melalui proksi)
 #. text in remote.rs
-#. remote control page (on an iPhone): before the button getting DDM's certificate
+#. remote control page (on an iPhone): before the button getting DDownloader's certificate
 #, machine
-	Let this iPhone trust your DDM (once):	Biarkan iPhone ini mempercayai DDM anda (sekali sahaja):
+	Let this iPhone trust your DDownloader (once):	Biarkan iPhone ini mempercayai DDownloader anda (sekali sahaja):
 #. option (radio button) in the Batch download window
 #. the * in the address runs through letters
 #, machine
@@ -3943,7 +3943,7 @@
 #, machine
 	List the rest	Senaraikan selebihnya
 #. text in the Options window
-#. Options → Remote: label before the choice of the address DDM listens on
+#. Options → Remote: label before the choice of the address DDownloader listens on
 #, machine
 	Listen on:	Dengar pada:
 #. text in playlistdlg.rs
@@ -4023,10 +4023,10 @@
 #, machine
 	Look up the new address first	Cari alamat baharu dahulu
 #. text in the Options window
-#. Options → Remote → Pair with DDM: no other DDM found yet
+#. Options → Remote → Pair with DDownloader: no other DDownloader found yet
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Looking for DDMs on this network...	Mencari DDM pada rangkaian ini...
+	Looking for DDownloader apps on this network...	Mencari DDownloader pada rangkaian ini...
 #. text in the Add torrent window
 #. while a magnet link's file list is fetched, before any peer is found
 #. the trailing ... means it is still going on: keep it
@@ -4212,7 +4212,7 @@
 #, machine
 	Minimize	Minimumkan
 #. text in the Options window
-#. checkbox: the Minimize button hides DDM's windows to the notification area (system tray) instead of the taskbar
+#. checkbox: the Minimize button hides DDownloader's windows to the notification area (system tray) instead of the taskbar
 #, machine
 	Minimize to the notification area	Minimumkan ke kawasan pemberitahuan
 #. text in the Options window
@@ -4503,11 +4503,11 @@
 #, machine
 	No addresses yet	Tiada alamat lagi
 #. text in extension.rs
-#. a check of Test browser integration (Linux, macOS): DDM found no browser it can connect to (one installed as a Flatpak isn't found)
+#. a check of Test browser integration (Linux, macOS): DDownloader found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser DDM can connect to was found	Tiada pelayar yang boleh disambungkan oleh DDM ditemui
+	No browser DDownloader can connect to was found	Tiada pelayar yang boleh disambungkan oleh DDownloader ditemui
 #. text in extension.rs
-#. a check of Test browser integration: no browser's extension has reached DDM
+#. a check of Test browser integration: no browser's extension has reached DDownloader
 #, machine
 	No browser's extension has connected yet	Tiada sambungan sambungan penyemak imbas lagi
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -4518,7 +4518,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	No connection. Next try {time}.	Tiada sambungan. Percubaan seterusnya {time}.
-#. text in torrent downloads; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in torrent downloads; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. an error: the app has no folder for its own data
 #, machine
 	no data folder	tiada folder data
@@ -4630,9 +4630,9 @@
 #, machine
 	No subtitles found	Tiada sari kata ditemui
 #. text in the Options window
-#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in DDM's settings, which only you can read.	Tiada rantai kunci sistem menjawab, jadi log masuk dan kata laluan disimpan dalam tetapan DDM, yang hanya anda boleh baca.
+	No system keyring answered, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	Tiada rantai kunci sistem menjawab, jadi log masuk dan kata laluan disimpan dalam tetapan DDownloader, yang hanya anda boleh baca.
 #. message or event log entry in the main window
 #. event log entry: Add trackers changed nothing, the torrent had them all
 #, machine
@@ -4715,7 +4715,7 @@
 #, machine
 	Not a regular expression: {error}	Bukan ungkapan nalar: {error}
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: what the site sent isn't a subtitle file DDM keeps (SRT, ASS, VTT)
+#. Find subtitles: what the site sent isn't a subtitle file DDownloader keeps (SRT, ASS, VTT)
 #, machine
 	Not a subtitle file	Bukan fail sari kata
 #. text in the Add torrent window
@@ -4767,7 +4767,7 @@
 #. value in a column's filter list in the download list
 #, machine
 	Not in a queue	Tiada dalam baris gilir
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
 #, machine
 	not installed	tidak dipasang
@@ -4785,17 +4785,17 @@
 	Not on media shorter than (seconds):	Bukan pada media yang lebih pendek daripada (saat):
 #. text in the Options window; text in the Scheduler window
 #, machine
-	Not on this system yet: DDM can't tell a metered connection here	Belum ada pada sistem ini: DDM tidak dapat mengesan sambungan bermeter di sini
+	Not on this system yet: DDownloader can't tell a metered connection here	Belum ada pada sistem ini: DDownloader tidak dapat mengesan sambungan bermeter di sini
 #. text in a dialog box
 #. tooltip of the greyed "Only while I'm using the computer" (Speed Limiter settings) on Linux and macOS
 #, machine
-	Not on this system yet: DDM can't tell here whether you are using the computer, so the limit applies all the time	Belum tersedia pada sistem ini: DDM tidak dapat mengetahui di sini sama ada anda sedang menggunakan komputer, jadi had dikenakan sepanjang masa
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+	Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time	Belum tersedia pada sistem ini: DDownloader tidak dapat mengetahui di sini sama ada anda sedang menggunakan komputer, jadi had dikenakan sepanjang masa
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown briefly on the DDownloader Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
 #, machine
 	Not saved. Press K to keep it.	Tidak disimpan. Tekan K untuk menyimpannya.
 #. message or event log entry in the main window
-#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDM's window and tab
+#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDownloader's window and tab
 #, machine
 	Not sent: pair a phone first (Options, Remote)	Tidak dihantar: pasangkan telefon dahulu (Options, Remote)
 #. text in debrid.rs
@@ -4842,7 +4842,7 @@
 #, machine
 	Nothing to watch yet	Belum ada apa untuk ditonton
 #. text in safety.rs
-#. File Properties → Safety: nothing is wrong with the file as far as DDM can tell, and it wasn't looked up on VirusTotal (the button beside does that)
+#. File Properties → Safety: nothing is wrong with the file as far as DDownloader can tell, and it wasn't looked up on VirusTotal (the button beside does that)
 #, machine
 	Nothing unusual found	Tiada yang luar biasa ditemui
 #. text in the Scheduler window
@@ -4853,18 +4853,18 @@
 #, machine
 	Notify	Beritahu
 #. text in the tray icon's menu
-#. tray menu (and View → DDM tray icon): a check item; a small, quiet notification when a download completes
+#. tray menu (and View → DDownloader tray icon): a check item; a small, quiet notification when a download completes
 #, machine
 	Notify when downloads complete	Maklumkan apabila muat turun selesai
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	November	November
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDM's total speed meanwhile, {ms} the line's delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDownloader's total speed meanwhile, {ms} the line's delay above its quickest
 #, machine
 	Now: another app needs the line (+{ms} ms), downloads at {speed}	Sekarang: aplikasi lain memerlukan talian (+{ms} ms), memuat turun pada {speed}
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDM takes everything; {ms} its delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDownloader takes everything; {ms} its delay above its quickest
 #, machine
 	Now: the line is free (+{ms} ms), downloads take it all	Sekarang: talian kosong (+{ms} ms), muat turun mengambil semuanya
 #. text in the Site grabber window (Tasks → Run site grabber)
@@ -4890,7 +4890,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach DDM.	Mati: tiada apa-apa pada rangkaian boleh mencapai DDM.
+	Off: nothing on the network can reach DDownloader.	Mati: tiada apa-apa pada rangkaian boleh mencapai DDownloader.
 #. text in the Options window
 #, machine
 	Offer to download links copied to the clipboard	Tawarkan untuk memuat turun pautan yang disalin ke papan keratan
@@ -4917,7 +4917,7 @@
 #. text in remote.rs
 #. remote control page (opened on a computer): what sends links there
 #, machine
-	On a computer, DDM's browser extension sends links and videos to DDM.	Pada komputer, sambungan pelayar DDM menghantar pautan dan video ke DDM.
+	On a computer, DDownloader's browser extension sends links and videos to DDownloader.	Pada komputer, sambungan pelayar DDownloader menghantar pautan dan video ke DDownloader.
 #. text in the Options window
 #. Options → Connection: checkbox before a number box (megabytes): on a metered connection (counted or charged data), bigger files wait for another connection
 #, machine
@@ -4935,7 +4935,7 @@
 #, machine
 	On macOS, only an administrator can schedule a wake	Pada macOS, hanya pentadbir boleh menjadualkan bangun
 #. text in remote.rs
-#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDM's dialog, tab and button
+#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDownloader's dialog, tab and button
 #, machine
 	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.	Pada komputer, buka Pilihan, kemudian Jauh, dan klik Pasangkan peranti. Masukkan kod yang ditunjukkan.
 #. text in the Options window
@@ -4965,7 +4965,7 @@
 #, machine
 	OneDrive for work or school	OneDrive untuk kerja atau sekolah
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM is on the network now
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader is on the network now
 #, machine
 	Online	Dalam talian
 #. text in a download's Properties window
@@ -5006,13 +5006,13 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about DDM's own certificate: its fingerprint is the one above.	Hanya peranti berpasangan melihat atau mengubah apa-apa. Kali pertama, pelayar telefon memberi amaran tentang sijil DDM sendiri: cap jarinya adalah yang di atas.
+	Only paired devices see or change anything. The first time, the phone's browser warns about DDownloader's own certificate: its fingerprint is the one above.	Hanya peranti berpasangan melihat atau mengubah apa-apa. Kali pertama, pelayar telefon memberi amaran tentang sijil DDownloader sendiri: cap jarinya adalah yang di atas.
 #. option (radio button) in the Scheduler window
 #. Scheduler → Data plan: what waits for the cheap hours: only the downloads chosen with right-click → Wait for cheap hours
 #, machine
 	Only the files I choose	Hanya fail yang saya pilih
 #. text in playlistdlg.rs
-#. in Download video, a list longer than DDM lists: only its first {n} videos are shown
+#. in Download video, a list longer than DDownloader lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Only the first {n} videos are listed.	Hanya {n} video pertama disenaraikan.
@@ -5031,7 +5031,7 @@
 	Open anyway	Buka juga
 #. text in the tray icon's menu
 #, machine
-	Open DDM	Buka DDM
+	Open DDownloader	Buka DDownloader
 #. button in crashui.rs; button in a dialog box; text in the File missing window (a finished download whose file was deleted or moved); button in torrentfiles.rs
 #. crash report window button: show the report's file in its folder
 #. button in File missing: open the folder the file was saved in
@@ -5046,9 +5046,9 @@
 #, machine
 	Open Metalink file	Buka fail Metalink
 #. text in the Options window
-#. Options → Remote → Pair with DDM: what to do on the other computer; "Pair with DDM" is this window's own title there
+#. Options → Remote → Pair with DDownloader: what to do on the other computer; "Pair with DDownloader" is this window's own title there
 #, machine
-	Open Pair with DDM on the other computer too.	Buka Pair with DDM pada komputer lain juga.
+	Open Pair with DDownloader on the other computer too.	Buka Pair with DDownloader pada komputer lain juga.
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 #, machine
@@ -5103,7 +5103,7 @@
 #, machine
 	Open {file}?	Buka {file}?
 #. message or event log entry in the main window
-#. a download's log: its file was opened though DDM warned about it
+#. a download's log: its file was opened though DDownloader warned about it
 #, machine
 	Opened anyway after a safety warning	Dibuka juga selepas amaran keselamatan
 #. message or event log entry in the main window
@@ -5185,8 +5185,8 @@
 #, machine
 	Pages waiting: {n}	Halaman menunggu: {n}
 #. text in the Options window; text in remote.rs
-#. Options → Remote → Pair with DDM: button: the codes match, pair the two computers
-#. remote control page (on a phone): button: pair this phone with DDM
+#. Options → Remote → Pair with DDownloader: button: the codes match, pair the two computers
+#. remote control page (on a phone): button: pair this phone with DDownloader
 #, machine
 	Pair	Pasangkan
 #. window title in the Options window
@@ -5201,20 +5201,20 @@
 #. text in remote.rs
 #. remote control page (on a phone): a link shared before this phone was paired
 #, machine
-	Pair this phone with DDM first: the link goes once it is paired.	Pasangkan telefon ini dengan DDM dahulu: pautan dihantar setelah dipasangkan.
+	Pair this phone with DDownloader first: the link goes once it is paired.	Pasangkan telefon ini dengan DDownloader dahulu: pautan dihantar setelah dipasangkan.
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
 	Pair with DDownloader	Gandingkan dengan DDownloader
 #. window title in the Options window
-#. window title: Options → Remote → Pair with DDM... (LAN Boost: pairs this DDM with another computer's DDM on the home network; keep DDM as it is)
+#. window title: Options → Remote → Pair with DDownloader... (LAN Boost: pairs this DDownloader with another computer's DDownloader on the home network; keep DDownloader as it is)
 #, machine
-	Pair with DDM	Pasangkan dengan DDM (Pair with DDM)
+	Pair with DDownloader	Pasangkan dengan DDownloader (Pair with DDownloader)
 #. button in the Options window
-#. Options → Remote button: pairs this DDM with another computer's DDM on the home network (LAN Boost); keep DDM as it is
+#. Options → Remote button: pairs this DDownloader with another computer's DDownloader on the home network (LAN Boost); keep DDownloader as it is
 #. the trailing ... means it opens a window: keep it
 #, machine
-	Pair with DDM...	Pasangkan dengan DDM (Pair with DDM)...
+	Pair with DDownloader...	Pasangkan dengan DDownloader (Pair with DDownloader)...
 #. text in the Options window
 #. column title: when the device was paired
 #, machine
@@ -5250,7 +5250,7 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDM removes\nleftovers by itself. Empty it to write next to each file again.	Fail separa kekal di sini sehingga muat turunnya selesai. Pada pemacu lain\ndaripada folder muat turun, failnya kemudian disalin. DDM mengalih keluar\nfail yang tertinggal dengan sendirinya. Kosongkan untuk menulis di sebelah setiap fail semula.
+	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDownloader removes\nleftovers by itself. Empty it to write next to each file again.	Fail separa kekal di sini sehingga muat turunnya selesai. Pada pemacu lain\ndaripada folder muat turun, failnya kemudian disalin. DDownloader mengalih keluar\nfail yang tertinggal dengan sendirinya. Kosongkan untuk menulis di sebelah setiap fail semula.
 #. text in the Batch download window; text in a dialog box; text in the Options window; label in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: label of the box for the person's OpenSubtitles password
 #, machine
@@ -5290,7 +5290,7 @@
 #. Link grabber: where links came from: the clipboard (pasted with Ctrl+V)
 #, machine
 	Pasted	Ditampal
-#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. verb: pause the download
 #. remote control page (on a phone): button: pause a download
 #. Subscriptions window: button that pauses the selected subscription (no checks, no downloads)
@@ -5366,13 +5366,13 @@
 #. a way of asking a DNS, in its name in messages: "Cloudflare (plain DNS)"
 #, machine
 	plain DNS	DNS biasa
-#. text in library.rs; button in the Options window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in library.rs; button in the Options window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Library: an album page's button that plays it from its first track
 #. verb: plays the sound
 #. the DDownloader Player's right-click menu: plays the paused video
 #, machine
 	Play	Main
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. button of the DDownloader Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
 #, machine
 	Play in browser	Main dalam pelayar
@@ -5384,7 +5384,7 @@
 #. Library: a show page's button that plays its next episode; {episode} is "S01E03"
 #, machine
 	Play {episode}	Main {episode}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
 #, machine
 	Playlist	Senarai main
@@ -5635,11 +5635,11 @@
 #, machine
 	Remember the last folder chosen for {category}	Ingat folder terakhir yang dipilih untuk {category}
 #. text in the Options window
-#. tab title: control DDM from a phone or another computer on the local network
+#. tab title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote	Jauh
 #. text in the Options window
-#. Options page title: control DDM from a phone or another computer on the local network
+#. Options page title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote control	Kawalan jauh
 #. button in the Options window; text in remote.rs; button in rssdlg.rs; button in the Subscriptions window (Tasks → Subscriptions...)
@@ -5699,9 +5699,9 @@
 #, machine
 	Reset...	Tetapkan semula...
 #. text in crashui.rs
-#. crash report window button: start DDM again
+#. crash report window button: start DDownloader again
 #, machine
-	Restart DDM	Mulakan semula DDM
+	Restart DDownloader	Mulakan semula DDownloader
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Pulihkan kategori terbina dalam
@@ -5844,7 +5844,7 @@
 #, machine
 	Saudi Arabia	Arab Saudi
 #. text in remote.rs
-#. remote control page (on a phone): button: save a file DDM sent to the phone
+#. remote control page (on a phone): button: save a file DDownloader sent to the phone
 #, machine
 	Save	Simpan
 #. text in the Link grabber window
@@ -5973,7 +5973,7 @@
 #, machine
 	Send to	Hantar ke
 #. text in the Options window
-#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDM then downloads the files from it (no connections to peers)
+#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDownloader then downloads the files from it (no connections to peers)
 #, machine
 	Send torrents and magnet links to the first account instead of to peers	Hantar torrent dan pautan magnet ke akaun pertama dan bukannya ke rakan sebaya
 #. text in after.rs
@@ -5984,7 +5984,7 @@
 #. remote control page (on a phone): a link shared from another app is being sent
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Sending to DDM...	Menghantar ke DDM...
+	Sending to DDownloader...	Menghantar ke DDownloader...
 #. text in after.rs
 #. a download's status in the list: its file is being copied into a cloud service's folder (OneDrive…) or another folder; {percent} how far, a number
 #, machine
@@ -5999,15 +5999,15 @@
 #, machine
 	Sent	Dihantar
 #. text in remote.rs
-#. remote control page (on a phone): a link shared from another app reached DDM
+#. remote control page (on a phone): a link shared from another app reached DDownloader
 #, machine
-	Sent to DDM	Dihantar ke DDM
+	Sent to DDownloader	Dihantar ke DDownloader
 #. message or event log entry in the main window
-#. a download's log: its file is offered to the paired phone, whose DDM page saves it
+#. a download's log: its file is offered to the paired phone, whose DDownloader page saves it
 #, machine
-	Sent to the paired phone: its DDM page saves it	Dihantar ke telefon berpasangan: halaman DDM-nya menyimpannya
+	Sent to the paired phone: its DDownloader page saves it	Dihantar ke telefon berpasangan: halaman DDownloader-nya menyimpannya
 #. text in remote.rs
-#. remote control page (on a phone): heading of the files DDM sent to this phone (right-click → Send to phone on the computer)
+#. remote control page (on a phone): heading of the files DDownloader sent to this phone (right-click → Send to phone on the computer)
 #, machine
 	Sent to this phone	Dihantar ke telefon ini
 #. message or event log entry in the main window
@@ -6048,8 +6048,8 @@
 #, machine
 	Set a socks5:// proxy in Options → Proxy / Socks first	Tetapkan proksi socks5:// dalam Pilihan → Proksi / Socks dahulu
 #. button in extension.rs; button in the Options window
-#. button in the browser extension's window: register DDM's helper with the browsers
-#. button in Test browser integration: register DDM's helper with the browsers
+#. button in the browser extension's window: register DDownloader's helper with the browsers
+#. button in Test browser integration: register DDownloader's helper with the browsers
 #, machine
 	Set it up	Sediakannya
 #. message or event log entry in the main window
@@ -6080,7 +6080,7 @@
 #, machine
 	SHA-256:	SHA-256:
 #. text in remote.rs
-#. remote control page (on a phone): menu command: how to send links to DDM from the phone's other apps (its share menu)
+#. remote control page (on a phone): menu command: how to send links to DDownloader from the phone's other apps (its share menu)
 #, machine
 	Share from other apps	Kongsi daripada aplikasi lain
 #. text in a download's progress window
@@ -6163,7 +6163,7 @@
 #, machine
 	Show the grabber's downloads	Tunjuk muat turun pengambil
 #. text in the Options window
-#. Options → General → Customize DDM menu items: over the commands to tick
+#. Options → General → Customize DDownloader menu items: over the commands to tick
 #, machine
 	Show these commands in the browsers' right-click menu:	Tunjukkan perintah ini dalam menu klik kanan pelayar:
 #. text in a download's progress window
@@ -6423,7 +6423,7 @@
 #, machine
 	Start at	Mula pada
 #. text in the Options window
-#. Options → General: checkbox; DDM starts when the computer starts (the user signs in)
+#. Options → General: checkbox; DDownloader starts when the computer starts (the user signs in)
 #, machine
 	Start DDownloader with the computer	Mulakan DDownloader bersama komputer
 #. button in a dialog box; button in the Download video window
@@ -6464,23 +6464,23 @@
 #, machine
 	Started	Dimulakan
 #. text in the Options window
-#. the same tooltip where no notification area (system tray) shows DDM's icon (some Linux desktops): its window starts minimized instead
+#. the same tooltip where no notification area (system tray) shows DDownloader's icon (some Linux desktops): its window starts minimized instead
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	Dimulakan bersama komputer, tetingkapnya bermula dalam keadaan diminimumkan: tiada kawasan pemberitahuan memaparkan ikonnya di sini
 #. text in the Options window
-#. tooltip of "Start DDownloader with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Start DDownloader with the computer": started with the computer, DDownloader's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	Dimulakan bersama komputer, ia menunggu di kawasan pemberitahuan
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces from the peers
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Starting...	Bermula...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
 #, machine
 	Starting... {percent}	Bermula... {percent}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
 #, machine
 	Starting... {percent} · {wait}	Bermula... {percent} · {wait}
@@ -6597,7 +6597,7 @@
 #. window title (Tasks → Subscriptions…): channels, playlists and podcasts whose new items download by themselves
 #, machine
 	Subscriptions	Langganan
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. a subscription's settings: the subtitles chosen in Download video saved with each video
 #. a torrent's file: subtitles whose language its name doesn't say
 #. label before the list of a video's subtitle languages
@@ -6618,7 +6618,7 @@
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused (too many requests).	Sarikata dalam {language} tidak dapat dimuat turun: {site} ditolak (terlalu banyak permintaan).
 #. text in the download list (sizes, speeds, status)
-#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDM
+#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDownloader
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused its automatic translation.	Sarikata dalam {language} tidak dapat dimuat turun: {site} menolak terjemahan automatiknya.
@@ -6638,9 +6638,9 @@
 #, machine
 	Sunday	Ahad
 #. link (opens a web page) in the Options window; link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDM as it is
+#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDownloader as it is
 #, machine
-	Support DDM	Sokong DDM
+	Support DDownloader	Sokong DDownloader
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6719,15 +6719,15 @@
 #, machine
 	Take all the speed	Ambil semua kelajuan
 #. text in the Options window
-#. Options → General: group box over the list of web browsers whose downloads DDM takes
+#. Options → General: group box over the list of web browsers whose downloads DDownloader takes
 #, machine
 	Take downloads from these browsers:	Ambil muat turun daripada pelayar ini:
 #. text in the Options window
-#. Options → General: checkbox; downloads started in web browsers are handed to DDM (off: the browsers keep them all)
+#. Options → General: checkbox; downloads started in web browsers are handed to DDownloader (off: the browsers keep them all)
 #, machine
 	Take downloads from web browsers	Ambil muat turun daripada pelayar web
 #. text in the Options window
-#. Options → File types: over the list of file extensions DDM takes from the browsers
+#. Options → File types: over the list of file extensions DDownloader takes from the browsers
 #, machine
 	Take these file types from the browsers:	Ambil jenis fail ini daripada pelayar:
 #. text in countries.rs
@@ -6818,17 +6818,17 @@
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	Kualiti terbaik, MP3, Opus dan FLAC memerlukan ffmpeg: pasangkannya dengan pengurus pakej sistem anda (atau Homebrew).
 #. text in the settings
-#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
+#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDownloader can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 #, machine
 	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks	proksi pelayar (sambungan VPN atau proksi) meminta log masuk yang hanya ada pada sambungan itu: gunakan apl VPN sendiri, atau pilih penyesuai rangkaiannya dalam Pilihan → Proksi / Socks
 #. text in extension.rs
-#. a check of Test browser integration: the browsers find DDM's helper program
+#. a check of Test browser integration: the browsers find DDownloader's helper program
 #, machine
 	The browsers can find DDownloader	Penyemak imbas boleh mencari DDownloader
 #. text in remote.rs
 #. remote control page (on a phone): what the certificate is, said plainly
 #, machine
-	The certificate was made by DDM on your computer. It vouches only for addresses on your home network.	Sijil ini dibuat oleh DDM pada komputer anda. Ia hanya menjamin alamat pada rangkaian rumah anda.
+	The certificate was made by DDownloader on your computer. It vouches only for addresses on your home network.	Sijil ini dibuat oleh DDownloader pada komputer anda. Ia hanya menjamin alamat pada rangkaian rumah anda.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -6842,7 +6842,7 @@
 #, machine
 	the code expired: sign in again	Kod telah tamat tempoh: log masuk semula
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair wasn't clicked on both computers in time
+#. Options → Remote → Pair with DDownloader: Pair wasn't clicked on both computers in time
 #, machine
 	The code ran out.	Kod telah tamat tempoh.
 #. text in the Options window
@@ -6904,7 +6904,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while DDM runs.	Senarai muat turun tidak dapat disimpan: {error}. Perubahan disimpan semasa DDM berjalan.
+	The download list could not be saved: {error}. Changes are kept while DDownloader runs.	Senarai muat turun tidak dapat disimpan: {error}. Perubahan disimpan semasa DDownloader berjalan.
 #. text in a dialog box
 #, machine
 	The download queue is done.	Baris gilir muat turun telah selesai.
@@ -7022,7 +7022,7 @@
 #, machine
 	the Metalink lists no files	Metalink tidak menyenaraikan fail
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: it lists more files than DDM takes (10,000)
+#. why a Metalink can't be used: it lists more files than DDownloader takes (10,000)
 #, machine
 	the Metalink lists too many files	Metalink menyenaraikan terlalu banyak fail
 #. text in the Add Metalink window (a Metalink's files to download)
@@ -7083,7 +7083,7 @@
 #. a magnet link's lookup ran out of time: the peers that answered had no file list
 #, machine
 	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.	Rakan yang menjawab mungkin belum mempunyai senarai fail. Cari semula kemudian, apabila lebih ramai orang berkongsi torrent ini.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't play, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -7127,7 +7127,7 @@
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	The selected download is not complete. Are you sure you want to delete\nit from DDM list of downloads?	Muat turun yang dipilih belum selesai. Adakah anda pasti ingin memadamkannya\ndaripada senarai muat turun DDM?
+	The selected download is not complete. Are you sure you want to delete\nit from DDownloader list of downloads?	Muat turun yang dipilih belum selesai. Adakah anda pasti ingin memadamkannya\ndaripada senarai muat turun DDownloader?
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the server answered the start page with an error; {status} is its number (404)
 #, machine
@@ -7160,7 +7160,7 @@
 #, machine
 	The server sends it over one connection	Pelayan menghantarnya melalui satu sambungan
 #. text in network.rs
-#. "Why is it slow?" headline: the server gives this download no more, whatever DDM does
+#. "Why is it slow?" headline: the server gives this download no more, whatever DDownloader does
 #, machine
 	The server sends no faster	Pelayan tidak menghantar lebih pantas
 #. text in errors.rs
@@ -7172,14 +7172,14 @@
 #. text in the Options window
 #. Options → Add an account: under "Sign in in the browser", before it is pressed: what happens then
 #, machine
-	The service's page opens in your browser, and a code shows here: type it there and allow DDM.	Halaman perkhidmatan dibuka dalam pelayar anda, dan kod dipaparkan di sini: taip kod itu di sana dan benarkan DDM.
+	The service's page opens in your browser, and a code shows here: type it there and allow DDownloader.	Halaman perkhidmatan dibuka dalam pelayar anda, dan kod dipaparkan di sini: taip kod itu di sana dan benarkan DDownloader.
 #. text in the Download video window
-#. the Download video window and the browser's quality menu: the site changed and DDM's video tools (yt-dlp) can't read the video yet, even after updating themselves
+#. the Download video window and the browser's quality menu: the site changed and DDownloader's video tools (yt-dlp) can't read the video yet, even after updating themselves
 #, machine
-	The site changed and DDM can't read this video yet. Try again later.	Tapak telah berubah dan DDM belum dapat membaca video ini. Cuba lagi nanti.
+	The site changed and DDownloader can't read this video yet. Try again later.	Tapak telah berubah dan DDownloader belum dapat membaca video ini. Cuba lagi nanti.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #, machine
-	The site changed: DDM can't read it.	Tapak berubah: DDM tidak dapat membacanya.
+	The site changed: DDownloader can't read it.	Tapak berubah: DDownloader tidak dapat membacanya.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. {time} = a time of day (keep the braces as they are)
 #, machine
@@ -7195,15 +7195,15 @@
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though the browser's extension passed the page's cookies
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with your browser's cookies for this page. Try again later, or from another browser.	Semakan bot tapak (Cloudflare) menolak DDM, walaupun dengan kuki pelayar anda untuk halaman ini. Cuba lagi kemudian, atau daripada pelayar lain.
+	The site's bot check (Cloudflare) refused DDownloader, even with your browser's cookies for this page. Try again later, or from another browser.	Semakan bot tapak (Cloudflare) menolak DDownloader, walaupun dengan kuki pelayar anda untuk halaman ini. Cuba lagi kemudian, atau daripada pelayar lain.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though it had the cookies of the browser chosen in Options; {browser} = its name
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	Semakan bot tapak (Cloudflare) menolak DDM, walaupun dengan kuki {browser}. Gunakan butang “Muat turun video” di atas video dalam {browser}, atau cuba halaman itu lagi kemudian.
+	The site's bot check (Cloudflare) refused DDownloader, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	Semakan bot tapak (Cloudflare) menolak DDownloader, walaupun dengan kuki {browser}. Gunakan butang “Muat turun video” di atas video dalam {browser}, atau cuba halaman itu lagi kemudian.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away and no browser cookies were used
 #, machine
-	The site's bot check (Cloudflare) refused DDM. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	Semakan bot tapak (Cloudflare) menolak DDM. Jika halaman itu terbuka dalam pelayar anda, pilih pelayar itu dalam Pilihan → Log Masuk Tapak → Kuki untuk tapak video dan cari halaman itu semula, atau gunakan butang “Muat turun video” di atas video.
+	The site's bot check (Cloudflare) refused DDownloader. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	Semakan bot tapak (Cloudflare) menolak DDownloader. Jika halaman itu terbuka dalam pelayar anda, pilih pelayar itu dalam Pilihan → Log Masuk Tapak → Kuki untuk tapak video dan cari halaman itu semula, atau gunakan butang “Muat turun video” di atas video.
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the start page is one robots.txt keeps robots from
 #, machine
@@ -7225,9 +7225,9 @@
 #, machine
 	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).	Simbol tidak dapat diambil: beberapa baris laporan menunjukkan alamat dan bukannya nama (pembangun masih boleh membacanya).
 #. text in the Options window
-#. Options → Accounts (Linux): the system keyring is locked (DDM never unlocks it: that would ask for its password), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts (Linux): the system keyring is locked (DDownloader never unlocks it: that would ask for its password), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and DDM doesn't unlock it, so sign-ins and passwords are kept in DDM's settings, which only you can read.	Rantai kunci sistem dikunci dan DDM tidak membukanya, jadi log masuk dan kata laluan disimpan dalam tetapan DDM, yang hanya anda boleh baca.
+	The system keyring is locked and DDownloader doesn't unlock it, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	Rantai kunci sistem dikunci dan DDownloader tidak membukanya, jadi log masuk dan kata laluan disimpan dalam tetapan DDownloader, yang hanya anda boleh baca.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -7271,7 +7271,7 @@
 #, machine
 	The update couldn't be installed. Nothing changed.	Kemas kini tidak dapat dipasang. Tiada apa yang berubah.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline): the downloaded file isn't the one DDM's publisher signed
+#. Update now failed (headline): the downloaded file isn't the one DDownloader's publisher signed
 #, machine
 	The update failed its safety check and wasn't installed.	Kemas kini gagal dalam semakan keselamatan dan tidak dipasang.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -7298,7 +7298,7 @@
 #, machine
 	The update to {to} didn't finish. You still have {version}.	Kemas kini kepada {to} tidak selesai. Anda masih menggunakan {version}.
 #. message or event log entry in the main window
-#. the kind of file View → Theme → Add a theme file lists: DDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
+#. the kind of file View → Theme → Add a theme file lists: DDownloader's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
 #, machine
 	Themes and colour schemes	Tema dan skema warna
 #. text in the Options window
@@ -7369,7 +7369,7 @@
 #, machine
 	This date has passed: the queue will not start	Tarikh ini telah berlalu: baris gilir tidak akan bermula
 #. text in remote.rs
-#. remote control page (on a phone): label of the box naming this phone (shown in DDM's list of paired devices)
+#. remote control page (on a phone): label of the box naming this phone (shown in DDownloader's list of paired devices)
 #, machine
 	This device's name	Nama peranti ini
 #. text in the speed graphs (a download's progress window, the main window's status bar)
@@ -7396,7 +7396,7 @@
 #. text in after.rs
 #. why a file couldn't be converted: it isn't a video or sound file ffmpeg reads (damaged, or another kind)
 #, machine
-	This file isn't a video or sound file DDM can read	Fail ini bukan fail video atau bunyi yang dapat dibaca DDM
+	This file isn't a video or sound file DDownloader can read	Fail ini bukan fail video atau bunyi yang dapat dibaca DDownloader
 #. text in a dialog box
 #, machine
 	This folder does not exist:	Folder ini tidak wujud:
@@ -7468,7 +7468,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed (headline): the new version's release lacks this copy's file
 #, machine
-	This release has no file for your copy of DDM.	Keluaran ini tiada fail untuk salinan DDM anda.
+	This release has no file for your copy of DDownloader.	Keluaran ini tiada fail untuk salinan DDownloader anda.
 #. text in errors.rs
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
@@ -7549,7 +7549,7 @@
 #. message or event log entry in the main window
 #. event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
 #, machine
-	Through {service}: the service downloads the torrent, then DDM its files	Melalui {service}: perkhidmatan memuat turun torrent, kemudian DDM memuat turun failnya
+	Through {service}: the service downloads the torrent, then DDownloader its files	Melalui {service}: perkhidmatan memuat turun torrent, kemudian DDownloader memuat turun failnya
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	Thursday	Khamis
@@ -7643,7 +7643,7 @@
 #, machine
 	too many redirects	terlalu banyak pengalihan
 #. text in the Options window
-#. Options → Remote → Pair with DDM: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
+#. Options → Remote → Pair with DDownloader: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Too many tries. Pairing is locked for {time}.	Terlalu banyak percubaan. Pemasangan dikunci selama {time}.
@@ -7716,8 +7716,8 @@
 #. a country's name (where a download's server is)
 #, machine
 	Trinidad and Tobago	Trinidad dan Tobago
-#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Remote → Pair with DDM: button: start pairing again
+#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Remote → Pair with DDownloader: button: start pairing again
 #. button in Download video: try at once to get what it needs for videos (it was offline)
 #. button: try the update again after it failed
 #. button of the DDownloader Player window: install it again after a failure
@@ -7794,7 +7794,7 @@
 #, machine
 	Turn on "Show features for web developers".	Hidupkan "Tunjukkan ciri untuk pembangun web".
 #. tooltip (why a control is greyed) in the Options window
-#. why Options → Remote → Pair with DDM... is greyed; keep "LAN Boost" as it is
+#. why Options → Remote → Pair with DDownloader... is greyed; keep "LAN Boost" as it is
 #, machine
 	Turn on LAN Boost first.	Hidupkan LAN Boost dahulu.
 #. text in extension.rs
@@ -7857,7 +7857,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow DDM; waiting for you (the code expires in {time}).	Taip kod ini di {page} dan benarkan DDM; menunggu anda (kod tamat tempoh dalam {time}).
+	Type this code at {page} and allow DDownloader; waiting for you (the code expires in {time}).	Taip kod ini di {page} dan benarkan DDownloader; menunggu anda (kod tamat tempoh dalam {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -7961,9 +7961,9 @@
 #, machine
 	Use another program...	Gunakan program lain...
 #. button in helpers.rs
-#. Video helpers: button: go back to the copy DDM downloads and checks itself
+#. Video helpers: button: go back to the copy DDownloader downloads and checks itself
 #, machine
-	Use DDM's own copy	Gunakan salinan DDM sendiri
+	Use DDownloader's own copy	Gunakan salinan DDownloader sendiri
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
@@ -8192,7 +8192,7 @@
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): waiting in a queue for its turn
 #. a download's status (state it is in, not a command): waiting in a queue
-#. Subscriptions window, Last check column: waiting for the video tools DDM is getting
+#. Subscriptions window, Last check column: waiting for the video tools DDownloader is getting
 #, machine
 	Waiting	Menunggu
 #. text in network.rs
@@ -8201,16 +8201,16 @@
 #, machine
 	Waiting for cheap hours, from {time}.	Menunggu waktu murah, dari {time}.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared waits on the phone until DDM can be reached
+#. remote control page (on a phone): a link shared waits on the phone until DDownloader can be reached
 #, machine
-	Waiting for DDM	Menunggu DDM
+	Waiting for DDownloader	Menunggu DDownloader
 #. text in the Options window
 #. Options → Remote → Pair a device: how long the code stays valid; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Waiting for the device. The code works for {time}.	Menunggu peranti. Kod berfungsi selama {time}.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
-#. Subscriptions window: a check waits for the video tools DDM is getting
+#. Subscriptions window: a check waits for the video tools DDownloader is getting
 #, machine
 	Waiting for the video tools	Menunggu alat video
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -8222,7 +8222,7 @@
 #, machine
 	Waiting for your password...	Menunggu kata laluan anda...
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair was clicked here; waiting for the other computer's click; {device} = its name
+#. Options → Remote → Pair with DDownloader: Pair was clicked here; waiting for the other computer's click; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Waiting for {device}...	Menunggu {device}...
@@ -8235,7 +8235,7 @@
 #, machine
 	Waiting to send	Menunggu untuk menghantar
 #. text in autohelpers.rs
-#. a video download's log entry: DDM is still getting what it needs for videos (it was offline); the video starts by itself once that is done
+#. a video download's log entry: DDownloader is still getting what it needs for videos (it was offline); the video starts by itself once that is done
 #, machine
 	Waiting until everything is ready: the video then starts by itself	Menunggu sehingga semuanya sedia: kemudian video akan bermula sendiri
 #. text in network.rs
@@ -8386,9 +8386,9 @@
 #, machine
 	Windows allows wake timers only while plugged in	Windows membenarkan pemasa bangun hanya semasa dipasang
 #. text in the Options window
-#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDM's settings, encrypted so that only this Windows account can read them
+#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDownloader's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDM's settings, encrypted for your Windows account.	Pengurus Kelayakan Windows tidak menjawab, jadi log masuk dan kata laluan disimpan dalam tetapan DDM, disulitkan untuk akaun Windows anda.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDownloader's settings, encrypted for your Windows account.	Pengurus Kelayakan Windows tidak menjawab, jadi log masuk dan kata laluan disimpan dalam tetapan DDownloader, disulitkan untuk akaun Windows anda.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -8420,7 +8420,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
-	Wrong code. Show a new code in DDM and try again.	Kod salah. Tunjukkan kod baharu dalam DDM dan cuba lagi.
+	Wrong code. Show a new code in DDownloader and try again.	Kod salah. Tunjukkan kod baharu dalam DDownloader dan cuba lagi.
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
@@ -8451,7 +8451,7 @@
 #, machine
 	You have the latest version of DDownloader ({version}).	Anda mempunyai versi terkini DDownloader ({version}).
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the new version's line, when DDM was installed by the Linux system's package manager (pacman, ...), which DDM can't update itself
+#. Check for updates, under the new version's line, when DDownloader was installed by the Linux system's package manager (pacman, ...), which DDownloader can't update itself
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	You have version {version}, from your system's package manager: update it there.	Anda menggunakan versi {version} daripada pengurus pakej sistem anda: kemas kininya di sana.
@@ -8470,7 +8470,7 @@
 	Your connection is full	Sambungan anda penuh
 #. text in the Options window
 #, machine
-	Your default browser isn't one DDM knows: a current Chrome's User-Agent	DDM tidak mengenali pelayar lalai anda: User-Agent Chrome versi semasa
+	Your default browser isn't one DDownloader knows: a current Chrome's User-Agent	DDownloader tidak mengenali pelayar lalai anda: User-Agent Chrome versi semasa
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -8492,10 +8492,10 @@
 #, machine
 	Your line has room, but this server gives it {speed} however many connections ask.	Talian anda ada ruang, tetapi pelayan ini memberikan {speed} walau berapa banyak sambungan yang meminta.
 #. text in helpers.rs
-#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDM can use
+#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDownloader can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: DDM needs {oldest} or newer	Program anda sendiri ({version}) terlalu lama: DDM memerlukan {oldest} atau yang lebih baharu
+	Your own program ({version}) is too old: DDownloader needs {oldest} or newer	Program anda sendiri ({version}) terlalu lama: DDownloader memerlukan {oldest} atau yang lebih baharu
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -8552,7 +8552,7 @@
 #. text in the Download video window
 #. the Download video window: Chrome 127 and later (and Edge, Brave) on Windows encrypt their cookies so only they can read them; {browser} = its name
 #, machine
-	{browser} keeps its cookies locked to itself on Windows, so DDM can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} mengunci kukinya untuk dirinya sendiri pada Windows, jadi DDM tidak dapat membacanya. Pilih Firefox dalam Pilihan → Log Masuk Tapak, atau gunakan butang “Muat turun video” di atas video dalam {browser}.
+	{browser} keeps its cookies locked to itself on Windows, so DDownloader can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} mengunci kukinya untuk dirinya sendiri pada Windows, jadi DDownloader tidak dapat membacanya. Pilih Firefox dalam Pilihan → Log Masuk Tapak, atau gunakan butang “Muat turun video” di atas video dalam {browser}.
 #. text in extension.rs
 #. a check of Test browser integration: {browser} is a browser's name
 #, machine
@@ -8569,7 +8569,7 @@
 #. text in extension.rs
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	{browser}: the extension {version} loaded from DDM's folder connected	{browser}: sambungan {version} yang dimuatkan daripada folder DDM telah disambungkan
+	{browser}: the extension {version} loaded from DDownloader's folder connected	{browser}: sambungan {version} yang dimuatkan daripada folder DDownloader telah disambungkan
 #. text in whereis.rs
 #. the tooltip of where a download's server is: {cdn} is a content delivery network's name (Cloudflare…)
 #, machine
@@ -8589,19 +8589,19 @@
 #, machine
 	{count}, {speed}	{count}, {speed}
 #. text in the Options window
-#. Options → Remote → Pair with DDM: done; {device} = the other computer's name
+#. Options → Remote → Pair with DDownloader: done; {device} = the other computer's name
 #, machine
 	{device} is paired.	{device} telah dipasangkan.
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control DDM now.	{device} digandingkan. Ia boleh mengawal DDM sekarang.
+	{device} is paired. It can control DDownloader now.	{device} digandingkan. Ia boleh mengawal DDownloader sekarang.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: the other computer clicked Pair already; {device} = its name
+#. Options → Remote → Pair with DDownloader: the other computer clicked Pair already; {device} = its name
 #, machine
 	{device} is ready.	{device} sudah sedia.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: compare the code shown with the other computer's; {device} = its name
+#. Options → Remote → Pair with DDownloader: compare the code shown with the other computer's; {device} = its name
 #, machine
 	{device} shows this code too:	{device} juga menunjukkan kod ini:
 #. text in remote.rs
@@ -8638,11 +8638,11 @@
 #, machine
 	{file} could not be read to check it	{file} tidak dapat dibaca untuk menyemaknya
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: one of its files has no address DDM downloads from; {file} = that file's name
+#. why a Metalink can't be used: one of its files has no address DDownloader downloads from; {file} = that file's name
 #, machine
 	{file} in the Metalink has no HTTP, HTTPS or FTP address	{file} dalam Metalink tidak mempunyai alamat HTTP, HTTPS atau FTP
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {file} is one of DDM's files
+#. Update now failed (headline); {file} is one of DDownloader's files
 #, machine
 	{file} is in use by another program. Nothing changed.	{file} sedang digunakan oleh program lain. Tiada apa yang berubah.
 #. text in a dialog box
@@ -8651,7 +8651,7 @@
 #. text in the File missing window (a finished download whose file was deleted or moved)
 #. File missing window: {file} = the downloaded file's name; it finished, but another program deleted or moved it since. Redownload, Locate..., Open folder and Cancel are its buttons
 #, machine
-	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDM where it is now.	{file} tidak lagi berada di tempat ia disimpan: ia telah dipadam atau dialihkan selepas selesai. Muat turun semula, atau tunjukkan kepada DDM di mana ia sekarang.
+	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDownloader where it is now.	{file} tidak lagi berada di tempat ia disimpan: ia telah dipadam atau dialihkan selepas selesai. Muat turun semula, atau tunjukkan kepada DDownloader di mana ia sekarang.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -8739,7 +8739,7 @@
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	{name} is a 7z or RAR archive. DDM extracts those with 7-Zip, which isn't installed.	{name} ialah arkib 7z atau RAR. DDM mengekstraknya dengan 7-Zip, yang tidak dipasang.
+	{name} is a 7z or RAR archive. DDownloader extracts those with 7-Zip, which isn't installed.	{name} ialah arkib 7z atau RAR. DDownloader mengekstraknya dengan 7-Zip, yang tidak dipasang.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in Archive password: {name} is the archive's file name
 #. {name} = a file name (keep the braces as they are)
@@ -8751,10 +8751,10 @@
 #, machine
 	{name} isn't offered as {how}.	{name} tidak ditawarkan sebagai {how}.
 #. text in errors.rs
-#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDM can use
+#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDownloader can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: DDM needs {oldest} or newer	{name} {version} terlalu lama: DDM memerlukan {oldest} atau yang lebih baharu
+	{name} {version} is too old: DDownloader needs {oldest} or newer	{name} {version} terlalu lama: DDownloader memerlukan {oldest} atau yang lebih baharu
 #. text in the Options window
 #. a number of connections the app learned by itself for a server
 #. {n} = a number (keep the braces as they are)
@@ -8777,7 +8777,7 @@
 #, machine
 	{n} of {total} links ticked	{n} daripada {total} pautan ditanda
 #. text in the download list (sizes, speeds, status)
-#. a torrent's status while the user's debrid service downloads it, before DDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
+#. a torrent's status while the user's debrid service downloads it, before DDownloader gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
 #, machine
 	{percent} at {service}	{percent} di {service}
 #. text in the Statistics window (Downloads → Statistics)
@@ -8788,9 +8788,9 @@
 #, machine
 	{problem} ({cause})	{problem} ({cause})
 #. text in errors.rs
-#. a debrid service's error: too many requests; DDM waits and retries
+#. a debrid service's error: too many requests; DDownloader waits and retries
 #, machine
-	{service} asks to slow down; DDM will try again in a minute	{service} meminta untuk memperlahankan; DDM akan cuba lagi dalam seminit
+	{service} asks to slow down; DDownloader will try again in a minute	{service} meminta untuk memperlahankan; DDownloader akan cuba lagi dalam seminit
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 #, machine
@@ -8800,7 +8800,7 @@
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} tidak dapat mendapatkan torrent ini: tiada siapa yang berkongsinya, atau pautannya tidak dapat dibaca
 #. text in errors.rs
 #, machine
-	{service} can't reach this file host right now; DDM will try again later	{service} tidak dapat mencapai hos fail ini sekarang; DDM akan cuba lagi nanti
+	{service} can't reach this file host right now; DDownloader will try again later	{service} tidak dapat mencapai hos fail ini sekarang; DDownloader akan cuba lagi nanti
 #. text in errors.rs
 #. a debrid service's error: it isn't answering
 #, machine
@@ -8839,7 +8839,7 @@
 	{service}: this needs a premium account	{service}: ini memerlukan akaun premium
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; DDM will try again	{service}: terlalu banyak muat turun serentak melalui akaun anda; DDM akan cuba lagi
+	{service}: too many downloads at once through your account; DDownloader will try again	{service}: terlalu banyak muat turun serentak melalui akaun anda; DDownloader akan cuba lagi
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -8854,7 +8854,7 @@
 #, machine
 	{site} didn't answer	{site} tidak menjawab
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: a subtitle site ({site}) asked DDM to wait (too many requests)
+#. Find subtitles: a subtitle site ({site}) asked DDownloader to wait (too many requests)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	{site} is busy	{site} sibuk
@@ -8910,7 +8910,7 @@
 #, machine
 	{title}: already in the list	{title}: sudah ada dalam senarai
 #. message or event log entry in the main window
-#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDM never writes into them unasked)
+#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDownloader never writes into them unasked)
 #, machine
 	{title}: not added: files of its names are already in {folder}	{title}: tidak ditambah: fail dengan nama yang sama sudah ada dalam {folder}
 #. message or event log entry in the main window
@@ -9022,7 +9022,7 @@ extension	Audio only {type}	Audio sahaja {type}
 #, machine
 extension	Audio only, original {type}	Audio sahaja, asal {type}
 #. text in the browser extension
-#. the name this browser gets in the other DDM's list of paired devices
+#. the name this browser gets in the other DDownloader's list of paired devices
 #, machine
 extension	Browser extension	Sambungan pelayar
 #. text in the browser extension
@@ -9055,7 +9055,7 @@ extension	Close	Tutup
 #, machine
 extension	Could not look it up	Tidak dapat mencarinya
 #. text in the browser extension
-#. pairing failed: the other DDM didn't answer
+#. pairing failed: the other DDownloader didn't answer
 #, machine
 extension	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.	Tidak dapat dicapai. Buka alamatnya dalam pelayar ini, teruskan melepasi amaran keselamatan, kemudian cuba lagi.
 #. text in the browser extension
@@ -9101,7 +9101,7 @@ extension	DDownloader runs on Windows, Mac and Linux computers. Install it on on
 #. text in the browser extension
 #. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
 #, machine
-extension	DDM is getting ready for videos. Try again in a moment.	DDM sedang bersiap untuk video. Cuba lagi sebentar lagi.
+extension	DDownloader is getting ready for videos. Try again in a moment.	DDownloader sedang bersiap untuk video. Cuba lagi sebentar lagi.
 #. text in the browser extension
 #. item in the right-click menu of the extension's toolbar button: leave this site's downloads to the browser from now on
 #, machine
@@ -9109,7 +9109,7 @@ extension	Don't take downloads from this site	Jangan ambil muat turun daripada t
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all images with DDM	Muat turun semua imej dengan DDM
+extension	Download all images with DDownloader	Muat turun semua imej dengan DDownloader
 #. text in the browser extension
 #. a button in the extension's toolbar panel: sends every link in the current tab to DDownloader's link grabber
 #, machine
@@ -9117,11 +9117,11 @@ extension	Download all links from this page	Muat turun semua pautan daripada hal
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the links of the whole page; keep the name DDownloader as it is
 #, machine
-extension	Download all links with DDM	Muat turun semua pautan dengan DDM
+extension	Download all links with DDownloader	Muat turun semua pautan dengan DDownloader
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all videos and audio with DDM	Muat turun semua video dan audio dengan DDM
+extension	Download all videos and audio with DDownloader	Muat turun semua video dan audio dengan DDownloader
 #. text in the browser extension
 #. the label of the download button shown on a music site's, a podcast's or a radio's player bar (a sound playing with no video to point at); keep it short, like 'Download video'
 #, machine
@@ -9133,7 +9133,7 @@ extension	Download DDownloader	Muat turun DDownloader
 #. text in the browser extension
 #. command in the browser's right-click menu on selected text: download the links in the selection; keep the name DDownloader as it is
 #, machine
-extension	Download selected links with DDM	Muat turun pautan terpilih dengan DDM
+extension	Download selected links with DDownloader	Muat turun pautan terpilih dengan DDownloader
 #. text in the browser extension
 #. label of a switch on the extension's options page, under More: the app downloads through the same proxy as this browser (one a VPN or proxy extension set)
 #, machine
@@ -9149,7 +9149,7 @@ extension	Download video from this page	Muat turun video daripada halaman ini
 #. text in the browser extension
 #. command in the browser's right-click menu on a link, picture, video or sound; keep the name DDownloader as it is
 #, machine
-extension	Download with DDM	Muat turun dengan DDM
+extension	Download with DDownloader	Muat turun dengan DDownloader
 #. text in the browser extension
 #. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the browser doesn't run the extension in private (incognito) windows
 #, machine
@@ -9163,7 +9163,7 @@ extension	Downloads go to another DDownloader	Muat turun pergi ke DDownloader la
 #, machine
 extension	Downloads go to the DDownloader at {address}.	Muat turun dihantar kepada DDownloader di {address}.
 #. text in the browser extension
-#. the toolbar button's status while downloads go to another DDM
+#. the toolbar button's status while downloads go to another DDownloader
 #, machine
 extension	Downloads go to {address}	Muat turun pergi ke {address}
 #. text in the browser extension
@@ -9313,9 +9313,9 @@ extension	Open DDownloader's Options	Buka Pilihan DDownloader
 #. text in the browser extension
 #. last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name DDownloader as it is
 #, machine
-extension	Open in DDM…	Buka dalam DDM…
+extension	Open in DDownloader…	Buka dalam DDownloader…
 #. text in the browser extension
-#. button: open the other DDM's address in a tab (to accept its certificate once)
+#. button: open the other DDownloader's address in a tab (to accept its certificate once)
 #, machine
 extension	Open it	Buka
 #. text in the browser extension
@@ -9347,11 +9347,11 @@ extension	Open the video's own page and try there	Buka halaman video itu sendiri
 #, machine
 extension	Original {type}	{type} asal
 #. text in the browser extension
-#. button: pair this browser with the other DDM using the code
+#. button: pair this browser with the other DDownloader using the code
 #, machine
 extension	Pair	Pasangkan
 #. text in the browser extension
-#. placeholder of the box for the 8-digit code the other DDM shows
+#. placeholder of the box for the 8-digit code the other DDownloader shows
 #, machine
 extension	Pairing code	Kod pasangan
 #. text in the browser extension
@@ -9407,23 +9407,23 @@ extension	Sends the files, links and videos you download in your browser to the 
 #. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name DDownloader as it is
 #, machine
-extension	Sent to DDM	Dihantar ke DDM
+extension	Sent to DDownloader	Dihantar ke DDownloader
 #. text in the browser extension
 #. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name DDownloader as it is
 #, machine
 extension	Something is blocking DDownloader	Sesuatu menyekat DDownloader
 #. text in the browser extension
-#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDM as it is
+#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDownloader as it is
 #, machine
-extension	Starting as soon as DDM is ready…	Bermula sebaik sahaja DDM sedia…
+extension	Starting as soon as DDownloader is ready…	Bermula sebaik sahaja DDownloader sedia…
 #. text in the browser extension
 #. a button in the extension's toolbar panel: opens the extension's status page
 #, machine
 extension	Status and help	Status dan bantuan
 #. text in the browser extension
-#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of DDownloader)
+#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDownloader as it is (the short name of DDownloader)
 #, machine
-extension	Support DDM	Sokong DDM
+extension	Support DDownloader	Sokong DDownloader
 #. text in the browser extension
 #. in the menu of qualities under the download button over a video: the user picked a quality from the list the page gave, and the app's own look-up of the video doesn't offer it, so nothing was downloaded; the app's list is shown under it
 #, machine
@@ -9453,7 +9453,7 @@ extension	The last download couldn't go to DDownloader	Muat turun terakhir tidak
 #, machine
 extension	The site sent too much sign-in data. Sign out of the site and back in, then try again.	Laman ini menghantar terlalu banyak data log masuk. Log keluar daripada laman dan log masuk semula, kemudian cuba lagi.
 #. text in the browser extension
-#. pairing failed: the other DDM shows no pairing code; Pair a device is its button
+#. pairing failed: the other DDownloader shows no pairing code; Pair a device is its button
 #, machine
 extension	There's no code to enter yet: click Pair a device there first.	Belum ada kod untuk dimasukkan: klik Pasangkan peranti di sana dahulu.
 #. text in the browser extension
@@ -9533,7 +9533,7 @@ extension	Wait a moment, then try again.	Tunggu sebentar, kemudian cuba lagi.
 #, machine
 extension	When it's off, downloads stay in the browser. The extension's button has the same switch.	Apabila dimatikan, muat turun kekal dalam pelayar. Butang sambungan mempunyai suis yang sama.
 #. text in the browser extension
-#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDM…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
+#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDownloader…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
 #, machine
 extension	Whole playlist…	Seluruh senarai main…
 #. text in the browser extension
@@ -9659,7 +9659,7 @@ key	Type a name	Taip nama
 key	Up / Down	Atas / Bawah
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	&About DDM	&Perihal DDM
+menu	&About DDownloader	&Perihal DDownloader
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Add new download	&Tambah muat turun baharu
@@ -9725,7 +9725,7 @@ menu	&Exit	&Keluar
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Import	&Import
 #. menu command in the main window
-#. View menu: submenu choosing how large DDM draws its windows and text (100 % to 200 %), as a browser's zoom
+#. View menu: submenu choosing how large DDownloader draws its windows and text (100 % to 200 %), as a browser's zoom
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Interface size	Saiz &antara muka
 #. menu command in the main window
@@ -9872,8 +9872,8 @@ menu	Adwaita	Adwaita
 #. View → Theme: a style theme's name (Windows 7's glassy look), a name: keep "Aero" as written
 menu	Aero	Aero
 #. menu command in the main window
-#. View → Draw with: a greyed note under the choices; the choice takes effect when DDM is started again
-menu	Applies the next time DDM starts	Digunakan pada kali berikutnya DDM dimulakan
+#. View → Draw with: a greyed note under the choices; the choice takes effect when DDownloader is started again
+menu	Applies the next time DDownloader starts	Digunakan pada kali berikutnya DDownloader dimulakan
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 menu	Aqua	Aqua
@@ -9949,7 +9949,7 @@ menu	Check for &updates...	Semak kemas &kini...
 #, machine
 menu	Choose c&olumns...	Pilih &lajur...
 #. menu command in the main window
-#. View → Theme: DDM's own look, the default (the classic download manager's layout, Windows 11's controls)
+#. View → Theme: DDownloader's own look, the default (the classic download manager's layout, Windows 11's controls)
 menu	Classic	Klasik
 #. menu command in the main window
 #. Downloads menu: removes the part files of downloads no longer in the list (left by a crash, a power cut, a removed download)
@@ -9976,11 +9976,11 @@ menu	Create new queue	Cipta baris gilir baharu
 menu	Cu&t	Po&tong
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	DDM &Home Page	&Halaman Utama DDM
+menu	DDownloader &Home Page	&Halaman Utama DDownloader
 #. menu command in the main window
 #. View menu: submenu with the notification-area (tray) icon's settings
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	DDM &tray icon	DDM &Ikon dulang
+menu	DDownloader &tray icon	DDownloader &Ikon dulang
 #. menu command in the main window; menu command in the Site grabber window (Tasks → Run site grabber)
 #. verb: deletes the category
 #. verb: deletes the queue
@@ -10009,7 +10009,7 @@ menu	Download in order	Muat turun mengikut tertib
 #, machine
 menu	Download with the browser	Muat turun dengan pelayar
 #. menu command in the main window
-#. View menu: submenu choosing what draws DDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
+#. View menu: submenu choosing what draws DDownloader's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
 menu	Draw with	Lukis dengan
 #. menu command in the main window
 #. verb: save the download list to a file
@@ -10094,20 +10094,20 @@ menu	Hide drop target	Sembunyikan sasaran lepas
 #. View → Theme: black and white with strong edges, for low vision
 menu	High contrast	Kontras tinggi
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDM's log
+#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDownloader's log
 menu	It couldn't start: the log says why	Ia tidak dapat dimulakan: log menyatakan sebabnya
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDM started again with OpenGL
+#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDownloader started again with OpenGL
 menu	Its first frame didn't show within 10 seconds	Bingkai pertamanya tidak muncul dalam 10 saat
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: DDM crashed or was closed while starting with it
+#. View → Draw with: a greyed note under "… didn't start here"; why: DDownloader crashed or was closed while starting with it
 menu	Its last start ended before its first frame	Permulaan terakhirnya berakhir sebelum bingkai pertamanya
 #. menu command in the main window
 #. right-click menu of a torrent watched without saving (Add torrent → Watch now): keep it as a normal download in its folder
 #, machine
 menu	Keep it	Simpan
 #. menu command in the main window
-#. Downloads → Speed Limiter, a check item: DDM yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
+#. Downloads → Speed Limiter, a check item: DDownloader yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
 #, machine
 menu	Leave room for other apps	Beri ruang untuk aplikasi lain
 #. menu command in the main window
@@ -10186,7 +10186,7 @@ menu	OpenGL	OpenGL
 #, machine
 menu	Other folder...	Folder lain...
 #. menu command in the main window
-#. Send to: the phones paired with DDM (Options → Remote), whose page offers the file to save
+#. Send to: the phones paired with DDownloader (Options → Remote), whose page offers the file to save
 #, machine
 menu	Phone	Telefon
 #. menu command in the main window
@@ -10278,13 +10278,13 @@ menu	Send to	Hantar ke
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Show &drop target	Tunjukkan sasaran &lepas
 #. menu command in the main window
-menu	Show DDM	Tunjukkan DDM
+menu	Show DDownloader	Tunjukkan DDownloader
 #. menu command in the main window
 #. right-click menu of a download: opens its progress window (or brings it back from the notification area)
 #, machine
 menu	Show progress	Tunjuk kemajuan
 #. menu command in the main window
-#. View → Tray icon: a check item; every running download's progress as one bar on DDM's taskbar button (Windows)
+#. View → Tray icon: a check item; every running download's progress as one bar on DDownloader's taskbar button (Windows)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Show progress on the &taskbar button	Tunjukkan kemajuan pada butang &bar tugas
@@ -10317,10 +10317,10 @@ menu	Stop converting and sending	Henti menukar dan menghantar
 #. menu command in the main window
 menu	Stop Download	Hentikan muat turun
 #. menu command in the main window
-#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDM as it is
+#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDownloader as it is
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Su&pport DDM	Sok&ong DDM
+menu	Su&pport DDownloader	Sok&ong DDownloader
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Tell a &friend	Beritahu &rakan
@@ -10333,7 +10333,7 @@ menu	The &theme's own icons	Ikon &tema sendiri
 #. View → Draw with: a greyed note under "… didn't start here"; why: the graphics card stopped working twice (a driver update or reset)
 menu	The graphics card was lost twice in 10 minutes	Kad grafik hilang dua kali dalam 10 minit
 #. menu command in the main window
-#. View menu: submenu choosing DDM's look (colours, sizes, icons): Classic, Native…
+#. View menu: submenu choosing DDownloader's look (colours, sizes, icons): Classic, Native…
 menu	Theme	Tema
 #. menu command in the main window
 #. noun: the toolbar (submenu of View with its settings)
@@ -10452,6 +10452,6 @@ update step	Download	Muat turun
 #, machine
 update step	Install	Pasang
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. a step of an update, shown in a row with the others: DDM closes and the new version starts
+#. a step of an update, shown in a row with the others: DDownloader closes and the new version starts
 #, machine
 update step	Restart	Mula semula

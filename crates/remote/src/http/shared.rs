@@ -1,4 +1,4 @@
-//! A link shared to DDM from another app on the phone (`/share`, which the page turns into
+//! A link shared to DDownloader from another app on the phone (`/share`, which the page turns into
 //! this request with the device's token): the address found in what was shared is added as
 //! the page's Add would add it. A video's page is downloaded in the quality the phone chose
 //! (or opens Download video on the computer); without one the app answers `{"video": true}`

@@ -140,7 +140,7 @@ pub(super) unsafe extern "system" fn icon_proc(
     }
 }
 
-/// Give `hwnd` (one of DDM's windows, on this thread) the app icon drawn for its title bar and its
+/// Give `hwnd` (one of DDownloader's windows, on this thread) the app icon drawn for its title bar and its
 /// taskbar button at its display's scale (16 and 32 pixels at 100 %, 24 and 48 at 150 %), and
 /// keep them: any icon it is given later, and a move to a display of another scale, keep the
 /// drawings made for the size. Without it Windows scales the 256-pixel picture winit and eframe

@@ -5,7 +5,7 @@
 // Clicking it has the app look the video up (an embedded player's own address, which yt-dlp
 // understands, with the video's own address when it has a plain one) and lists its qualities in a
 // menu over the page; the one picked downloads without the app's window. An app that can't look
-// up (an older one, another DDM chosen) opens its Download video window for this page instead,
+// up (an older one, another DDownloader chosen) opens its Download video window for this page instead,
 // as does the menu's last command. It can be dragged along the video's edge, and stays where
 // it was put on that site. Its menu hides it on this video, keeps it off the site (the app's
 // Options → General → Download panels lists those sites), or opens those settings. The app
@@ -122,7 +122,7 @@
   // The lookup the qualities menu is for (one at a time), until the menu closes.
   let job = null;
   // The lookup asked ahead of a click (askAhead), one at a time: {v, src, href, asked, key, at,
-  // promise, reply, token, taken}. `aheadOff`: no lookups here (an older app, another DDM): never
+  // promise, reply, token, taken}. `aheadOff`: no lookups here (an older app, another DDownloader): never
   // asked ahead again on this page. Never from a private window.
   let aheadJob = null;
   let aheadOff = false;
@@ -136,7 +136,7 @@
   // an answer asked ahead is taken (the app keeps a lookup ten minutes).
   const AHEAD_DWELL_MS = 800;
   const AHEAD_KEEP_MS = 9 * 60000;
-  // DDM too busy to ask ahead: asked again this much later, this many times at most.
+  // DDownloader too busy to ask ahead: asked again this much later, this many times at most.
   const AHEAD_RETRY_MS = 1200;
   const AHEAD_TRIES = 4;
   // A Short counts as watched (asksAhead's `settled`) once it has played this long.
@@ -551,7 +551,7 @@
   }
 
   // The click: the app looks the video up and its qualities open in a menu here. An app that can't
-  // (an older one, another DDM chosen) gets the click as it always was: its Download video window.
+  // (an older one, another DDownloader chosen) gets the click as it always was: its Download video window.
   async function download() {
     // The button again while its qualities are open: they close.
     if (menuOpen && panel === picks) return closeMenu();
@@ -705,7 +705,7 @@
       return send({ type: "hide-site" });
     }
     if (act === "settings") {
-      // Options open in DDM; when it can't be reached, the button says so (nothing opened).
+      // Options open in DDownloader; when it can't be reached, the button says so (nothing opened).
       const r = await send({ type: "options" });
       if (!r.ok && !r.gone && video) flash("err", t("video_failed"));
     }

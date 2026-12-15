@@ -8,12 +8,12 @@ pub struct Files {
     /// Saved this run, or found already there.
     pub done: u64,
     /// The files gallery-dl listed so far; None when it downloads them all itself without
-    /// listing them (started without DDM's engine, or a gallery-dl that can't list them).
+    /// listing them (started without DDownloader's engine, or a gallery-dl that can't list them).
     pub listed: Option<u64>,
     /// gallery-dl is still listing them.
     pub listing: bool,
     /// Of those listed, the files gallery-dl downloads itself (a video it hands to yt-dlp, a
-    /// text, a file DDM's engine was refused).
+    /// text, a file DDownloader's engine was refused).
     pub by_gallery_dl: u64,
 }
 
@@ -47,7 +47,7 @@ pub struct GalleryJob {
 
 impl GalleryJob {
     /// Download `url`'s files into `folder`, the gallery's own: listed by gallery-dl and
-    /// downloaded by DDM's `engine` (#769; its options' `speed_limit` is the whole gallery's),
+    /// downloaded by DDownloader's `engine` (#769; its options' `speed_limit` is the whole gallery's),
     /// those it can't download by gallery-dl, at most `ask.rate` bytes/s; without an engine,
     /// every file by gallery-dl, as before. The folder is made, and everything else that looks
     /// at the disk done, on the job's own thread (#743): the job runs from now.
@@ -124,7 +124,7 @@ impl GalleryJob {
         Ok(job)
     }
 
-    /// DDM's engine's part alone (#769), over files listed already as gallery-dl's listing gives
+    /// DDownloader's engine's part alone (#769), over files listed already as gallery-dl's listing gives
     /// them, with no gallery-dl to run: for the tests of what shows a gallery (the app's rows
     /// and progress window), which have none. A file left for gallery-dl stays undownloaded.
     #[doc(hidden)]
@@ -200,7 +200,7 @@ impl GalleryJob {
         self.shared.lock().unwrap().known.clone()
     }
 
-    /// Stop: each file DDM's engine was downloading keeps where it got to (its part file and
+    /// Stop: each file DDownloader's engine was downloading keeps where it got to (its part file and
     /// resume state: a start again continues it), gallery-dl ends with all it started; what was
     /// saved stays.
     pub fn stop(&self) {
@@ -220,7 +220,7 @@ impl GalleryJob {
         self.limit.get()
     }
 
-    /// gallery-dl downloads files itself now (all of them, or those DDM's engine left it): a new
+    /// gallery-dl downloads files itself now (all of them, or those DDownloader's engine left it): a new
     /// speed limit then takes starting it again (#708).
     pub fn helper_running(&self) -> bool {
         self.shared.lock().unwrap().helper

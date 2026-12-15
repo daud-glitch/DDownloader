@@ -1,10 +1,10 @@
 //! Updating in place (Help → Check for updates → Update now, and the window the automatic check
 //! opens): this copy's release file fetched and checked in the background (`mdm_tools::update`:
-//! DDM's engine, the release's signed checksum list), then put where this copy is on a thread of
+//! DDownloader's engine, the release's signed checksum list), then put where this copy is on a thread of
 //! its own ([`apply`]: by the kind of copy, each program it runs bounded), through the [`Phase`]s
 //! of a [`Job`] whose every wait has a bound and whose end the window says in plain words
 //! ([`Failure`]). Cancel stops it until the new files start going in ([`Phase::cancellable`]);
-//! from there it finishes, or puts every old file back. DDM closes for it and the new copy
+//! from there it finishes, or puts every old file back. DDownloader closes for it and the new copy
 //! takes over ([`restart`]).
 
 mod apply;
@@ -40,11 +40,11 @@ pub const LOCK_WAIT: Duration = Duration::from_secs(45);
 /// What follows once the file is in place.
 #[derive(Debug)]
 pub enum Next {
-    /// DDM closes once this has started: the new copy (or the setup, which starts it).
+    /// DDownloader closes once this has started: the new copy (or the setup, which starts it).
     /// Started by the window when it takes the result, so an update cancelled meanwhile starts
     /// nothing. Boxed: a Command is some 200 bytes, the other variant none.
     Restart(Box<Command>),
-    /// Handed to the system's package installer (a .deb or .rpm): DDM stays open.
+    /// Handed to the system's package installer (a .deb or .rpm): DDownloader stays open.
     Opened,
 }
 
@@ -111,11 +111,11 @@ pub enum Failure {
     /// The disk refused (another reason than room); the detail.
     Disk(String),
     /// The file doesn't match the release's signed checksum list, or the list isn't signed
-    /// by DDM's key.
+    /// by DDownloader's key.
     NotGenuine,
     /// The release lacks something (its file for this copy, the program in it); what.
     Incomplete(String),
-    /// This user may not change DDM's folder, and the system can't ask for the administrator.
+    /// This user may not change DDownloader's folder, and the system can't ask for the administrator.
     NoAccess(PathBuf),
     /// Another program kept a file open past the wait; nothing was changed.
     InUse(PathBuf),

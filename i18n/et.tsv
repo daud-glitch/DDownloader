@@ -15,7 +15,7 @@
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	Are you sure you want to delete {n} download from DDM list of downloads?|Are you sure you want to delete these {n} downloads from DDM list of downloads?	Kas olete kindel, et soovite kustutada {n} allalaadimise DDMi allalaadimiste loendist?|Kas olete kindel, et soovite kustutada need {n} allalaadimist DDMi allalaadimiste loendist?
+@plural	Are you sure you want to delete {n} download from DDownloader list of downloads?|Are you sure you want to delete these {n} downloads from DDownloader list of downloads?	Kas olete kindel, et soovite kustutada {n} allalaadimise DDownloaderi allalaadimiste loendist?|Kas olete kindel, et soovite kustutada need {n} allalaadimist DDownloaderi allalaadimiste loendist?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -106,7 +106,7 @@
 #, machine
 @plural	{n} download complete|{n} downloads complete	{n} allalaadimine lõpetatud|{n} allalaadimist lõpetatud
 #. count in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDM resumes after restarting; {n} how many
+#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDownloader resumes after restarting; {n} how many
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download will pause and resume after the restart.|{n} downloads will pause and resume after the restart.	{n} allalaadimine peatatakse ja jätkatakse pärast taaskäivitust.|{n} allalaadimist peatatakse ja jätkatakse pärast taaskäivitust.
@@ -247,7 +247,7 @@
 	"{what}" isn't an IP address.	"{what}" pole IP-aadress.
 #. message or event log entry in the main window
 #. View → Toolbar: the buttons' icons as glossy, shaded, colourful pictures
-#. View → Tray icon: DDM's icon in the notification area in full colour, the default (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area in full colour, the default (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&3D style	&3D-stiil
@@ -267,7 +267,7 @@
 #, machine
 	&Delete	&Kustuta
 #. message or event log entry in the main window
-#. View → Tray icon: DDM's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Flat style	&Lame stiil
@@ -286,7 +286,7 @@
 #, machine
 	&New queue	&Uus järjekord
 #. message or event log entry in the main window
-#. View → DDM tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
+#. View → DDownloader tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Notify when downloads complete	&Teavita allalaadimiste lõppemisest
@@ -359,13 +359,13 @@
 #, machine
 	<< Hide details	<< Peida üksikasjad
 #. text in the Options window
-#. Options → General → Customize DDM menu items: when the browsers' menus change
+#. Options → General → Customize DDownloader menu items: when the browsers' menus change
 #, machine
 	A browser changes its menu when you next switch to it.	Brauser muudab oma menüüd, kui sellele järgmine kord lülitud.
 #. text in network.rs
-#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDM holds its downloads to {speed}
+#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDownloader holds its downloads to {speed}
 #, machine
-	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDM leaves it room and downloads at {speed}. It takes everything back when the line is free.	Kõne, voogedastus või mäng kasutab sinu ühendust: selle viivitus kasvas {ms} ms võrra, seega jätab DDM sellele ruumi ja laadib alla kiirusega {speed}. Kui ühendus vabaneb, võtab DDM kõik tagasi.
+	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDownloader leaves it room and downloads at {speed}. It takes everything back when the line is free.	Kõne, voogedastus või mäng kasutab sinu ühendust: selle viivitus kasvas {ms} ms võrra, seega jätab DDownloader sellele ruumi ja laadib alla kiirusega {speed}. Kui ühendus vabaneb, võtab DDownloader kõik tagasi.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. a subscription's settings: the day after "Only after" can't be read
 #, machine
@@ -373,7 +373,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives DDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Debrid-teenus laadib failimajutusteenuse lingi alla teie enda tasulise kontoga ja annab DDM-ile otse lingi. Kasutage ainult oma kontot: konto või selle linkide jagamine rikub teenuste tingimusi ja võib viia konto peatamiseni. Allalaadimised, mille brauser on juba alustanud, jäävad samaks.
+	A debrid service downloads a file host's link with your own paid account and gives DDownloader a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Debrid-teenus laadib failimajutusteenuse lingi alla teie enda tasulise kontoga ja annab DDownloader-ile otse lingi. Kasutage ainult oma kontot: konto või selle linkide jagamine rikub teenuste tingimusi ja võib viia konto peatamiseni. Allalaadimised, mille brauser on juba alustanud, jäävad samaks.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -447,7 +447,7 @@
 #, machine
 	A single-file torrent keeps its name	Ühe failiga torrent säilitab oma nime
 #. text in the Add torrent window
-#. Add trackers: DDM never contacts a tracker on this computer or the local network
+#. Add trackers: DDownloader never contacts a tracker on this computer or the local network
 #, machine
 	A tracker on this computer or the local network is never contacted: {line}	Selles arvutis või kohalikus võrgus olevat jälgijat ei kontakteeruta kunagi: {line}
 #. text in a dialog box
@@ -529,7 +529,7 @@
 #, machine
 	Add browser	Lisa brauser
 #. text in the Options window
-#. Options → General: button that adds a browser (its program) to the browsers DDM takes downloads from
+#. Options → General: button that adds a browser (its program) to the browsers DDownloader takes downloads from
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Add browser...	Lisa brauser...
@@ -592,7 +592,7 @@
 #, machine
 	Add to queue:	Lisa järjekorda:
 #. button in the Options window
-#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDM's extension to the browsers installed
+#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDownloader's extension to the browsers installed
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Add to your browser...	Lisa brauserisse...
@@ -630,9 +630,9 @@
 #, machine
 	Added.	Lisatud.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link or .torrent file was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link or .torrent file was added; DDownloader reads the torrent's files first
 #, machine
-	Added. DDM is reading the torrent: it joins the list in a moment.	Lisatud. DDM loeb torrentit: see ilmub kohe loendisse.
+	Added. DDownloader is reading the torrent: it joins the list in a moment.	Lisatud. DDownloader loeb torrentit: see ilmub kohe loendisse.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. Subscriptions window, State column: a new item being added to the list
 #, machine
@@ -775,7 +775,7 @@
 #, machine
 	Already reported as issue #{number}: {title}	Juba teatatud probleemina #{number}: {title}
 #. checkbox in crashui.rs
-#. crash report window: checkbox; the .dmp file holds what DDM had in memory
+#. crash report window: checkbox; the .dmp file holds what DDownloader had in memory
 #, machine
 	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords	Manusta ka krahhiandmed (.dmp): need võivad sisaldada aadresse, küpsiseid ja paroole
 #. text in a dialog box
@@ -838,7 +838,7 @@
 #, machine
 	Anguilla	Anguilla
 #. text in network.rs
-#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDM leaves it room
+#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDownloader leaves it room
 #, machine
 	Another app needs the line	Teine rakendus vajab ühendust
 #. text in the Options window
@@ -921,7 +921,7 @@
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Are you sure you want to delete "{name}" from DDM list of downloads?	Kas olete kindel, et soovite kustutada „{name}“ DDMi allalaadimiste loendist?
+	Are you sure you want to delete "{name}" from DDownloader list of downloads?	Kas olete kindel, et soovite kustutada „{name}“ DDownloaderi allalaadimiste loendist?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -946,7 +946,7 @@
 #, machine
 	As the browser sends them: name=value; name2=value2	Nii, nagu brauser neid saadab: name=value; name2=value2
 #. option (radio button) in the Options window
-#. Options → Regional: dates and times written the way of DDM's language (the system's region's own way when that is in the same language)
+#. Options → Regional: dates and times written the way of DDownloader's language (the system's region's own way when that is in the same language)
 #, machine
 	As the language and the system's region write them	Nagu keel ja süsteemi piirkond need kirjutavad
 #. text in the theme picker (View → Theme → Choose a theme...)
@@ -965,7 +965,7 @@
 #, machine
 	Ask for the quality next time	Küsi kvaliteeti järgmisel korral
 #. text in the Options window
-#. Options → Downloads: checkbox; after Batch download (and lists of links), DDM asks which queue they go to
+#. Options → Downloads: checkbox; after Batch download (and lists of links), DDownloader asks which queue they go to
 #, machine
 	Ask for the queue after a batch download	Küsi järjekorda pärast partii allalaadimist
 #. checkbox in the Options window
@@ -976,7 +976,7 @@
 #, machine
 	Ask it with:	Küsi seda järgmiselt:
 #. text in the Options window
-#. Options → Downloads: what DDM does when an address already in the list is added again: ask each time
+#. Options → Downloads: what DDownloader does when an address already in the list is added again: ask each time
 #, machine
 	Ask what to do	Küsi, mida teha
 #. message or event log entry in the main window
@@ -1012,7 +1012,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	At {time}	Kell {time}
-#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Site grabber: a file type to collect
 #. Link grabber: a filter button: links to sound files (music)
 #. the DDownloader Player's right-click menu: the submenu of the video's sound tracks
@@ -1050,7 +1050,7 @@
 #, machine
 	Austria	Austria
 #. checkbox in the Options window; text in the Options window
-#. checkbox: the User-Agent is the default browser's, which DDM finds itself
+#. checkbox: the User-Agent is the default browser's, which DDownloader finds itself
 #, machine
 	Automatic	Automaatne
 #. text in remote.rs
@@ -1188,7 +1188,7 @@
 #, machine
 	Browser integration isn't set up on this computer, so no browser can reach DDownloader yet.	Brauseri integreerimine pole selles arvutis seadistatud, nii et ükski brauser ei saa veel rakendusega DDownloader ühendust luua.
 #. window title in the Options window
-#. window title: the commands DDM adds to the browsers' right-click menu
+#. window title: the commands DDownloader adds to the browsers' right-click menu
 #, machine
 	Browser menu items	Brauseri menüüelemendid
 #. page title in the Options window
@@ -1199,12 +1199,12 @@
 #. a country's name (where a download's server is)
 #, machine
 	Brunei	Brunei
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Buffering...	Puhverdamine...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video: {percent} of the wait done
 #, machine
 	Buffering... {percent}	Puhverdamine... {percent}
@@ -1267,9 +1267,9 @@
 #, machine
 	Can't be cancelled now.	Praegu ei saa tühistada.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the update's progress once Cancel is greyed out: DDM closes and starts again by itself
+#. Check for updates, under the update's progress once Cancel is greyed out: DDownloader closes and starts again by itself
 #, machine
-	Can't be cancelled now. DDM restarts when done.	Praegu ei saa tühistada. DDM käivitub lõpus uuesti.
+	Can't be cancelled now. DDownloader restarts when done.	Praegu ei saa tühistada. DDownloader käivitub lõpus uuesti.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1352,7 +1352,7 @@
 #. link after "Windows' power options don't allow wake timers": opens Power Options' advanced settings, where it can be changed
 #, machine
 	Change	Muuda
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the video's chapters
 #, machine
 	Chapters	Peatükid
@@ -1386,7 +1386,7 @@
 #, machine
 	Check for updates	Otsi värskendusi
 #. checkbox in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. check box in the update window: look for a new version every time DDM starts
+#. check box in the update window: look for a new version every time DDownloader starts
 #, machine
 	Check for updates at every start	Kontrolli värskendusi igal käivitamisel
 #. button in the Subscriptions window (Tasks → Subscriptions...)
@@ -1398,9 +1398,9 @@
 #, machine
 	Check on VirusTotal	Kontrolli VirusTotalis
 #. text in the Options window
-#. tooltip of the close-setting: checked keeps DDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+#. tooltip of the close-setting: checked keeps DDownloader running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps DDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDM	Kui märkeruut on valitud, jääb DDM akna sulgemisel tööle: see peidetakse teavitusalale, kui see on saadaval, või minimeeritakse muul juhul tegumiribale ning allalaadimised jätkuvad; märkeruudu tühistamisel DDM sulgub.
+	Checked, closing the window keeps DDownloader running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDownloader	Kui märkeruut on valitud, jääb DDownloader akna sulgemisel tööle: see peidetakse teavitusalale, kui see on saadaval, või minimeeritakse muul juhul tegumiribale ning allalaadimised jätkuvad; märkeruudu tühistamisel DDownloader sulgub.
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -1438,7 +1438,7 @@
 #, machine
 	Checking {percent}	Kontrollin {percent}
 #. text in the Checksum window; text in a dialog box; text in safety.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the Link grabber window
-#. Download File Info, where the file's size will show: DDM is asking the server for the file's name and size (short: the column is about 90 pixels wide)
+#. Download File Info, where the file's size will show: DDownloader is asking the server for the file's name and size (short: the column is about 90 pixels wide)
 #. File Properties → Safety, while the finished file is being looked at
 #. Subscriptions window, Last check column: being checked now
 #. the trailing ... means it is still going on: keep it
@@ -1487,7 +1487,7 @@
 #, machine
 	Choose how far to follow links and which files to collect.	Vali, kui kaugele linke järgida ja milliseid faile koguda.
 #. text in remote.rs
-#. remote control page (on a phone): the video's quality is chosen in DDM's Download video window on the computer
+#. remote control page (on a phone): the video's quality is chosen in DDownloader's Download video window on the computer
 #, machine
 	Choose on the computer	Vali arvutis
 #. text in the Options window
@@ -1542,7 +1542,7 @@
 #, machine
 	Client	Klient
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Clock off by {n} min	Kell nihkes {n} min
@@ -1591,7 +1591,7 @@
 #, machine
 	Code:	Kood:
 #. button in the Options window
-#. Options → Remote → Pair with DDM: button: the other computer shows another code (stops this pairing)
+#. Options → Remote → Pair with DDownloader: button: the other computer shows another code (stops this pairing)
 #, machine
 	Codes differ	Koodid erinevad
 #. checkbox in the Site grabber window (Tasks → Run site grabber)
@@ -1660,7 +1660,7 @@
 #, machine
 	Congo	Kongo
 #. text in the Options window
-#. Options → Remote → Pair with DDM: connecting to the computer picked; {device} = its name
+#. Options → Remote → Pair with DDownloader: connecting to the computer picked; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connecting to {device}...	Ühendamine seadmega {device}...
@@ -1806,7 +1806,7 @@
 #, machine
 	Couldn't move it: {error}	Ei saanud teisaldada: {error}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: the server's answer wasn't what DDM expects
+#. Check for updates: why it couldn't check: the server's answer wasn't what DDownloader expects
 #, machine
 	Couldn't read the update server's answer.	Värskendusserveri vastust ei saanud lugeda.
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
@@ -1899,18 +1899,18 @@
 #, machine
 	DDownloader can't open its window: this system lacks {libraries}.	DDownloader ei saa oma akent avada: selles süsteemis puuduvad {libraries}.
 #. text in crashui.rs
-#. crash report window heading: DDM crashed and is gone
+#. crash report window heading: DDownloader crashed and is gone
 #, machine
 	DDownloader closed unexpectedly	DDownloader sulgus ootamatult
 #. text in crashui.rs
 #, machine
 	DDownloader crash report	DDownloader krahhiaruanne
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
 #, machine
 	DDownloader downloads this file in order while you watch or listen.	DDownloader laadib selle faili alla järjest, kui seda vaadatakse või kuulatakse.
 #. text in crashui.rs
-#. crash report window heading: an internal error, DDM still running
+#. crash report window heading: an internal error, DDownloader still running
 #, machine
 	DDownloader hit an internal error	DDownloaderil ilmnes sisemine viga
 #. text in wake.rs
@@ -1919,7 +1919,7 @@
 #, machine
 	DDownloader is running the queue "{queue}"	DDownloader käitab järjekorda „{queue}”
 #. text in crashui.rs
-#. crash report window heading: DDM's window doesn't answer (frozen)
+#. crash report window heading: DDownloader's window doesn't answer (frozen)
 #, machine
 	DDownloader stopped responding	DDownloader lakkas vastamast
 #. text in crashui.rs
@@ -1931,7 +1931,7 @@
 #, machine
 	DDownloader {version} is available	DDownloader {version} on saadaval
 #. text in helpers.rs
-#. Video helpers: {version} = the version of DDM's own copy
+#. Video helpers: {version} = the version of DDownloader's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	DDownloader's own copy, version {version}	DDownloader oma koopia, versioon {version}
@@ -1939,11 +1939,11 @@
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
 	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	DDownloader-i X11-aken vajab {libraries}, mis selles süsteemis puuduvad: see avaneb Waylandis, kus menüüd võivad avaneda oma pealkirjadest eemal.
-#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Archives: group box title: DDM's own video and sound player
+#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Archives: group box title: DDownloader's own video and sound player
 #, machine
 	DDownloader Player	DDownloader Player
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it couldn't be installed, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -1972,99 +1972,99 @@
 	Day, month, year	Päev, kuu, aasta
 #. text in gallerydlg.rs
 #, machine
-	DDM can download this gallery's files.	DDM saab selle galerii failid alla laadida.
+	DDownloader can download this gallery's files.	DDownloader saab selle galerii failid alla laadida.
 #. text in the Options window
 #. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
 #, machine
-	DDM can't be reached on the network now: Options → Remote says why.	DDM-i ei saa praegu võrgus kätte: valikud → Kaugjuhtimine ütleb miks.
+	DDownloader can't be reached on the network now: Options → Remote says why.	DDownloader-i ei saa praegu võrgus kätte: valikud → Kaugjuhtimine ütleb miks.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {folder} is DDM's folder, like "C:\\Program Files\\DDownloader"
+#. Update now failed (headline); {folder} is DDownloader's folder, like "C:\\Program Files\\DDownloader"
 #, machine
-	DDM can't change its folder ({folder}).	DDM ei saa oma kausta ({folder}) muuta.
+	DDownloader can't change its folder ({folder}).	DDownloader ei saa oma kausta ({folder}) muuta.
 #. text in gallerydlg.rs
 #, machine
-	DDM can't read this address as a gallery. Add it as a file instead (Add URL).	DDM ei saa seda aadressi galeriina lugeda. Lisa see hoopis failina (Lisa URL).
+	DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).	DDownloader ei saa seda aadressi galeriina lugeda. Lisa see hoopis failina (Lisa URL).
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
-	DDM can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	DDM ei saa lugeda brauseri {browser} küpsiseid, kui {browser} on avatud. Sulge {browser} ja otsi leht uuesti või vali Firefox valikus Valikud → Saitide sisselogimised.
+	DDownloader can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	DDownloader ei saa lugeda brauseri {browser} küpsiseid, kui {browser} on avatud. Sulge {browser} ja otsi leht uuesti või vali Firefox valikus Valikud → Saitide sisselogimised.
 #. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one DDM downloads (not http, https, ftp or magnet)
+#. remote control page (on a phone): the address typed isn't one DDownloader downloads (not http, https, ftp or magnet)
 #, machine
-	DDM cannot download this address.	DDM ei saa seda aadressi alla laadida.
+	DDownloader cannot download this address.	DDownloader ei saa seda aadressi alla laadida.
 #. text in remote.rs
 #. remote control page (on a phone): adding a download failed
 #, machine
-	DDM could not add it.	DDM ei saanud seda lisada.
+	DDownloader could not add it.	DDownloader ei saanud seda lisada.
 #. text in remote.rs
 #. remote control page (on a phone): an action failed
 #, machine
-	DDM could not do it.	DDM ei saanud seda teha.
+	DDownloader could not do it.	DDownloader ei saanud seda teha.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates: headline when the check got no answer (the reason under it)
 #, machine
-	DDM couldn't check for updates	DDM ei saanud värskendusi kontrollida
+	DDownloader couldn't check for updates	DDownloader ei saanud värskendusi kontrollida
 #. text in the Download video window
 #. the Download video window (Linux, macOS): the key to the browser's cookies is in the system's keyring (GNOME Keyring, KWallet, the macOS keychain), which didn't give it; {browser} = its name
 #, machine
-	DDM couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDM ei saanud brauseri {browser} küpsiste võtit süsteemi võtmehoidlast. Eemalda võtmehoidla lukustus ja otsi leht uuesti.
+	DDownloader couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDownloader ei saanud brauseri {browser} küpsiste võtit süsteemi võtmehoidlast. Eemalda võtmehoidla lukustus ja otsi leht uuesti.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options; {browser} = its name, {error} = yt-dlp's words
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	DDM couldn't read {browser}'s cookies: {error}	DDM ei saanud brauseri {browser} küpsiseid lugeda: {error}
+	DDownloader couldn't read {browser}'s cookies: {error}	DDownloader ei saanud brauseri {browser} küpsiseid lugeda: {error}
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached while pairing
+#. remote control page (on a phone): DDownloader can't be reached while pairing
 #, machine
-	DDM does not answer. Check that it is running and on the same network.	DDM ei vasta. Kontrollige, kas see töötab ja on samas võrgus.
+	DDownloader does not answer. Check that it is running and on the same network.	DDownloader ei vasta. Kontrollige, kas see töötab ja on samas võrgus.
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached now; the page keeps trying by itself
+#. remote control page (on a phone): DDownloader can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
 #, machine
-	DDM does not answer. Trying again...	DDM ei vasta. Proovin uuesti...
+	DDownloader does not answer. Trying again...	DDownloader ei vasta. Proovin uuesti...
 #. text in the Download video window
 #. the Download video window: the browser chosen in Options has no cookies on this computer (not installed, or another profile); {browser} = its name
 #, machine
-	DDM found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDM ei leidnud sellest arvutist brauseri {browser} küpsiseid. Kontrolli brauserit ja selle profiili valikus Valikud → Saitide sisselogimised.
+	DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDownloader ei leidnud sellest arvutist brauseri {browser} küpsiseid. Kontrolli brauserit ja selle profiili valikus Valikud → Saitide sisselogimised.
 #. text in remote.rs
-#. remote control page (on a phone): what was shared holds no address DDM downloads
+#. remote control page (on a phone): what was shared holds no address DDownloader downloads
 #, machine
-	DDM found no link in what was shared.	DDM ei leidnud jagatud sisust ühtegi linki.
+	DDownloader found no link in what was shared.	DDownloader ei leidnud jagatud sisust ühtegi linki.
 #. text in remote.rs
-#. remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): DDownloader is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	DDM is in this phone's share menu: in any app, tap Share, then DDownloader.	DDM on selle telefoni jagamismenüüs: puuduta mis tahes rakenduses valikut Jaga ja seejärel DDownloader.
+	DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.	DDownloader on selle telefoni jagamismenüüs: puuduta mis tahes rakenduses valikut Jaga ja seejärel DDownloader.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link shared was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link shared was added; DDownloader reads the torrent's files first
 #, machine
-	DDM is reading the torrent: it joins the list in a moment.	DDM loeb torrentit: see lisandub varsti loendisse.
+	DDownloader is reading the torrent: it joins the list in a moment.	DDownloader loeb torrentit: see lisandub varsti loendisse.
 #. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in DDM; "Pair a device" is DDM's button
+#. remote control page (on a phone): no pairing code is shown in DDownloader; "Pair a device" is DDownloader's button
 #, machine
-	DDM shows no code now. Click Pair a device there first.	DDM ei näita praegu koodi. Klõpsake seal esmalt nuppu „Paarita seade“.
+	DDownloader shows no code now. Click Pair a device there first.	DDownloader ei näita praegu koodi. Klõpsake seal esmalt nuppu „Paarita seade“.
 #. text in extension.rs
 #. a check of Test browser integration: Options → General → Take downloads from web browsers is ticked
 #, machine
-	DDM takes downloads from web browsers	DDM võtab allalaadimised veebibrauseritest
+	DDownloader takes downloads from web browsers	DDownloader võtab allalaadimised veebibrauseritest
 #. message or event log entry in the main window
 #. the kind of file View → Theme → Export this theme writes
 #, machine
-	DDM themes	DDM-i teemad
+	DDownloader themes	DDownloader-i teemad
 #. text in a dialog box
 #, machine
-	DDM watches the line's delay while it downloads	DDM jälgib allalaadimise ajal ühenduse viivitust
+	DDownloader watches the line's delay while it downloads	DDownloader jälgib allalaadimise ajal ühenduse viivitust
 #. text in remote.rs
 #. remote control page (on a phone): after "Ask for the quality next time"
 #, machine
-	DDM will ask for the quality of the next video.	DDM küsib järgmise video kvaliteeti.
+	DDownloader will ask for the quality of the next video.	DDownloader küsib järgmise video kvaliteeti.
 #. text in the Options window
-#. Options → General: label before Edit...: which of DDM's commands the browsers' right-click menu shows
+#. Options → General: label before Edit...: which of DDownloader's commands the browsers' right-click menu shows
 #, machine
-	DDM's commands in the browsers' right-click menu	DDM-i käsud brauserite kontekstimenüüs
+	DDownloader's commands in the browsers' right-click menu	DDownloader-i käsud brauserite kontekstimenüüs
 #. text in the Options window
-#. Options → General: label before Edit...: DDM's download button over videos and sound players in web pages
+#. Options → General: label before Edit...: DDownloader's download button over videos and sound players in web pages
 #, machine
-	DDM's download button over videos in browsers	DDM-i allalaadimisnupp videote kohal brauserites
+	DDownloader's download button over videos in browsers	DDownloader-i allalaadimisnupp videote kohal brauserites
 #. page title in the Options window
 #, machine
 	Debrid service accounts	Debrid-teenuse kontod
@@ -2261,17 +2261,17 @@
 #, machine
 	Download all	Laadi kõik alla
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all images with DDM	Laadi kõik pildid alla rakendusega DDM
+	Download all images with DDownloader	Laadi kõik pildid alla rakendusega DDownloader
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all links with DDM	Laadi kõik lingid alla rakendusega DDM
+	Download all links with DDownloader	Laadi kõik lingid alla rakendusega DDownloader
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all videos and audio with DDM	Laadi kõik videod ja heli alla rakendusega DDM
+	Download all videos and audio with DDownloader	Laadi kõik videod ja heli alla rakendusega DDownloader
 #. button in network.rs; text in network.rs
 #. button: start a download that waits for the network (metered, cheap hours, a cap) now
 #, machine
@@ -2328,9 +2328,9 @@
 #, machine
 	Download selected	Laadi valitud alla
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on selected text (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on selected text (as the browser extension names it)
 #, machine
-	Download selected links with DDM	Laadi valitud lingid alla rakendusega DDM
+	Download selected links with DDownloader	Laadi valitud lingid alla rakendusega DDownloader
 #. text in a download's progress window
 #. tab title: how the download is going
 #, machine
@@ -2351,9 +2351,9 @@
 #, machine
 	Download video from a page	Laadi video lehelt alla
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
 #, machine
-	Download with DDM	Laadi alla rakendusega DDM
+	Download with DDownloader	Laadi alla rakendusega DDownloader
 #. text in a download's progress window
 #. button of a download the site's bot check (Cloudflare) refused: open its address in the web browser, which downloads the file itself (and keeps it); the same words as the right-click item
 #, machine
@@ -2389,10 +2389,10 @@
 #, machine
 	Downloading and verifying the gallery helper...	Galeriiabiprogrammi allalaadimine ja kontrollimine...
 #. text in helpers.rs
-#. Video helpers: DDM's own yt-dlp is being downloaded
+#. Video helpers: DDownloader's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading DDM's own copy...	Laadin alla DDM-i enda koopiat...
+	Downloading DDownloader's own copy...	Laadin alla DDownloader-i enda koopiat...
 #. text in gallerydlg.rs
 #. in Download a gallery, before gallery-dl is installed
 #, machine
@@ -2418,9 +2418,9 @@
 #, machine
 	Downloads	Allalaadimised
 #. page title in the Options window
-#. Options → File types: the page's title: which downloads DDM takes from the browsers
+#. Options → File types: the page's title: which downloads DDownloader takes from the browsers
 #, machine
-	Downloads DDM takes	Allalaadimised, mille DDM üle võtab
+	Downloads DDownloader takes	Allalaadimised, mille DDownloader üle võtab
 #. text in the tray icon's menu
 #. tray menu: a submenu of the downloads now running; choosing one shows its progress window
 #, machine
@@ -2523,11 +2523,11 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDM removes leftover part files by itself (see the Downloads menu).	Tühi: iga allalaadimine kirjutatakse oma faili kõrval olevasse pooleliolevasse faili, mis\nsaab valmides failiks. Siin määratud kaust hoiab pooleliolevaid faile selle asemel.\nDDM eemaldab järelejäänud pooleliolevad failid ise (vt menüüd Allalaadimised).
+	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDownloader removes leftover part files by itself (see the Downloads menu).	Tühi: iga allalaadimine kirjutatakse oma faili kõrval olevasse pooleliolevasse faili, mis\nsaab valmides failiks. Siin määratud kaust hoiab pooleliolevaid faile selle asemel.\nDDownloader eemaldab järelejäänud pooleliolevad failid ise (vt menüüd Allalaadimised).
 #. text in crashui.rs
-#. crash report window button: end the frozen DDM and start it again
+#. crash report window button: end the frozen DDownloader and start it again
 #, machine
-	End and restart DDM	Lõpeta ja taaskäivita DDM
+	End and restart DDownloader	Lõpeta ja taaskäivita DDownloader
 #. text in a download's progress window
 #. checkbox (progress window's When done tab, the Scheduler): end the dial-up connection once the download or the queue is done
 #, machine
@@ -2863,7 +2863,7 @@
 #. window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the DDownloader Player)
 #, machine
 	Find subtitles	Otsi subtiitreid
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -2880,7 +2880,7 @@
 #, machine
 	Finding subtitles...	Subtiitrite otsimine...
 #. text in a download's progress window
-#. progress window, a gallery's line: DDM is finding the files the gallery holds, which it then downloads
+#. progress window, a gallery's line: DDownloader is finding the files the gallery holds, which it then downloads
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Finding the gallery's files...	Galerii failide otsimine...
@@ -2907,9 +2907,9 @@
 #, machine
 	First file:	Esimene fail:
 #. text in remote.rs
-#. remote control page (on an Android phone): before the steps installing DDM's certificate
+#. remote control page (on an Android phone): before the steps installing DDownloader's certificate
 #, machine
-	First, let this phone trust your DDM (once):	Kõigepealt luba sellel telefonil oma DDM-i usaldada (ainult üks kord):
+	First, let this phone trust your DDownloader (once):	Kõigepealt luba sellel telefonil oma DDownloader-i usaldada (ainult üks kord):
 #. text in the Download video window
 #. a note in Download video while FLAC is chosen: FLAC keeps the site's (already lossy) sound exactly, it can't make it better, the file is only bigger
 #, machine
@@ -2934,7 +2934,7 @@
 #, machine
 	For example:  {address}	Näiteks: {address}
 #. text in the Add torrent window
-#. Torrent settings, under the switch that makes DDM open magnet links and .torrent files (macOS, Linux)
+#. Torrent settings, under the switch that makes DDownloader open magnet links and .torrent files (macOS, Linux)
 #, machine
 	For your account only. Another app set as the default stays first.	Ainult teie konto jaoks. Teine vaikerakendus jääb esimeseks.
 #. text in the Add torrent window
@@ -2945,7 +2945,7 @@
 #, machine
 	Forget every statistic counted so far? This can't be undone.	Kas soovite kogu seni loendatud statistika unustada? Seda ei saa tagasi võtta.
 #. text in remote.rs
-#. remote control page (on a phone): menu command: unpair this phone or computer from DDM
+#. remote control page (on a phone): menu command: unpair this phone or computer from DDownloader
 #, machine
 	Forget this device	Unusta see seade
 #. text in remote.rs
@@ -3037,7 +3037,7 @@
 #, machine
 	from the command line	käsurealt
 #. text in a download's progress window
-#. a connection's state when it receives from another computer's DDM on the home network (LAN Boost): {device} = that computer's name
+#. a connection's state when it receives from another computer's DDownloader on the home network (LAN Boost): {device} = that computer's name
 #, machine
 	From {device}	Seadmest {device}
 #. text in a download's progress window
@@ -3053,7 +3053,7 @@
 #. text in the Batch download window
 #, machine
 	From:	Alates:
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the video fills the screen (ticked while it does)
 #, machine
 	Full screen	Täisekraan
@@ -3103,14 +3103,14 @@
 #, machine
 	Get a key	Hangi võti
 #. text in remote.rs
-#. remote control page (on a phone): button: download DDM's own certificate (to install it on the phone)
+#. remote control page (on a phone): button: download DDownloader's own certificate (to install it on the phone)
 #, machine
-	Get DDM's certificate	Hangi DDM-i sertifikaat
+	Get DDownloader's certificate	Hangi DDownloader-i sertifikaat
 #. button in the Options window
 #, machine
 	Get System	Hangi süsteem
 #. text in after.rs; text in autohelpers.rs; text in the Download video window
-#. Download video, while DDM gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
+#. Download video, while DDownloader gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Getting ready...	Ettevalmistamine...
@@ -3132,7 +3132,7 @@
 #, machine
 	Gibraltar	Gibraltar
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: GitHub (where DDM's releases are) refuses too many checks from one network for a while
+#. Check for updates: why it couldn't check: GitHub (where DDownloader's releases are) refuses too many checks from one network for a while
 #, machine
 	The update server is limiting checks right now. Try again in an hour.	GitHub piirab praegu kontrollimisi. Proovi tunni aja pärast uuesti.
 #. checkbox in the Options window
@@ -3230,11 +3230,11 @@
 #, machine
 	Help	Abi
 #. window title in helpers.rs
-#. window title: where DDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
+#. window title: where DDownloader takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
 #, machine
 	Helpers	Abiprogrammid
 #. button in gallerydlg.rs; button in the Download video window
-#. button in Download video: where DDM takes yt-dlp and ffmpeg from
+#. button in Download video: where DDownloader takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Helpers...	Abiprogrammid...
@@ -3272,7 +3272,7 @@
 #, machine
 	Hindi	Hindi
 #. text in the Options window
-#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDM download a clicked link whatever its type, as the browser's right-click command "Download with DDM" does
+#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDownloader download a clicked link whatever its type, as the browser's right-click command "Download with DDownloader" does
 #, machine
 	Hold these keys while clicking a link to have DDownloader download it, whatever its type:	Hoia lingil klõpsates neid klahve all, et DDownloader selle tüübist olenemata alla laadiks:
 #. text in the Options window
@@ -3367,11 +3367,11 @@
 #, machine
 	In its details, turn on Show in Share Sheet, and name it DDownloader.	Lülita selle üksikasjades sisse suvand Kuva jagamislehel ja pane sellele nimeks DDownloader.
 #. text in remote.rs
-#. remote control page (on an iPhone): making a Shortcut that sends links to DDM; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
+#. remote control page (on an iPhone): making a Shortcut that sends links to DDownloader; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
 #, machine
 	In Shortcuts, make a shortcut with the action Open URLs, set to this address followed by Shortcut Input:	Loo rakenduses Otseteed otsetee toiminguga Ava URL-id, mille väärtuseks on see aadress, millele järgneb Otsetee sisend:
 #. text in remote.rs
-#. remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
+#. remote control page (on an Android phone that trusts DDownloader): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
 #, machine
 	In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.	Puuduta brauseri menüüs valikut Installi rakendus (või Lisa avakuvale). Seejärel puuduta mis tahes rakenduses valikut Jaga ja siis DDownloader.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -3385,7 +3385,7 @@
 #, machine
 	In the list	Loendis
 #. text in the Options window
-#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDM never unlocks it
+#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDownloader never unlocks it
 #, machine
 	in the locked keyring	lukustatud võtmehoidjas
 #. text in standard windows
@@ -3412,7 +3412,7 @@
 #, machine
 	Info hash	Info räsi
 #. text in remote.rs
-#. remote control page (on a phone): button: install DDM's page as an app on the phone
+#. remote control page (on a phone): button: install DDownloader's page as an app on the phone
 #, machine
 	Install	Paigalda
 #. text in extracting archives (a download's log, the Archive password window)
@@ -3420,21 +3420,21 @@
 #, machine
 	Install 7-Zip (free), then right-click the download and choose Extract.	Installi 7-Zip (tasuta), seejärel tee allalaadimisel paremklõps ja vali „Paki lahti”.
 #. checkbox in the Options window
-#. Options → Archives → DDownloader Player: checkbox; DDM installs its player by itself and keeps it up to date
+#. Options → Archives → DDownloader Player: checkbox; DDownloader installs its player by itself and keeps it up to date
 #, machine
 	Install and keep up to date	Paigalda ja hoia ajakohasena
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
 #, machine
 	Install DDownloader Player to play this.	Selle esitamiseks paigalda DDownloader Player.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
 #, machine
 	Install DDownloader Player to play this. Your system asks for your password.	Selle esitamiseks paigalda DDownloader Player. Süsteem küsib sinu parooli.
 #. text in remote.rs
-#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): the phone offers to install DDownloader's page as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.	Paigalda DDM sellesse telefoni. Seejärel puuduta mis tahes rakenduses valikut Jaga ja siis DDownloader.
+	Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.	Paigalda DDownloader sellesse telefoni. Seejärel puuduta mis tahes rakenduses valikut Jaga ja siis DDownloader.
 #. link (opens a web page) in extension.rs
 #. link in the browser extension's window: the tutorial that adds it without the browser's store
 #, machine
@@ -3443,23 +3443,23 @@
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
 	Install it from Download page.	Paigalda see lehelt Allalaadimise leht.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
 #, machine
 	Install it with Homebrew (brew install mpv), then press Play again.	Paigalda see Homebrewiga (brew install mpv) ja vajuta uuesti nuppu Esita.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. the DDownloader Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window on Linux when DDownloader can't install the system's package itself: "mpv" is the package's name, not translated
 #, machine
 	Install the "mpv" package, then press Play again.	Paigalda pakett „mpv” ja vajuta uuesti nuppu Esita.
 #. button in gallerydlg.rs
-#. button in Download a gallery: download and install the free helper program DDM lists a gallery's files with
+#. button in Download a gallery: download and install the free helper program DDownloader lists a gallery's files with
 #, machine
 	Install the gallery helper	Installi galeriiabiprogramm
 #. text in unix.rs
-#. Linux, after a missing library's name, on a distribution DDM doesn't know
+#. Linux, after a missing library's name, on a distribution DDownloader doesn't know
 #, machine
 	Install what's missing from your distribution's packages.	Installige puuduv oma distributsiooni pakettidest.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window while it is installed; a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -3535,11 +3535,11 @@
 #. text in network.rs
 #. "Why is it slow?" when nothing slows it; {speed} its speed
 #, machine
-	It gets {speed}. Your line, the server and DDM all have room.	See saab {speed}. Sinu ühendusel, serveril ja DDM-il on kõigil ruumi.
+	It gets {speed}. Your line, the server and DDownloader all have room.	See saab {speed}. Sinu ühendusel, serveril ja DDownloader-il on kõigil ruumi.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared while DDM can't be reached (the phone away from home)
+#. remote control page (on a phone): a link shared while DDownloader can't be reached (the phone away from home)
 #, machine
-	It goes to DDM as soon as this phone is on the same network as the computer.	See saadetakse DDM-ile kohe, kui telefon on arvutiga samas võrgus.
+	It goes to DDownloader as soon as this phone is on the same network as the computer.	See saadetakse DDownloader-ile kohe, kui telefon on arvutiga samas võrgus.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -3555,7 +3555,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive DDM extracts	see pole arhiiv, mida DDM lahti pakib
+	it is not an archive DDownloader extracts	see pole arhiiv, mida DDownloader lahti pakib
 #. text in network.rs
 #. "Why is it slow?" headline
 #, machine
@@ -3676,7 +3676,7 @@
 #, machine
 	Keep it	Säilita see
 #. text in the Options window
-#. checkbox: closing keeps DDM running, in the notification area when available or else the taskbar, instead of quitting
+#. checkbox: closing keeps DDownloader running, in the notification area when available or else the taskbar, instead of quitting
 #, machine
 	Keep running when closing the window	Jäta akna sulgemisel tööle
 #. checkbox in the Add torrent window
@@ -3706,7 +3706,7 @@
 #. event log entry: a torrent watched without saving was kept (Keep it): it becomes a normal download in the usual folder
 #, machine
 	Kept	Säilitatud
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown on the DDownloader Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
 #, machine
 	Kept in your downloads	Säilitatud sinu allalaadimiste hulgas
@@ -3718,13 +3718,13 @@
 #, machine
 	Keyboard shortcuts	Kiirklahvid
 #. window title in the Options window
-#. window title: the keys that force or prevent downloading with DDM
+#. window title: the keys that force or prevent downloading with DDownloader
 #, machine
 	Keys	Klahvid
 #. text in the Options window
-#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDM download it
+#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDownloader download it
 #, machine
-	Keys that leave a link to the browser, or give it to DDM	Klahvid, mis jätavad lingi brauserile või annavad selle DDM-ile
+	Keys that leave a link to the browser, or give it to DDownloader	Klahvid, mis jätavad lingi brauserile või annavad selle DDownloader-ile
 #. button in the Options window
 #. the trailing ... means it opens a window: keep it
 #, machine
@@ -3754,13 +3754,13 @@
 #, machine
 	L&ine style	&Joonstiil
 #. text in the Options window
-#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDM as they are
+#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost is on: only your paired DDMs can reach DDM.	LAN Boost on sees: DDM-ile pääsevad ligi ainult sinu seotud DDM-id.
+	LAN Boost is on: only your paired DDownloader apps can reach DDownloader.	LAN Boost on sees: DDownloader-ile pääsevad ligi ainult sinu seotud DDownloader-id.
 #. text in the Options window
-#. Options → Remote check box (off by default): LAN Boost, other computers' DDMs on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDM as they are
+#. Options → Remote check box (off by default): LAN Boost, other computers' DDownloader apps on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost: share downloads with your other DDMs	LAN Boost: jaga allalaadimisi oma teiste DDM-idega
+	LAN Boost: share downloads with your other DDownloader apps	LAN Boost: jaga allalaadimisi oma teiste DDownloader-idega
 #. text in langpick.rs; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title (the interface language)
 #. Find subtitles window: label before the drop-down of the subtitles' language
@@ -3779,7 +3779,7 @@
 #, machine
 	Larger than (KB):	Suurem kui (KB):
 #. message or event log entry in the main window
-#. RSS: a feed bigger than DDM reads (5 MB)
+#. RSS: a feed bigger than DDownloader reads (5 MB)
 #, machine
 	larger than a feed can be	suurem kui voog saab olla
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -3790,7 +3790,7 @@
 #, machine
 	Last file:	Viimane fail:
 #. text in the Options window
-#. column title: when the device last reached DDM
+#. column title: when the device last reached DDownloader
 #, machine
 	Last seen	Viimati nähtud
 #. text in a download's Properties window
@@ -3819,7 +3819,7 @@
 #, machine
 	Leave out addresses like:	Jäta välja aadressid nagu:
 #. text in a dialog box
-#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDM yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
+#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDownloader yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
 #, machine
 	Leave room for other apps	Jäta ruumi teistele rakendustele
 #. text in the Options window
@@ -3849,15 +3849,15 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control DDM	Luba kohaliku võrgu telefonidel ja arvutitel DDM-i juhtida
+	Let phones and computers on the local network control DDownloader	Luba kohaliku võrgu telefonidel ja arvutitel DDownloader-i juhtida
 #. checkbox in the Options window
 #. Options → Advanced / Socks: a SOCKS proxy looks the servers' names up itself (DNS through the proxy: SOCKS 4a, SOCKS 5 with remote names)
 #, machine
 	Let the proxy look up the servers' names (DNS through the proxy)	Lase puhverserveril serverite nimesid otsida (DNS puhverserveri kaudu)
 #. text in remote.rs
-#. remote control page (on an iPhone): before the button getting DDM's certificate
+#. remote control page (on an iPhone): before the button getting DDownloader's certificate
 #, machine
-	Let this iPhone trust your DDM (once):	Luba sellel iPhone'il oma DDM-i usaldada (ainult üks kord):
+	Let this iPhone trust your DDownloader (once):	Luba sellel iPhone'il oma DDownloader-i usaldada (ainult üks kord):
 #. option (radio button) in the Batch download window
 #. the * in the address runs through letters
 #, machine
@@ -3943,7 +3943,7 @@
 #, machine
 	List the rest	Loetle ülejäänud videod
 #. text in the Options window
-#. Options → Remote: label before the choice of the address DDM listens on
+#. Options → Remote: label before the choice of the address DDownloader listens on
 #, machine
 	Listen on:	Kuula aadressil:
 #. text in playlistdlg.rs
@@ -4023,10 +4023,10 @@
 #, machine
 	Look up the new address first	Otsi kõigepealt uus aadress
 #. text in the Options window
-#. Options → Remote → Pair with DDM: no other DDM found yet
+#. Options → Remote → Pair with DDownloader: no other DDownloader found yet
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Looking for DDMs on this network...	DDM-ide otsimine sellest võrgust...
+	Looking for DDownloader apps on this network...	DDownloader-ide otsimine sellest võrgust...
 #. text in the Add torrent window
 #. while a magnet link's file list is fetched, before any peer is found
 #. the trailing ... means it is still going on: keep it
@@ -4212,7 +4212,7 @@
 #, machine
 	Minimize	Minimeeri
 #. text in the Options window
-#. checkbox: the Minimize button hides DDM's windows to the notification area (system tray) instead of the taskbar
+#. checkbox: the Minimize button hides DDownloader's windows to the notification area (system tray) instead of the taskbar
 #, machine
 	Minimize to the notification area	Minimeeri teavitusalale
 #. text in the Options window
@@ -4503,11 +4503,11 @@
 #, machine
 	No addresses yet	Aadresse pole veel
 #. text in extension.rs
-#. a check of Test browser integration (Linux, macOS): DDM found no browser it can connect to (one installed as a Flatpak isn't found)
+#. a check of Test browser integration (Linux, macOS): DDownloader found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser DDM can connect to was found	Ei leitud brauserit, millega DDM saaks ühenduse luua
+	No browser DDownloader can connect to was found	Ei leitud brauserit, millega DDownloader saaks ühenduse luua
 #. text in extension.rs
-#. a check of Test browser integration: no browser's extension has reached DDM
+#. a check of Test browser integration: no browser's extension has reached DDownloader
 #, machine
 	No browser's extension has connected yet	Ükski brauseri laiendus pole veel ühendust loonud
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -4518,7 +4518,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	No connection. Next try {time}.	Ühendus puudub. Järgmine katse: {time}.
-#. text in torrent downloads; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in torrent downloads; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. an error: the app has no folder for its own data
 #, machine
 	no data folder	Andmekaust puudub
@@ -4630,9 +4630,9 @@
 #, machine
 	No subtitles found	Subtiitreid ei leitud
 #. text in the Options window
-#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in DDM's settings, which only you can read.	Süsteemi võtmehoidja ei vastanud, seega hoitakse sisselogimisandmeid ja paroole DDM-i seadetes, millele pääsete juurde ainult teie.
+	No system keyring answered, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	Süsteemi võtmehoidja ei vastanud, seega hoitakse sisselogimisandmeid ja paroole DDownloader-i seadetes, millele pääsete juurde ainult teie.
 #. message or event log entry in the main window
 #. event log entry: Add trackers changed nothing, the torrent had them all
 #, machine
@@ -4715,7 +4715,7 @@
 #, machine
 	Not a regular expression: {error}	Ei ole regulaaravaldis: {error}
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: what the site sent isn't a subtitle file DDM keeps (SRT, ASS, VTT)
+#. Find subtitles: what the site sent isn't a subtitle file DDownloader keeps (SRT, ASS, VTT)
 #, machine
 	Not a subtitle file	Pole subtiitrifail
 #. text in the Add torrent window
@@ -4767,7 +4767,7 @@
 #. value in a column's filter list in the download list
 #, machine
 	Not in a queue	Pole järjekorras
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
 #, machine
 	not installed	pole paigaldatud
@@ -4785,17 +4785,17 @@
 	Not on media shorter than (seconds):	Mitte meediale, mis on lühem kui (sekundit):
 #. text in the Options window; text in the Scheduler window
 #, machine
-	Not on this system yet: DDM can't tell a metered connection here	Selles süsteemis veel pole: DDM ei suuda siin mahupõhist ühendust ära tunda
+	Not on this system yet: DDownloader can't tell a metered connection here	Selles süsteemis veel pole: DDownloader ei suuda siin mahupõhist ühendust ära tunda
 #. text in a dialog box
 #. tooltip of the greyed "Only while I'm using the computer" (Speed Limiter settings) on Linux and macOS
 #, machine
-	Not on this system yet: DDM can't tell here whether you are using the computer, so the limit applies all the time	Selles süsteemis veel pole: DDM ei tea siin, kas arvutit kasutatakse, seega kehtib piirang kogu aeg
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+	Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time	Selles süsteemis veel pole: DDownloader ei tea siin, kas arvutit kasutatakse, seega kehtib piirang kogu aeg
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown briefly on the DDownloader Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
 #, machine
 	Not saved. Press K to keep it.	Pole salvestatud. Säilitamiseks vajuta K.
 #. message or event log entry in the main window
-#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDM's window and tab
+#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDownloader's window and tab
 #, machine
 	Not sent: pair a phone first (Options, Remote)	Ei saadetud: seo esmalt telefon (Suvandid, Kaugjuhtimine)
 #. text in debrid.rs
@@ -4842,7 +4842,7 @@
 #, machine
 	Nothing to watch yet	Vaadata pole veel midagi
 #. text in safety.rs
-#. File Properties → Safety: nothing is wrong with the file as far as DDM can tell, and it wasn't looked up on VirusTotal (the button beside does that)
+#. File Properties → Safety: nothing is wrong with the file as far as DDownloader can tell, and it wasn't looked up on VirusTotal (the button beside does that)
 #, machine
 	Nothing unusual found	Midagi ebatavalist ei leitud
 #. text in the Scheduler window
@@ -4853,18 +4853,18 @@
 #, machine
 	Notify	Teavita
 #. text in the tray icon's menu
-#. tray menu (and View → DDM tray icon): a check item; a small, quiet notification when a download completes
+#. tray menu (and View → DDownloader tray icon): a check item; a small, quiet notification when a download completes
 #, machine
 	Notify when downloads complete	Teavita allalaadimiste lõppemisest
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	November	november
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDM's total speed meanwhile, {ms} the line's delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDownloader's total speed meanwhile, {ms} the line's delay above its quickest
 #, machine
 	Now: another app needs the line (+{ms} ms), downloads at {speed}	Praegu: teine rakendus vajab ühendust (+{ms} ms), allalaadimine kiirusega {speed}
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDM takes everything; {ms} its delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDownloader takes everything; {ms} its delay above its quickest
 #, machine
 	Now: the line is free (+{ms} ms), downloads take it all	Praegu: ühendus on vaba (+{ms} ms), allalaadimised kasutavad kogu ribalaiuse
 #. text in the Site grabber window (Tasks → Run site grabber)
@@ -4890,7 +4890,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach DDM.	Väljas: miski võrgus ei saa DDM-i kätte.
+	Off: nothing on the network can reach DDownloader.	Väljas: miski võrgus ei saa DDownloader-i kätte.
 #. text in the Options window
 #, machine
 	Offer to download links copied to the clipboard	Paku allalaadimiseks lõikelauale kopeeritud linke
@@ -4917,7 +4917,7 @@
 #. text in remote.rs
 #. remote control page (opened on a computer): what sends links there
 #, machine
-	On a computer, DDM's browser extension sends links and videos to DDM.	Arvutis saadab DDM-i brauserilaiend lingid ja videod DDM-ile.
+	On a computer, DDownloader's browser extension sends links and videos to DDownloader.	Arvutis saadab DDownloader-i brauserilaiend lingid ja videod DDownloader-ile.
 #. text in the Options window
 #. Options → Connection: checkbox before a number box (megabytes): on a metered connection (counted or charged data), bigger files wait for another connection
 #, machine
@@ -4935,7 +4935,7 @@
 #, machine
 	On macOS, only an administrator can schedule a wake	macOS-is saab äratuse ajastada ainult administraator
 #. text in remote.rs
-#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDM's dialog, tab and button
+#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDownloader's dialog, tab and button
 #, machine
 	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.	Avage arvutis valikud, seejärel Kaugjuhtimine ja klõpsake nuppu „Paarita seade“. Sisestage kuvatav kood.
 #. text in the Options window
@@ -4965,7 +4965,7 @@
 #, machine
 	OneDrive for work or school	OneDrive töö- või koolikontole
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM is on the network now
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader is on the network now
 #, machine
 	Online	Võrgus
 #. text in a download's Properties window
@@ -5006,13 +5006,13 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about DDM's own certificate: its fingerprint is the one above.	Ainult paarisolevad seadmed näevad või muudavad midagi. Esimest korda hoiatab telefoni brauser DDM-i enda sertifikaadi kohta: selle sõrmejälg on ülaltoodud.
+	Only paired devices see or change anything. The first time, the phone's browser warns about DDownloader's own certificate: its fingerprint is the one above.	Ainult paarisolevad seadmed näevad või muudavad midagi. Esimest korda hoiatab telefoni brauser DDownloader-i enda sertifikaadi kohta: selle sõrmejälg on ülaltoodud.
 #. option (radio button) in the Scheduler window
 #. Scheduler → Data plan: what waits for the cheap hours: only the downloads chosen with right-click → Wait for cheap hours
 #, machine
 	Only the files I choose	Ainult minu valitud failid
 #. text in playlistdlg.rs
-#. in Download video, a list longer than DDM lists: only its first {n} videos are shown
+#. in Download video, a list longer than DDownloader lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Only the first {n} videos are listed.	Loetletud on ainult esimesed {n} videot.
@@ -5031,7 +5031,7 @@
 	Open anyway	Ava ikkagi
 #. text in the tray icon's menu
 #, machine
-	Open DDM	Ava DDM
+	Open DDownloader	Ava DDownloader
 #. button in crashui.rs; button in a dialog box; text in the File missing window (a finished download whose file was deleted or moved); button in torrentfiles.rs
 #. crash report window button: show the report's file in its folder
 #. button in File missing: open the folder the file was saved in
@@ -5046,9 +5046,9 @@
 #, machine
 	Open Metalink file	Ava Metalinki fail
 #. text in the Options window
-#. Options → Remote → Pair with DDM: what to do on the other computer; "Pair with DDM" is this window's own title there
+#. Options → Remote → Pair with DDownloader: what to do on the other computer; "Pair with DDownloader" is this window's own title there
 #, machine
-	Open Pair with DDM on the other computer too.	Ava ka teises arvutis Seo DDM-iga.
+	Open Pair with DDownloader on the other computer too.	Ava ka teises arvutis Seo DDownloader-iga.
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 #, machine
@@ -5103,7 +5103,7 @@
 #, machine
 	Open {file}?	Kas avada {file}?
 #. message or event log entry in the main window
-#. a download's log: its file was opened though DDM warned about it
+#. a download's log: its file was opened though DDownloader warned about it
 #, machine
 	Opened anyway after a safety warning	Avati ikkagi pärast turvahoiatust
 #. message or event log entry in the main window
@@ -5185,8 +5185,8 @@
 #, machine
 	Pages waiting: {n}	Ootel lehti: {n}
 #. text in the Options window; text in remote.rs
-#. Options → Remote → Pair with DDM: button: the codes match, pair the two computers
-#. remote control page (on a phone): button: pair this phone with DDM
+#. Options → Remote → Pair with DDownloader: button: the codes match, pair the two computers
+#. remote control page (on a phone): button: pair this phone with DDownloader
 #, machine
 	Pair	Paarita
 #. window title in the Options window
@@ -5201,20 +5201,20 @@
 #. text in remote.rs
 #. remote control page (on a phone): a link shared before this phone was paired
 #, machine
-	Pair this phone with DDM first: the link goes once it is paired.	Seo see telefon esmalt DDM-iga: link saadetakse, kui see on seotud.
+	Pair this phone with DDownloader first: the link goes once it is paired.	Seo see telefon esmalt DDownloader-iga: link saadetakse, kui see on seotud.
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
 	Pair with DDownloader	Sidumine rakendusega DDownloader
 #. window title in the Options window
-#. window title: Options → Remote → Pair with DDM... (LAN Boost: pairs this DDM with another computer's DDM on the home network; keep DDM as it is)
+#. window title: Options → Remote → Pair with DDownloader... (LAN Boost: pairs this DDownloader with another computer's DDownloader on the home network; keep DDownloader as it is)
 #, machine
-	Pair with DDM	Seo DDM-iga
+	Pair with DDownloader	Seo DDownloader-iga
 #. button in the Options window
-#. Options → Remote button: pairs this DDM with another computer's DDM on the home network (LAN Boost); keep DDM as it is
+#. Options → Remote button: pairs this DDownloader with another computer's DDownloader on the home network (LAN Boost); keep DDownloader as it is
 #. the trailing ... means it opens a window: keep it
 #, machine
-	Pair with DDM...	Seo DDM-iga...
+	Pair with DDownloader...	Seo DDownloader-iga...
 #. text in the Options window
 #. column title: when the device was paired
 #, machine
@@ -5250,7 +5250,7 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDM removes\nleftovers by itself. Empty it to write next to each file again.	Pooleliolevad failid jäävad siia, kuni nende allalaadimised on lõpetatud. Muul kettal\nkui allalaadimise kaust kopeeritakse fail seejärel sinna. DDM eemaldab\njärelejäänud failid ise. Tühjenda, et kirjutada taas iga faili kõrvale.
+	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDownloader removes\nleftovers by itself. Empty it to write next to each file again.	Pooleliolevad failid jäävad siia, kuni nende allalaadimised on lõpetatud. Muul kettal\nkui allalaadimise kaust kopeeritakse fail seejärel sinna. DDownloader eemaldab\njärelejäänud failid ise. Tühjenda, et kirjutada taas iga faili kõrvale.
 #. text in the Batch download window; text in a dialog box; text in the Options window; label in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: label of the box for the person's OpenSubtitles password
 #, machine
@@ -5290,7 +5290,7 @@
 #. Link grabber: where links came from: the clipboard (pasted with Ctrl+V)
 #, machine
 	Pasted	Kleebitud
-#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. verb: pause the download
 #. remote control page (on a phone): button: pause a download
 #. Subscriptions window: button that pauses the selected subscription (no checks, no downloads)
@@ -5366,13 +5366,13 @@
 #. a way of asking a DNS, in its name in messages: "Cloudflare (plain DNS)"
 #, machine
 	plain DNS	tavaline DNS
-#. text in library.rs; button in the Options window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in library.rs; button in the Options window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Library: an album page's button that plays it from its first track
 #. verb: plays the sound
 #. the DDownloader Player's right-click menu: plays the paused video
 #, machine
 	Play	Esita
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. button of the DDownloader Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
 #, machine
 	Play in browser	Esita brauseris
@@ -5384,7 +5384,7 @@
 #. Library: a show page's button that plays its next episode; {episode} is "S01E03"
 #, machine
 	Play {episode}	Esita {episode}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
 #, machine
 	Playlist	Esitusloend
@@ -5635,11 +5635,11 @@
 #, machine
 	Remember the last folder chosen for {category}	Jäta meelde viimati valitud kaust kategooria {category} jaoks
 #. text in the Options window
-#. tab title: control DDM from a phone or another computer on the local network
+#. tab title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote	Kaugjuhtimine
 #. text in the Options window
-#. Options page title: control DDM from a phone or another computer on the local network
+#. Options page title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote control	Kaugjuhtimine
 #. button in the Options window; text in remote.rs; button in rssdlg.rs; button in the Subscriptions window (Tasks → Subscriptions...)
@@ -5699,9 +5699,9 @@
 #, machine
 	Reset...	Lähtesta...
 #. text in crashui.rs
-#. crash report window button: start DDM again
+#. crash report window button: start DDownloader again
 #, machine
-	Restart DDM	Käivita DDM uuesti
+	Restart DDownloader	Käivita DDownloader uuesti
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	Taasta sisseehitatud kategooriad
@@ -5844,7 +5844,7 @@
 #, machine
 	Saudi Arabia	Saudi Araabia
 #. text in remote.rs
-#. remote control page (on a phone): button: save a file DDM sent to the phone
+#. remote control page (on a phone): button: save a file DDownloader sent to the phone
 #, machine
 	Save	Salvesta
 #. text in the Link grabber window
@@ -5973,7 +5973,7 @@
 #, machine
 	Send to	Saatmise sihtkoht
 #. text in the Options window
-#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDM then downloads the files from it (no connections to peers)
+#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDownloader then downloads the files from it (no connections to peers)
 #, machine
 	Send torrents and magnet links to the first account instead of to peers	Saada torrendid ja magnetlingid esimesele kontole, mitte kaaslastele
 #. text in after.rs
@@ -5984,7 +5984,7 @@
 #. remote control page (on a phone): a link shared from another app is being sent
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Sending to DDM...	DDM-ile saatmine...
+	Sending to DDownloader...	DDownloader-ile saatmine...
 #. text in after.rs
 #. a download's status in the list: its file is being copied into a cloud service's folder (OneDrive…) or another folder; {percent} how far, a number
 #, machine
@@ -5999,15 +5999,15 @@
 #, machine
 	Sent	Saadetud
 #. text in remote.rs
-#. remote control page (on a phone): a link shared from another app reached DDM
+#. remote control page (on a phone): a link shared from another app reached DDownloader
 #, machine
-	Sent to DDM	Saadetud DDM-ile
+	Sent to DDownloader	Saadetud DDownloader-ile
 #. message or event log entry in the main window
-#. a download's log: its file is offered to the paired phone, whose DDM page saves it
+#. a download's log: its file is offered to the paired phone, whose DDownloader page saves it
 #, machine
-	Sent to the paired phone: its DDM page saves it	Saadetud seotud telefoni: selle DDM-i leht salvestab selle
+	Sent to the paired phone: its DDownloader page saves it	Saadetud seotud telefoni: selle DDownloader-i leht salvestab selle
 #. text in remote.rs
-#. remote control page (on a phone): heading of the files DDM sent to this phone (right-click → Send to phone on the computer)
+#. remote control page (on a phone): heading of the files DDownloader sent to this phone (right-click → Send to phone on the computer)
 #, machine
 	Sent to this phone	Saadetud sellesse telefoni
 #. message or event log entry in the main window
@@ -6048,8 +6048,8 @@
 #, machine
 	Set a socks5:// proxy in Options → Proxy / Socks first	Määra esmalt socks5:// puhverserver valikutes Valikud → Puhverserver / Socks
 #. button in extension.rs; button in the Options window
-#. button in the browser extension's window: register DDM's helper with the browsers
-#. button in Test browser integration: register DDM's helper with the browsers
+#. button in the browser extension's window: register DDownloader's helper with the browsers
+#. button in Test browser integration: register DDownloader's helper with the browsers
 #, machine
 	Set it up	Seadista
 #. message or event log entry in the main window
@@ -6080,7 +6080,7 @@
 #, machine
 	SHA-256:	SHA-256:
 #. text in remote.rs
-#. remote control page (on a phone): menu command: how to send links to DDM from the phone's other apps (its share menu)
+#. remote control page (on a phone): menu command: how to send links to DDownloader from the phone's other apps (its share menu)
 #, machine
 	Share from other apps	Jaga teistest rakendustest
 #. text in a download's progress window
@@ -6163,7 +6163,7 @@
 #, machine
 	Show the grabber's downloads	Näita püüdja allalaadimisi
 #. text in the Options window
-#. Options → General → Customize DDM menu items: over the commands to tick
+#. Options → General → Customize DDownloader menu items: over the commands to tick
 #, machine
 	Show these commands in the browsers' right-click menu:	Näita neid käske brauserite kontekstimenüüs:
 #. text in a download's progress window
@@ -6423,7 +6423,7 @@
 #, machine
 	Start at	Alusta kell
 #. text in the Options window
-#. Options → General: checkbox; DDM starts when the computer starts (the user signs in)
+#. Options → General: checkbox; DDownloader starts when the computer starts (the user signs in)
 #, machine
 	Start DDownloader with the computer	Käivita DDownloader arvutiga koos
 #. button in a dialog box; button in the Download video window
@@ -6464,23 +6464,23 @@
 #, machine
 	Started	Käivitati
 #. text in the Options window
-#. the same tooltip where no notification area (system tray) shows DDM's icon (some Linux desktops): its window starts minimized instead
+#. the same tooltip where no notification area (system tray) shows DDownloader's icon (some Linux desktops): its window starts minimized instead
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	Arvutiga käivitamisel käivitub minimeeritult: siin ei kuvata selle ikooni teavitusalal
 #. text in the Options window
-#. tooltip of "Start DDownloader with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Start DDownloader with the computer": started with the computer, DDownloader's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	Arvutiga käivitamisel ootab see teavitusalal
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces from the peers
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Starting...	Käivitamine...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
 #, machine
 	Starting... {percent}	Käivitamine... {percent}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
 #, machine
 	Starting... {percent} · {wait}	Käivitamine... {percent} · {wait}
@@ -6597,7 +6597,7 @@
 #. window title (Tasks → Subscriptions…): channels, playlists and podcasts whose new items download by themselves
 #, machine
 	Subscriptions	Tellimused
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. a subscription's settings: the subtitles chosen in Download video saved with each video
 #. a torrent's file: subtitles whose language its name doesn't say
 #. label before the list of a video's subtitle languages
@@ -6618,7 +6618,7 @@
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused (too many requests).	Subtiitreid keeles {language} ei saanud alla laadida: {site} keeldus (liiga palju päringuid).
 #. text in the download list (sizes, speeds, status)
-#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDM
+#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDownloader
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused its automatic translation.	Keele {language} subtiitreid ei saanud alla laadida: {site} keeldus automaattõlkest.
@@ -6638,9 +6638,9 @@
 #, machine
 	Sunday	Pühapäev
 #. link (opens a web page) in the Options window; link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDM as it is
+#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDownloader as it is
 #, machine
-	Support DDM	Toeta DDM-i
+	Support DDownloader	Toeta DDownloader-i
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6719,15 +6719,15 @@
 #, machine
 	Take all the speed	Võta kogu kiirus
 #. text in the Options window
-#. Options → General: group box over the list of web browsers whose downloads DDM takes
+#. Options → General: group box over the list of web browsers whose downloads DDownloader takes
 #, machine
 	Take downloads from these browsers:	Võta allalaadimised nendest brauseritest:
 #. text in the Options window
-#. Options → General: checkbox; downloads started in web browsers are handed to DDM (off: the browsers keep them all)
+#. Options → General: checkbox; downloads started in web browsers are handed to DDownloader (off: the browsers keep them all)
 #, machine
 	Take downloads from web browsers	Võta allalaadimised veebibrauseritest
 #. text in the Options window
-#. Options → File types: over the list of file extensions DDM takes from the browsers
+#. Options → File types: over the list of file extensions DDownloader takes from the browsers
 #, machine
 	Take these file types from the browsers:	Võta need failitüübid brauseritest:
 #. text in countries.rs
@@ -6818,17 +6818,17 @@
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	Parimad kvaliteedid, MP3, Opus ja FLAC vajavad ffmpeg'i: installige see oma süsteemi paketihalduriga (või Homebrew'ga).
 #. text in the settings
-#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
+#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDownloader can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 #, machine
 	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks	brauseri puhverserver (VPN-i või puhverserveri laiend) küsib sisselogimist, mis on ainult sellel laiendil: kasutage VPN-i enda rakendust või valige selle võrguadapter valikutes Suvandid → Puhverserver / SOCKS
 #. text in extension.rs
-#. a check of Test browser integration: the browsers find DDM's helper program
+#. a check of Test browser integration: the browsers find DDownloader's helper program
 #, machine
 	The browsers can find DDownloader	Brauserid leiavad rakenduse DDownloader
 #. text in remote.rs
 #. remote control page (on a phone): what the certificate is, said plainly
 #, machine
-	The certificate was made by DDM on your computer. It vouches only for addresses on your home network.	Sertifikaadi lõi DDM sinu arvutis. See kinnitab ainult sinu kodivõrgu aadresse.
+	The certificate was made by DDownloader on your computer. It vouches only for addresses on your home network.	Sertifikaadi lõi DDownloader sinu arvutis. See kinnitab ainult sinu kodivõrgu aadresse.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -6842,7 +6842,7 @@
 #, machine
 	the code expired: sign in again	kood aegus: logi uuesti sisse
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair wasn't clicked on both computers in time
+#. Options → Remote → Pair with DDownloader: Pair wasn't clicked on both computers in time
 #, machine
 	The code ran out.	Kood aegus.
 #. text in the Options window
@@ -6904,7 +6904,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while DDM runs.	Allalaadimisloendit ei saanud salvestada: {error}. Muudatused säilivad DDM-i töötamise ajal.
+	The download list could not be saved: {error}. Changes are kept while DDownloader runs.	Allalaadimisloendit ei saanud salvestada: {error}. Muudatused säilivad DDownloader-i töötamise ajal.
 #. text in a dialog box
 #, machine
 	The download queue is done.	Allalaadimisjärjekord on valmis.
@@ -7022,7 +7022,7 @@
 #, machine
 	the Metalink lists no files	Metalink ei loetle ühtegi faili
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: it lists more files than DDM takes (10,000)
+#. why a Metalink can't be used: it lists more files than DDownloader takes (10,000)
 #, machine
 	the Metalink lists too many files	Metalink loetleb liiga palju faile
 #. text in the Add Metalink window (a Metalink's files to download)
@@ -7083,7 +7083,7 @@
 #. a magnet link's lookup ran out of time: the peers that answered had no file list
 #, machine
 	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.	Vastanud kaaslastel ei pruugi faililoendit veel olla. Otsi hiljem uuesti, kui rohkem kasutajaid seda torrentit jagab.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't play, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -7127,7 +7127,7 @@
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	The selected download is not complete. Are you sure you want to delete\nit from DDM list of downloads?	Valitud allalaadimine pole lõpule viidud. Kas olete kindel, et soovite selle\nDDMi allalaadimiste loendist kustutada?
+	The selected download is not complete. Are you sure you want to delete\nit from DDownloader list of downloads?	Valitud allalaadimine pole lõpule viidud. Kas olete kindel, et soovite selle\nDDownloaderi allalaadimiste loendist kustutada?
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the server answered the start page with an error; {status} is its number (404)
 #, machine
@@ -7160,7 +7160,7 @@
 #, machine
 	The server sends it over one connection	Server saadab selle ühe ühenduse kaudu
 #. text in network.rs
-#. "Why is it slow?" headline: the server gives this download no more, whatever DDM does
+#. "Why is it slow?" headline: the server gives this download no more, whatever DDownloader does
 #, machine
 	The server sends no faster	Server ei saada kiiremini
 #. text in errors.rs
@@ -7172,14 +7172,14 @@
 #. text in the Options window
 #. Options → Add an account: under "Sign in in the browser", before it is pressed: what happens then
 #, machine
-	The service's page opens in your browser, and a code shows here: type it there and allow DDM.	Teenuse leht avatakse brauseris ja siin kuvatakse kood: sisesta see seal ja luba DDM.
+	The service's page opens in your browser, and a code shows here: type it there and allow DDownloader.	Teenuse leht avatakse brauseris ja siin kuvatakse kood: sisesta see seal ja luba DDownloader.
 #. text in the Download video window
-#. the Download video window and the browser's quality menu: the site changed and DDM's video tools (yt-dlp) can't read the video yet, even after updating themselves
+#. the Download video window and the browser's quality menu: the site changed and DDownloader's video tools (yt-dlp) can't read the video yet, even after updating themselves
 #, machine
-	The site changed and DDM can't read this video yet. Try again later.	Sait muutus ja DDM ei saa seda videot veel lugeda. Proovi hiljem uuesti.
+	The site changed and DDownloader can't read this video yet. Try again later.	Sait muutus ja DDownloader ei saa seda videot veel lugeda. Proovi hiljem uuesti.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #, machine
-	The site changed: DDM can't read it.	Sait muutus: DDM ei saa seda lugeda.
+	The site changed: DDownloader can't read it.	Sait muutus: DDownloader ei saa seda lugeda.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. {time} = a time of day (keep the braces as they are)
 #, machine
@@ -7195,15 +7195,15 @@
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though the browser's extension passed the page's cookies
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with your browser's cookies for this page. Try again later, or from another browser.	Saidi robotikontroll (Cloudflare) lükkas DDM-i tagasi, isegi sinu brauseri küpsistega selle lehe jaoks. Proovi hiljem uuesti või mõnes teises brauseris.
+	The site's bot check (Cloudflare) refused DDownloader, even with your browser's cookies for this page. Try again later, or from another browser.	Saidi robotikontroll (Cloudflare) lükkas DDownloader-i tagasi, isegi sinu brauseri küpsistega selle lehe jaoks. Proovi hiljem uuesti või mõnes teises brauseris.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though it had the cookies of the browser chosen in Options; {browser} = its name
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	Saidi robotikontroll (Cloudflare) lükkas DDM-i tagasi, isegi brauseri {browser} küpsistega. Kasuta nuppu Laadi video alla video kohal brauseris {browser} või proovi lehte hiljem uuesti.
+	The site's bot check (Cloudflare) refused DDownloader, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	Saidi robotikontroll (Cloudflare) lükkas DDownloader-i tagasi, isegi brauseri {browser} küpsistega. Kasuta nuppu Laadi video alla video kohal brauseris {browser} või proovi lehte hiljem uuesti.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away and no browser cookies were used
 #, machine
-	The site's bot check (Cloudflare) refused DDM. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	Saidi robotikontroll (Cloudflare) lükkas DDM-i tagasi. Kui leht avaneb sinu brauseris, vali see brauser valikus Valikud → Saitide sisselogimised → Küpsised videolehtede jaoks ja otsi leht uuesti või kasuta nuppu Laadi video alla video kohal.
+	The site's bot check (Cloudflare) refused DDownloader. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	Saidi robotikontroll (Cloudflare) lükkas DDownloader-i tagasi. Kui leht avaneb sinu brauseris, vali see brauser valikus Valikud → Saitide sisselogimised → Küpsised videolehtede jaoks ja otsi leht uuesti või kasuta nuppu Laadi video alla video kohal.
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the start page is one robots.txt keeps robots from
 #, machine
@@ -7225,9 +7225,9 @@
 #, machine
 	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).	Sümboleid ei õnnestunud alla laadida: mõnel aruande real on nimede asemel aadressid (arendajad saavad neid siiski lugeda).
 #. text in the Options window
-#. Options → Accounts (Linux): the system keyring is locked (DDM never unlocks it: that would ask for its password), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts (Linux): the system keyring is locked (DDownloader never unlocks it: that would ask for its password), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and DDM doesn't unlock it, so sign-ins and passwords are kept in DDM's settings, which only you can read.	Süsteemi võtmehoidja on lukustatud ja DDM seda ei ava, seega hoitakse sisselogimisi ja paroole DDM-i seadetes, mida saate lugeda ainult teie.
+	The system keyring is locked and DDownloader doesn't unlock it, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	Süsteemi võtmehoidja on lukustatud ja DDownloader seda ei ava, seega hoitakse sisselogimisi ja paroole DDownloader-i seadetes, mida saate lugeda ainult teie.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -7271,7 +7271,7 @@
 #, machine
 	The update couldn't be installed. Nothing changed.	Värskendust ei saanud paigaldada. Midagi ei muudetud.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline): the downloaded file isn't the one DDM's publisher signed
+#. Update now failed (headline): the downloaded file isn't the one DDownloader's publisher signed
 #, machine
 	The update failed its safety check and wasn't installed.	Värskendus ei läbinud turvakontrolli ja seda ei paigaldatud.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -7298,7 +7298,7 @@
 #, machine
 	The update to {to} didn't finish. You still have {version}.	Värskendus versioonile {to} ei lõppenud. Sul on endiselt {version}.
 #. message or event log entry in the main window
-#. the kind of file View → Theme → Add a theme file lists: DDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
+#. the kind of file View → Theme → Add a theme file lists: DDownloader's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
 #, machine
 	Themes and colour schemes	Teemad ja värviskeemid
 #. text in the Options window
@@ -7369,7 +7369,7 @@
 #, machine
 	This date has passed: the queue will not start	See kuupäev on möödas: järjekord ei käivitu
 #. text in remote.rs
-#. remote control page (on a phone): label of the box naming this phone (shown in DDM's list of paired devices)
+#. remote control page (on a phone): label of the box naming this phone (shown in DDownloader's list of paired devices)
 #, machine
 	This device's name	Selle seadme nimi
 #. text in the speed graphs (a download's progress window, the main window's status bar)
@@ -7396,7 +7396,7 @@
 #. text in after.rs
 #. why a file couldn't be converted: it isn't a video or sound file ffmpeg reads (damaged, or another kind)
 #, machine
-	This file isn't a video or sound file DDM can read	See pole video- ega helifail, mida DDM suudab lugeda
+	This file isn't a video or sound file DDownloader can read	See pole video- ega helifail, mida DDownloader suudab lugeda
 #. text in a dialog box
 #, machine
 	This folder does not exist:	Seda kausta pole olemas:
@@ -7468,7 +7468,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed (headline): the new version's release lacks this copy's file
 #, machine
-	This release has no file for your copy of DDM.	Sellel väljalasel pole faili sinu DDM-i koopia jaoks.
+	This release has no file for your copy of DDownloader.	Sellel väljalasel pole faili sinu DDownloader-i koopia jaoks.
 #. text in errors.rs
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
@@ -7549,7 +7549,7 @@
 #. message or event log entry in the main window
 #. event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
 #, machine
-	Through {service}: the service downloads the torrent, then DDM its files	Teenuse {service} kaudu: teenus laadib torrenti alla, seejärel laadib DDM selle failid alla
+	Through {service}: the service downloads the torrent, then DDownloader its files	Teenuse {service} kaudu: teenus laadib torrenti alla, seejärel laadib DDownloader selle failid alla
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	Thursday	Neljapäev
@@ -7643,7 +7643,7 @@
 #, machine
 	too many redirects	liiga palju ümbersuunamisi
 #. text in the Options window
-#. Options → Remote → Pair with DDM: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
+#. Options → Remote → Pair with DDownloader: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Too many tries. Pairing is locked for {time}.	Liiga palju katseid. Sidumine on lukustatud {time} ajaks.
@@ -7716,8 +7716,8 @@
 #. a country's name (where a download's server is)
 #, machine
 	Trinidad and Tobago	Trinidad ja Tobago
-#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Remote → Pair with DDM: button: start pairing again
+#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Remote → Pair with DDownloader: button: start pairing again
 #. button in Download video: try at once to get what it needs for videos (it was offline)
 #. button: try the update again after it failed
 #. button of the DDownloader Player window: install it again after a failure
@@ -7794,7 +7794,7 @@
 #, machine
 	Turn on "Show features for web developers".	Lülita sisse „Show features for web developers”.
 #. tooltip (why a control is greyed) in the Options window
-#. why Options → Remote → Pair with DDM... is greyed; keep "LAN Boost" as it is
+#. why Options → Remote → Pair with DDownloader... is greyed; keep "LAN Boost" as it is
 #, machine
 	Turn on LAN Boost first.	Lülita esmalt sisse LAN Boost.
 #. text in extension.rs
@@ -7857,7 +7857,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow DDM; waiting for you (the code expires in {time}).	Sisestage see kood lehel {page} ja lubage DDM; ootab teid (kood aegub {time}).
+	Type this code at {page} and allow DDownloader; waiting for you (the code expires in {time}).	Sisestage see kood lehel {page} ja lubage DDownloader; ootab teid (kood aegub {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -7961,9 +7961,9 @@
 #, machine
 	Use another program...	Kasuta teist programmi...
 #. button in helpers.rs
-#. Video helpers: button: go back to the copy DDM downloads and checks itself
+#. Video helpers: button: go back to the copy DDownloader downloads and checks itself
 #, machine
-	Use DDM's own copy	Kasuta DDM-i enda koopiat
+	Use DDownloader's own copy	Kasuta DDownloader-i enda koopiat
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
@@ -8192,7 +8192,7 @@
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): waiting in a queue for its turn
 #. a download's status (state it is in, not a command): waiting in a queue
-#. Subscriptions window, Last check column: waiting for the video tools DDM is getting
+#. Subscriptions window, Last check column: waiting for the video tools DDownloader is getting
 #, machine
 	Waiting	Ootel
 #. text in network.rs
@@ -8201,16 +8201,16 @@
 #, machine
 	Waiting for cheap hours, from {time}.	Ootab soodustunde, alates kellaajast {time}.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared waits on the phone until DDM can be reached
+#. remote control page (on a phone): a link shared waits on the phone until DDownloader can be reached
 #, machine
-	Waiting for DDM	DDM-i ootamine
+	Waiting for DDownloader	DDownloader-i ootamine
 #. text in the Options window
 #. Options → Remote → Pair a device: how long the code stays valid; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Waiting for the device. The code works for {time}.	Seadme ootamine. Kood kehtib {time}.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
-#. Subscriptions window: a check waits for the video tools DDM is getting
+#. Subscriptions window: a check waits for the video tools DDownloader is getting
 #, machine
 	Waiting for the video tools	Videotööriistade ootamine
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -8222,7 +8222,7 @@
 #, machine
 	Waiting for your password...	Parooli ootamine...
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair was clicked here; waiting for the other computer's click; {device} = its name
+#. Options → Remote → Pair with DDownloader: Pair was clicked here; waiting for the other computer's click; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Waiting for {device}...	Seadme {device} ootamine...
@@ -8235,7 +8235,7 @@
 #, machine
 	Waiting to send	Ootab saatmist
 #. text in autohelpers.rs
-#. a video download's log entry: DDM is still getting what it needs for videos (it was offline); the video starts by itself once that is done
+#. a video download's log entry: DDownloader is still getting what it needs for videos (it was offline); the video starts by itself once that is done
 #, machine
 	Waiting until everything is ready: the video then starts by itself	Ootamine, kuni kõik on valmis: seejärel algab video automaatselt
 #. text in network.rs
@@ -8386,9 +8386,9 @@
 #, machine
 	Windows allows wake timers only while plugged in	Windows lubab äratustaimereid ainult siis, kui toitejuhe on ühendatud
 #. text in the Options window
-#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDM's settings, encrypted so that only this Windows account can read them
+#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDownloader's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDM's settings, encrypted for your Windows account.	Windowsi mandaadihaldur ei vastanud, seega hoitakse sisselogimisi ja paroole DDM-i seadetes, krüpteerituna teie Windowsi konto jaoks.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDownloader's settings, encrypted for your Windows account.	Windowsi mandaadihaldur ei vastanud, seega hoitakse sisselogimisi ja paroole DDownloader-i seadetes, krüpteerituna teie Windowsi konto jaoks.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -8420,7 +8420,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
-	Wrong code. Show a new code in DDM and try again.	Vale kood. Näidake DDM-is uut koodi ja proovige uuesti.
+	Wrong code. Show a new code in DDownloader and try again.	Vale kood. Näidake DDownloader-is uut koodi ja proovige uuesti.
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
@@ -8451,7 +8451,7 @@
 #, machine
 	You have the latest version of DDownloader ({version}).	Teil on DDownloaderi uusim versioon ({version}).
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the new version's line, when DDM was installed by the Linux system's package manager (pacman, ...), which DDM can't update itself
+#. Check for updates, under the new version's line, when DDownloader was installed by the Linux system's package manager (pacman, ...), which DDownloader can't update itself
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	You have version {version}, from your system's package manager: update it there.	Teil on versioon {version} süsteemi paketihaldurist: värskendage seda seal.
@@ -8470,7 +8470,7 @@
 	Your connection is full	Sinu ühendus on täis
 #. text in the Options window
 #, machine
-	Your default browser isn't one DDM knows: a current Chrome's User-Agent	DDM ei tunne teie vaikebrauserit: praeguse Chrome'i User-Agent
+	Your default browser isn't one DDownloader knows: a current Chrome's User-Agent	DDownloader ei tunne teie vaikebrauserit: praeguse Chrome'i User-Agent
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -8492,10 +8492,10 @@
 #, machine
 	Your line has room, but this server gives it {speed} however many connections ask.	Sinu ühendusel on ruumi, kuid see server annab sellele {speed}, olenemata sellest, mitu ühendust küsib.
 #. text in helpers.rs
-#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDM can use
+#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDownloader can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: DDM needs {oldest} or newer	Teie programm ({version}) on liiga vana: DDM vajab versiooni {oldest} või uuemat
+	Your own program ({version}) is too old: DDownloader needs {oldest} or newer	Teie programm ({version}) on liiga vana: DDownloader vajab versiooni {oldest} või uuemat
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -8552,7 +8552,7 @@
 #. text in the Download video window
 #. the Download video window: Chrome 127 and later (and Edge, Brave) on Windows encrypt their cookies so only they can read them; {browser} = its name
 #, machine
-	{browser} keeps its cookies locked to itself on Windows, so DDM can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	Brauser {browser} hoiab oma küpsiseid Windowsis enda jaoks lukus, seega DDM ei saa neid lugeda. Vali Firefox valikus Valikud → Saitide sisselogimised või kasuta nuppu Laadi video alla video kohal brauseris {browser}.
+	{browser} keeps its cookies locked to itself on Windows, so DDownloader can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	Brauser {browser} hoiab oma küpsiseid Windowsis enda jaoks lukus, seega DDownloader ei saa neid lugeda. Vali Firefox valikus Valikud → Saitide sisselogimised või kasuta nuppu Laadi video alla video kohal brauseris {browser}.
 #. text in extension.rs
 #. a check of Test browser integration: {browser} is a browser's name
 #, machine
@@ -8569,7 +8569,7 @@
 #. text in extension.rs
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	{browser}: the extension {version} loaded from DDM's folder connected	{browser}: DDM-i kaustast laaditud laiend {version} on ühendatud
+	{browser}: the extension {version} loaded from DDownloader's folder connected	{browser}: DDownloader-i kaustast laaditud laiend {version} on ühendatud
 #. text in whereis.rs
 #. the tooltip of where a download's server is: {cdn} is a content delivery network's name (Cloudflare…)
 #, machine
@@ -8589,19 +8589,19 @@
 #, machine
 	{count}, {speed}	{count}, {speed}
 #. text in the Options window
-#. Options → Remote → Pair with DDM: done; {device} = the other computer's name
+#. Options → Remote → Pair with DDownloader: done; {device} = the other computer's name
 #, machine
 	{device} is paired.	{device} on seotud.
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control DDM now.	{device} on seotud. See saab nüüd DDM-i juhtida.
+	{device} is paired. It can control DDownloader now.	{device} on seotud. See saab nüüd DDownloader-i juhtida.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: the other computer clicked Pair already; {device} = its name
+#. Options → Remote → Pair with DDownloader: the other computer clicked Pair already; {device} = its name
 #, machine
 	{device} is ready.	{device} on valmis.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: compare the code shown with the other computer's; {device} = its name
+#. Options → Remote → Pair with DDownloader: compare the code shown with the other computer's; {device} = its name
 #, machine
 	{device} shows this code too:	{device} kuvab ka seda koodi:
 #. text in remote.rs
@@ -8638,11 +8638,11 @@
 #, machine
 	{file} could not be read to check it	Faili {file} ei saanud kontrollimiseks lugeda
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: one of its files has no address DDM downloads from; {file} = that file's name
+#. why a Metalink can't be used: one of its files has no address DDownloader downloads from; {file} = that file's name
 #, machine
 	{file} in the Metalink has no HTTP, HTTPS or FTP address	Metalinkis olevale failile {file} ei ole HTTP-, HTTPS- ega FTP-aadressi
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {file} is one of DDM's files
+#. Update now failed (headline); {file} is one of DDownloader's files
 #, machine
 	{file} is in use by another program. Nothing changed.	Faili {file} kasutab mõni teine programm. Midagi ei muudetud.
 #. text in a dialog box
@@ -8651,7 +8651,7 @@
 #. text in the File missing window (a finished download whose file was deleted or moved)
 #. File missing window: {file} = the downloaded file's name; it finished, but another program deleted or moved it since. Redownload, Locate..., Open folder and Cancel are its buttons
 #, machine
-	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDM where it is now.	{file} ei asu enam seal, kuhu see salvestati: see kustutati või teisaldati pärast lõpetamist. Laadi see uuesti alla või näita DDM-ile, kus see praegu on.
+	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDownloader where it is now.	{file} ei asu enam seal, kuhu see salvestati: see kustutati või teisaldati pärast lõpetamist. Laadi see uuesti alla või näita DDownloader-ile, kus see praegu on.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -8739,7 +8739,7 @@
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	{name} is a 7z or RAR archive. DDM extracts those with 7-Zip, which isn't installed.	{name} on 7z- või RAR-arhiiv. DDM pakib need lahti 7-Zipiga, mis pole installitud.
+	{name} is a 7z or RAR archive. DDownloader extracts those with 7-Zip, which isn't installed.	{name} on 7z- või RAR-arhiiv. DDownloader pakib need lahti 7-Zipiga, mis pole installitud.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in Archive password: {name} is the archive's file name
 #. {name} = a file name (keep the braces as they are)
@@ -8751,10 +8751,10 @@
 #, machine
 	{name} isn't offered as {how}.	{name} ei pakuta kui {how}.
 #. text in errors.rs
-#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDM can use
+#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDownloader can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: DDM needs {oldest} or newer	{name} {version} on liiga vana: DDM vajab versiooni {oldest} või uuemat
+	{name} {version} is too old: DDownloader needs {oldest} or newer	{name} {version} on liiga vana: DDownloader vajab versiooni {oldest} või uuemat
 #. text in the Options window
 #. a number of connections the app learned by itself for a server
 #. {n} = a number (keep the braces as they are)
@@ -8777,7 +8777,7 @@
 #, machine
 	{n} of {total} links ticked	Märgitud linke: {n} / {total}
 #. text in the download list (sizes, speeds, status)
-#. a torrent's status while the user's debrid service downloads it, before DDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
+#. a torrent's status while the user's debrid service downloads it, before DDownloader gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
 #, machine
 	{percent} at {service}	{percent} teenuses {service}
 #. text in the Statistics window (Downloads → Statistics)
@@ -8788,9 +8788,9 @@
 #, machine
 	{problem} ({cause})	{problem} ({cause})
 #. text in errors.rs
-#. a debrid service's error: too many requests; DDM waits and retries
+#. a debrid service's error: too many requests; DDownloader waits and retries
 #, machine
-	{service} asks to slow down; DDM will try again in a minute	{service} palub aeglustada; DDM proovib uuesti minuti pärast
+	{service} asks to slow down; DDownloader will try again in a minute	{service} palub aeglustada; DDownloader proovib uuesti minuti pärast
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 #, machine
@@ -8800,7 +8800,7 @@
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} ei saa seda torrendit kätte: keegi ei jaga seda või selle linki ei saa lugeda
 #. text in errors.rs
 #, machine
-	{service} can't reach this file host right now; DDM will try again later	{service} ei saa praegu selle failimajutajaga ühendust; DDM proovib hiljem uuesti
+	{service} can't reach this file host right now; DDownloader will try again later	{service} ei saa praegu selle failimajutajaga ühendust; DDownloader proovib hiljem uuesti
 #. text in errors.rs
 #. a debrid service's error: it isn't answering
 #, machine
@@ -8839,7 +8839,7 @@
 	{service}: this needs a premium account	{service}: see vajab premium-kontot
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; DDM will try again	{service}: liiga palju allalaadimisi korraga teie konto kaudu; DDM proovib uuesti
+	{service}: too many downloads at once through your account; DDownloader will try again	{service}: liiga palju allalaadimisi korraga teie konto kaudu; DDownloader proovib uuesti
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -8854,7 +8854,7 @@
 #, machine
 	{site} didn't answer	{site} ei vastanud
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: a subtitle site ({site}) asked DDM to wait (too many requests)
+#. Find subtitles: a subtitle site ({site}) asked DDownloader to wait (too many requests)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	{site} is busy	{site} on hõivatud
@@ -8910,7 +8910,7 @@
 #, machine
 	{title}: already in the list	{title}: juba loendis
 #. message or event log entry in the main window
-#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDM never writes into them unasked)
+#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDownloader never writes into them unasked)
 #, machine
 	{title}: not added: files of its names are already in {folder}	{title}: ei lisatud: selle nimega failid on juba kaustas {folder}
 #. message or event log entry in the main window
@@ -9033,7 +9033,7 @@ extension	Audio only {type}	Ainult heli {type}
 #, machine
 extension	Audio only, original {type}	Ainult heli, algne {type}
 #. text in the browser extension
-#. the name this browser gets in the other DDM's list of paired devices
+#. the name this browser gets in the other DDownloader's list of paired devices
 #, machine
 extension	Browser extension	Brauserilaiend
 #. text in the browser extension
@@ -9066,7 +9066,7 @@ extension	Close	Sulge
 #, machine
 extension	Could not look it up	Otsimine ebaõnnestus
 #. text in the browser extension
-#. pairing failed: the other DDM didn't answer
+#. pairing failed: the other DDownloader didn't answer
 #, machine
 extension	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.	Ühendust ei saanud. Ava selle aadress selles brauseris, jätka turvahoiatusest mööda ja proovi uuesti.
 #. text in the browser extension
@@ -9112,7 +9112,7 @@ extension	DDownloader runs on Windows, Mac and Linux computers. Install it on on
 #. text in the browser extension
 #. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
 #, machine
-extension	DDM is getting ready for videos. Try again in a moment.	DDM valmistub videotega töötamiseks. Proovi hetke pärast uuesti.
+extension	DDownloader is getting ready for videos. Try again in a moment.	DDownloader valmistub videotega töötamiseks. Proovi hetke pärast uuesti.
 #. text in the browser extension
 #. item in the right-click menu of the extension's toolbar button: leave this site's downloads to the browser from now on
 #, machine
@@ -9120,7 +9120,7 @@ extension	Don't take downloads from this site	Ära võta allalaadimisi sellelt s
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all images with DDM	Laadi kõik pildid alla rakendusega DDM
+extension	Download all images with DDownloader	Laadi kõik pildid alla rakendusega DDownloader
 #. text in the browser extension
 #. a button in the extension's toolbar panel: sends every link in the current tab to DDownloader's link grabber
 #, machine
@@ -9128,11 +9128,11 @@ extension	Download all links from this page	Laadi kõik lingid sellelt lehelt al
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the links of the whole page; keep the name DDownloader as it is
 #, machine
-extension	Download all links with DDM	Laadi kõik lingid alla rakendusega DDM
+extension	Download all links with DDownloader	Laadi kõik lingid alla rakendusega DDownloader
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all videos and audio with DDM	Laadi kõik videod ja heli alla rakendusega DDM
+extension	Download all videos and audio with DDownloader	Laadi kõik videod ja heli alla rakendusega DDownloader
 #. text in the browser extension
 #. the label of the download button shown on a music site's, a podcast's or a radio's player bar (a sound playing with no video to point at); keep it short, like 'Download video'
 #, machine
@@ -9144,7 +9144,7 @@ extension	Download DDownloader	Laadi alla DDownloader
 #. text in the browser extension
 #. command in the browser's right-click menu on selected text: download the links in the selection; keep the name DDownloader as it is
 #, machine
-extension	Download selected links with DDM	Laadi valitud lingid alla rakendusega DDM
+extension	Download selected links with DDownloader	Laadi valitud lingid alla rakendusega DDownloader
 #. text in the browser extension
 #. label of a switch on the extension's options page, under More: the app downloads through the same proxy as this browser (one a VPN or proxy extension set)
 #, machine
@@ -9160,7 +9160,7 @@ extension	Download video from this page	Laadi video sellelt lehelt alla
 #. text in the browser extension
 #. command in the browser's right-click menu on a link, picture, video or sound; keep the name DDownloader as it is
 #, machine
-extension	Download with DDM	Laadi alla rakendusega DDM
+extension	Download with DDownloader	Laadi alla rakendusega DDownloader
 #. text in the browser extension
 #. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the browser doesn't run the extension in private (incognito) windows
 #, machine
@@ -9174,7 +9174,7 @@ extension	Downloads go to another DDownloader	Allalaadimised lähevad teise rake
 #, machine
 extension	Downloads go to the DDownloader at {address}.	Allalaadimised lähevad rakendusse DDownloader aadressil {address}.
 #. text in the browser extension
-#. the toolbar button's status while downloads go to another DDM
+#. the toolbar button's status while downloads go to another DDownloader
 #, machine
 extension	Downloads go to {address}	Allalaadimised lähevad asukohta {address}
 #. text in the browser extension
@@ -9324,9 +9324,9 @@ extension	Open DDownloader's Options	Ava rakenduse DDownloader suvandid
 #. text in the browser extension
 #. last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name DDownloader as it is
 #, machine
-extension	Open in DDM…	Ava rakenduses DDM…
+extension	Open in DDownloader…	Ava rakenduses DDownloader…
 #. text in the browser extension
-#. button: open the other DDM's address in a tab (to accept its certificate once)
+#. button: open the other DDownloader's address in a tab (to accept its certificate once)
 #, machine
 extension	Open it	Ava see
 #. text in the browser extension
@@ -9358,11 +9358,11 @@ extension	Open the video's own page and try there	Avage video enda leht ja proov
 #, machine
 extension	Original {type}	Algne {type}
 #. text in the browser extension
-#. button: pair this browser with the other DDM using the code
+#. button: pair this browser with the other DDownloader using the code
 #, machine
 extension	Pair	Seo
 #. text in the browser extension
-#. placeholder of the box for the 8-digit code the other DDM shows
+#. placeholder of the box for the 8-digit code the other DDownloader shows
 #, machine
 extension	Pairing code	Sidumiskood
 #. text in the browser extension
@@ -9418,23 +9418,23 @@ extension	Sends the files, links and videos you download in your browser to the 
 #. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name DDownloader as it is
 #, machine
-extension	Sent to DDM	Saadetud rakendusse DDM
+extension	Sent to DDownloader	Saadetud rakendusse DDownloader
 #. text in the browser extension
 #. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name DDownloader as it is
 #, machine
 extension	Something is blocking DDownloader	Miski blokeerib rakendust DDownloader
 #. text in the browser extension
-#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDM as it is
+#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDownloader as it is
 #, machine
-extension	Starting as soon as DDM is ready…	Alustan niipea, kui DDM on valmis…
+extension	Starting as soon as DDownloader is ready…	Alustan niipea, kui DDownloader on valmis…
 #. text in the browser extension
 #. a button in the extension's toolbar panel: opens the extension's status page
 #, machine
 extension	Status and help	Olek ja spikker
 #. text in the browser extension
-#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of DDownloader)
+#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDownloader as it is (the short name of DDownloader)
 #, machine
-extension	Support DDM	Toeta DDM-i
+extension	Support DDownloader	Toeta DDownloader-i
 #. text in the browser extension
 #. in the menu of qualities under the download button over a video: the user picked a quality from the list the page gave, and the app's own look-up of the video doesn't offer it, so nothing was downloaded; the app's list is shown under it
 #, machine
@@ -9464,7 +9464,7 @@ extension	The last download couldn't go to DDownloader	Viimast allalaadimist ei 
 #, machine
 extension	The site sent too much sign-in data. Sign out of the site and back in, then try again.	Sait saatis liiga palju sisselogimisandmeid. Logige saidilt välja ja uuesti sisse ning proovige uuesti.
 #. text in the browser extension
-#. pairing failed: the other DDM shows no pairing code; Pair a device is its button
+#. pairing failed: the other DDownloader shows no pairing code; Pair a device is its button
 #, machine
 extension	There's no code to enter yet: click Pair a device there first.	Sisestatavat koodi veel pole: klõpsa esmalt seal nuppu Paarita seade.
 #. text in the browser extension
@@ -9544,7 +9544,7 @@ extension	Wait a moment, then try again.	Oodake hetk, seejärel proovige uuesti.
 #, machine
 extension	When it's off, downloads stay in the browser. The extension's button has the same switch.	Kui see on välja lülitatud, jäävad allalaadimised brauserisse. Laienduse nupul on sama lüliti.
 #. text in the browser extension
-#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDM…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
+#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDownloader…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
 #, machine
 extension	Whole playlist…	Terve esitusloend…
 #. text in the browser extension
@@ -9671,7 +9671,7 @@ key	Up / Down	Üles / Alla
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About DDM	Teave DDMi &kohta
+menu	&About DDownloader	Teave DDownloaderi &kohta
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9745,7 +9745,7 @@ menu	&Exit	&Välju
 #, machine
 menu	&Import	&Impordi
 #. menu command in the main window
-#. View menu: submenu choosing how large DDM draws its windows and text (100 % to 200 %), as a browser's zoom
+#. View menu: submenu choosing how large DDownloader draws its windows and text (100 % to 200 %), as a browser's zoom
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	&Interface size	L&iidese suurus
@@ -9917,9 +9917,9 @@ menu	Adwaita	Adwaita
 #, machine
 menu	Aero	Aero
 #. menu command in the main window
-#. View → Draw with: a greyed note under the choices; the choice takes effect when DDM is started again
+#. View → Draw with: a greyed note under the choices; the choice takes effect when DDownloader is started again
 #, machine
-menu	Applies the next time DDM starts	Rakendub DDM-i järgmisel käivitamisel
+menu	Applies the next time DDownloader starts	Rakendub DDownloader-i järgmisel käivitamisel
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 #, machine
@@ -10012,7 +10012,7 @@ menu	Check for &updates...	Otsi &värskendusi...
 #, machine
 menu	Choose c&olumns...	Vali v&eerud...
 #. menu command in the main window
-#. View → Theme: DDM's own look, the default (the classic download manager's layout, Windows 11's controls)
+#. View → Theme: DDownloader's own look, the default (the classic download manager's layout, Windows 11's controls)
 #, machine
 menu	Classic	Klassikaline
 #. menu command in the main window
@@ -10045,12 +10045,12 @@ menu	Cu&t	Lõika(&t)
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	DDM &Home Page	DDMi &koduleht
+menu	DDownloader &Home Page	DDownloaderi &koduleht
 #. menu command in the main window
 #. View menu: submenu with the notification-area (tray) icon's settings
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	DDM &tray icon	DDM &Salvesümbol
+menu	DDownloader &tray icon	DDownloader &Salvesümbol
 #. menu command in the main window; menu command in the Site grabber window (Tasks → Run site grabber)
 #. verb: deletes the category
 #. verb: deletes the queue
@@ -10085,7 +10085,7 @@ menu	Download in order	Laadi järjestuses alla
 #, machine
 menu	Download with the browser	Laadi alla brauseriga
 #. menu command in the main window
-#. View menu: submenu choosing what draws DDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
+#. View menu: submenu choosing what draws DDownloader's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
 #, machine
 menu	Draw with	Joonista kasutades
 #. menu command in the main window
@@ -10181,15 +10181,15 @@ menu	Hide drop target	Peida sihtmärk
 #, machine
 menu	High contrast	Kõrge kontrastsus
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDM's log
+#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDownloader's log
 #, machine
 menu	It couldn't start: the log says why	Ei saanud käivituda: logis on kirjas põhjus
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDM started again with OpenGL
+#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDownloader started again with OpenGL
 #, machine
 menu	Its first frame didn't show within 10 seconds	Esimest kaadrit ei ilmunud 10 sekundi jooksul
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: DDM crashed or was closed while starting with it
+#. View → Draw with: a greyed note under "… didn't start here"; why: DDownloader crashed or was closed while starting with it
 #, machine
 menu	Its last start ended before its first frame	Selle viimane käivitus lõppes enne esimest kaadrit
 #. menu command in the main window
@@ -10197,7 +10197,7 @@ menu	Its last start ended before its first frame	Selle viimane käivitus lõppes
 #, machine
 menu	Keep it	Säilita see
 #. menu command in the main window
-#. Downloads → Speed Limiter, a check item: DDM yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
+#. Downloads → Speed Limiter, a check item: DDownloader yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
 #, machine
 menu	Leave room for other apps	Jäta ruumi teistele rakendustele
 #. menu command in the main window
@@ -10290,7 +10290,7 @@ menu	OpenGL	OpenGL
 #, machine
 menu	Other folder...	Muu kaust...
 #. menu command in the main window
-#. Send to: the phones paired with DDM (Options → Remote), whose page offers the file to save
+#. Send to: the phones paired with DDownloader (Options → Remote), whose page offers the file to save
 #, machine
 menu	Phone	Telefon
 #. menu command in the main window
@@ -10400,13 +10400,13 @@ menu	Send to	Saada
 menu	Show &drop target	Kuva &sihtkoht
 #. menu command in the main window
 #, machine
-menu	Show DDM	Kuva DDM
+menu	Show DDownloader	Kuva DDownloader
 #. menu command in the main window
 #. right-click menu of a download: opens its progress window (or brings it back from the notification area)
 #, machine
 menu	Show progress	Näita edenemist
 #. menu command in the main window
-#. View → Tray icon: a check item; every running download's progress as one bar on DDM's taskbar button (Windows)
+#. View → Tray icon: a check item; every running download's progress as one bar on DDownloader's taskbar button (Windows)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Show progress on the &taskbar button	Näita edenemist &tegumiriba nupul
@@ -10444,10 +10444,10 @@ menu	Stop converting and sending	Peata teisendamine ja saatmine
 #, machine
 menu	Stop Download	Peata allalaadimine
 #. menu command in the main window
-#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDM as it is
+#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDownloader as it is
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Su&pport DDM	T&oeta DDM-i
+menu	Su&pport DDownloader	T&oeta DDownloader-i
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10462,7 +10462,7 @@ menu	The &theme's own icons	Teema &enda ikoonid
 #, machine
 menu	The graphics card was lost twice in 10 minutes	Graafikakaart kadus 10 minuti jooksul kaks korda
 #. menu command in the main window
-#. View menu: submenu choosing DDM's look (colours, sizes, icons): Classic, Native…
+#. View menu: submenu choosing DDownloader's look (colours, sizes, icons): Classic, Native…
 #, machine
 menu	Theme	Teema
 #. menu command in the main window
@@ -10606,6 +10606,6 @@ update step	Download	Allalaadimine
 #, machine
 update step	Install	Paigaldamine
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. a step of an update, shown in a row with the others: DDM closes and the new version starts
+#. a step of an update, shown in a row with the others: DDownloader closes and the new version starts
 #, machine
 update step	Restart	Taaskäivitamine

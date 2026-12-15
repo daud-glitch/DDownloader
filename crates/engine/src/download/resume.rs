@@ -143,7 +143,7 @@ pub(super) async fn run_resume(
     let seen = shared.seen.get_or_init(Default::default).clone();
     let client = client(&opts, &saved.url, &as_get, &seen)?;
     // Only the browser-like connection got past the site's bot check (#668): it goes on with
-    // it, on one connection, at the address it had (DDM's own connection would be refused).
+    // it, on one connection, at the address it had (DDownloader's own connection would be refused).
     let browser = match saved.browser_like && crate::browserlike::AVAILABLE {
         true => Some(Arc::new(crate::browserlike::Browser::new(
             &opts,

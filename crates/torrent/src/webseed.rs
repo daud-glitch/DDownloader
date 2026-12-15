@@ -1,6 +1,6 @@
 //! Web seeds (BEP 19, "GetRight style"): a .torrent's `url-list` names HTTP servers that have
 //! its files. librqbit 9.1 doesn't download from them (upstream's ikatson/rqbit#739 adds that,
-//! not merged). DDM serves each one to librqbit as a peer of its own: a connection from this
+//! not merged). DDownloader serves each one to librqbit as a peer of its own: a connection from this
 //! computer to the session's listening port that speaks the peer wire protocol (BEP 3) as a
 //! seed, and answers each block librqbit asks for with bytes fetched from the web seed by HTTP
 //! ranges. librqbit picks the pieces, checks each piece's SHA-1, writes it and counts it under
@@ -106,7 +106,7 @@ pub fn with_web_seeds(torrent: &[u8], urls: &[String]) -> Option<Vec<u8>> {
     Some(done)
 }
 
-/// The web seeds DDM may ask: http and https servers on the internet (`local`: on this
+/// The web seeds DDownloader may ask: http and https servers on the internet (`local`: on this
 /// computer and the local network too, for tests).
 fn usable(urls: &[String], local: bool) -> Vec<Url> {
     urls.iter()
@@ -237,7 +237,7 @@ pub(crate) fn start(session: &Arc<Session>, cfg: &crate::Config) {
     });
 }
 
-/// How web seeds are asked: through the session's adapter (`Config::bind`), with DDM's TLS
+/// How web seeds are asked: through the session's adapter (`Config::bind`), with DDownloader's TLS
 /// setup (`mdm_engine::tls`) and the session's client name. A redirect is followed only to an
 /// address a web seed could have (`usable`: never into this computer or the local network,
 /// unless `local`).
@@ -276,7 +276,7 @@ struct Served {
     seeds: HashMap<([u8; 20], Url), Seed>,
 }
 
-/// A torrent's layout and the web seeds DDM may ask for it.
+/// A torrent's layout and the web seeds DDownloader may ask for it.
 type Seeded = (Arc<Layout>, Vec<Url>);
 
 #[derive(Default)]
@@ -345,7 +345,7 @@ impl Served {
                         // librqbit ended it (the torrent finished or paused): tried again at the
                         // next look if it still downloads.
                         Ok(()) => *st = (None, BACKOFF_MIN),
-                        // Logged without the web seed's address or the torrent: DDM's log names
+                        // Logged without the web seed's address or the torrent: DDownloader's log names
                         // no download.
                         Err(e) => {
                             let wait = st.1.max(BACKOFF_MIN);
@@ -371,7 +371,7 @@ impl Served {
     }
 }
 
-/// The peer protocol's messages DDM reads (BEP 3).
+/// The peer protocol's messages DDownloader reads (BEP 3).
 const REQUEST: u8 = 6;
 const CANCEL: u8 = 8;
 const UNCHOKE: u8 = 1;
@@ -395,7 +395,7 @@ async fn serve(
         .map_err(|e| format!("the session: {e}"))?;
     stream.set_nodelay(true).ok();
     let (mut rd, mut wr) = stream.into_split();
-    // The handshake: no extensions; a peer id of DDM's web seeds.
+    // The handshake: no extensions; a peer id of DDownloader's web seeds.
     let mut hs = Vec::with_capacity(68);
     hs.push(19);
     hs.extend_from_slice(b"BitTorrent protocol");
@@ -523,7 +523,7 @@ async fn serve(
     result
 }
 
-/// A peer id of DDM's web seeds: `-DW0001-` and 12 random digits (never the session's own).
+/// A peer id of DDownloader's web seeds: `-DW0001-` and 12 random digits (never the session's own).
 fn peer_id() -> [u8; 20] {
     let mut id = *b"-DW0001-000000000000";
     let seed = std::time::SystemTime::now()
@@ -585,7 +585,7 @@ struct Pieces {
 /// A piece's bytes once fetched (or why not), shared by the blocks asked of it.
 type Fetched = Arc<OnceCell<Result<Arc<Vec<u8>>, String>>>;
 
-/// A web seed's failure in words, without its address: DDM's log names no download (a crash
+/// A web seed's failure in words, without its address: DDownloader's log names no download (a crash
 /// report carries the log's end).
 fn plain(e: reqwest::Error) -> String {
     e.without_url().to_string()

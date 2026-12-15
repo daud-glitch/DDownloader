@@ -270,7 +270,7 @@
     // ---- copy-protected media (#drm) ------------------------------------------------------------
     // A player decrypting what it plays (EME: Widevine, PlayReady, FairPlay, as paid streaming
     // services use): its MediaKeys set, or its `encrypted` event (it met encrypted data); for one out
-    // of reach, what media.js saw. No tool may break that protection and DDM doesn't try: the button
+    // of reach, what media.js saw. No tool may break that protection and DDownloader doesn't try: the button
     // says "Protected" over it, and its click says why and sends nothing.
     const encryptedEls = new WeakSet();
     const isProtected = (v) => Boolean(v) && (v === DOCK ? dockProtected() : Boolean(v.mediaKeys) || encryptedEls.has(v));

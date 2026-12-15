@@ -92,7 +92,7 @@ pub async fn probe_kept(
     let expects = expects_other_file(opts.expected_type.as_deref(), None, &url);
     // Where the look asked, and with what: asked again there if the site refuses (#668).
     let (asked_at, asked_with) = (target.clone(), headers.clone());
-    // A browser's User-Agent refused (#372), or hung up on: asked once more as DDM.
+    // A browser's User-Agent refused (#372), or hung up on: asked once more as DDownloader.
     let (client, asked, asked_as) = match get(
         &client,
         target.clone(),
@@ -132,7 +132,7 @@ pub async fn probe_kept(
             seen.answered(&resp);
             (Head::of(&resp), Body::Http(resp), None, headers, took)
         }
-        // #668: the site refused DDM's connection as a program's (`refused_as_a_program`):
+        // #668: the site refused DDownloader's connection as a program's (`refused_as_a_program`):
         // looked at once more the way a browser connects, its answer kept for the download
         // (which then asks no more).
         Err(e) if refused_as_a_program(&e) && unlocked.is_none() && opts.post.is_none() => {

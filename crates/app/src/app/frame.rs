@@ -11,7 +11,7 @@ impl eframe::App for App {
     /// (#162). A command that opens a window gets the UI pass that creates it, minimized or not
     /// (no window is raised or focused for it beyond what the command itself does).
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // DDM's own work: not counted as the graphics API's time to its first frame (#280).
+        // DDownloader's own work: not counted as the graphics API's time to its first frame (#280).
         crate::renderer::own_work_begin();
         let stats = crate::framestats::begin();
         self.tick(ctx);
@@ -212,7 +212,7 @@ impl App {
                             crate::i18n::mark("DDownloader"),
                             crate::i18n::fmt(
                                 crate::i18n::t(
-                                    "The download list could not be saved: {error}. Changes are kept while DDM runs.",
+                                    "The download list could not be saved: {error}. Changes are kept while DDownloader runs.",
                                 ),
                                 &[("error", &e)],
                             ),
@@ -242,7 +242,7 @@ impl App {
                 self.finished_open,
                 self.queues_open,
             ],
-            // A grabber project's node isn't kept: a DDM from before Site grabber couldn't read
+            // A grabber project's node isn't kept: a DDownloader from before Site grabber couldn't read
             // the settings with it.
             Some(self.view).filter(|v| !matches!(v, View::Grabber(_) | View::Library)),
         );
@@ -341,7 +341,7 @@ impl App {
             self.follow_assistive_technology(ctx);
         }
         self.network_adapter_tick(ctx);
-        // The video helpers DDM gets by itself when one is missing (autohelpers.rs).
+        // The video helpers DDownloader gets by itself when one is missing (autohelpers.rs).
         crate::autohelpers::tick(ctx, &self.rt);
         self.limit_restart_tick();
         self.debrid_tick();
@@ -373,7 +373,7 @@ impl App {
             .is_none_or(|t| t.elapsed() > Duration::from_secs(2))
         {
             self.ticked = Some(Instant::now());
-            // For a crash report: what DDM has open and running (sent when it changes).
+            // For a crash report: what DDownloader has open and running (sent when it changes).
             crate::crash::state(
                 self.items.len(),
                 self.items.iter().filter(|i| i.live.is_some()).count(),

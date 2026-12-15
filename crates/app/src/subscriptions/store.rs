@@ -437,7 +437,7 @@ mod tests {
         std::fs::write(&path, "{broken").unwrap();
         assert_eq!(Store::load(&path), Store::default());
         assert!(path.with_extension("json.bad").exists(), "kept aside");
-        // An entry of an older or newer DDM with fields it doesn't know reads.
+        // An entry of an older or newer DDownloader with fields it doesn't know reads.
         let text = r#"{"subs":[{"id":4,"name":"n","address":"a","source":{"kind":"feed","url":"https://feeds.example/show.xml"},"later":1}],"minutes":1}"#;
         std::fs::write(&path, text).unwrap();
         let back = Store::load(&path);
@@ -474,7 +474,7 @@ mod tests {
         assert!(sub.to_delete().is_empty(), "keep all");
         sub.opts.keep = 2;
         assert_eq!(sub.to_delete(), ["d", "a"]);
-        // A download not finished, or a file DDM didn't note, is never counted or deleted.
+        // A download not finished, or a file DDownloader didn't note, is never counted or deleted.
         sub.entries[0].state = State::Queued;
         assert_eq!(sub.to_delete(), ["d"]);
     }

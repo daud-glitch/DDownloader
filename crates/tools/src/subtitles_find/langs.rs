@@ -1,4 +1,4 @@
-//! Subtitle languages: DDM's codes (ISO 639-1, lowercase; "pt-br", "pt-pt", "zh-cn" and "zh-tw"
+//! Subtitle languages: DDownloader's codes (ISO 639-1, lowercase; "pt-br", "pt-pt", "zh-cn" and "zh-tw"
 //! where providers tell them apart), the providers' own, the interface's language mapped to one,
 //! and the order they are wanted in.
 
@@ -131,7 +131,7 @@ pub fn from_ui(code: &str) -> String {
     }
 }
 
-/// A provider's language tag ("pt-BR", "por", "pob", "English", "chi") as one of DDM's codes.
+/// A provider's language tag ("pt-BR", "por", "pob", "English", "chi") as one of DDownloader's codes.
 /// None when it names none.
 pub fn normalize(tag: &str) -> Option<String> {
     let t = tag.trim().to_ascii_lowercase().replace('_', "-");

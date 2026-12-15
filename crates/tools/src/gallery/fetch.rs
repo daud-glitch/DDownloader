@@ -1,4 +1,4 @@
-//! DDM's engine's downloads of a gallery's listed files (#769): several at once within one file's
+//! DDownloader's engine's downloads of a gallery's listed files (#769): several at once within one file's
 //! connections, each resumed where it stopped, those refused left to gallery-dl.
 
 use super::*;

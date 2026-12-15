@@ -41,7 +41,7 @@ pub struct GallerySpec {
 }
 
 /// A helper's progress (yt-dlp's, gallery-dl's) as the engine's view: one segment when its size
-/// is known, no connections, its notes as events. A video whose streams DDM's engine downloads
+/// is known, no connections, its notes as events. A video whose streams DDownloader's engine downloads
 /// (#769) shows the engine's own: the streams' segments one after another, the connections of
 /// the one under way, its server; a gallery whose files it downloads (#769), the connections of
 /// the files under way, one after another (no single server: they may come from several).
@@ -121,7 +121,7 @@ impl Job {
     }
 
     /// A helper program downloads it, and takes a speed limit only as it starts, so a new limit
-    /// starts it again (#708, `App::reapply_helper_limits`): yt-dlp for a video DDM's engine
+    /// starts it again (#708, `App::reapply_helper_limits`): yt-dlp for a video DDownloader's engine
     /// doesn't download (#769: a live stream, RTMP…), and gallery-dl while it downloads a
     /// gallery's files itself (#769: those the engine left it, or all of them for a gallery-dl
     /// that can't list them).
@@ -185,7 +185,7 @@ pub fn sub_notice(p: &mdm_tools::video::SubProblem, site: &str) -> String {
                 ],
             ),
             None => crate::i18n::fmt(
-                // i18n: after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDM
+                // i18n: after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDownloader
                 crate::i18n::t(
                     "Subtitles in {language} couldn't be downloaded: {site} refused its automatic translation.",
                 ),

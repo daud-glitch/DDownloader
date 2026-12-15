@@ -169,7 +169,7 @@ pub(super) fn menu_command(
 }
 
 /// One of the quality menu's messages, asked of the running app (never started for it: a menu
-/// over a video isn't worth starting DDM unseen; the button's click does that).
+/// over a video isn't worth starting DDownloader unseen; the button's click does that).
 pub(super) fn quality_menu(
     ask: MenuAsk,
     m: &Message,

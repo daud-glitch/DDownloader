@@ -80,9 +80,9 @@ pub struct File {
     pub urls: Vec<Url>,
     /// The same locations with their priority and country ([`File::ordered_urls`]).
     pub sources: Vec<Source>,
-    /// The strongest whole-file hash that DDM understands.
+    /// The strongest whole-file hash that DDownloader understands.
     pub checksum: Option<Hash>,
-    /// The strongest piece hashes that DDM understands, when they cover `size` exactly.
+    /// The strongest piece hashes that DDownloader understands, when they cover `size` exactly.
     pub pieces: Option<Pieces>,
 }
 

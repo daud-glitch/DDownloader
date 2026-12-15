@@ -1,6 +1,6 @@
 //! View → Theme → Choose a theme... (#45, beyond IDM's toolbar styles): every theme as a live
 //! picture of the main window, its light side and its dark side side by side, in the accent
-//! chosen for it; a click makes it DDM's at once. Under them the look's other choices, each
+//! chosen for it; a click makes it DDownloader's at once. Under them the look's other choices, each
 //! applied as it is made: light, dark or as the system is; the accent colour (each theme keeps
 //! its own); the toolbar's icons (each theme keeps its own); the list's text size and density;
 //! the interface size; and importing or exporting a theme file.

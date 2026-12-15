@@ -98,7 +98,7 @@ impl FileInfo {
     }
 
     /// The account that takes the address appeared or changed (the services' host lists are
-    /// read when DDM starts, and Options may change them while the dialog is open): looked up
+    /// read when DDownloader starts, and Options may change them while the dialog is open): looked up
     /// again its way. A download the browser had started keeps the browser's answer, and goes
     /// directly unless the line is ticked.
     pub(in crate::dialogs) fn follow_route(&mut self, ctx: &egui::Context) {
@@ -113,7 +113,7 @@ impl FileInfo {
         }
     }
 
-    /// The URL box changed: a new address DDM downloads is the one to download (looked up
+    /// The URL box changed: a new address DDownloader downloads is the one to download (looked up
     /// again; its file name too, unless Save As was edited); anything else holds Start and
     /// Later back.
     pub(in crate::dialogs) fn url_edited(&mut self, ctx: &egui::Context) {

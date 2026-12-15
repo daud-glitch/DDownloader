@@ -1,4 +1,4 @@
-//! Linux: the display system DDM's windows use (X11, XWayland or Wayland), the libraries winit
+//! Linux: the display system DDownloader's windows use (X11, XWayland or Wayland), the libraries winit
 //! loads for it, and what to say and install when they are missing (#265).
 
 use std::process::{Command, Stdio};
@@ -83,7 +83,7 @@ const WAYLAND_LIBS: &[WindowLib] = &[
     },
 ];
 
-/// Linux: the display system DDM's windows use, decided once (`window_system`), and what the
+/// Linux: the display system DDownloader's windows use, decided once (`window_system`), and what the
 /// system lacks for it.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct WindowSystem {
@@ -91,14 +91,14 @@ pub struct WindowSystem {
     pub wayland: bool,
     /// X11 is chosen in a Wayland session (XWayland): winit is told so.
     x11_over_wayland: bool,
-    /// X11 was DDM's choice, but these are missing: Wayland's windows instead.
+    /// X11 was DDownloader's choice, but these are missing: Wayland's windows instead.
     pub x11_missing: Vec<&'static WindowLib>,
     /// The chosen system lacks these: no window can open (#265).
     pub missing: Vec<&'static WindowLib>,
 }
 
 /// The windows run through X11 (XWayland, in a Wayland session) when there is one, unless
-/// `DDM_WAYLAND=1` (#50). Wayland lets no program place its own windows, and DDM's menus and drop
+/// `DDownloader_WAYLAND=1` (#50). Wayland lets no program place its own windows, and DDownloader's menus and drop
 /// lists are windows it places under what was clicked: Wayland put them in the middle of the
 /// screen. Without the libraries X11's windows need, Wayland's when there is one (#265).
 /// `loads`: whether a library can be loaded.
@@ -128,7 +128,7 @@ fn choose_window_system(
     ws
 }
 
-/// Linux: the display system DDM's windows use (see `choose_window_system`), decided at the
+/// Linux: the display system DDownloader's windows use (see `choose_window_system`), decided at the
 /// first question.
 pub fn window_system() -> &'static WindowSystem {
     static CHOSEN: std::sync::OnceLock<WindowSystem> = std::sync::OnceLock::new();
@@ -180,7 +180,7 @@ pub fn event_loop_hook() -> Option<eframe::EventLoopBuilderHook> {
     }
 }
 
-/// Linux: DDM's windows are Wayland's (not X11's or XWayland's), as `window_system` decided.
+/// Linux: DDownloader's windows are Wayland's (not X11's or XWayland's), as `window_system` decided.
 pub fn on_wayland() -> bool {
     window_system().wayland
 }
@@ -213,7 +213,7 @@ fn installer(os_release: &str) -> Option<(usize, &'static str)> {
 }
 
 /// The command that installs `libs` on the distribution /etc/os-release (`os_release`) names;
-/// None for one DDM doesn't know.
+/// None for one DDownloader doesn't know.
 fn install_command(libs: &[&WindowLib], os_release: &str) -> Option<String> {
     let (family, command) = installer(os_release)?;
     let mut packages: Vec<&str> = Vec::new();
@@ -248,14 +248,14 @@ pub fn missing_text(libs: &[&WindowLib], opening: bool) -> String {
             t("To install what's missing: {command}"),
             &[("command", &ltr(&command))],
         ),
-        // i18n: Linux, after a missing library's name, on a distribution DDM doesn't know
+        // i18n: Linux, after a missing library's name, on a distribution DDownloader doesn't know
         None => t("Install what's missing from your distribution's packages.").to_owned(),
     };
     format!("{what}\n{how}")
 }
 
 /// Says `text` on the terminal, in the log and, when a display is there, in a message box
-/// (zenity or kdialog, the first there): DDM's own window can't open.
+/// (zenity or kdialog, the first there): DDownloader's own window can't open.
 pub fn tell_window_failed(text: &str) {
     eprintln!("{text}");
     tracing::error!("{text}");

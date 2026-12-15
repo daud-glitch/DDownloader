@@ -60,7 +60,7 @@ pub enum TrayCmd {
     ShowDownload(u64),
 }
 
-/// Whether a tray shows DDM's icon at all, so hiding a window there can be undone. Windows and
+/// Whether a tray shows DDownloader's icon at all, so hiding a window there can be undone. Windows and
 /// macOS (the menu bar) always have one; on Linux only when a StatusNotifierItem host runs (#59),
 /// asked each time: it may come and go.
 pub fn available() -> bool {
@@ -91,7 +91,7 @@ pub enum OnClose {
 /// shell said the icon is gone. No answer, or an old one, hides the window as an icon that is
 /// there does (#750, #718, #754: a shell that couldn't confirm the icon left the window in the
 /// taskbar with the icon right there); such a window still comes back from the icon once the
-/// shell answers, and a second start of DDM always brings it back.
+/// shell answers, and a second start of DDownloader always brings it back.
 pub fn on_close(keep_running: bool, tray: bool, icon: Icon, taskbar: bool) -> OnClose {
     if !(keep_running && tray) {
         OnClose::Quit

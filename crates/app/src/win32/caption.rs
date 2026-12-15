@@ -541,7 +541,7 @@ pub fn caption_dark(title: &str, dark: bool) -> bool {
 }
 
 /// The popup menus Windows draws for us — the notification-area icon's (tray-icon's), the
-/// window menu of a drawn title bar — in DDM's mode, not Windows' (#682): dark on a dark surface
+/// window menu of a drawn title bar — in DDownloader's mode, not Windows' (#682): dark on a dark surface
 /// (dark mode, a dark theme), light otherwise, whatever Windows' own app mode says. Windows has
 /// no documented way: uxtheme's SetPreferredAppMode (ordinal 135, ForceDark 2 / ForceLight 3)
 /// sets the process's mode and FlushMenuThemes (ordinal 136) makes menus read it again, as the
@@ -800,7 +800,7 @@ mod caption_less_tests {
 
 #[cfg(test)]
 mod menus_dark_tests {
-    /// #682: uxtheme has the menu mode functions on every Windows DDM is tested on (10 1903 and
+    /// #682: uxtheme has the menu mode functions on every Windows DDownloader is tested on (10 1903 and
     /// later, Server 2022's runner included), and setting the mode either way returns.
     #[test]
     fn the_menu_mode_functions_are_found_and_answer() {

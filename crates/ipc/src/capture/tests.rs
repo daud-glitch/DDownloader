@@ -127,7 +127,7 @@ fn the_click_keys_are_one_of_the_choices() {
     assert_eq!(old.click_keys(), ("alt", "ctrl+alt"));
 }
 
-/// Customize DDM menu items...: every item unless listed off; an item this version doesn't
+/// Customize DDownloader menu items...: every item unless listed off; an item this version doesn't
 /// know (a later one's) changes nothing.
 #[test]
 fn the_menu_items_shown() {
@@ -294,7 +294,7 @@ fn an_earlier_default_list_becomes_todays_and_an_edited_one_stays() {
     }
     .upgraded();
     for name in [
-        "DDM.dmg",
+        "DDownloader.dmg",
         "mdm_0.3.0_amd64.deb",
         "a.AppImage",
         "clip.webm",

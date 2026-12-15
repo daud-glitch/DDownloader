@@ -1,5 +1,5 @@
-//! The providers' requests: DDM's own connection settings (Options' proxy, DNS and network
-//! adapter), DDM's User-Agent, a time limit, answers read up to a size limit, and what went wrong
+//! The providers' requests: DDownloader's own connection settings (Options' proxy, DNS and network
+//! adapter), DDownloader's User-Agent, a time limit, answers read up to a size limit, and what went wrong
 //! as a [`Problem`].
 
 use std::time::Duration;
@@ -16,7 +16,7 @@ pub(super) struct Answer {
     pub body: Vec<u8>,
 }
 
-/// A client for `url`'s server, as DDM's own connection goes there.
+/// A client for `url`'s server, as DDownloader's own connection goes there.
 pub(super) fn client(cfg: &Config, url: &str) -> Result<reqwest::Client, Problem> {
     let at = url::Url::parse(url).map_err(|_| Problem::Unavailable)?;
     mdm_engine::http_client(&cfg.net, &at).map_err(|_| Problem::Offline)

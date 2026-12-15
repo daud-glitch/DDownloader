@@ -126,7 +126,7 @@ pub fn app_icon() -> std::sync::Arc<egui::IconData> {
     app_picture()
 }
 
-/// The app icon's picture, the 256 px size, on every system: what DDM draws or hands over as a
+/// The app icon's picture, the 256 px size, on every system: what DDownloader draws or hands over as a
 /// picture (the tray's icon, macOS's menu bar item; the crash report window's heading). Not
 /// [`app_icon`], empty on macOS: an empty picture can't be made into the menu bar item, so macOS
 /// had none and closing the window quit (#529).
@@ -169,11 +169,11 @@ const CLIPBOARD_WAIT: std::time::Duration = std::time::Duration::from_millis(500
 /// One use of the clipboard at a time in the whole process, egui's copy and paste included
 /// (the same lock, `egui_winit::clipboard::lock_system_clipboard`): Windows lets the threads
 /// of a process open it at the same time, and two reads at once (the clipboard monitor's and
-/// Add URL's) corrupted the heap and ended DDM (#629). None: the wait ran out.
+/// Add URL's) corrupted the heap and ended DDownloader (#629). None: the wait ran out.
 fn clipboard_lock() -> Option<egui_winit::clipboard::SystemClipboardLock> {
     let lock = egui_winit::clipboard::lock_system_clipboard(CLIPBOARD_WAIT);
     if lock.is_none() {
-        tracing::warn!("clipboard: still in use elsewhere in DDM, not read or written");
+        tracing::warn!("clipboard: still in use elsewhere in DDownloader, not read or written");
     }
     lock
 }
@@ -246,7 +246,7 @@ pub enum Start {
     /// In front, as a start by the user does.
     Shown,
     /// Hidden ([`starts_hidden`]: started with the session, or for a download handed over):
-    /// downloads, queues and the Scheduler running. It stays in the notification area once DDM's
+    /// downloads, queues and the Scheduler running. It stays in the notification area once DDownloader's
     /// icon is there, or shows minimized if none comes (app.rs `at_login`, decided there alone).
     Hidden,
     /// Hidden where a window can't be hidden (Wayland): minimized.
@@ -265,7 +265,7 @@ fn start_mode(hidden: bool, can_hide: bool) -> Start {
 
 /// Whether a start with command `cmd` leaves the main window where IDM leaves its own, in the
 /// notification area: started with the session (the startup entries' [`mdm_ipc::STARTUP`], which
-/// the browser's native host passes too when it starts DDM for a download it hands over), or for
+/// the browser's native host passes too when it starts DDownloader for a download it hands over), or for
 /// a download (`/d`, a magnet link or a .torrent file from the system): only that download's
 /// window opens (Download File Info, Add torrent, its progress window), on top. `/show` asks for
 /// a window by name, the main window first.
@@ -282,7 +282,7 @@ fn can_hide() -> bool {
 }
 
 /// Whether the main window can wait hidden in the notification area (Options' tooltip): a tray
-/// shows DDM's icon (Linux: a tray host is there, #59) and the window can be hidden.
+/// shows DDownloader's icon (Linux: a tray host is there, #59) and the window can be hidden.
 pub fn can_start_in_tray() -> bool {
     can_hide() && tray::available()
 }
@@ -309,7 +309,7 @@ fn main() -> std::process::ExitCode {
         // Downloads go through the debrid accounts of Options → Accounts (#44).
         return mdm_cli::main_with(cli.args, Some(&debrid::CliAccounts));
     }
-    // The Windows uninstaller, when the user chose to remove the data too: DDM's sign-ins leave
+    // The Windows uninstaller, when the user chose to remove the data too: DDownloader's sign-ins leave
     // the system's keychain with it (#44).
     if std::env::args().nth(1).as_deref() == Some("--forget-sign-ins") {
         return secrets::forget_all();
@@ -340,7 +340,7 @@ fn main() -> std::process::ExitCode {
     code
 }
 
-/// How long DDM's end waits for its log's last lines (a disk that holds them longer loses them).
+/// How long DDownloader's end waits for its log's last lines (a disk that holds them longer loses them).
 const LOG_AT_THE_END: std::time::Duration = std::time::Duration::from_secs(2);
 
 /// How long `/exit` waits for the running copy to have quit (it saves its list and stops its
@@ -376,8 +376,8 @@ fn exit_running(cmd: &mdm_ipc::Command, wait: std::time::Duration) {
 }
 
 fn app() -> eframe::Result {
-    // DDM's crash monitor (crash.rs started it): the report window when the app crashes or
-    // freezes; it never becomes DDM's instance.
+    // DDownloader's crash monitor (crash.rs started it): the report window when the app crashes or
+    // freezes; it never becomes DDownloader's instance.
     let all: Vec<String> = std::env::args().collect();
     if let Some(m) = mdm_crash::MonitorArgs::parse(&all) {
         return crashui::monitor_main(m);
@@ -426,7 +426,7 @@ fn app() -> eframe::Result {
     // Started with the session (#226), or for a download handed over: in the notification area,
     // not in front; only the download's own window opens.
     let start = start_mode(cmd.as_ref().is_some_and(starts_hidden), can_hide());
-    // This launch is DDM: its fonts are looked up while the rest starts (only the instance pays
+    // This launch is DDownloader: its fonts are looked up while the rest starts (only the instance pays
     // for them, not a launch that hands its command over).
     theme::prepare_fonts();
     // And the file icons' themes (Linux: gsettings), off the window's thread.
@@ -434,7 +434,7 @@ fn app() -> eframe::Result {
     unix::prepare_file_icons();
     // What an earlier update set aside (old programs, a Mac's old app, downloaded files).
     update::tidy();
-    // The command channel opens now, before the window: the browser's host that started DDM
+    // The command channel opens now, before the window: the browser's host that started DDownloader
     // waits for it, and what arrives meanwhile is handled at the first frame. Without it the
     // app still works; it just can't receive commands.
     let (tx, commands) = std::sync::mpsc::channel();
@@ -455,7 +455,7 @@ fn app() -> eframe::Result {
     let sink = mdm_ipc::Sink::new(tx.clone(), wake.clone());
     // A browser's download handed back to it (#376) is answered on the channel's own thread.
     let _ = mdm_ipc::serve_gated(tx, move || wake(), Some(handback::gate()));
-    // `/exit` without the channel: the Windows setup's way to close DDM (win32.rs). Linux and
+    // `/exit` without the channel: the Windows setup's way to close DDownloader (win32.rs). Linux and
     // macOS have no such need: their packages replace a running program's files, and `/exit`
     // there goes through the channel, which nothing keeps apart.
     #[cfg(windows)]
@@ -498,7 +498,7 @@ fn app() -> eframe::Result {
         );
     }
     // Linux: the libraries the window loads when it opens (#265). Without them it can't open
-    // (winit stopped at start): DDM says what's missing, in its language, and how to install it.
+    // (winit stopped at start): DDownloader says what's missing, in its language, and how to install it.
     #[cfg(target_os = "linux")]
     {
         i18n::set_lang(loaded.settings.language.as_deref());
@@ -599,7 +599,7 @@ mod tests {
     }
 
     /// The owner's report (0.6.5): a browser download brought up Download File Info and the main
-    /// window at once. DDM not running, the browser's host starts it (with the startup entries'
+    /// window at once. DDownloader not running, the browser's host starts it (with the startup entries'
     /// argument) before handing the download over, and a command line's download starts it too:
     /// the main window waits in the notification area, as IDM's does; only the download's window
     /// opens. A plain start, a `/s` and `/show` show it.

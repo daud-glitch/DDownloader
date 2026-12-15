@@ -1,7 +1,7 @@
 //! Subscriptions end to end, without a window: the lab server's podcast (crates/labserver,
 //! `podcast.rs`) checked as the app checks it, its new episodes found once each, a feed that
 //! didn't change answered 304, a feed that moved followed, a slow site holding no other check,
-//! and the new episode downloaded by DDM's engine under the subscription's name. And, on
+//! and the new episode downloaded by DDownloader's engine under the subscription's name. And, on
 //! request (`--ignored`), the same against real feeds: a NASA podcast and Blender Studio's
 //! YouTube channel (Creative Commons), one short item downloaded.
 

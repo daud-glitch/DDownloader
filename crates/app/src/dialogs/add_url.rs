@@ -48,7 +48,7 @@ impl AddUrl {
         }
     }
 
-    /// The clipboard's text in the box, when it is an address DDM downloads and the box is
+    /// The clipboard's text in the box, when it is an address DDownloader downloads and the box is
     /// still empty (nothing typed or picked meanwhile).
     pub(super) fn fill_from_clipboard(&mut self, clip: &str) {
         let clip = clip.trim();

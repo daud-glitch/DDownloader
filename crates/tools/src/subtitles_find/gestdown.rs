@@ -1,6 +1,6 @@
 //! Gestdown (api.gestdown.info, SubVault's API: docs.subvault.tv): Addic7ed's and
 //! SuperSubtitles' subtitles for series, by show, season, episode and language, without a key.
-//! Its answers are cached at its edge for hours; DDM asks for each language at once and keeps
+//! Its answers are cached at its edge for hours; DDownloader asks for each language at once and keeps
 //! the shows it found.
 
 use std::collections::HashMap;

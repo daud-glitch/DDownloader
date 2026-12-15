@@ -103,7 +103,7 @@ pub fn full_installed(dir: &Path) -> Option<Installed> {
     own(dir)
 }
 
-/// DDM's own install in `dir`.
+/// DDownloader's own install in `dir`.
 fn own(dir: &Path) -> Option<Installed> {
     std::fs::read(dir.join("ffmpeg").join("current.json"))
         .ok()
@@ -189,7 +189,7 @@ pub async fn ensure_full(
 }
 
 /// Install the newest stable LGPL build into `dir` unless the installed one is as new, the zip
-/// downloaded with DDM's engine (`net`), counted into `progress`.
+/// downloaded with DDownloader's engine (`net`), counted into `progress`.
 pub async fn install_latest(
     dir: &Path,
     net: &mdm_engine::Options,
@@ -286,7 +286,7 @@ pub async fn install_latest_cancellable(
     // Download to a file beside the install (about 80 MB), checked against the checksum.
     let root = dir.join("ffmpeg");
     std::fs::create_dir_all(&root)?;
-    // Across separate DDM processes: only one download/unpack at a time; waiters re-check.
+    // Across separate DDownloader processes: only one download/unpack at a time; waiters re-check.
     let _cross = acquire_install_lock(&root, stop).await?;
     if let Some(current) = own(dir)
         && !newer(&version, &current.version)
@@ -322,7 +322,7 @@ pub async fn install_latest_cancellable(
     make_current(&root, Installed { version, exe })
 }
 
-/// Exclusive lock file under `tools/ffmpeg/` so two DDM processes never unpack together.
+/// Exclusive lock file under `tools/ffmpeg/` so two DDownloader processes never unpack together.
 struct InstallFileLock {
     _file: std::fs::File,
 }

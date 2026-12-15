@@ -22,7 +22,7 @@
 //! ```
 //!
 //! Unknown keys and values that can't be read are skipped and reported as warnings, so a file
-//! written for a newer DDM still loads; a file that isn't TOML or JSON is an error.
+//! written for a newer DDownloader still loads; a file that isn't TOML or JSON is an error.
 //!
 //! A Base16 scheme (`.yaml`, `.yml`) and pywal's `colors.json` are themes too: `crate::schemes`
 //! reads them into the same value tree, on the classic look. pywal's own file, where `wal`
@@ -138,7 +138,7 @@ fn folder_file(dir: &Path) -> Option<PathBuf> {
         .find(|p| p.is_file())
 }
 
-/// The file kinds a theme can be: DDM's own (TOML, JSON, pywal's JSON too) and Base16's YAML.
+/// The file kinds a theme can be: DDownloader's own (TOML, JSON, pywal's JSON too) and Base16's YAML.
 const EXTENSIONS: [&str; 4] = ["toml", "json", "yaml", "yml"];
 
 /// A theme file's id: its name without its extension ([`EXTENSIONS`]); None for any other file.
@@ -274,7 +274,7 @@ fn load_in(folder: &Path, id: &str, depth: usize) -> Result<Loaded, String> {
         } else {
             loaded
                 .warnings
-                .push("icons: no icon DDM knows in the folder".into());
+                .push("icons: no icon DDownloader knows in the folder".into());
         }
     }
     Ok(loaded)

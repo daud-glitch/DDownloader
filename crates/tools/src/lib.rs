@@ -39,13 +39,13 @@ use sha2::{Digest, Sha256};
 const YTDLP_KEY: &str = include_str!("../keys/yt-dlp.asc");
 /// DDownloader's release signing key (Ed25519, fingerprint
 /// 50B38C30DB8CC05E3DB13E9E85CC6AD9677E4B0F): release.yml signs each release's
-/// SHA256SUMS.txt with it (the MDM_RELEASE_KEY secret), and DDM updates itself only from a list
+/// SHA256SUMS.txt with it (the MDM_RELEASE_KEY secret), and DDownloader updates itself only from a list
 /// it signed.
 const MDM_KEY: &str = include_str!("../keys/mdm-release.asc");
 /// Where releases come from.
 const RELEASES: &str = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest";
 /// The newest release's page, which leads to `releases/tag/<version>`, and where a release's files
-/// are (`<DOWNLOADS>/<version>/<file>`): what DDM uses when the API turns it away.
+/// are (`<DOWNLOADS>/<version>/<file>`): what DDownloader uses when the API turns it away.
 const LATEST_PAGE: &str = "https://github.com/yt-dlp/yt-dlp/releases/latest";
 const DOWNLOADS: &str = "https://github.com/yt-dlp/yt-dlp/releases/download";
 
@@ -66,28 +66,28 @@ pub enum Error {
     /// A program chosen as yt-dlp or ffmpeg (`chosen`) didn't answer as one.
     #[error("this program isn't {0}")]
     NotTheProgram(&'static str),
-    /// A program chosen as a helper is a release DDM can't drive (#236: gallery-dl before 1.20).
+    /// A program chosen as a helper is a release DDownloader can't drive (#236: gallery-dl before 1.20).
     #[error("{name} {version} is too old: it needs {oldest} or newer")]
     TooOld {
         name: &'static str,
         version: String,
         oldest: &'static str,
     },
-    /// DDM's engine could not download it: its error as such (the network lost, the disk full),
+    /// DDownloader's engine could not download it: its error as such (the network lost, the disk full),
     /// which an interface words in its own language (`Display` is the engine's English).
     #[error("{0}")]
     Download(mdm_engine::Error),
     /// The chosen network adapter is down or can't reach the server (#35).
     #[error(transparent)]
     Adapter(#[from] mdm_engine::NetError),
-    /// Updating DDM: another program kept this file open (an antivirus scan, a file manager),
-    /// past the time DDM waits for it. Nothing was changed.
+    /// Updating DDownloader: another program kept this file open (an antivirus scan, a file manager),
+    /// past the time DDownloader waits for it. Nothing was changed.
     #[error("{} is in use by another program", .0.display())]
     InUse(PathBuf),
-    /// Updating DDM: this user may not change this folder (a copy in Program Files, /opt).
+    /// Updating DDownloader: this user may not change this folder (a copy in Program Files, /opt).
     #[error("no permission to change {}", .0.display())]
     NoAccess(PathBuf),
-    /// Updating DDM: a file replaced half-way couldn't be put back (the folder holds old and new
+    /// Updating DDownloader: a file replaced half-way couldn't be put back (the folder holds old and new
     /// files): the release's own download fixes it.
     #[error("the update stopped half-way and {} couldn't be put back", .0.display())]
     Broken(PathBuf),
@@ -188,9 +188,9 @@ pub(crate) async fn signed_list(
     Ok(String::from_utf8_lossy(&sums).into_owned())
 }
 
-/// A client for a helper's release data (its API, its checksum list and signature): DDM's own
+/// A client for a helper's release data (its API, its checksum list and signature): DDownloader's own
 /// connection settings (`net`: Options' proxy, DNS and network adapter, the engine's timeouts),
-/// as DDM itself. A proxy set by hand in Options too, which the releases' API went around before
+/// as DDownloader itself. A proxy set by hand in Options too, which the releases' API went around before
 /// (only the program's own download took it), so a network that needs one never got the helpers.
 pub(crate) fn release_client(
     net: &mdm_engine::Options,
@@ -203,11 +203,11 @@ pub(crate) fn release_client(
     })
 }
 
-/// DDM's own name, sent when it fetches its helpers and its updates.
+/// DDownloader's own name, sent when it fetches its helpers and its updates.
 pub const USER_AGENT: &str = concat!("DDownloader/", env!("CARGO_PKG_VERSION"));
 
-/// How DDM downloads its helpers and its updates: through its own engine (several connections,
-/// resumable), as DDM itself, through `proxy` (Options → Proxy / Socks).
+/// How DDownloader downloads its helpers and its updates: through its own engine (several connections,
+/// resumable), as DDownloader itself, through `proxy` (Options → Proxy / Socks).
 pub fn net(proxy: mdm_engine::Proxy) -> mdm_engine::Options {
     mdm_engine::Options {
         user_agent: USER_AGENT.to_owned(),
@@ -217,7 +217,7 @@ pub fn net(proxy: mdm_engine::Proxy) -> mdm_engine::Options {
     }
 }
 
-/// Download `url` into `path` with DDM's own engine (`net`: its connections, the user's proxy),
+/// Download `url` into `path` with DDownloader's own engine (`net`: its connections, the user's proxy),
 /// counting into `progress`, and accept it only when its SHA-256 is `expected` (the engine checks
 /// it, and so do we, on the finished file). An earlier attempt cut off is resumed from where it
 /// stopped. A file that doesn't match is removed.
@@ -319,7 +319,7 @@ pub fn sum_for(sums: &str, name: &str) -> Option<[u8; 32]> {
     })
 }
 
-/// The yt-dlp to use: the person's own (`chosen`), else DDM's install in `dir`
+/// The yt-dlp to use: the person's own (`chosen`), else DDownloader's install in `dir`
 /// (`dir/yt-dlp/current.json`), if any and still there; on Linux and macOS, else the system's.
 pub fn installed(dir: &Path) -> Option<Installed> {
     let own = chosen::chosen(dir, chosen::Helper::YtDlp).or_else(|| own_ytdlp(dir));
@@ -341,7 +341,7 @@ fn own_ytdlp(dir: &Path) -> Option<Installed> {
     i.exe.is_file().then_some(i)
 }
 
-/// Whether DDM's own yt-dlp `i` is the one-file program earlier versions installed on Windows,
+/// Whether DDownloader's own yt-dlp `i` is the one-file program earlier versions installed on Windows,
 /// which unpacks itself at every start: the next update takes the folder build in its place,
 /// even of the same version (`folder`). Never another program: the person's own (`chosen`) is
 /// theirs.
@@ -374,9 +374,9 @@ pub fn refreshable(dir: &Path) -> bool {
 }
 
 /// Install the latest yt-dlp release into `dir` unless the installed one is as new, the program
-/// downloaded with DDM's engine (`net`), counted into `progress`. Returns what is installed
-/// afterwards. A system copy doesn't count as installed here: this is the way to get DDM's own
-/// instead (Helpers), and DDM's own then wins ([`installed`]).
+/// downloaded with DDownloader's engine (`net`), counted into `progress`. Returns what is installed
+/// afterwards. A system copy doesn't count as installed here: this is the way to get DDownloader's own
+/// instead (Helpers), and DDownloader's own then wins ([`installed`]).
 pub async fn install_latest(
     dir: &Path,
     net: &mdm_engine::Options,
@@ -430,7 +430,7 @@ pub async fn install_latest(
     put(dir, "yt-dlp", &release.tag_name, asset, &program, &exe_url)
 }
 
-/// yt-dlp's newest release: from GitHub's API, or, when the API turns DDM away (403 or 429: its
+/// yt-dlp's newest release: from GitHub's API, or, when the API turns DDownloader away (403 or 429: its
 /// limit of 60 requests an hour is per address, shared by everyone behind one), from the release
 /// page's own address and the fixed addresses of its files ([`release_at`]). Its files are checked
 /// the same way either way: the checksum list against yt-dlp's signing key, the program against
@@ -606,7 +606,7 @@ mod tests {
         assert!(sum_for(&sums, ytdlp_asset()).is_some(), "{}", ytdlp_asset());
     }
 
-    /// Windows: DDM's own one-file program (earlier versions) is replaced by the folder build at
+    /// Windows: DDownloader's own one-file program (earlier versions) is replaced by the folder build at
     /// the next update, even of the same version; a folder build isn't, nor anywhere else.
     #[test]
     fn a_one_file_program_wants_the_folder_build_on_windows() {
@@ -625,7 +625,7 @@ mod tests {
         assert!(!needs_folder_build(&one));
     }
 
-    /// The API turned DDM away: the version comes from where the release page leads, and the
+    /// The API turned DDownloader away: the version comes from where the release page leads, and the
     /// files from their fixed addresses under it.
     #[test]
     fn a_release_without_the_api() {

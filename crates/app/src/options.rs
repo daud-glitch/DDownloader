@@ -101,7 +101,7 @@ pub struct OptionsDialog {
     remote: Option<mdm_remote::Remote>,
     port: String,
     device_rows: winui::RowList,
-    /// LAN Boost (Remote page): its paired DDMs and its Pair window, and the DDM that window
+    /// LAN Boost (Remote page): its paired DDownloader apps and its Pair window, and the DDownloader that window
     /// picks once listed (`/show options:lanpair:NAME`).
     lan: Option<mdm_lan::Lan>,
     lan_pair_to: Option<String>,
@@ -137,7 +137,7 @@ impl OptionsDialog {
         self
     }
 
-    /// With LAN Boost (Remote: its paired DDMs and pairing).
+    /// With LAN Boost (Remote: its paired DDownloader apps and pairing).
     pub fn with_lan(mut self, lan: Option<mdm_lan::Lan>) -> Self {
         self.lan = lan;
         self
@@ -156,7 +156,7 @@ impl OptionsDialog {
         self
     }
 
-    /// With General → Test browser integration's window over it, Keys...'s, Customize DDM menu
+    /// With General → Test browser integration's window over it, Keys...'s, Customize DDownloader menu
     /// items' or Accounts → Add's (`/show options:test`, `options:keys`, `options:menu`,
     /// `options:account`: screenshots, #192).
     pub fn with_window(mut self, name: &str) -> Self {
@@ -301,8 +301,8 @@ impl OptionsDialog {
                     &painter,
                     o.x + 8.0,
                     o.y + 494.0 + PAGE_GROW,
-                    // i18n: Options: link at the bottom to DDownloader's website; keep the short name DDM as it is
-                    "Support DDM",
+                    // i18n: Options: link at the bottom to DDownloader's website; keep the short name DDownloader as it is
+                    "Support DDownloader",
                     "options-sponsor",
                 ) {
                     crate::help::sponsor();

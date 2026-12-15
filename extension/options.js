@@ -1,9 +1,9 @@
 // The extension's options page (the browser's own Options item on the toolbar button's
 // right-click menu, or the extension's details → Options): as small as it can be. The on/off
-// switch (the same as a click on the toolbar button), a line saying what is wrong when DDM can't
+// switch (the same as a click on the toolbar button), a line saying what is wrong when DDownloader can't
 // be reached (with the way to the status page, install.html), and under More the two things only
 // the extension can do: download through the browser's proxy or VPN extension (#42), and send
-// downloads to another DDM (#157). Everything else is in DDM's own Options. pages.js has what the
+// downloads to another DDownloader (#157). Everything else is in DDownloader's own Options. pages.js has what the
 // extension's pages share.
 
 localize();
@@ -19,7 +19,7 @@ async function show() {
 }
 
 // How things stand, in one line, when there is something to say: {kind: "ok" | "warn" | "bad",
-// text}, or null while DDM takes this browser's downloads as it should (the switch says it all).
+// text}, or null while DDownloader takes this browser's downloads as it should (the switch says it all).
 function statusLine(s) {
   if (s.duplicate) return { kind: "warn", text: t("status_duplicate") };
   if (!s.connected) return { kind: "bad", text: t(`status_${String(s.why || "not_installed").replace(/-/g, "_")}`) };
@@ -42,10 +42,10 @@ function render(s) {
     $("status-page").hidden = line.kind === "ok";
   }
   $("version").textContent = s.version ? `${t("name")} ${s.version}` : "";
-  // The copy from DDM's folder, once the Chrome Web Store lists the extension: its page, once.
+  // The copy from DDownloader's folder, once the Chrome Web Store lists the extension: its page, once.
   storePage = s.store || "";
   $("store").hidden = !storePage;
-  // Send downloads to: this computer, or another DDM (More opens by itself while one is chosen).
+  // Send downloads to: this computer, or another DDownloader (More opens by itself while one is chosen).
   $("to-here").checked = !s.remote && $("remote-form").hidden;
   $("to-remote").checked = Boolean(s.remote) || !$("remote-form").hidden;
   if (s.remote) $("more").open = true;
@@ -53,8 +53,8 @@ function render(s) {
 }
 
 // Turned off or on here, or by the toolbar button meanwhile: the page follows. The switch is drawn
-// from the change itself, with no question to DDM; a new status (DDM reached or not), or another
-// DDM paired or let go (rare, and what "reached" means changes), is asked of the background
+// from the change itself, with no question to DDownloader; a new status (DDownloader reached or not), or another
+// DDownloader paired or let go (rare, and what "reached" means changes), is asked of the background
 // again.
 $("take").addEventListener("change", async (e) => {
   await ask({ type: "pause", paused: !e.target.checked });
@@ -102,7 +102,7 @@ if ((manifest.optional_permissions || []).includes("proxy")) {
   });
 }
 
-// Send downloads to (#157): another DDM is paired here with its address and a code it shows.
+// Send downloads to (#157): another DDownloader is paired here with its address and a code it shows.
 $("to-remote").addEventListener("change", () => {
   $("remote-form").hidden = false;
   $("remote-url").focus();

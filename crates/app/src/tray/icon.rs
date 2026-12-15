@@ -113,7 +113,7 @@ impl Tray {
     }
 
     /// Whether a window hidden in the notification area should come back to the taskbar: the
-    /// shell, running and answering, has said for some seconds that it has no icon of DDM's
+    /// shell, running and answering, has said for some seconds that it has no icon of DDownloader's
     /// (`watch::rescue`). Never on no answer. Windows only: macOS leaves a window hidden in the
     /// menu bar as it was.
     #[cfg(windows)]
@@ -150,7 +150,7 @@ impl Tray {
             labels.push((Entry::Item(item.clone()), label));
             item
         };
-        add(&menu, crate::i18n::mark("Open DDM"), TrayCmd::Show);
+        add(&menu, crate::i18n::mark("Open DDownloader"), TrayCmd::Show);
         menu.append(&PredefinedMenuItem::separator()).ok();
         let mark = crate::i18n::mark;
         add(&menu, mark("Add new download"), TrayCmd::AddUrl);
@@ -201,7 +201,7 @@ impl Tray {
         // i18n: noun: opens the Scheduler (the tool that starts queues on time)
         add(&menu, mark("Scheduler"), TrayCmd::Scheduler);
         menu.append(&PredefinedMenuItem::separator()).ok();
-        // i18n: tray menu (and View → DDM tray icon): a check item; a small, quiet notification when a download completes
+        // i18n: tray menu (and View → DDownloader tray icon): a check item; a small, quiet notification when a download completes
         let notify_label = mark("Notify when downloads complete");
         let notify_item = CheckMenuItem::new(crate::i18n::t(notify_label), true, notify, None);
         menu.append(&notify_item).ok();
@@ -346,7 +346,7 @@ impl Tray {
         })
     }
 
-    /// Keep the icon's picture in step: View → DDM tray icon's style, the taskbar's icon size and
+    /// Keep the icon's picture in step: View → DDownloader tray icon's style, the taskbar's icon size and
     /// light or dark (asked every 2 s), and the running downloads' bar (`activity`: None when
     /// none runs, else their part done when their sizes are known). The shell is told only when
     /// the picture changes: when the bar gains a pixel, or, with no size known, twice a second.

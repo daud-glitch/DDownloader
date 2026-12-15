@@ -1,4 +1,4 @@
-//! A published release, taken as DDM's updater takes it: its SHA256SUMS.txt checked against the
+//! A published release, taken as DDownloader's updater takes it: its SHA256SUMS.txt checked against the
 //! release key the program carries, then a release file downloaded and checked against that list,
 //! with the same code (`update::fetch`) over the internet. Not run by default (it downloads from
 //! GitHub); after a release:

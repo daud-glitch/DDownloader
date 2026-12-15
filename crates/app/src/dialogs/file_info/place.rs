@@ -8,7 +8,7 @@ use super::*;
 pub(crate) struct PlaceAsk {
     pub dir: PathBuf,
     pub name: String,
-    /// A name DDM gave: numbered on when it is taken there (`naming::destination`). A typed one
+    /// A name DDownloader gave: numbered on when it is taken there (`naming::destination`). A typed one
     /// only has its folder looked at (its download is numbered as it starts if it is taken).
     pub number: bool,
 }
@@ -54,7 +54,7 @@ impl SaveAsPlace {
         }
     }
 
-    /// `name` in `dir` as DDM names it: Save As's text for now (fitted, not numbered: no wait
+    /// `name` in `dir` as DDownloader names it: Save As's text for now (fitted, not numbered: no wait
     /// for the disk), its free numbered name asked for.
     pub fn name_in(&mut self, dir: &Path, name: &str) -> String {
         let shown = display_path(&mdm_engine::naming::guess(dir, name));
@@ -89,7 +89,7 @@ impl SaveAsPlace {
     }
 
     /// Each frame, never waiting: once the answer has come for what Save As (`save_as`) still
-    /// shows, a name DDM gave takes its free numbered name; whether its folder is there. None
+    /// shows, a name DDownloader gave takes its free numbered name; whether its folder is there. None
     /// while it hasn't come, or when Save As was typed over since.
     pub fn follow(&mut self, save_as: &mut String) -> Option<bool> {
         let (ask, shown, asked) = self.asking.as_mut()?;

@@ -153,7 +153,7 @@ async fn why_a_server_that_allows_two_connections() {
     );
 }
 
-/// `no_range=1`: the whole file over one answer, whatever DDM asks.
+/// `no_range=1`: the whole file over one answer, whatever DDownloader asks.
 #[tokio::test(flavor = "multi_thread")]
 async fn why_a_server_without_ranges() {
     let lab = lab().await;
@@ -202,7 +202,7 @@ async fn why_the_limit_for_all_downloads() {
 /// full), and another app's traffic (`other`, a call) taking its part of the line first. The
 /// queueing delay is what waits in the buffer over the line's speed.
 ///
-/// What DDM offers the line is what its limit lets TCP send (`limit`, the global limiter's), or
+/// What DDownloader offers the line is what its limit lets TCP send (`limit`, the global limiter's), or
 /// half as much again as the line carries without one (TCP pushes until the buffer is full):
 /// the buffer fills by what is offered past the line's speed and drains by what isn't. (The
 /// proxy's own pacing can't say: this computer's socket buffers between it and the engine hold
@@ -215,7 +215,7 @@ struct Line {
 
 struct LineState {
     other: f64,
-    /// The limit DDM's downloads are under now (None: none).
+    /// The limit DDownloader's downloads are under now (None: none).
     limit: Option<f64>,
     queued: f64,
     /// Bytes the connections may forward now (refilled at what the call leaves).
@@ -227,7 +227,7 @@ impl Line {
         Duration::from_secs_f64(self.state.lock().unwrap().queued / self.rate)
     }
 
-    /// Every 10 ms: the line carries `rate`; what DDM didn't take drains the buffer, what it
+    /// Every 10 ms: the line carries `rate`; what DDownloader didn't take drains the buffer, what it
     /// pushed past fills it.
     async fn run(self: Arc<Self>) {
         let mut last = tokio::time::Instant::now();
@@ -294,7 +294,7 @@ async fn proxy(line: Arc<Line>, to: std::net::SocketAddr) -> std::net::SocketAdd
     addr
 }
 
-/// The measurements behind "Leave room for other apps": DDM alone, then with a call on the
+/// The measurements behind "Leave room for other apps": DDownloader alone, then with a call on the
 /// line, then alone again; with the controller and without it.
 #[tokio::test(flavor = "multi_thread")]
 #[ignore = "30 s: run for the measurements"]
@@ -374,7 +374,7 @@ async fn leave_room_yields_to_a_call_and_takes_the_line_back() {
         let avg = |p: (f64, f64, u32)| (p.0 / p.2 as f64 / line.rate, p.1 / p.2 as f64 * 1000.0);
         let (alone, call_on, after) = (avg(phases[0]), avg(phases[1]), avg(phases[2]));
         eprintln!(
-            "{}: alone {:.0}% of the line, delay {:.0} ms | with a call: DDM {:.0}%, delay {:.0} \
+            "{}: alone {:.0}% of the line, delay {:.0} ms | with a call: DDownloader {:.0}%, delay {:.0} \
              ms | after: {:.0}%, delay {:.0} ms",
             if controlled {
                 "leave room on"
@@ -392,7 +392,7 @@ async fn leave_room_yields_to_a_call_and_takes_the_line_back() {
             assert!(call_on.1 < 120.0, "the call's delay held down: {call_on:?}");
             assert!(
                 alone.0 > 0.8 && after.0 > 0.8,
-                "DDM keeps the line: {alone:?} {after:?}"
+                "DDownloader keeps the line: {alone:?} {after:?}"
             );
         } else {
             assert!(

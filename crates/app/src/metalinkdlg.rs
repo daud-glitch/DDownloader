@@ -85,10 +85,10 @@ pub fn describe(e: &MetalinkError) -> String {
         ),
         // i18n: why a Metalink can't be used: it lists no file
         MetalinkError::NoFiles => t("the Metalink lists no files").to_owned(),
-        // i18n: why a Metalink can't be used: it lists more files than DDM takes (10,000)
+        // i18n: why a Metalink can't be used: it lists more files than DDownloader takes (10,000)
         MetalinkError::TooManyFiles => t("the Metalink lists too many files").to_owned(),
         MetalinkError::NoSource { file } => fmt(
-            // i18n: why a Metalink can't be used: one of its files has no address DDM downloads from; {file} = that file's name
+            // i18n: why a Metalink can't be used: one of its files has no address DDownloader downloads from; {file} = that file's name
             t("{file} in the Metalink has no HTTP, HTTPS or FTP address"),
             &[("file", &isolate(file))],
         ),

@@ -1,5 +1,5 @@
 //! LAN Boost's side in the main window's work (crate::lan, crates/lan): the download list handed
-//! over as what the paired DDMs may get, once a second while LAN Boost is on.
+//! over as what the paired DDownloader apps may get, once a second while LAN Boost is on.
 
 use super::*;
 

@@ -1,8 +1,8 @@
 use std::path::Path;
 
 /// #668: the User-Agent for links added by hand is the default browser's unless one is set.
-/// Saved before, DDM's former default (Internet Explorer 11's) or nothing reads as automatic;
-/// automatic is saved empty, which an older DDM reads as its own default again.
+/// Saved before, DDownloader's former default (Internet Explorer 11's) or nothing reads as automatic;
+/// automatic is saved empty, which an older DDownloader reads as its own default again.
 #[test]
 fn the_user_agent_is_automatic_unless_one_is_set() {
     use super::Settings;
@@ -142,7 +142,7 @@ fn the_browser_host_reads_what_options_saves() {
 }
 
 /// View → Font: settings saved before it read as the theme's size, names not bold; a size
-/// is saved by its name and read back; one a later DDM saved (or a broken one) reads as
+/// is saved by its name and read back; one a later DDownloader saved (or a broken one) reads as
 /// Normal instead of the whole settings file failing.
 #[test]
 fn the_list_font_reads_back_and_defaults_to_normal() {
@@ -175,7 +175,7 @@ fn the_list_font_reads_back_and_defaults_to_normal() {
     }
 }
 
-/// View → Toolbar and View → Tray icon: a list saved before them reads as DDM looked then
+/// View → Toolbar and View → Tray icon: a list saved before them reads as DDownloader looked then
 /// (large buttons with their labels, every button in its order, the tray icon with the speed
 /// in its tip, the taskbar's progress), and what is chosen is read back.
 #[test]
@@ -217,9 +217,9 @@ fn toolbar_and_tray_icon_choices_default_to_the_look_before_them() {
     assert_eq!(view(&back), view(&chosen));
 }
 
-/// View → DDM tray icon's styles came after its Show tray icon check: a file saved with the
+/// View → DDownloader tray icon's styles came after its Show tray icon check: a file saved with the
 /// icon shown reads as the 3D style (the icon it showed), one with it hidden as Don't show; a
-/// style a later DDM wrote and this one doesn't know reads as the 3D style.
+/// style a later DDownloader wrote and this one doesn't know reads as the 3D style.
 #[test]
 fn the_tray_icon_check_reads_as_its_styles() {
     use crate::tray::TrayStyle;
@@ -568,9 +568,9 @@ mod sealed_tests {
     }
 }
 
-/// A settings file as DDM 2.0.1 saved it, every setting changed: it reads, each key comes back
+/// A settings file as DDownloader 2.0.1 saved it, every setting changed: it reads, each key comes back
 /// under its name with the value it had, and the settings 2.0.1 didn't have take their defaults.
-/// Its values from before read as this DDM means them: Internet Explorer 11's User-Agent as the
+/// Its values from before read as this DDownloader means them: Internet Explorer 11's User-Agent as the
 /// automatic one, plain secrets as they are, `ftp_pasv` (from before FTP) not at all.
 #[test]
 fn a_settings_file_from_2_0_reads_as_it_was_saved() {

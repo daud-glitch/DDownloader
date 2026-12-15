@@ -46,7 +46,7 @@ pub fn package_install_command(
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 #[derive(Debug, PartialEq, Eq)]
 pub enum PackageError {
-    /// No pkexec, or no package tool DDM knows: the person installs it themselves.
+    /// No pkexec, or no package tool DDownloader knows: the person installs it themselves.
     NoTool,
     /// The tool ran and failed, or the password prompt was cancelled.
     Failed,

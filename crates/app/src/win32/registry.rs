@@ -14,7 +14,7 @@ pub(super) fn reg_string(key: &str, name: &str) -> Option<String> {
 
 /// The default browser (#668): the program https links open with (the user's choice in Default
 /// apps, `UserChoice`'s ProgId, and that ProgId's `shell\open\command`), and its file's version.
-/// None when it isn't a browser DDM knows (DDM then speaks as Chrome).
+/// None when it isn't a browser DDownloader knows (DDownloader then speaks as Chrome).
 pub fn default_browser() -> Option<mdm_engine::agent::Found> {
     use mdm_engine::agent::{Browser, Found};
     use windows_sys::Win32::System::Registry::HKEY_CLASSES_ROOT;

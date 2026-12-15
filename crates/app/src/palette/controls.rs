@@ -48,7 +48,7 @@ pub struct Controls {
     /// A scroll bar: Windows 11's (thin until hovered, arrows then), or arrows always shown and a
     /// square thumb the bar's width (Windows 8, the classic bars).
     pub scroll: ScrollLook,
-    /// The title bar: the system's, or drawn by DDM in the theme's style (Windows only).
+    /// The title bar: the system's, or drawn by DDownloader in the theme's style (Windows only).
     pub caption: CaptionLook,
     /// The keyboard focus around a control: Windows' dotted rectangle, GNOME's rounded ring or
     /// KDE's frame.

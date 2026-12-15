@@ -8,7 +8,7 @@ use super::*;
 /// has that name; the same file already there is used as it is. The copy must load (with the
 /// themes it inherits, beside it), or it is taken out again. Returns the theme's id.
 pub fn add(source: &Path) -> Result<String, String> {
-    let folder = dir().ok_or("DDM has no data folder")?;
+    let folder = dir().ok_or("DDownloader has no data folder")?;
     add_in(&folder, source)
 }
 

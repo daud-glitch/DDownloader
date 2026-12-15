@@ -104,7 +104,7 @@ impl Progress {
             self.tab = tabs[i].0;
         }
         self.tab_row_menu(ui, r(o, 18.0, 6.0, 514.0, 22.0));
-        // DDM's (#63): IDM puts this in its title bar, which here is the system's own (it takes
+        // DDownloader's (#63): IDM puts this in its title bar, which here is the system's own (it takes
         // no buttons of ours), so it sits at the tab row's end, over the page's corner.
         tab_button
             && winui::to_tray_button(

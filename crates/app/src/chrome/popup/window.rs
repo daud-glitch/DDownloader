@@ -177,13 +177,13 @@ pub(in crate::chrome) fn place_menu(
 }
 
 /// Whether the menu bar's menus share one window per level ([`menu_viewport`]): on X11 and
-/// XWayland, where DDM places its menus itself.
+/// XWayland, where DDownloader places its menus itself.
 pub(in crate::chrome) fn bar_shares_window() -> bool {
     #[cfg(target_os = "linux")]
     {
         !crate::unix::on_wayland()
     }
-    // Windows and macOS: one window per menu, as before. Native Wayland (DDM_WAYLAND=1) too: a
+    // Windows and macOS: one window per menu, as before. Native Wayland (DDownloader_WAYLAND=1) too: a
     // program can't move its windows there (winit 0.30 has no popup windows on Wayland), so a
     // shared window would stay where the first menu opened.
     #[cfg(not(target_os = "linux"))]

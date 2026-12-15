@@ -56,7 +56,7 @@ fn step_label(step: crate::update::Step) -> &'static str {
         Step::Check => crate::i18n::tc("update step", "Check"),
         // i18n: a step of an update, shown in a row with the others: putting the new version in place
         Step::Install => crate::i18n::tc("update step", "Install"),
-        // i18n: a step of an update, shown in a row with the others: DDM closes and the new version starts
+        // i18n: a step of an update, shown in a row with the others: DDownloader closes and the new version starts
         Step::Restart => crate::i18n::tc("update step", "Restart"),
     }
 }
@@ -151,21 +151,21 @@ pub(super) fn failure_words(f: &crate::update::Failure) -> (String, String) {
             t("Try again, or use Download page.").to_owned(),
         ),
         F::NotGenuine => (
-            // i18n: Update now failed (headline): the downloaded file isn't the one DDM's publisher signed
+            // i18n: Update now failed (headline): the downloaded file isn't the one DDownloader's publisher signed
             t("The update failed its safety check and wasn't installed.").to_owned(),
             // i18n: Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
             t("Try again, or use Download page.").to_owned(),
         ),
         F::Incomplete(_) => (
             // i18n: Update now failed (headline): the new version's release lacks this copy's file
-            t("This release has no file for your copy of DDM.").to_owned(),
+            t("This release has no file for your copy of DDownloader.").to_owned(),
             // i18n: Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
             t("Use Download page.").to_owned(),
         ),
         F::NoAccess(dir) => (
             fmt(
-                // i18n: Update now failed (headline); {folder} is DDM's folder, like "C:\Program Files\DDownloader"
-                t("DDM can't change its folder ({folder})."),
+                // i18n: Update now failed (headline); {folder} is DDownloader's folder, like "C:\Program Files\DDownloader"
+                t("DDownloader can't change its folder ({folder})."),
                 &[("folder", &path(dir))],
             ),
             // i18n: Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
@@ -173,7 +173,7 @@ pub(super) fn failure_words(f: &crate::update::Failure) -> (String, String) {
         ),
         F::InUse(file) => (
             fmt(
-                // i18n: Update now failed (headline); {file} is one of DDM's files
+                // i18n: Update now failed (headline); {file} is one of DDownloader's files
                 t("{file} is in use by another program. Nothing changed."),
                 &[("file", &path(file))],
             ),
@@ -254,11 +254,11 @@ mod tests {
             F::NotGenuine,
             F::Incomplete("x".into()),
             F::NoAccess("C:/Program Files/DDM".into()),
-            F::InUse("C:/DDM/a.exe".into()),
+            F::InUse("C:/DDownloader/a.exe".into()),
             F::Declined,
             F::ToolFailed("x".into()),
             F::TooSlow,
-            F::Broken("C:/DDM/a.exe".into()),
+            F::Broken("C:/DDownloader/a.exe".into()),
             F::NotInstalled { to: "9.9.9".into() },
             F::Other("x".into()),
         ];
@@ -267,7 +267,7 @@ mod tests {
             assert!(!head.is_empty() && !hint.is_empty(), "{f:?}");
         }
         assert!(
-            failure_words(&F::InUse("C:/DDM/a.exe".into()))
+            failure_words(&F::InUse("C:/DDownloader/a.exe".into()))
                 .0
                 .contains("Nothing changed")
         );

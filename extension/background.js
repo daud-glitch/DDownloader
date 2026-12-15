@@ -7,7 +7,7 @@
 // and (for a form) the posted body go to the app through the native messaging host
 // (crates/nmhost). When it can't be reached the download stays with the browser, so nothing is
 // lost, and the toolbar button says why: a click opens the extension's status page (install.html),
-// which says what is missing and how to fix it (docs/browser-help.md). While DDM is reached, a
+// which says what is missing and how to fix it (docs/browser-help.md). While DDownloader is reached, a
 // click on the toolbar button turns taking downloads from this browser off and on (the button
 // grey with an X and "OFF" while off); its right-click menu has "Don't take downloads from this
 // site" and Help (the status page). Everything else lives in the app. The browser may stop this

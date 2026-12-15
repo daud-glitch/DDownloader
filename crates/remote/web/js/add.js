@@ -22,7 +22,7 @@ document.querySelector('label.file').addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); $('file').click(); }
 });
 
-// Paste: what another app copied (an iPhone's way to send a link: copy it, open DDM, Paste).
+// Paste: what another app copied (an iPhone's way to send a link: copy it, open DDownloader, Paste).
 if (navigator.clipboard && navigator.clipboard.readText) {
   $('paste').hidden = false;
   $('paste').addEventListener('click', async () => {
@@ -65,12 +65,12 @@ $('add').addEventListener('submit', async (ev) => {
       chooseQuality({ title: '', text: '', url }, { category, start });
       return;
     }
-    toast(j && j.pending ? T('Added. DDM is reading the torrent: it joins the list in a moment.') : T('Added.'));
+    toast(j && j.pending ? T('Added. DDownloader is reading the torrent: it joins the list in a moment.') : T('Added.'));
     clearAdd();
   } catch (e) {
-    if (e.code === 'unsupported') toast(T('DDM cannot download this address.'), true);
+    if (e.code === 'unsupported') toast(T('DDownloader cannot download this address.'), true);
     else if (e.code === 'not-a-torrent') toast(T('This is not a torrent file.'), true);
-    else if (e.code !== 'not-paired') toast(T('DDM could not add it.'), true);
+    else if (e.code !== 'not-paired') toast(T('DDownloader could not add it.'), true);
   } finally {
     button.disabled = false;
   }

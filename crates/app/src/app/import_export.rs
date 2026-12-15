@@ -12,7 +12,7 @@ pub(super) struct Dropped {
     /// Lists of addresses (.txt, .ef2, .htm, .csv files): each one's name and what it held, or
     /// why it couldn't be read.
     pub(super) lists: Vec<(String, Result<Vec<crate::transfer::Imported>, String>)>,
-    /// Addresses DDM downloads.
+    /// Addresses DDownloader downloads.
     pub(super) links: Vec<String>,
     /// Metalink files (.metalink, .meta4): each one's path and what it holds, or why it can't
     /// be used (`metalinkdlg::read_file`).
@@ -304,7 +304,7 @@ impl App {
                     ctx,
                 );
             } else {
-                // A file DDM can't download or import (a picture, a program).
+                // A file DDownloader can't download or import (a picture, a program).
                 self.notice = Some((
                     crate::i18n::mark("DDownloader"),
                     crate::i18n::fmt(
@@ -549,7 +549,7 @@ impl App {
 }
 
 /// Links or files dropped, sorted as the window used to on its own thread: lists of addresses
-/// (a file of their kind there) read, addresses DDM downloads, magnet links and .torrent files
+/// (a file of their kind there) read, addresses DDownloader downloads, magnet links and .torrent files
 /// (a file there), the rest. Looks at and reads the disk: for a thread other than the window's
 /// (#743).
 pub(super) fn sort_dropped(items: Vec<String>) -> Dropped {

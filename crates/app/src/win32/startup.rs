@@ -4,7 +4,7 @@ use super::*;
 
 pub(super) const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 
-/// The Run key's value DDM keeps its startup entry in (Options → "Launch on startup", the
+/// The Run key's value DDownloader keeps its startup entry in (Options → "Launch on startup", the
 /// installer's "Start when Windows starts"). An off-screen test copy never touches the user's:
 /// it uses `MDM_TEST_RUN_VALUE`'s name when given one, else none at all (#226's checks).
 pub(super) fn run_value() -> Option<String> {
@@ -18,7 +18,7 @@ pub(super) fn run_value() -> Option<String> {
 
 /// The Run value before the program was renamed: its entry starts a copy whose program this
 /// version doesn't run from, so it is taken away once (and, when it was on, today's entry is
-/// written for this program), so a start with Windows doesn't run two copies of DDM.
+/// written for this program), so a start with Windows doesn't run two copies of DDownloader.
 const FORMER_RUN_VALUE: &str = "DannexDownloadManager";
 
 /// Take away [`FORMER_RUN_VALUE`]'s entry when it starts a copy from before the rename; if it
@@ -45,14 +45,14 @@ fn take_former_run_value() {
     set_run_at_startup(true);
 }
 
-/// The startup entry's command for the program `exe`: started with the session, DDM waits in
+/// The startup entry's command for the program `exe`: started with the session, DDownloader waits in
 /// the notification area (`/startup`, #226).
 pub(super) fn startup_command(exe: &std::path::Path) -> String {
     format!("\"{}\" {}", exe.display(), mdm_ipc::STARTUP)
 }
 
 /// A startup entry `value` (a command line) written before #226 for the program `exe`: the same
-/// program, without the argument. Another program's entry (a copy of DDM elsewhere) is not this
+/// program, without the argument. Another program's entry (a copy of DDownloader elsewhere) is not this
 /// one's to rewrite.
 pub(super) fn startup_outdated(value: &str, exe: &std::path::Path) -> bool {
     // The program compared as Windows compares paths: in any case, either slash.
@@ -168,7 +168,7 @@ mod startup_tests {
     }
 
     /// An entry of a version before 0.5.0, or of its installer, is written again; one for another
-    /// copy of DDM, or one already up to date, is left alone.
+    /// copy of DDownloader, or one already up to date, is left alone.
     #[test]
     fn old_startup_entries_are_rewritten() {
         let exe = Path::new(EXE);

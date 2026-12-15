@@ -20,7 +20,7 @@ pub use panel::Updates;
 const LATEST: &str = "https://www.ddownloader.tech/updates/latest.json";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const COMMIT: &str = env!("MDM_COMMIT");
-/// While DDM runs, the automatic check comes again this often (it also checks at every start).
+/// While DDownloader runs, the automatic check comes again this often (it also checks at every start).
 pub const CHECK_EVERY: i64 = 24 * 3600;
 /// The check at start waits this long (the window, the list and the downloads first).
 pub const CHECK_AFTER_START: std::time::Duration = std::time::Duration::from_secs(5);
@@ -101,7 +101,7 @@ pub fn open_page(doc: &str) {
     }
 }
 
-/// Help → Support DDM, and About's and Options' links: the website, in the browser. Asked for
+/// Help → Support DDownloader, and About's and Options' links: the website, in the browser. Asked for
 /// only, never in an off-screen test run.
 pub fn sponsor() {
     if !crate::offscreen() {

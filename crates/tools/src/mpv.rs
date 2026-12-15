@@ -4,7 +4,7 @@
 //! - **Windows and macOS**: the official build from mpv's own GitHub releases
 //!   (`mpv-v0.42.0-x86_64-pc-windows-msvc.zip`, `mpv-v0.42.0-macos-15-arm.zip`...), downloaded
 //!   by itself while it is wanted ([`wanted`]: by default; the setup's "Install DDownloader Player"
-//!   unticked, or Options, turn it off), else at the first Play, with DDM's own engine. It is accepted
+//!   unticked, or Options, turn it off), else at the first Play, with DDownloader's own engine. It is accepted
 //!   only when its SHA-256 is the one GitHub publishes for that release file (the API's `digest`,
 //!   read over TLS from api.github.com; a file without one is refused), then unpacked into
 //!   `tools/mpv/<version>/` and switched to atomically, the previous version kept
@@ -14,7 +14,7 @@
 //!   through the package manager). Never a download.
 //!
 //! A macOS build that can't run there (an older macOS than the build's) leaves the system's
-//! (Homebrew's) to be found: [`installed`] looks for it after DDM's own.
+//! (Homebrew's) to be found: [`installed`] looks for it after DDownloader's own.
 
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
@@ -83,7 +83,7 @@ impl Arch {
 /// The integrated player is retired in downloader-only builds.
 pub const ENABLED: bool = false;
 
-/// Whether DDM automatically installs a player.
+/// Whether DDownloader automatically installs a player.
 pub fn installs() -> bool {
     ENABLED
 }
@@ -150,7 +150,7 @@ fn digest_sha256(digest: Option<&str>) -> Option<[u8; 32]> {
         .ok()
 }
 
-/// The player to use: DDM's own install in `dir` (`dir/mpv/current.json`) if still there; on
+/// The player to use: DDownloader's own install in `dir` (`dir/mpv/current.json`) if still there; on
 /// Linux and macOS, else the system's (the package manager's, Homebrew's, or an mpv.app in
 /// /Applications).
 pub fn installed(dir: &Path) -> Option<Installed> {
@@ -161,7 +161,7 @@ pub fn installed(dir: &Path) -> Option<Installed> {
     own
 }
 
-/// DDM's own install in `dir`.
+/// DDownloader's own install in `dir`.
 fn own(dir: &Path) -> Option<Installed> {
     std::fs::read(dir.join("mpv").join("current.json"))
         .ok()
@@ -181,7 +181,7 @@ pub fn system() -> Option<Installed> {
     })
 }
 
-/// Whether the once-per-session update has a player to refresh: DDM's own (the system's is its
+/// Whether the once-per-session update has a player to refresh: DDownloader's own (the system's is its
 /// package manager's).
 pub fn refreshable(dir: &Path) -> bool {
     ENABLED && own(dir).is_some()
@@ -193,7 +193,7 @@ fn choice_file(dir: &Path) -> PathBuf {
     dir.join("mpv").join("wanted")
 }
 
-/// Keep the person's choice: DDM installs the player by itself, and keeps it up to date, while it
+/// Keep the person's choice: DDownloader installs the player by itself, and keeps it up to date, while it
 /// is wanted.
 pub fn set_wanted(dir: &Path, on: bool) -> Result<(), Error> {
     let file = choice_file(dir);
@@ -210,7 +210,7 @@ pub fn wanted(dir: &Path) -> bool {
 }
 
 /// Install the newest release into `dir` unless the installed one is as new, the file downloaded
-/// with DDM's engine (`net`), counted into `progress`. Returns what is installed afterwards.
+/// with DDownloader's engine (`net`), counted into `progress`. Returns what is installed afterwards.
 pub async fn install_latest(
     dir: &Path,
     net: &mdm_engine::Options,
@@ -370,7 +370,7 @@ pub fn ask_version(exe: &Path) -> Option<(u32, u32)> {
 }
 
 /// The player running: its process and, on Windows, the job it was put in when it streams from
-/// DDM (closing DDM, in any way, ends it: the stream is gone with DDM).
+/// DDownloader (closing DDownloader, in any way, ends it: the stream is gone with DDownloader).
 pub struct Launched {
     pub child: Child,
     #[cfg(windows)]
@@ -386,8 +386,8 @@ impl Launched {
     }
 }
 
-/// Start the player `cmd`. `tied`: it plays DDM's stream, and ends with DDM (Windows: a job that
-/// closes with DDM's process; elsewhere DDM asks it to quit as it closes).
+/// Start the player `cmd`. `tied`: it plays DDownloader's stream, and ends with DDownloader (Windows: a job that
+/// closes with DDownloader's process; elsewhere DDownloader asks it to quit as it closes).
 pub fn launch(mut cmd: Command, tied: bool) -> std::io::Result<Launched> {
     let child = cmd.spawn()?;
     #[cfg(windows)]

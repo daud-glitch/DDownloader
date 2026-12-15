@@ -1,4 +1,4 @@
-// Pairing: the code DDM shows (typed, or filled from its QR code) gives this device its token.
+// Pairing: the code DDownloader shows (typed, or filled from its QR code) gives this device its token.
 'use strict';
 
 function guessName() {
@@ -16,7 +16,7 @@ function showPair() {
   $('summary').textContent = '';
   $('pair').hidden = false;
   if (!$('name').value) $('name').value = guessName();
-  // A code from the QR code DDM shows (#pair=12345678): filled in, never sent anywhere else.
+  // A code from the QR code DDownloader shows (#pair=12345678): filled in, never sent anywhere else.
   const m = /^#pair=(\d{8})$/.exec(location.hash);
   if (m) { $('code').value = m[1].slice(0, 4) + ' ' + m[1].slice(4); history.replaceState(null, '', location.pathname); }
   ($('code').value ? $('name') : $('code')).focus();
@@ -40,9 +40,9 @@ $('pair-form').addEventListener('submit', async (ev) => {
     showMain();
   } catch (e) {
     if (e.code === 'wrong-code' && e.body && e.body.left > 0) err.textContent = F('Wrong code. Tries left: {n}', { n: e.body.left });
-    else if (e.code === 'wrong-code') err.textContent = T('Wrong code. Show a new code in DDM and try again.');
-    else if (e.code === 'no-code') err.textContent = T('DDM shows no code now. Click Pair a device there first.');
+    else if (e.code === 'wrong-code') err.textContent = T('Wrong code. Show a new code in DDownloader and try again.');
+    else if (e.code === 'no-code') err.textContent = T('DDownloader shows no code now. Click Pair a device there first.');
     else if (e.code === 'too-soon') err.textContent = T('Wait a moment, then try again.');
-    else err.textContent = T('DDM does not answer. Check that it is running and on the same network.');
+    else err.textContent = T('DDownloader does not answer. Check that it is running and on the same network.');
   }
 });

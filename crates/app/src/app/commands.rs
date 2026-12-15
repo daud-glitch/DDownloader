@@ -14,7 +14,7 @@ pub(super) enum Cmd {
     CheckUpdates,
     About,
     TellFriend,
-    /// Help → Support DDM: DDownloader's website, in the browser.
+    /// Help → Support DDownloader: DDownloader's website, in the browser.
     Sponsor,
     Exit,
     Stop,
@@ -109,11 +109,11 @@ pub(super) enum Cmd {
     CustomizeToolbar,
     /// View → Toolbar → Neon / 3D style: the buttons' icons.
     ToolbarIcons(crate::icons::ToolbarIcons),
-    /// View → DDM tray icon → 3D style / Classic style (`Some`) / Don't show (`None`).
+    /// View → DDownloader tray icon → 3D style / Classic style (`Some`) / Don't show (`None`).
     TrayIcon(Option<crate::tray::TrayStyle>),
     /// View → Tray icon → Show download speed in the tray tooltip.
     ToggleTraySpeed,
-    /// View → DDM tray icon (and the tray's menu) → Notify when downloads complete.
+    /// View → DDownloader tray icon (and the tray's menu) → Notify when downloads complete.
     ToggleNotify,
     /// View → Tray icon → Show progress on the taskbar button (Windows only: ITaskbarList3).
     #[cfg(windows)]
@@ -395,7 +395,7 @@ impl App {
                 // i18n: title of the file dialog of View → Theme → Export this theme
                 let title = crate::i18n::t("Export this theme").to_owned();
                 // i18n: the kind of file View → Theme → Export this theme writes
-                let kind = crate::i18n::t("DDM themes").to_owned();
+                let kind = crate::i18n::t("DDownloader themes").to_owned();
                 let name = format!("{}.toml", crate::theme::current().name);
                 winui::start_pick(&self.ui_ctx, "app-theme-export", move || {
                     // Off-screen test runs have no file dialog to answer.
@@ -485,7 +485,7 @@ impl App {
             Cmd::AddThemeFile => {
                 // i18n: title of the file dialog of View → Theme → Add a theme file
                 let title = crate::i18n::t("Add a theme file").to_owned();
-                // i18n: the kind of file View → Theme → Add a theme file lists: DDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
+                // i18n: the kind of file View → Theme → Add a theme file lists: DDownloader's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
                 let kinds = crate::i18n::t("Themes and colour schemes").to_owned();
                 let all = crate::i18n::t("All files").to_owned();
                 let wal = crate::themefile::pywal_file();

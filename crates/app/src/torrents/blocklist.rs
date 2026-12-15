@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// The blocklist as DDM converted it (mdm_torrent::blocklist), in the torrent data folder.
+/// The blocklist as DDownloader converted it (mdm_torrent::blocklist), in the torrent data folder.
 pub const BLOCKLIST_FILE: &str = "blocklist.p2p";
 
 /// The address it was fetched from (another address: fetched again).
@@ -27,7 +27,7 @@ pub fn blocklist_updated(url: &str) -> Option<std::time::SystemTime> {
 
 /// Fetch and convert the blocklist at `url` (#40) when it was never converted, comes from
 /// another address now, or is older than `BLOCKLIST_DAYS`; in the background, one at a time
-/// (`busy`), with DDM's own downloader (Proxy / Socks applies). A list that isn't one keeps the
+/// (`busy`), with DDownloader's own downloader (Proxy / Socks applies). A list that isn't one keeps the
 /// last good one. The torrent session reads it when it starts.
 pub fn refresh_blocklist(
     rt: &tokio::runtime::Handle,
@@ -71,7 +71,7 @@ pub fn refresh_blocklist(
                         );
                     }
                 }
-                None => tracing::warn!("blocklist: {url} is not a list DDM can read"),
+                None => tracing::warn!("blocklist: {url} is not a list DDownloader can read"),
             },
             Err(e) => tracing::warn!("blocklist: {e}"),
         }

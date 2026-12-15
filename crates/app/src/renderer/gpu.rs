@@ -18,12 +18,12 @@ pub static TRYING: AtomicBool = AtomicBool::new(false);
 
 /// The first frame of this start must come within [`FIRST_FRAME_WITHIN`]; if it doesn't (a
 /// driver stuck in its first present, a window left black), the API is remembered as failed
-/// and DDM starts again, drawing with OpenGL.
+/// and DDownloader starts again, drawing with OpenGL.
 pub fn watch_first_frame() {
     let _ = std::thread::Builder::new()
         .name("first frame watch".into())
         .spawn(|| {
-            // The API's time only: DDM's own work meanwhile isn't counted (#280).
+            // The API's time only: DDownloader's own work meanwhile isn't counted (#280).
             let over = || clock_counted().is_some_and(|d| d >= FIRST_FRAME_WITHIN);
             while !over() {
                 if DRAWN.load(Ordering::Relaxed) || !TRYING.load(Ordering::Relaxed) {
@@ -54,9 +54,9 @@ const LOST_AGAIN_WITHIN: Duration = Duration::from_secs(600);
 /// When the card was last lost (its time inside).
 const LOST: &str = "lost";
 
-/// wgpu's errors go to the log instead of ending DDM (its default handler panics), and a
-/// device lost while DDM runs (a driver update or reset: none of the three APIs recovers
-/// by itself) starts DDM again, with the same API, or with OpenGL after a second loss
+/// wgpu's errors go to the log instead of ending DDownloader (its default handler panics), and a
+/// device lost while DDownloader runs (a driver update or reset: none of the three APIs recovers
+/// by itself) starts DDownloader again, with the same API, or with OpenGL after a second loss
 /// within 10 minutes.
 pub fn watch_device(device: &wgpu::Device) {
     device.on_uncaptured_error(Arc::new(|e| {
@@ -104,10 +104,10 @@ pub fn lose_device() {
     }
 }
 
-/// End this copy and start DDM again: the new one waits for this one to be gone (as after
+/// End this copy and start DDownloader again: the new one waits for this one to be gone (as after
 /// an update), and draws as the failure markers now say.
 fn start_again(why: &str) {
-    tracing::warn!("{why}: starting DDM again");
+    tracing::warn!("{why}: starting DDownloader again");
     // The AppImage file itself on Linux (this program sits in its temporary mount).
     #[cfg(windows)]
     let program = std::env::current_exe().ok();
@@ -122,7 +122,7 @@ fn start_again(why: &str) {
             .ok()
     });
     if started.is_none() {
-        tracing::error!("DDM couldn't start again");
+        tracing::error!("DDownloader couldn't start again");
     }
     crate::crash::clean_exit();
     // The window thread may be stuck in the driver: end at once, without unwinding.
@@ -136,7 +136,7 @@ fn start_again(why: &str) {
 pub fn options(adapters: Adapters) -> WgpuConfiguration {
     let mut setup = WgpuSetupCreateNew::without_display_handle();
     let desc = &mut setup.instance_descriptor;
-    // The system's API only, and nothing from WGPU_* variables: what draws is DDM's choice.
+    // The system's API only, and nothing from WGPU_* variables: what draws is DDownloader's choice.
     desc.flags = wgpu::InstanceFlags::from_build_config();
     #[cfg(windows)]
     {
@@ -189,12 +189,12 @@ pub fn options(adapters: Adapters) -> WgpuConfiguration {
         }
     }));
     setup.device_descriptor = Arc::new(|_adapter| wgpu::DeviceDescriptor {
-        label: Some("DDM"),
+        label: Some("DDownloader"),
         required_limits: wgpu::Limits {
             // As eframe asks: windows as large as 4K and more.
             max_texture_dimension_2d: 8192,
             // Direct3D 12 keeps one descriptor heap this large, in the graphics card's memory
-            // and a copy in DDM's: wgpu's default (a million, 32 MB each) is for games. egui
+            // and a copy in DDownloader's: wgpu's default (a million, 32 MB each) is for games. egui
             // uses one per texture (icons, fonts, file icons): a few hundred. (Vulkan and
             // Metal size their pools by use; the cap costs them nothing.)
             max_non_sampler_bindings: 65_536,

@@ -135,9 +135,9 @@ async fn parts_live_in_the_temporary_directory_until_the_end() {
     assert_eq!(names(&dl_dir), ["first.bin", "second.bin"]);
     assert!(names(&temp).is_empty(), "{:?}", names(&temp));
 
-    // 3. A temporary directory on another drive (DDM_TEST_OTHER_DRIVE names a folder there): the
+    // 3. A temporary directory on another drive (DDownloader_TEST_OTHER_DRIVE names a folder there): the
     //    finished file is copied over, and its part removed.
-    if let Some(other) = std::env::var_os("DDM_TEST_OTHER_DRIVE") {
+    if let Some(other) = std::env::var_os("DDownloader_TEST_OTHER_DRIVE") {
         let other = std::path::PathBuf::from(other).join("ddm-temp-dir-test");
         let _ = std::fs::remove_dir_all(&other);
         mdm_engine::naming::set_temp_dir(Some(other.clone()));

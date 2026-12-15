@@ -1,9 +1,9 @@
-//! The DDownloader Player: DDM's own player window for videos and sounds, powered by mpv (installed with
-//! DDM's video tools, `mdm_tools::mpv`; the person only ever reads "DDownloader Player"). It plays
+//! The DDownloader Player: DDownloader's own player window for videos and sounds, powered by mpv (installed with
+//! DDownloader's video tools, `mdm_tools::mpv`; the person only ever reads "DDownloader Player"). It plays
 //! everything mpv plays (MKV, HEVC, AV1, AVI, every sound format, embedded and external subtitles,
 //! several sound tracks):
 //!
-//! - **a torrent still downloading**, streamed from DDM's loopback server ([`server`]): every file
+//! - **a torrent still downloading**, streamed from DDownloader's loopback server ([`server`]): every file
 //!   of it in its play order (`mdm_torrent::media::play_order`: a series' episodes in order, an
 //!   album's tracks), each video with its subtitle files (`media::subtitles_for`), starting at
 //!   the one picked; next and previous work in the player itself, and the file it moves to has its
@@ -12,14 +12,14 @@
 //! - **a finished download**, from the disk: any video or sound file, a finished torrent's files
 //!   in their order with their subtitles.
 //!
-//! mpv runs with DDM's own settings folder (`player/config`, [`memory::config_dir`]: the person's
-//! own mpv settings never apply), a branded title ("DDownloader Player — Sintel.mp4") and DDM's icon,
-//! one control bar, keys most players use, and a cache that reads ahead of a torrent. DDM hears it
+//! mpv runs with DDownloader's own settings folder (`player/config`, [`memory::config_dir`]: the person's
+//! own mpv settings never apply), a branded title ("DDownloader Player — Sintel.mp4") and DDownloader's icon,
+//! one control bar, keys most players use, and a cache that reads ahead of a torrent. DDownloader hears it
 //! over its JSON IPC ([`ipc`]): which file plays, where it is (remembered for next time, with the
 //! volume: [`memory`]), its K key (Watch now's "keep it", [`watch`]).
 //!
 //! Robust by design: the player closing, crashing or killed ends its session and stops its server;
-//! DDM closing ends a player that streams from it (Windows: a job; elsewhere it is asked to quit);
+//! DDownloader closing ends a player that streams from it (Windows: a job; elsewhere it is asked to quit);
 //! each player has its own port, token and pipe; a torrent's first pieces are waited for ("Getting
 //! the first pieces with how far it is), never an error. A player missing is installed in one click
 //! ([`install`]), the web browser only a last fallback for MP4 and WebM.
@@ -55,7 +55,7 @@ use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 /// Where a file to play comes from.
 #[derive(Clone, Debug, PartialEq)]
 pub enum From {
-    /// File `index` of the torrent being played, streamed from DDM's server.
+    /// File `index` of the torrent being played, streamed from DDownloader's server.
     Torrent(usize),
     /// A file on the disk.
     Disk(PathBuf),
@@ -129,11 +129,11 @@ pub enum Event {
     FindSubs { item: u64, from: From },
 }
 
-/// What a player is asked from DDM.
+/// What a player is asked from DDownloader.
 enum Order {
     /// Watch now's Keep it, chosen in the progress window: shown in the player.
     Kept,
-    /// DDM closes: the stream goes with it.
+    /// DDownloader closes: the stream goes with it.
     Quit,
     /// Find subtitles... for the file playing: it says which ([`Event::FindSubs`]).
     FindSubs,
@@ -240,8 +240,8 @@ pub fn say(item: u64, text: &str) {
     }
 }
 
-/// DDM closes: every player streaming from it is asked to quit (on Windows its job ends it
-/// anyway, with DDM's process), and gets a moment to.
+/// DDownloader closes: every player streaming from it is asked to quit (on Windows its job ends it
+/// anyway, with DDownloader's process), and gets a moment to.
 pub fn shutdown() {
     let mut asked = false;
     for (_, r) in shared().running.iter().filter(|(_, r)| r.streaming) {

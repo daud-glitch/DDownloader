@@ -100,7 +100,7 @@ pub struct Item {
     /// download reaches `Status::Complete`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rename_on_complete: Option<String>,
-    /// True when a folder download's destination already held files before DDM added it, so
+    /// True when a folder download's destination already held files before DDownloader added it, so
     /// folder-level deferred rename refuses to sweep untracked files along.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub preexisting_folder: bool,
@@ -114,7 +114,7 @@ pub struct Item {
     /// immediately while displaying Download File Info"), its answer not given yet: not in the
     /// list (no row, nothing counted, nothing it sets off as it ends) until Start Download or
     /// Download Later, and gone without a trace on Cancel ([`Item::listed`]). Never written to the
-    /// list: only its files are (`store`'s `unanswered`), removed at the next start when DDM
+    /// list: only its files are (`store`'s `unanswered`), removed at the next start when DDownloader
     /// ended with the dialog open.
     #[serde(skip)]
     pub provisional: bool,
@@ -163,7 +163,7 @@ pub struct Item {
     /// restarts so a requeued or resumed folder rename still checks for untracked files.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) written_files: Option<Vec<PathBuf>>,
-    /// The topmost folder DDM made for this download when it started (none were there), removed
+    /// The topmost folder DDownloader made for this download when it started (none were there), removed
     /// with it once empty when it is deleted or cancelled; never one it found.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub made_dir: Option<PathBuf>,
@@ -373,7 +373,7 @@ impl Item {
             }
     }
 
-    /// Why yt-dlp downloads this running video itself (#769), once it has found out: DDM's engine
+    /// Why yt-dlp downloads this running video itself (#769), once it has found out: DDownloader's engine
     /// downloads every other one.
     pub fn video_helper(&self) -> Option<mdm_tools::streams::Helper> {
         match &self.live {
@@ -439,7 +439,7 @@ impl Item {
         };
         let service = service.as_str();
         Some(crate::i18n::fmt(
-            // i18n: a torrent's status while the user's debrid service downloads it, before DDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
+            // i18n: a torrent's status while the user's debrid service downloads it, before DDownloader gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
             crate::i18n::t("{percent} at {service}"),
             &[
                 ("service", service),

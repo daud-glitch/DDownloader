@@ -90,7 +90,7 @@ pub fn words(p: &Problem, provider: Provider) -> String {
             &[("site", source)],
         ),
         Problem::RateLimited => crate::i18n::fmt(
-            // i18n: Find subtitles: a subtitle site ({site}) asked DDM to wait (too many requests)
+            // i18n: Find subtitles: a subtitle site ({site}) asked DDownloader to wait (too many requests)
             crate::i18n::t("{site} is busy"),
             &[("site", source)],
         ),
@@ -98,7 +98,7 @@ pub fn words(p: &Problem, provider: Provider) -> String {
         Problem::KeyRefused => crate::i18n::t("OpenSubtitles didn't accept the key").to_owned(),
         // i18n: Find subtitles: the person's OpenSubtitles account has no downloads left today
         Problem::Quota(_) => crate::i18n::t("No OpenSubtitles downloads left today").to_owned(),
-        // i18n: Find subtitles: what the site sent isn't a subtitle file DDM keeps (SRT, ASS, VTT)
+        // i18n: Find subtitles: what the site sent isn't a subtitle file DDownloader keeps (SRT, ASS, VTT)
         Problem::NotSubtitle => crate::i18n::t("Not a subtitle file").to_owned(),
         // i18n: Find subtitles: what the site sent is far larger than a subtitle file
         Problem::TooBig => crate::i18n::t("Too large for a subtitle file").to_owned(),
@@ -155,7 +155,7 @@ pub async fn find(cfg: &Config, t: &Target, langs: Vec<String>) -> (Query, Found
     (q, found)
 }
 
-/// Candidate `c` got and saved beside `video` (a file DDM wrote before may be replaced, never
+/// Candidate `c` got and saved beside `video` (a file DDownloader wrote before may be replaced, never
 /// the person's own); the record of files written kept in `dir` (Find subtitles' folder).
 /// Where it is, or why not, in words.
 pub async fn take(

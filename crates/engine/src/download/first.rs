@@ -26,7 +26,7 @@ pub(super) enum Asked {
     Given,
     /// `Options::agent_fallback`: the server refused the browser's with 403 (#372).
     Fallback,
-    /// DDM's own name (`agent::OWN_USER_AGENT`): the server hung up on the browser's without
+    /// DDownloader's own name (`agent::OWN_USER_AGENT`): the server hung up on the browser's without
     /// answering (`hung_up`).
     Own,
 }
@@ -53,7 +53,7 @@ impl Asked {
 }
 
 impl FirstAsk<'_> {
-    /// `first_get` at `url` with its client; asked once more as DDM when the browser's
+    /// `first_get` at `url` with its client; asked once more as DDownloader when the browser's
     /// User-Agent is refused (#372) or hung up on (`hung_up`); `opts` then goes on with that
     /// agent, the third value says which.
     pub(super) async fn at(
@@ -66,7 +66,7 @@ impl FirstAsk<'_> {
         let client0 = client(opts, url, self.as_get, self.seen)?;
         match first_get(&client0, url, headers, opts, expects, shared, cancel).await {
             Err(e) if agent_refused(&e) && opts.agent_fallback.is_some() => {
-                // #372: the rest of the download goes as DDM too.
+                // #372: the rest of the download goes as DDownloader too.
                 Asked::Fallback.apply(opts);
                 shared.event("The server refused the browser's User-Agent; asking as DDownloader");
                 let client1 = client(opts, url, self.as_get, self.seen)?;
@@ -74,7 +74,7 @@ impl FirstAsk<'_> {
                 Ok((client1, first, Asked::Fallback))
             }
             Err(e) if hung_up(&e) && opts.agent_fallback.is_some() => {
-                // The rest of the download goes by DDM's own name too.
+                // The rest of the download goes by DDownloader's own name too.
                 Asked::Own.apply(opts);
                 shared.event(
                     "The server hung up on the browser's User-Agent without answering; asking \
@@ -109,7 +109,7 @@ pub(super) fn link_refused(e: &Error) -> bool {
 /// The server closed the connection (or reset it) after the request went, before any answer:
 /// what some servers do to a browser's User-Agent on a connection that isn't a browser's
 /// (Hetzner's speed servers, measured 2026-11-27: Chrome's, Firefox's and IE 11's names hung
-/// up on, curl's and DDM's own served). Not a connection that failed to open (no request went),
+/// up on, curl's and DDownloader's own served). Not a connection that failed to open (no request went),
 /// nor one that went quiet.
 pub(super) fn hung_up(e: &Error) -> bool {
     let Error::Http(h) = e else {
@@ -142,20 +142,20 @@ pub(super) fn hung_up(e: &Error) -> bool {
 }
 
 /// A plain 403, which a browser's User-Agent may have brought on (#372). A site's bot check
-/// isn't asked again as DDM: it gets one try the way a browser connects (`browser_first`).
+/// isn't asked again as DDownloader: it gets one try the way a browser connects (`browser_first`).
 pub(super) fn agent_refused(e: &Error) -> bool {
     matches!(e, Error::Status(s) if s.as_u16() == 403)
 }
 
-/// A first answer that refuses DDM's connection for not being a browser's (#668): the site's bot
-/// check (`Error::BotCheck`, Cloudflare's), or 412 Precondition Failed, which DDM's first
+/// A first answer that refuses DDownloader's connection for not being a browser's (#668): the site's bot
+/// check (`Error::BotCheck`, Cloudflare's), or 412 Precondition Failed, which DDownloader's first
 /// request, sent without any precondition (no `If-…` header), can only get as such a refusal
 /// (FileHippo's, #630).
 pub(super) fn refused_as_a_program(e: &Error) -> bool {
     matches!(e, Error::BotCheck) || matches!(e, Error::Status(s) if s.as_u16() == 412)
 }
 
-/// #668: the first request once more, after the site refused DDM's own connection as a
+/// #668: the first request once more, after the site refused DDownloader's own connection as a
 /// program's (`refused_as_a_program`, its error `refused`): through the browser-like connection
 /// (`crate::browserlike`), at the same address with the same headers, once, its answer checked
 /// as the first one is. When that fails too, `refused` is what is told (the error users know,

@@ -3,7 +3,7 @@
 use super::*;
 
 /// Right-click → Torrent → Add trackers… (#39): tracker addresses, one a line, for download `id`.
-/// OK gives them once each is one DDM may contact (`mdm_torrent::trackers::allowed`).
+/// OK gives them once each is one DDownloader may contact (`mdm_torrent::trackers::allowed`).
 pub struct AddTrackers {
     pub id: u64,
     pub(super) name: String,
@@ -42,7 +42,7 @@ impl AddTrackers {
             // out of sight.
             if !mdm_torrent::trackers::allowed(line, false) {
                 return Err(crate::i18n::fmt(
-                    // i18n: Add trackers: DDM never contacts a tracker on this computer or the local network
+                    // i18n: Add trackers: DDownloader never contacts a tracker on this computer or the local network
                     crate::i18n::t(
                         "A tracker on this computer or the local network is never contacted: {line}",
                     ),

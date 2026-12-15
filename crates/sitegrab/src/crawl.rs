@@ -32,7 +32,7 @@ const MAX_STYLE: usize = 2 * 1024 * 1024;
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(60);
 /// How long a size is asked for.
 const HEAD_TIMEOUT: Duration = Duration::from_secs(20);
-/// The longest pause a robots.txt's `Crawl-delay` makes DDM keep (a site asking for an hour
+/// The longest pause a robots.txt's `Crawl-delay` makes DDownloader keep (a site asking for an hour
 /// would stall the grab for good).
 const MAX_ROBOTS_DELAY: Duration = Duration::from_secs(10);
 /// The most cookies kept from one site's answers during a grab.

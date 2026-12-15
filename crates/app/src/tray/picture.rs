@@ -1,7 +1,7 @@
-//! The icon's picture: DDM's mark in the taskbar's ink or in colour, and the bar of the running
+//! The icon's picture: DDownloader's mark in the taskbar's ink or in colour, and the bar of the running
 //! downloads' progress, at the taskbar's icon size.
 
-/// View → DDM tray icon: how the notification-area icon looks while it is shown (Don't show is
+/// View → DDownloader tray icon: how the notification-area icon looks while it is shown (Don't show is
 /// `Settings::tray_icon` off).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 pub enum TrayStyle {
@@ -16,7 +16,7 @@ pub enum TrayStyle {
     Classic,
 }
 
-/// A settings file's style; one this DDM doesn't know (a later one's) reads as the default.
+/// A settings file's style; one this DDownloader doesn't know (a later one's) reads as the default.
 impl<'de> serde::Deserialize<'de> for TrayStyle {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         let saved = <serde_json::Value as serde::Deserialize>::deserialize(d)?;

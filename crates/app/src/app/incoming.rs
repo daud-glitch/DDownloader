@@ -23,7 +23,7 @@ impl App {
             }
             return;
         }
-        // The startup entry's (#226): this start began in the tray (main.rs), or DDM already
+        // The startup entry's (#226): this start began in the tray (main.rs), or DDownloader already
         // ran; either way the window stays where it is.
         if cmd.startup {
             return;
@@ -504,7 +504,7 @@ impl App {
             .ok()
             .filter(mdm_engine::supported)
         else {
-            return fail("unsupported", "not an address DDM downloads");
+            return fail("unsupported", "not an address DDownloader downloads");
         };
         // Already in the list: no one at the computer to ask, so Options' choice, with "ask"
         // taken as "add it again" (under a numbered name). Overwrite: the one there leaves the

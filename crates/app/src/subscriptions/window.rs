@@ -582,7 +582,7 @@ fn problem_word(p: Problem, failures: u32) -> &'static str {
         // i18n: Subscriptions window, Last check column: the address wasn't found
         Problem::Gone => crate::i18n::t("Not found"),
         Problem::Changed => crate::i18n::t("Site changed"),
-        // i18n: Subscriptions window, Last check column: waiting for the video tools DDM is getting
+        // i18n: Subscriptions window, Last check column: waiting for the video tools DDownloader is getting
         Problem::NoTools => crate::i18n::t("Waiting"),
         // i18n: Subscriptions window, Last check column: the last check failed
         Problem::Failed => crate::i18n::t("Failed"),
@@ -628,12 +628,12 @@ fn status(s: &Sub, checking: bool, minutes: u32) -> (String, egui::Color32) {
             with_next(crate::i18n::t("Not found. Next try {time}.")),
             winui::ERROR(),
         ),
-        // i18n: Subscriptions window: the site answered something DDM can't read any more
+        // i18n: Subscriptions window: the site answered something DDownloader can't read any more
         Some(Problem::Changed) => (
-            crate::i18n::t("The site changed: DDM can't read it.").to_owned(),
+            crate::i18n::t("The site changed: DDownloader can't read it.").to_owned(),
             winui::ERROR(),
         ),
-        // i18n: Subscriptions window: a check waits for the video tools DDM is getting
+        // i18n: Subscriptions window: a check waits for the video tools DDownloader is getting
         Some(Problem::NoTools) => (
             crate::i18n::t("Waiting for the video tools.").to_owned(),
             winui::MUTED(),

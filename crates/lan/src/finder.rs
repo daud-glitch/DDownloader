@@ -1,9 +1,9 @@
 //! LAN Boost in a download's search for other servers (`mdm_engine::sources::Finder`): each
-//! paired DDM that can be reached is asked whether it has the file (`/lan/find`); one that has
+//! paired DDownloader that can be reached is asked whether it has the file (`/lan/find`); one that has
 //! it, or holds enough of it while it downloads it, is a candidate (`Origin::Peer`): its own
 //! address and token, its certificate authority, its computer's name; the parts it holds
 //! (`Watch`, asked again while it is used); the SHA-256 of its finished copy. They are proven
-//! and checked as any other server is. While the download runs, the DDMs that didn't have the
+//! and checked as any other server is. While the download runs, the DDownloader apps that didn't have the
 //! file are asked again now and then (`later`): one that starts the same file afterwards joins.
 
 use std::sync::{Arc, Mutex, Weak};
@@ -18,18 +18,18 @@ use crate::Inner;
 use crate::catalog::Ask;
 use crate::peers::Peer;
 
-/// A DDM still downloading the file is used once it holds this much of it (its first parts are
+/// A DDownloader still downloading the file is used once it holds this much of it (its first parts are
 /// compared with the main server's; smaller would be asked too often for too little).
 const ENOUGH: u64 = 1 << 20;
 
-/// How often the paired DDMs that didn't have the file are asked again while it downloads
-/// (at once when one of them asks this DDM for a file it downloads).
+/// How often the paired DDownloader apps that didn't have the file are asked again while it downloads
+/// (at once when one of them asks this DDownloader for a file it downloads).
 const ASK_AGAIN: Duration = Duration::from_secs(2);
 
-/// A DDM that answers none of this many questions in a row is gone.
+/// A DDownloader that answers none of this many questions in a row is gone.
 const GONE_AFTER: u32 = 3;
 
-/// How often a DDM still downloading the file is asked which parts it holds while it is used.
+/// How often a DDownloader still downloading the file is asked which parts it holds while it is used.
 const WATCH_EVERY: Duration = Duration::from_millis(300);
 
 /// Byte ranges `[from, to)`, in order.
@@ -39,7 +39,7 @@ type Ranges = Vec<(u64, u64)>;
 #[derive(Debug)]
 pub(crate) struct LanFinder {
     inner: Weak<Inner>,
-    /// The DDMs already named for this download: never named twice.
+    /// The DDownloader apps already named for this download: never named twice.
     named: Arc<Mutex<Vec<String>>>,
 }
 
@@ -99,7 +99,7 @@ fn ask(file: &FileFacts) -> Ask {
     }
 }
 
-/// The headers this DDM's requests to `peer` carry: its token, and this DDM's port.
+/// The headers this DDownloader's requests to `peer` carry: its token, and this DDownloader's port.
 pub(crate) fn headers(inner: &Inner, peer: &Peer) -> HeaderMap {
     let mut h = HeaderMap::new();
     if let Ok(v) = HeaderValue::from_str(&crate::keys::authorization(
@@ -238,8 +238,8 @@ impl mdm_engine::sources::Finder for LanFinder {
     }
 }
 
-/// What a DDM still downloading the file holds: asked again every `WATCH_EVERY` while the
-/// download uses it (the task ends once it is dropped, or the other DDM has all of it).
+/// What a DDownloader still downloading the file holds: asked again every `WATCH_EVERY` while the
+/// download uses it (the task ends once it is dropped, or the other DDownloader has all of it).
 #[derive(Debug)]
 struct Watch {
     held: Mutex<Option<Vec<(u64, u64)>>>,
@@ -308,7 +308,7 @@ impl Watch {
                 }
                 *w.coming.lock().unwrap() =
                     crate::ranges::parse(&back.coming, size).unwrap_or_default();
-                // Only ever more: a DDM whose parts shrink (its download started over) keeps
+                // Only ever more: a DDownloader whose parts shrink (its download started over) keeps
                 // what it said, and its next answer that lacks them fails and drops it.
                 if let Some(now) = crate::ranges::parse(&back.have, size) {
                     let mut held = w.held.lock().unwrap();

@@ -12,7 +12,7 @@
 #. count in a dialog box
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
-@plural	Are you sure you want to delete {n} download from DDM list of downloads?|Are you sure you want to delete these {n} downloads from DDM list of downloads?	Are you sure you want to delete {n} download from DDM list of downloads?|Are you sure you want to delete these {n} downloads from DDM list of downloads?
+@plural	Are you sure you want to delete {n} download from DDownloader list of downloads?|Are you sure you want to delete these {n} downloads from DDownloader list of downloads?	Are you sure you want to delete {n} download from DDownloader list of downloads?|Are you sure you want to delete these {n} downloads from DDownloader list of downloads?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -85,7 +85,7 @@
 #. {n} = a number (keep the braces as they are)
 @plural	{n} download complete|{n} downloads complete	{n} download complete|{n} downloads complete
 #. count in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDM resumes after restarting; {n} how many
+#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDownloader resumes after restarting; {n} how many
 #. {n} = a number (keep the braces as they are)
 @plural	{n} download will pause and resume after the restart.|{n} downloads will pause and resume after the restart.	{n} download will pause and resume after the restart.|{n} downloads will pause and resume after the restart.
 #. count in the main window; count in the tray icon's menu
@@ -196,7 +196,7 @@
 	"{what}" isn't an IP address.	"{what}" isn't an IP address.
 #. message or event log entry in the main window
 #. View → Toolbar: the buttons' icons as glossy, shaded, colourful pictures
-#. View → Tray icon: DDM's icon in the notification area in full colour, the default (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area in full colour, the default (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 	&3D style	&3D style
 #. text in the Scheduler window
@@ -212,7 +212,7 @@
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 	&Delete	&Delete
 #. message or event log entry in the main window
-#. View → Tray icon: DDM's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 	&Flat style	&Flat style
 #. text in the Scheduler window
@@ -227,7 +227,7 @@
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 	&New queue	&New queue
 #. message or event log entry in the main window
-#. View → DDM tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
+#. View → DDownloader tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 	&Notify when downloads complete	&Notify when downloads complete
 #. text in the Scheduler window
@@ -281,17 +281,17 @@
 #. text in a download's progress window
 	<< Hide details	<< Hide details
 #. text in the Options window
-#. Options → General → Customize DDM menu items: when the browsers' menus change
+#. Options → General → Customize DDownloader menu items: when the browsers' menus change
 	A browser changes its menu when you next switch to it.	A browser changes its menu when you next switch to it.
 #. text in network.rs
-#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDM holds its downloads to {speed}
-	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDM leaves it room and downloads at {speed}. It takes everything back when the line is free.	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDM leaves it room and downloads at {speed}. It takes everything back when the line is free.
+#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDownloader holds its downloads to {speed}
+	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDownloader leaves it room and downloads at {speed}. It takes everything back when the line is free.	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDownloader leaves it room and downloads at {speed}. It takes everything back when the line is free.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. a subscription's settings: the day after "Only after" can't be read
 	A day like 2026-11-01	A day like 2026-11-01
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
-	A debrid service downloads a file host's link with your own paid account and gives DDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	A debrid service downloads a file host's link with your own paid account and gives DDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.
+	A debrid service downloads a file host's link with your own paid account and gives DDownloader a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	A debrid service downloads a file host's link with your own paid account and gives DDownloader a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 	A file name cannot end with a dot	A file name cannot end with a dot
@@ -347,7 +347,7 @@
 #. tooltip on the disabled Rename box for a single-file torrent
 	A single-file torrent keeps its name	A single-file torrent keeps its name
 #. text in the Add torrent window
-#. Add trackers: DDM never contacts a tracker on this computer or the local network
+#. Add trackers: DDownloader never contacts a tracker on this computer or the local network
 	A tracker on this computer or the local network is never contacted: {line}	A tracker on this computer or the local network is never contacted: {line}
 #. text in a dialog box
 #. Speed Limiter settings: a note under the limit (wrapped to the window's width)
@@ -408,7 +408,7 @@
 #. window title: Options → General → Add browser... (its name, after its program was chosen)
 	Add browser	Add browser
 #. text in the Options window
-#. Options → General: button that adds a browser (its program) to the browsers DDM takes downloads from
+#. Options → General: button that adds a browser (its program) to the browsers DDownloader takes downloads from
 #. the trailing ... means it is still going on: keep it
 	Add browser...	Add browser...
 #. text in categories.rs
@@ -455,7 +455,7 @@
 #. Site grabber: label of the queue the files are added to
 	Add to queue:	Add to queue:
 #. button in the Options window
-#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDM's extension to the browsers installed
+#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDownloader's extension to the browsers installed
 #. the trailing ... means it opens a window: keep it
 	Add to your browser...	Add to your browser...
 #. message or event log entry in the main window; window title in the Add torrent window
@@ -484,8 +484,8 @@
 #. remote control page (on a phone): a download was added
 	Added.	Added.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link or .torrent file was added; DDM reads the torrent's files first
-	Added. DDM is reading the torrent: it joins the list in a moment.	Added. DDM is reading the torrent: it joins the list in a moment.
+#. remote control page (on a phone): a magnet link or .torrent file was added; DDownloader reads the torrent's files first
+	Added. DDownloader is reading the torrent: it joins the list in a moment.	Added. DDownloader is reading the torrent: it joins the list in a moment.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. Subscriptions window, State column: a new item being added to the list
 	Adding	Adding
@@ -635,7 +635,7 @@
 #. a country's name (where a download's server is)
 	Anguilla	Anguilla
 #. text in network.rs
-#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDM leaves it room
+#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDownloader leaves it room
 	Another app needs the line	Another app needs the line
 #. text in the Options window
 #. Options → Connection → DNS: a DNS server the user types in
@@ -700,7 +700,7 @@
 	Archives and Link grabber	Archives and Link grabber
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
-	Are you sure you want to delete "{name}" from DDM list of downloads?	Are you sure you want to delete "{name}" from DDM list of downloads?
+	Are you sure you want to delete "{name}" from DDownloader list of downloads?	Are you sure you want to delete "{name}" from DDownloader list of downloads?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Argentina	Argentina
@@ -719,7 +719,7 @@
 #. Site grabber: under the Cookies box: how cookies are written
 	As the browser sends them: name=value; name2=value2	As the browser sends them: name=value; name2=value2
 #. option (radio button) in the Options window
-#. Options → Regional: dates and times written the way of DDM's language (the system's region's own way when that is in the same language)
+#. Options → Regional: dates and times written the way of DDownloader's language (the system's region's own way when that is in the same language)
 	As the language and the system's region write them	As the language and the system's region write them
 #. text in the theme picker (View → Theme → Choose a theme...)
 #. theme picker: light or dark as the system's own setting is (follows it)
@@ -733,7 +733,7 @@
 #. remote control page (on a phone): after a video was sent in the quality chosen for every video: ask again next time
 	Ask for the quality next time	Ask for the quality next time
 #. text in the Options window
-#. Options → Downloads: checkbox; after Batch download (and lists of links), DDM asks which queue they go to
+#. Options → Downloads: checkbox; after Batch download (and lists of links), DDownloader asks which queue they go to
 	Ask for the queue after a batch download	Ask for the queue after a batch download
 #. checkbox in the Options window
 #. Options → Downloads: checkbox; Download Later asks which queue the download goes to
@@ -741,7 +741,7 @@
 #. text in the Options window
 	Ask it with:	Ask it with:
 #. text in the Options window
-#. Options → Downloads: what DDM does when an address already in the list is added again: ask each time
+#. Options → Downloads: what DDownloader does when an address already in the list is added again: ask each time
 	Ask what to do	Ask what to do
 #. message or event log entry in the main window
 #. event log entry: the torrent's trackers were asked for peers again (Reannounce)
@@ -769,7 +769,7 @@
 #. the download list's Time left column of a download waiting for the data plan's cheap hours; {time} when they start (22:00)
 #. {time} = a time of day (keep the braces as they are)
 	At {time}	At {time}
-#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Site grabber: a file type to collect
 #. Link grabber: a filter button: links to sound files (music)
 #. the DDownloader Player's right-click menu: the submenu of the video's sound tracks
@@ -798,7 +798,7 @@
 #. a country's name (where a download's server is)
 	Austria	Austria
 #. checkbox in the Options window; text in the Options window
-#. checkbox: the User-Agent is the default browser's, which DDM finds itself
+#. checkbox: the User-Agent is the default browser's, which DDownloader finds itself
 	Automatic	Automatic
 #. text in remote.rs
 #. remote control page (on a phone): category choice: the category follows the file's type
@@ -901,7 +901,7 @@
 #. text in extension.rs
 	Browser integration isn't set up on this computer, so no browser can reach DDownloader yet.	Browser integration isn't set up on this computer, so no browser can reach DDownloader yet.
 #. window title in the Options window
-#. window title: the commands DDM adds to the browsers' right-click menu
+#. window title: the commands DDownloader adds to the browsers' right-click menu
 	Browser menu items	Browser menu items
 #. page title in the Options window
 #. Options → General: the page's title
@@ -909,11 +909,11 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Brunei	Brunei
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video
 #. the trailing ... means it is still going on: keep it
 	Buffering...	Buffering...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video: {percent} of the wait done
 	Buffering... {percent}	Buffering... {percent}
 #. text in countries.rs
@@ -960,8 +960,8 @@
 #. hover text on the greyed-out Cancel button while the new version goes in place
 	Can't be cancelled now.	Can't be cancelled now.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the update's progress once Cancel is greyed out: DDM closes and starts again by itself
-	Can't be cancelled now. DDM restarts when done.	Can't be cancelled now. DDM restarts when done.
+#. Check for updates, under the update's progress once Cancel is greyed out: DDownloader closes and starts again by itself
+	Can't be cancelled now. DDownloader restarts when done.	Can't be cancelled now. DDownloader restarts when done.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Canada	Canada
@@ -1023,7 +1023,7 @@
 #. text in the Scheduler window
 #. link after "Windows' power options don't allow wake timers": opens Power Options' advanced settings, where it can be changed
 	Change	Change
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the video's chapters
 	Chapters	Chapters
 #. text in network.rs; text in the Scheduler window
@@ -1049,7 +1049,7 @@
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Check for updates	Check for updates
 #. checkbox in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. check box in the update window: look for a new version every time DDM starts
+#. check box in the update window: look for a new version every time DDownloader starts
 	Check for updates at every start	Check for updates at every start
 #. button in the Subscriptions window (Tasks → Subscriptions...)
 #. Subscriptions window: button that checks the selected subscription (or all of them, none selected) for new items now
@@ -1058,8 +1058,8 @@
 #. File Properties: button that opens the file's page on VirusTotal's site by its SHA-256 (nothing is uploaded); VirusTotal is a name
 	Check on VirusTotal	Check on VirusTotal
 #. text in the Options window
-#. tooltip of the close-setting: checked keeps DDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
-	Checked, closing the window keeps DDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDM	Checked, closing the window keeps DDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDM
+#. tooltip of the close-setting: checked keeps DDownloader running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+	Checked, closing the window keeps DDownloader running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDownloader	Checked, closing the window keeps DDownloader running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDownloader
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 	Checked: {have} of {total} there	Checked: {have} of {total} there
@@ -1089,7 +1089,7 @@
 #. a torrent's status while its files are read and checked; {percent} is how much is checked, e.g. "42%"
 	Checking {percent}	Checking {percent}
 #. text in the Checksum window; text in a dialog box; text in safety.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the Link grabber window
-#. Download File Info, where the file's size will show: DDM is asking the server for the file's name and size (short: the column is about 90 pixels wide)
+#. Download File Info, where the file's size will show: DDownloader is asking the server for the file's name and size (short: the column is about 90 pixels wide)
 #. File Properties → Safety, while the finished file is being looked at
 #. Subscriptions window, Last check column: being checked now
 #. the trailing ... means it is still going on: keep it
@@ -1126,7 +1126,7 @@
 #. Site grabber, third page's explanation
 	Choose how far to follow links and which files to collect.	Choose how far to follow links and which files to collect.
 #. text in remote.rs
-#. remote control page (on a phone): the video's quality is chosen in DDM's Download video window on the computer
+#. remote control page (on a phone): the video's quality is chosen in DDownloader's Download video window on the computer
 	Choose on the computer	Choose on the computer
 #. text in the Options window
 #. title of the file dialog of Options → General → Add browser...
@@ -1167,7 +1167,7 @@
 #. column title: the peer's torrent program
 	Client	Client
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
 #. {n} = a number (keep the braces as they are)
 	Clock off by {n} min	Clock off by {n} min
 #. text in the Options window
@@ -1205,7 +1205,7 @@
 #. Options → Remote → Pair a device: label before the 8-digit code
 	Code:	Code:
 #. button in the Options window
-#. Options → Remote → Pair with DDM: button: the other computer shows another code (stops this pairing)
+#. Options → Remote → Pair with DDownloader: button: the other computer shows another code (stops this pairing)
 	Codes differ	Codes differ
 #. checkbox in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: collect the files explored pages link to on other sites too (pictures on another host)
@@ -1257,7 +1257,7 @@
 #. a country's name (where a download's server is)
 	Congo	Congo
 #. text in the Options window
-#. Options → Remote → Pair with DDM: connecting to the computer picked; {device} = its name
+#. Options → Remote → Pair with DDownloader: connecting to the computer picked; {device} = its name
 #. the trailing ... means it is still going on: keep it
 	Connecting to {device}...	Connecting to {device}...
 #. text in a download's progress window
@@ -1368,7 +1368,7 @@
 #. {error} = an error message (keep the braces as they are)
 	Couldn't move it: {error}	Couldn't move it: {error}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: the server's answer wasn't what DDM expects
+#. Check for updates: why it couldn't check: the server's answer wasn't what DDownloader expects
 	Couldn't read the update server's answer.	Couldn't read the update server's answer.
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles: the subtitle file couldn't be written beside the video, with the reason
@@ -1448,105 +1448,105 @@
 #. a date's order: day first (30/10/2026)
 	Day, month, year	Day, month, year
 #. text in gallerydlg.rs
-	DDM can download this gallery's files.	DDM can download this gallery's files.
+	DDownloader can download this gallery's files.	DDownloader can download this gallery's files.
 #. text in the Options window
 #. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-	DDM can't be reached on the network now: Options → Remote says why.	DDM can't be reached on the network now: Options → Remote says why.
+	DDownloader can't be reached on the network now: Options → Remote says why.	DDownloader can't be reached on the network now: Options → Remote says why.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {folder} is DDM's folder, like "C:\\Program Files\\DDownloader"
-	DDM can't change its folder ({folder}).	DDM can't change its folder ({folder}).
+#. Update now failed (headline); {folder} is DDownloader's folder, like "C:\\Program Files\\DDownloader"
+	DDownloader can't change its folder ({folder}).	DDownloader can't change its folder ({folder}).
 #. text in gallerydlg.rs
-	DDM can't read this address as a gallery. Add it as a file instead (Add URL).	DDM can't read this address as a gallery. Add it as a file instead (Add URL).
+	DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).	DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
-	DDM can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	DDM can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.
+	DDownloader can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	DDownloader can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.
 #. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one DDM downloads (not http, https, ftp or magnet)
-	DDM cannot download this address.	DDM cannot download this address.
+#. remote control page (on a phone): the address typed isn't one DDownloader downloads (not http, https, ftp or magnet)
+	DDownloader cannot download this address.	DDownloader cannot download this address.
 #. text in remote.rs
 #. remote control page (on a phone): adding a download failed
-	DDM could not add it.	DDM could not add it.
+	DDownloader could not add it.	DDownloader could not add it.
 #. text in remote.rs
 #. remote control page (on a phone): an action failed
-	DDM could not do it.	DDM could not do it.
+	DDownloader could not do it.	DDownloader could not do it.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates: headline when the check got no answer (the reason under it)
-	DDM couldn't check for updates	DDM couldn't check for updates
+	DDownloader couldn't check for updates	DDownloader couldn't check for updates
 #. text in the Download video window
 #. the Download video window (Linux, macOS): the key to the browser's cookies is in the system's keyring (GNOME Keyring, KWallet, the macOS keychain), which didn't give it; {browser} = its name
-	DDM couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDM couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.
+	DDownloader couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDownloader couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options; {browser} = its name, {error} = yt-dlp's words
 #. {error} = an error message (keep the braces as they are)
-	DDM couldn't read {browser}'s cookies: {error}	DDM couldn't read {browser}'s cookies: {error}
+	DDownloader couldn't read {browser}'s cookies: {error}	DDownloader couldn't read {browser}'s cookies: {error}
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached while pairing
-	DDM does not answer. Check that it is running and on the same network.	DDM does not answer. Check that it is running and on the same network.
+#. remote control page (on a phone): DDownloader can't be reached while pairing
+	DDownloader does not answer. Check that it is running and on the same network.	DDownloader does not answer. Check that it is running and on the same network.
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached now; the page keeps trying by itself
+#. remote control page (on a phone): DDownloader can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
-	DDM does not answer. Trying again...	DDM does not answer. Trying again...
+	DDownloader does not answer. Trying again...	DDownloader does not answer. Trying again...
 #. text in the Download video window
 #. the Download video window: the browser chosen in Options has no cookies on this computer (not installed, or another profile); {browser} = its name
-	DDM found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDM found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.
+	DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.
 #. text in remote.rs
-#. remote control page (on a phone): what was shared holds no address DDM downloads
-	DDM found no link in what was shared.	DDM found no link in what was shared.
+#. remote control page (on a phone): what was shared holds no address DDownloader downloads
+	DDownloader found no link in what was shared.	DDownloader found no link in what was shared.
 #. text in remote.rs
-#. remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
-	DDM is in this phone's share menu: in any app, tap Share, then DDownloader.	DDM is in this phone's share menu: in any app, tap Share, then DDownloader.
+#. remote control page (on a phone): DDownloader is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
+	DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.	DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link shared was added; DDM reads the torrent's files first
-	DDM is reading the torrent: it joins the list in a moment.	DDM is reading the torrent: it joins the list in a moment.
+#. remote control page (on a phone): a magnet link shared was added; DDownloader reads the torrent's files first
+	DDownloader is reading the torrent: it joins the list in a moment.	DDownloader is reading the torrent: it joins the list in a moment.
 #. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in DDM; "Pair a device" is DDM's button
-	DDM shows no code now. Click Pair a device there first.	DDM shows no code now. Click Pair a device there first.
+#. remote control page (on a phone): no pairing code is shown in DDownloader; "Pair a device" is DDownloader's button
+	DDownloader shows no code now. Click Pair a device there first.	DDownloader shows no code now. Click Pair a device there first.
 #. text in extension.rs
 #. a check of Test browser integration: Options → General → Take downloads from web browsers is ticked
-	DDM takes downloads from web browsers	DDM takes downloads from web browsers
+	DDownloader takes downloads from web browsers	DDownloader takes downloads from web browsers
 #. message or event log entry in the main window
 #. the kind of file View → Theme → Export this theme writes
-	DDM themes	DDM themes
+	DDownloader themes	DDownloader themes
 #. text in a dialog box
-	DDM watches the line's delay while it downloads	DDM watches the line's delay while it downloads
+	DDownloader watches the line's delay while it downloads	DDownloader watches the line's delay while it downloads
 #. text in remote.rs
 #. remote control page (on a phone): after "Ask for the quality next time"
-	DDM will ask for the quality of the next video.	DDM will ask for the quality of the next video.
+	DDownloader will ask for the quality of the next video.	DDownloader will ask for the quality of the next video.
 #. text in the Options window
-#. Options → General: label before Edit...: which of DDM's commands the browsers' right-click menu shows
-	DDM's commands in the browsers' right-click menu	DDM's commands in the browsers' right-click menu
+#. Options → General: label before Edit...: which of DDownloader's commands the browsers' right-click menu shows
+	DDownloader's commands in the browsers' right-click menu	DDownloader's commands in the browsers' right-click menu
 #. text in the Options window
-#. Options → General: label before Edit...: DDM's download button over videos and sound players in web pages
-	DDM's download button over videos in browsers	DDM's download button over videos in browsers
+#. Options → General: label before Edit...: DDownloader's download button over videos and sound players in web pages
+	DDownloader's download button over videos in browsers	DDownloader's download button over videos in browsers
 #. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	DDownloader	DDownloader
 #. text in unix.rs
 #. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
 	DDownloader can't open its window: this system lacks {libraries}.	DDownloader can't open its window: this system lacks {libraries}.
 #. text in crashui.rs
-#. crash report window heading: DDM crashed and is gone
+#. crash report window heading: DDownloader crashed and is gone
 	DDownloader closed unexpectedly	DDownloader closed unexpectedly
 #. text in crashui.rs
 	DDownloader crash report	DDownloader crash report
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
 	DDownloader downloads this file in order while you watch or listen.	DDownloader downloads this file in order while you watch or listen.
 #. text in crashui.rs
-#. crash report window heading: an internal error, DDM still running
+#. crash report window heading: an internal error, DDownloader still running
 	DDownloader hit an internal error	DDownloader hit an internal error
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 	DDownloader is running the queue "{queue}"	DDownloader is running the queue "{queue}"
-#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Archives: group box title: DDM's own video and sound player
+#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Archives: group box title: DDownloader's own video and sound player
 	DDownloader Player	DDownloader Player
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it couldn't be installed, with the reason
 #. {error} = an error message (keep the braces as they are)
 	DDownloader Player couldn't be installed: {error}	DDownloader Player couldn't be installed: {error}
 #. text in crashui.rs
-#. crash report window heading: DDM's window doesn't answer (frozen)
+#. crash report window heading: DDownloader's window doesn't answer (frozen)
 	DDownloader stopped responding	DDownloader stopped responding
 #. text in crashui.rs
 	DDownloader stopped responding for a while	DDownloader stopped responding for a while
@@ -1555,7 +1555,7 @@
 #. {version} = a version number (keep the braces as they are)
 	DDownloader {version} is available	DDownloader {version} is available
 #. text in helpers.rs
-#. Video helpers: {version} = the version of DDM's own copy
+#. Video helpers: {version} = the version of DDownloader's own copy
 #. {version} = a version number (keep the braces as they are)
 	DDownloader's own copy, version {version}	DDownloader's own copy, version {version}
 #. text in unix.rs
@@ -1707,14 +1707,14 @@
 #. Site grabber button: add every file found to the download list
 	Download all	Download all
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
-	Download all images with DDM	Download all images with DDM
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
+	Download all images with DDownloader	Download all images with DDownloader
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
-	Download all links with DDM	Download all links with DDM
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
+	Download all links with DDownloader	Download all links with DDownloader
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
-	Download all videos and audio with DDM	Download all videos and audio with DDM
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
+	Download all videos and audio with DDownloader	Download all videos and audio with DDownloader
 #. button in network.rs; text in network.rs
 #. button: start a download that waits for the network (metered, cheap hours, a cap) now
 	Download anyway	Download anyway
@@ -1756,8 +1756,8 @@
 #. Site grabber button: add the ticked files to the download list
 	Download selected	Download selected
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on selected text (as the browser extension names it)
-	Download selected links with DDM	Download selected links with DDM
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on selected text (as the browser extension names it)
+	Download selected links with DDownloader	Download selected links with DDownloader
 #. text in a download's progress window
 #. tab title: how the download is going
 	Download status	Download status
@@ -1773,8 +1773,8 @@
 #. window title in the Download video window
 	Download video from a page	Download video from a page
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
-	Download with DDM	Download with DDM
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
+	Download with DDownloader	Download with DDownloader
 #. text in a download's progress window
 #. button of a download the site's bot check (Cloudflare) refused: open its address in the web browser, which downloads the file itself (and keeps it); the same words as the right-click item
 	Download with the browser	Download with the browser
@@ -1802,9 +1802,9 @@
 #. the trailing ... means it is still going on: keep it
 	Downloading and verifying the gallery helper...	Downloading and verifying the gallery helper...
 #. text in helpers.rs
-#. Video helpers: DDM's own yt-dlp is being downloaded
+#. Video helpers: DDownloader's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
-	Downloading DDM's own copy...	Downloading DDM's own copy...
+	Downloading DDownloader's own copy...	Downloading DDownloader's own copy...
 #. text in gallerydlg.rs
 #. in Download a gallery, before gallery-dl is installed
 	Downloading galleries needs a free helper program (about 23 MB, checked against its signature).	Downloading galleries needs a free helper program (about 23 MB, checked against its signature).
@@ -1824,8 +1824,8 @@
 #. Find subtitles window: column title, how many people downloaded a subtitle
 	Downloads	Downloads
 #. page title in the Options window
-#. Options → File types: the page's title: which downloads DDM takes from the browsers
-	Downloads DDM takes	Downloads DDM takes
+#. Options → File types: the page's title: which downloads DDownloader takes from the browsers
+	Downloads DDownloader takes	Downloads DDownloader takes
 #. text in the tray icon's menu
 #. tray menu: a submenu of the downloads now running; choosing one shows its progress window
 	Downloads in progress	Downloads in progress
@@ -1901,10 +1901,10 @@
 	Empty: all of them. On most sites the newest come first.	Empty: all of them. On most sites the newest come first.
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
-	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDM removes leftover part files by itself (see the Downloads menu).	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDM removes leftover part files by itself (see the Downloads menu).
+	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDownloader removes leftover part files by itself (see the Downloads menu).	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDownloader removes leftover part files by itself (see the Downloads menu).
 #. text in crashui.rs
-#. crash report window button: end the frozen DDM and start it again
-	End and restart DDM	End and restart DDM
+#. crash report window button: end the frozen DDownloader and start it again
+	End and restart DDownloader	End and restart DDownloader
 #. text in a download's progress window
 #. checkbox (progress window's When done tab, the Scheduler): end the dial-up connection once the download or the queue is done
 	End the dial-up connection when done	End the dial-up connection when done
@@ -2155,7 +2155,7 @@
 #. window title in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the DDownloader Player)
 	Find subtitles	Find subtitles
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
 #. the trailing ... means it is still going on: keep it
 	Find subtitles...	Find subtitles...
@@ -2168,7 +2168,7 @@
 #. the trailing ... means it is still going on: keep it
 	Finding subtitles...	Finding subtitles...
 #. text in a download's progress window
-#. progress window, a gallery's line: DDM is finding the files the gallery holds, which it then downloads
+#. progress window, a gallery's line: DDownloader is finding the files the gallery holds, which it then downloads
 #. the trailing ... means it is still going on: keep it
 	Finding the gallery's files...	Finding the gallery's files...
 #. item in the Categories tree in the main window; text in remote.rs
@@ -2188,8 +2188,8 @@
 #. text in the Batch download window
 	First file:	First file:
 #. text in remote.rs
-#. remote control page (on an Android phone): before the steps installing DDM's certificate
-	First, let this phone trust your DDM (once):	First, let this phone trust your DDM (once):
+#. remote control page (on an Android phone): before the steps installing DDownloader's certificate
+	First, let this phone trust your DDownloader (once):	First, let this phone trust your DDownloader (once):
 #. button in the Options window
 	Fix Connection	Fix Connection
 #. text in the Download video window
@@ -2210,7 +2210,7 @@
 #. {address} = an example web address with a * in the file name
 	For example:  {address}	For example:  {address}
 #. text in the Add torrent window
-#. Torrent settings, under the switch that makes DDM open magnet links and .torrent files (macOS, Linux)
+#. Torrent settings, under the switch that makes DDownloader open magnet links and .torrent files (macOS, Linux)
 	For your account only. Another app set as the default stays first.	For your account only. Another app set as the default stays first.
 #. text in the Add torrent window
 	For your Windows account only. Another app chosen in "Open with" stays first.	For your Windows account only. Another app chosen in "Open with" stays first.
@@ -2218,7 +2218,7 @@
 #. Statistics → Reset...: the question asked first (the downloads stay in the list)
 	Forget every statistic counted so far? This can't be undone.	Forget every statistic counted so far? This can't be undone.
 #. text in remote.rs
-#. remote control page (on a phone): menu command: unpair this phone or computer from DDM
+#. remote control page (on a phone): menu command: unpair this phone or computer from DDownloader
 	Forget this device	Forget this device
 #. text in remote.rs
 #. remote control page (on a phone): question before unpairing this phone
@@ -2286,7 +2286,7 @@
 #. message or event log entry in the main window
 	from the command line	from the command line
 #. text in a download's progress window
-#. a connection's state when it receives from another computer's DDM on the home network (LAN Boost): {device} = that computer's name
+#. a connection's state when it receives from another computer's DDownloader on the home network (LAN Boost): {device} = that computer's name
 	From {device}	From {device}
 #. text in a download's progress window
 #. progress window, connections table header: the download comes from this many servers at once ({n}: 2 or more)
@@ -2298,7 +2298,7 @@
 	From {site}	From {site}
 #. text in the Batch download window
 	From:	From:
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the video fills the screen (ticked while it does)
 	Full screen	Full screen
 #. text in countries.rs
@@ -2336,16 +2336,16 @@
 #. OpenSubtitles window: link that opens OpenSubtitles' page where a free account creates its own API key
 	Get a key	Get a key
 #. text in remote.rs
-#. remote control page (on a phone): button: download DDM's own certificate (to install it on the phone)
-	Get DDM's certificate	Get DDM's certificate
+#. remote control page (on a phone): button: download DDownloader's own certificate (to install it on the phone)
+	Get DDownloader's certificate	Get DDownloader's certificate
 #. button in the Options window
 	Get System	Get System
 #. text in after.rs
-#. a download's status in the list: conversion needs a fuller FFmpeg; DDM is downloading it
+#. a download's status in the list: conversion needs a fuller FFmpeg; DDownloader is downloading it
 #. the trailing ... means it is still going on: keep it
 	Getting full FFmpeg...	Getting full FFmpeg...
 #. text in after.rs; text in autohelpers.rs; text in the Download video window
-#. Download video, while DDM gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
+#. Download video, while DDownloader gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
 #. the trailing ... means it is still going on: keep it
 	Getting ready...	Getting ready...
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
@@ -2432,10 +2432,10 @@
 #. noun: button that opens the help
 	Help	Help
 #. window title in helpers.rs
-#. window title: where DDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
+#. window title: where DDownloader takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
 	Helpers	Helpers
 #. button in gallerydlg.rs; button in the Download video window
-#. button in Download video: where DDM takes yt-dlp and ffmpeg from
+#. button in Download video: where DDownloader takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 	Helpers...	Helpers...
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
@@ -2463,7 +2463,7 @@
 #. text in the Add torrent window
 	Hindi	Hindi
 #. text in the Options window
-#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDM download a clicked link whatever its type, as the browser's right-click command "Download with DDM" does
+#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDownloader download a clicked link whatever its type, as the browser's right-click command "Download with DDownloader" does
 	Hold these keys while clicking a link to have DDownloader download it, whatever its type:	Hold these keys while clicking a link to have DDownloader download it, whatever its type:
 #. text in the Options window
 #. Options → General → Keys...: over the list of keys (Alt by default) that leave a clicked link to the browser
@@ -2533,10 +2533,10 @@
 #. remote control page (on an iPhone): the shortcut's last step; "Show in Share Sheet" as iOS names it
 	In its details, turn on Show in Share Sheet, and name it DDownloader.	In its details, turn on Show in Share Sheet, and name it DDownloader.
 #. text in remote.rs
-#. remote control page (on an iPhone): making a Shortcut that sends links to DDM; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
+#. remote control page (on an iPhone): making a Shortcut that sends links to DDownloader; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
 	In Shortcuts, make a shortcut with the action Open URLs, set to this address followed by Shortcut Input:	In Shortcuts, make a shortcut with the action Open URLs, set to this address followed by Shortcut Input:
 #. text in remote.rs
-#. remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
+#. remote control page (on an Android phone that trusts DDownloader): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
 	In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.	In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	In the categories: close or open a branch, or go to its parent or first category	In the categories: close or open a branch, or go to its parent or first category
@@ -2546,7 +2546,7 @@
 #. Link grabber: a mark after a link's name: the download list has it already
 	In the list	In the list
 #. text in the Options window
-#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDM never unlocks it
+#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDownloader never unlocks it
 	in the locked keyring	in the locked keyring
 #. text in standard windows
 #. a spin box's arrow, for screen readers: one more
@@ -2566,21 +2566,21 @@
 #. the torrent's identifier
 	Info hash	Info hash
 #. text in remote.rs
-#. remote control page (on a phone): button: install DDM's page as an app on the phone
+#. remote control page (on a phone): button: install DDownloader's page as an app on the phone
 	Install	Install
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window, under why
 	Install 7-Zip (free), then right-click the download and choose Extract.	Install 7-Zip (free), then right-click the download and choose Extract.
 #. checkbox in the Options window
-#. Options → Archives → DDownloader Player: checkbox; DDM installs its player by itself and keeps it up to date
+#. Options → Archives → DDownloader Player: checkbox; DDownloader installs its player by itself and keeps it up to date
 	Install and keep up to date	Install and keep up to date
 #. text in remote.rs
-#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
-	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. remote control page (on a phone): the phone offers to install DDownloader's page as an app; "Share" and "DDownloader" as the phone shows them
+	Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.	Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
 	Install DDownloader Player to play this.	Install DDownloader Player to play this.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
 	Install DDownloader Player to play this. Your system asks for your password.	Install DDownloader Player to play this. Your system asks for your password.
 #. link (opens a web page) in extension.rs
@@ -2589,19 +2589,19 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 	Install it from Download page.	Install it from Download page.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
 	Install it with Homebrew (brew install mpv), then press Play again.	Install it with Homebrew (brew install mpv), then press Play again.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. the DDownloader Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window on Linux when DDownloader can't install the system's package itself: "mpv" is the package's name, not translated
 	Install the "mpv" package, then press Play again.	Install the "mpv" package, then press Play again.
 #. button in gallerydlg.rs
-#. button in Download a gallery: download and install the free helper program DDM lists a gallery's files with
+#. button in Download a gallery: download and install the free helper program DDownloader lists a gallery's files with
 	Install the gallery helper	Install the gallery helper
 #. text in unix.rs
-#. Linux, after a missing library's name, on a distribution DDM doesn't know
+#. Linux, after a missing library's name, on a distribution DDownloader doesn't know
 	Install what's missing from your distribution's packages.	Install what's missing from your distribution's packages.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window while it is installed; a percentage may follow
 #. the trailing ... means it is still going on: keep it
 	Installing DDownloader Player...	Installing DDownloader Player...
@@ -2658,10 +2658,10 @@
 	It doesn't send the file in parts, so more connections can't help.	It doesn't send the file in parts, so more connections can't help.
 #. text in network.rs
 #. "Why is it slow?" when nothing slows it; {speed} its speed
-	It gets {speed}. Your line, the server and DDM all have room.	It gets {speed}. Your line, the server and DDM all have room.
+	It gets {speed}. Your line, the server and DDownloader all have room.	It gets {speed}. Your line, the server and DDownloader all have room.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared while DDM can't be reached (the phone away from home)
-	It goes to DDM as soon as this phone is on the same network as the computer.	It goes to DDM as soon as this phone is on the same network as the computer.
+#. remote control page (on a phone): a link shared while DDownloader can't be reached (the phone away from home)
+	It goes to DDownloader as soon as this phone is on the same network as the computer.	It goes to DDownloader as soon as this phone is on the same network as the computer.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 	it holds too many files or folders	it holds too many files or folders
@@ -2673,7 +2673,7 @@
 	It is exploring its site now. Open it to see how far it is.	It is exploring its site now. Open it to see how far it is.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
-	it is not an archive DDM extracts	it is not an archive DDM extracts
+	it is not an archive DDownloader extracts	it is not an archive DDownloader extracts
 #. text in network.rs
 #. "Why is it slow?" headline
 	It isn't downloading	It isn't downloading
@@ -2762,7 +2762,7 @@
 #. button of the progress window of a torrent watched without saving (Add torrent → Watch now): keep it as a normal download in its folder (the same words as the right-click item)
 	Keep it	Keep it
 #. text in the Options window
-#. checkbox: closing keeps DDM running, in the notification area when available or else the taskbar, instead of quitting
+#. checkbox: closing keeps DDownloader running, in the notification area when available or else the taskbar, instead of quitting
 	Keep running when closing the window	Keep running when closing the window
 #. checkbox in the Add torrent window
 	Keep sharing torrents after they finish	Keep sharing torrents after they finish
@@ -2784,7 +2784,7 @@
 #. message or event log entry in the main window
 #. event log entry: a torrent watched without saving was kept (Keep it): it becomes a normal download in the usual folder
 	Kept	Kept
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown on the DDownloader Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
 	Kept in your downloads	Kept in your downloads
 #. text in the Add torrent window
@@ -2793,11 +2793,11 @@
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Keyboard shortcuts	Keyboard shortcuts
 #. window title in the Options window
-#. window title: the keys that force or prevent downloading with DDM
+#. window title: the keys that force or prevent downloading with DDownloader
 	Keys	Keys
 #. text in the Options window
-#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDM download it
-	Keys that leave a link to the browser, or give it to DDM	Keys that leave a link to the browser, or give it to DDM
+#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDownloader download it
+	Keys that leave a link to the browser, or give it to DDownloader	Keys that leave a link to the browser, or give it to DDownloader
 #. button in the Options window
 #. the trailing ... means it opens a window: keep it
 	Keys...	Keys...
@@ -2820,11 +2820,11 @@
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 	L&ine style	L&ine style
 #. text in the Options window
-#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDM as they are
-	LAN Boost is on: only your paired DDMs can reach DDM.	LAN Boost is on: only your paired DDMs can reach DDM.
+#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDownloader as they are
+	LAN Boost is on: only your paired DDownloader apps can reach DDownloader.	LAN Boost is on: only your paired DDownloader apps can reach DDownloader.
 #. text in the Options window
-#. Options → Remote check box (off by default): LAN Boost, other computers' DDMs on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDM as they are
-	LAN Boost: share downloads with your other DDMs	LAN Boost: share downloads with your other DDMs
+#. Options → Remote check box (off by default): LAN Boost, other computers' DDownloader apps on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDownloader as they are
+	LAN Boost: share downloads with your other DDownloader apps	LAN Boost: share downloads with your other DDownloader apps
 #. text in langpick.rs; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title (the interface language)
 #. Find subtitles window: label before the drop-down of the subtitles' language
@@ -2839,7 +2839,7 @@
 #. Site grabber: label of the box that shows only the files found bigger than this many kilobytes
 	Larger than (KB):	Larger than (KB):
 #. message or event log entry in the main window
-#. RSS: a feed bigger than DDM reads (5 MB)
+#. RSS: a feed bigger than DDownloader reads (5 MB)
 	larger than a feed can be	larger than a feed can be
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. Subscriptions window: column title, when a subscription was last checked for new items
@@ -2847,7 +2847,7 @@
 #. text in the Batch download window
 	Last file:	Last file:
 #. text in the Options window
-#. column title: when the device last reached DDM
+#. column title: when the device last reached DDownloader
 	Last seen	Last seen
 #. text in a download's Properties window
 #. {last} = the date and time of the last attempt to download
@@ -2869,7 +2869,7 @@
 #. Site grabber: label of the patterns of addresses neither explored nor collected
 	Leave out addresses like:	Leave out addresses like:
 #. text in a dialog box
-#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDM yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
+#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDownloader yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
 	Leave room for other apps	Leave room for other apps
 #. text in the Options window
 #. Options → File types: over Edit list...: addresses (with * patterns) whose downloads stay with the browser
@@ -2891,13 +2891,13 @@
 	Lesotho	Lesotho
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
-	Let phones and computers on the local network control DDM	Let phones and computers on the local network control DDM
+	Let phones and computers on the local network control DDownloader	Let phones and computers on the local network control DDownloader
 #. checkbox in the Options window
 #. Options → Advanced / Socks: a SOCKS proxy looks the servers' names up itself (DNS through the proxy: SOCKS 4a, SOCKS 5 with remote names)
 	Let the proxy look up the servers' names (DNS through the proxy)	Let the proxy look up the servers' names (DNS through the proxy)
 #. text in remote.rs
-#. remote control page (on an iPhone): before the button getting DDM's certificate
-	Let this iPhone trust your DDM (once):	Let this iPhone trust your DDM (once):
+#. remote control page (on an iPhone): before the button getting DDownloader's certificate
+	Let this iPhone trust your DDownloader (once):	Let this iPhone trust your DDownloader (once):
 #. option (radio button) in the Batch download window
 #. the * in the address runs through letters
 	Letters	Letters
@@ -2960,7 +2960,7 @@
 #. button in Download video: go on listing a playlist from where it stopped
 	List the rest	List the rest
 #. text in the Options window
-#. Options → Remote: label before the choice of the address DDM listens on
+#. Options → Remote: label before the choice of the address DDownloader listens on
 	Listen on:	Listen on:
 #. text in playlistdlg.rs
 #. in Download video, yt-dlp stopped part-way through a playlist; {n} = how many were listed, {error} = why
@@ -3021,9 +3021,9 @@
 #. why Download Now is greyed: the page address was changed after the look-up
 	Look up the new address first	Look up the new address first
 #. text in the Options window
-#. Options → Remote → Pair with DDM: no other DDM found yet
+#. Options → Remote → Pair with DDownloader: no other DDownloader found yet
 #. the trailing ... means it is still going on: keep it
-	Looking for DDMs on this network...	Looking for DDMs on this network...
+	Looking for DDownloader apps on this network...	Looking for DDownloader apps on this network...
 #. text in the Add torrent window
 #. while a magnet link's file list is fetched, before any peer is found
 #. the trailing ... means it is still going on: keep it
@@ -3159,7 +3159,7 @@
 #. a window's title-bar button: minimizes the window
 	Minimize	Minimize
 #. text in the Options window
-#. checkbox: the Minimize button hides DDM's windows to the notification area (system tray) instead of the taskbar
+#. checkbox: the Minimize button hides DDownloader's windows to the notification area (system tray) instead of the taskbar
 	Minimize to the notification area	Minimize to the notification area
 #. text in the Options window
 #. how a download's progress window opens: minimized to the taskbar
@@ -3375,10 +3375,10 @@
 #. text in a dialog box
 	No addresses yet	No addresses yet
 #. text in extension.rs
-#. a check of Test browser integration (Linux, macOS): DDM found no browser it can connect to (one installed as a Flatpak isn't found)
-	No browser DDM can connect to was found	No browser DDM can connect to was found
+#. a check of Test browser integration (Linux, macOS): DDownloader found no browser it can connect to (one installed as a Flatpak isn't found)
+	No browser DDownloader can connect to was found	No browser DDownloader can connect to was found
 #. text in extension.rs
-#. a check of Test browser integration: no browser's extension has reached DDM
+#. a check of Test browser integration: no browser's extension has reached DDownloader
 	No browser's extension has connected yet	No browser's extension has connected yet
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates: why it couldn't check: no connection to the update server
@@ -3386,7 +3386,7 @@
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. {time} = a time of day (keep the braces as they are)
 	No connection. Next try {time}.	No connection. Next try {time}.
-#. text in torrent downloads; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in torrent downloads; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. an error: the app has no folder for its own data
 	no data folder	no data folder
 #. text in torrent downloads
@@ -3474,8 +3474,8 @@
 #. Find subtitles: no subtitle was found for the video in the languages asked
 	No subtitles found	No subtitles found
 #. text in the Options window
-#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDM's settings folder, which only the user's account may read
-	No system keyring answered, so sign-ins and passwords are kept in DDM's settings, which only you can read.	No system keyring answered, so sign-ins and passwords are kept in DDM's settings, which only you can read.
+#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
+	No system keyring answered, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	No system keyring answered, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.
 #. message or event log entry in the main window
 #. event log entry: Add trackers changed nothing, the torrent had them all
 	No tracker added: it has them already	No tracker added: it has them already
@@ -3537,7 +3537,7 @@
 #. {error} = an error message (keep the braces as they are)
 	Not a regular expression: {error}	Not a regular expression: {error}
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: what the site sent isn't a subtitle file DDM keeps (SRT, ASS, VTT)
+#. Find subtitles: what the site sent isn't a subtitle file DDownloader keeps (SRT, ASS, VTT)
 	Not a subtitle file	Not a subtitle file
 #. text in the Add torrent window
 #. Add trackers: a line that isn't a tracker's address (http, https or udp)
@@ -3575,7 +3575,7 @@
 	Not found. Next try {time}.	Not found. Next try {time}.
 #. value in a column's filter list in the download list
 	Not in a queue	Not in a queue
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
 	not installed	not installed
 #. text in helpers.rs
@@ -3588,15 +3588,15 @@
 #. Options → General → Download panels: before a number of seconds: the button doesn't show over a video or sound shorter than that (0: any length)
 	Not on media shorter than (seconds):	Not on media shorter than (seconds):
 #. text in the Options window; text in the Scheduler window
-	Not on this system yet: DDM can't tell a metered connection here	Not on this system yet: DDM can't tell a metered connection here
+	Not on this system yet: DDownloader can't tell a metered connection here	Not on this system yet: DDownloader can't tell a metered connection here
 #. text in a dialog box
 #. tooltip of the greyed "Only while I'm using the computer" (Speed Limiter settings) on Linux and macOS
-	Not on this system yet: DDM can't tell here whether you are using the computer, so the limit applies all the time	Not on this system yet: DDM can't tell here whether you are using the computer, so the limit applies all the time
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+	Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time	Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown briefly on the DDownloader Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
 	Not saved. Press K to keep it.	Not saved. Press K to keep it.
 #. message or event log entry in the main window
-#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDM's window and tab
+#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDownloader's window and tab
 	Not sent: pair a phone first (Options, Remote)	Not sent: pair a phone first (Options, Remote)
 #. text in debrid.rs
 #. Options → Accounts: the service doesn't take this file host (shouldn't happen when signing in)
@@ -3631,7 +3631,7 @@
 #. Library: title when no finished download is a video or a song yet
 	Nothing to watch yet	Nothing to watch yet
 #. text in safety.rs
-#. File Properties → Safety: nothing is wrong with the file as far as DDM can tell, and it wasn't looked up on VirusTotal (the button beside does that)
+#. File Properties → Safety: nothing is wrong with the file as far as DDownloader can tell, and it wasn't looked up on VirusTotal (the button beside does that)
 	Nothing unusual found	Nothing unusual found
 #. text in the Scheduler window
 	Nothing yet	Nothing yet
@@ -3639,15 +3639,15 @@
 #. Subscriptions window: checkbox, a notification when new items arrive
 	Notify	Notify
 #. text in the tray icon's menu
-#. tray menu (and View → DDM tray icon): a check item; a small, quiet notification when a download completes
+#. tray menu (and View → DDownloader tray icon): a check item; a small, quiet notification when a download completes
 	Notify when downloads complete	Notify when downloads complete
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 	November	November
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDM's total speed meanwhile, {ms} the line's delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDownloader's total speed meanwhile, {ms} the line's delay above its quickest
 	Now: another app needs the line (+{ms} ms), downloads at {speed}	Now: another app needs the line (+{ms} ms), downloads at {speed}
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDM takes everything; {ms} its delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDownloader takes everything; {ms} its delay above its quickest
 	Now: the line is free (+{ms} ms), downloads take it all	Now: the line is free (+{ms} ms), downloads take it all
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the address it is reading now; {address} is a web address
@@ -3665,7 +3665,7 @@
 	Off: a finished torrent stops, like any download.	Off: a finished torrent stops, like any download.
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
-	Off: nothing on the network can reach DDM.	Off: nothing on the network can reach DDM.
+	Off: nothing on the network can reach DDownloader.	Off: nothing on the network can reach DDownloader.
 #. text in the Options window
 	Offer to download links copied to the clipboard	Offer to download links copied to the clipboard
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); text in the Subscriptions window (Tasks → Subscriptions...)
@@ -3685,7 +3685,7 @@
 	Oman	Oman
 #. text in remote.rs
 #. remote control page (opened on a computer): what sends links there
-	On a computer, DDM's browser extension sends links and videos to DDM.	On a computer, DDM's browser extension sends links and videos to DDM.
+	On a computer, DDownloader's browser extension sends links and videos to DDownloader.	On a computer, DDownloader's browser extension sends links and videos to DDownloader.
 #. text in the Options window
 #. Options → Connection: checkbox before a number box (megabytes): on a metered connection (counted or charged data), bigger files wait for another connection
 	On a metered connection, hold files over	On a metered connection, hold files over
@@ -3699,7 +3699,7 @@
 #. the Scheduler, under "Wake the computer to run this queue" (macOS): scheduling a wake needs an administrator's password
 	On macOS, only an administrator can schedule a wake	On macOS, only an administrator can schedule a wake
 #. text in remote.rs
-#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDM's dialog, tab and button
+#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDownloader's dialog, tab and button
 	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.
 #. text in the Options window
 #. Options → Remote → Pair a device: how to pair
@@ -3721,7 +3721,7 @@
 #. Send to: the OneDrive of a company or school (Microsoft's name for it); keep "OneDrive"
 	OneDrive for work or school	OneDrive for work or school
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM is on the network now
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader is on the network now
 	Online	Online
 #. text in a download's Properties window
 #. tooltip of the greyed Move button in File Properties
@@ -3751,12 +3751,12 @@
 	Only pages under the start address's folder	Only pages under the start address's folder
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
-	Only paired devices see or change anything. The first time, the phone's browser warns about DDM's own certificate: its fingerprint is the one above.	Only paired devices see or change anything. The first time, the phone's browser warns about DDM's own certificate: its fingerprint is the one above.
+	Only paired devices see or change anything. The first time, the phone's browser warns about DDownloader's own certificate: its fingerprint is the one above.	Only paired devices see or change anything. The first time, the phone's browser warns about DDownloader's own certificate: its fingerprint is the one above.
 #. option (radio button) in the Scheduler window
 #. Scheduler → Data plan: what waits for the cheap hours: only the downloads chosen with right-click → Wait for cheap hours
 	Only the files I choose	Only the files I choose
 #. text in playlistdlg.rs
-#. in Download video, a list longer than DDM lists: only its first {n} videos are shown
+#. in Download video, a list longer than DDownloader lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
 	Only the first {n} videos are listed.	Only the first {n} videos are listed.
 #. checkbox in a dialog box
@@ -3770,7 +3770,7 @@
 #. button of the warning before a downloaded program opens: open it all the same
 	Open anyway	Open anyway
 #. text in the tray icon's menu
-	Open DDM	Open DDM
+	Open DDownloader	Open DDownloader
 #. button in crashui.rs; button in a dialog box; text in the File missing window (a finished download whose file was deleted or moved); button in torrentfiles.rs
 #. crash report window button: show the report's file in its folder
 #. button in File missing: open the folder the file was saved in
@@ -3782,8 +3782,8 @@
 #. title of the file dialog of Tasks → Open Metalink file
 	Open Metalink file	Open Metalink file
 #. text in the Options window
-#. Options → Remote → Pair with DDM: what to do on the other computer; "Pair with DDM" is this window's own title there
-	Open Pair with DDM on the other computer too.	Open Pair with DDM on the other computer too.
+#. Options → Remote → Pair with DDownloader: what to do on the other computer; "Pair with DDownloader" is this window's own title there
+	Open Pair with DDownloader on the other computer too.	Open Pair with DDownloader on the other computer too.
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 	Open Safari's settings (Cmd+,).	Open Safari's settings (Cmd+,).
@@ -3821,7 +3821,7 @@
 #. the warning before a downloaded program opens: its first line; {file} the file's name
 	Open {file}?	Open {file}?
 #. message or event log entry in the main window
-#. a download's log: its file was opened though DDM warned about it
+#. a download's log: its file was opened though DDownloader warned about it
 	Opened anyway after a safety warning	Opened anyway after a safety warning
 #. message or event log entry in the main window
 #. event log entry, past tense: "Download with the browser" opened the download's address in the web browser, which downloads the file itself (the site lets only browsers through)
@@ -3883,8 +3883,8 @@
 #. {n} = a number (keep the braces as they are)
 	Pages waiting: {n}	Pages waiting: {n}
 #. text in the Options window; text in remote.rs
-#. Options → Remote → Pair with DDM: button: the codes match, pair the two computers
-#. remote control page (on a phone): button: pair this phone with DDM
+#. Options → Remote → Pair with DDownloader: button: the codes match, pair the two computers
+#. remote control page (on a phone): button: pair this phone with DDownloader
 	Pair	Pair
 #. window title in the Options window
 #. window title: Options → Remote → Pair a device...
@@ -3895,14 +3895,14 @@
 	Pair a device...	Pair a device...
 #. text in remote.rs
 #. remote control page (on a phone): a link shared before this phone was paired
-	Pair this phone with DDM first: the link goes once it is paired.	Pair this phone with DDM first: the link goes once it is paired.
+	Pair this phone with DDownloader first: the link goes once it is paired.	Pair this phone with DDownloader first: the link goes once it is paired.
 #. window title in the Options window
-#. window title: Options → Remote → Pair with DDM... (LAN Boost: pairs this DDM with another computer's DDM on the home network; keep DDM as it is)
-	Pair with DDM	Pair with DDM
+#. window title: Options → Remote → Pair with DDownloader... (LAN Boost: pairs this DDownloader with another computer's DDownloader on the home network; keep DDownloader as it is)
+	Pair with DDownloader	Pair with DDownloader
 #. button in the Options window
-#. Options → Remote button: pairs this DDM with another computer's DDM on the home network (LAN Boost); keep DDM as it is
+#. Options → Remote button: pairs this DDownloader with another computer's DDownloader on the home network (LAN Boost); keep DDownloader as it is
 #. the trailing ... means it opens a window: keep it
-	Pair with DDM...	Pair with DDM...
+	Pair with DDownloader...	Pair with DDownloader...
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 	Pair with DDownloader	Pair with DDownloader
@@ -3932,7 +3932,7 @@
 	Paraguay	Paraguay
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
-	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDM removes\nleftovers by itself. Empty it to write next to each file again.	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDM removes\nleftovers by itself. Empty it to write next to each file again.
+	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDownloader removes\nleftovers by itself. Empty it to write next to each file again.	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDownloader removes\nleftovers by itself. Empty it to write next to each file again.
 #. text in the Batch download window; text in a dialog box; text in the Options window; label in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: label of the box for the person's OpenSubtitles password
 	Password	Password
@@ -3962,7 +3962,7 @@
 #. text in the Link grabber window
 #. Link grabber: where links came from: the clipboard (pasted with Ctrl+V)
 	Pasted	Pasted
-#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. verb: pause the download
 #. remote control page (on a phone): button: pause a download
 #. Subscriptions window: button that pauses the selected subscription (no checks, no downloads)
@@ -4019,12 +4019,12 @@
 #. text in the settings
 #. a way of asking a DNS, in its name in messages: "Cloudflare (plain DNS)"
 	plain DNS	plain DNS
-#. text in library.rs; button in the Options window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in library.rs; button in the Options window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Library: an album page's button that plays it from its first track
 #. verb: plays the sound
 #. the DDownloader Player's right-click menu: plays the paused video
 	Play	Play
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. button of the DDownloader Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
 	Play in browser	Play in browser
 #. button in a download's progress window
@@ -4033,7 +4033,7 @@
 #. text in library.rs
 #. Library: a show page's button that plays its next episode; {episode} is "S01E03"
 	Play {episode}	Play {episode}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
 	Playlist	Playlist
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
@@ -4223,10 +4223,10 @@
 #. {category} = a category name such as "Music" (keep the braces as they are)
 	Remember the last folder chosen for {category}	Remember the last folder chosen for {category}
 #. text in the Options window
-#. tab title: control DDM from a phone or another computer on the local network
+#. tab title: control DDownloader from a phone or another computer on the local network
 	Remote	Remote
 #. text in the Options window
-#. Options page title: control DDM from a phone or another computer on the local network
+#. Options page title: control DDownloader from a phone or another computer on the local network
 	Remote control	Remote control
 #. button in the Options window; text in remote.rs; button in rssdlg.rs; button in the Subscriptions window (Tasks → Subscriptions...)
 #. verb: remove the item
@@ -4272,8 +4272,8 @@
 #. the trailing ... means it opens a window: keep it
 	Reset...	Reset...
 #. text in crashui.rs
-#. crash report window button: start DDM again
-	Restart DDM	Restart DDM
+#. crash report window button: start DDownloader again
+	Restart DDownloader	Restart DDownloader
 #. button in the Options window; text in the Options window
 	Restore the built-in categories	Restore the built-in categories
 #. text in a download's Properties window
@@ -4380,7 +4380,7 @@
 #. a country's name (where a download's server is)
 	Saudi Arabia	Saudi Arabia
 #. text in remote.rs
-#. remote control page (on a phone): button: save a file DDM sent to the phone
+#. remote control page (on a phone): button: save a file DDownloader sent to the phone
 	Save	Save
 #. text in the Link grabber window
 #. Link grabber check box before a folder: every ticked file is saved there (unticked, each to its category's folder)
@@ -4473,7 +4473,7 @@
 #. Convert and send: column heading: where the file is sent
 	Send to	Send to
 #. text in the Options window
-#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDM then downloads the files from it (no connections to peers)
+#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDownloader then downloads the files from it (no connections to peers)
 	Send torrents and magnet links to the first account instead of to peers	Send torrents and magnet links to the first account instead of to peers
 #. text in after.rs
 #. a download's status in the list: sending its file failed (its log says why)
@@ -4481,7 +4481,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): a link shared from another app is being sent
 #. the trailing ... means it is still going on: keep it
-	Sending to DDM...	Sending to DDM...
+	Sending to DDownloader...	Sending to DDownloader...
 #. text in after.rs
 #. a download's status in the list: its file is being copied into a cloud service's folder (OneDrive…) or another folder; {percent} how far, a number
 	Sending {percent}%	Sending {percent}%
@@ -4493,13 +4493,13 @@
 #. how much was sent to other peers
 	Sent	Sent
 #. text in remote.rs
-#. remote control page (on a phone): a link shared from another app reached DDM
-	Sent to DDM	Sent to DDM
+#. remote control page (on a phone): a link shared from another app reached DDownloader
+	Sent to DDownloader	Sent to DDownloader
 #. message or event log entry in the main window
-#. a download's log: its file is offered to the paired phone, whose DDM page saves it
-	Sent to the paired phone: its DDM page saves it	Sent to the paired phone: its DDM page saves it
+#. a download's log: its file is offered to the paired phone, whose DDownloader page saves it
+	Sent to the paired phone: its DDownloader page saves it	Sent to the paired phone: its DDownloader page saves it
 #. text in remote.rs
-#. remote control page (on a phone): heading of the files DDM sent to this phone (right-click → Send to phone on the computer)
+#. remote control page (on a phone): heading of the files DDownloader sent to this phone (right-click → Send to phone on the computer)
 	Sent to this phone	Sent to this phone
 #. message or event log entry in the main window
 #. a download's log: its file was copied (or moved) into a folder (a cloud service's: OneDrive…); {folder} where
@@ -4529,8 +4529,8 @@
 #. why "Use the proxy" is greyed in Torrent settings
 	Set a socks5:// proxy in Options → Proxy / Socks first	Set a socks5:// proxy in Options → Proxy / Socks first
 #. button in extension.rs; button in the Options window
-#. button in the browser extension's window: register DDM's helper with the browsers
-#. button in Test browser integration: register DDM's helper with the browsers
+#. button in the browser extension's window: register DDownloader's helper with the browsers
+#. button in Test browser integration: register DDownloader's helper with the browsers
 	Set it up	Set it up
 #. message or event log entry in the main window
 #. event log: File Properties: the download no longer goes through the debrid account
@@ -4554,7 +4554,7 @@
 #. File Properties: label before the finished file's SHA-256 hash (a fingerprint of its content); the name of the hash stays as it is
 	SHA-256:	SHA-256:
 #. text in remote.rs
-#. remote control page (on a phone): menu command: how to send links to DDM from the phone's other apps (its share menu)
+#. remote control page (on a phone): menu command: how to send links to DDownloader from the phone's other apps (its share menu)
 	Share from other apps	Share from other apps
 #. text in a download's progress window
 #. sent divided by received
@@ -4616,7 +4616,7 @@
 #. link in the empty download list: shows the latest grabber project's downloads
 	Show the grabber's downloads	Show the grabber's downloads
 #. text in the Options window
-#. Options → General → Customize DDM menu items: over the commands to tick
+#. Options → General → Customize DDownloader menu items: over the commands to tick
 	Show these commands in the browsers' right-click menu:	Show these commands in the browsers' right-click menu:
 #. text in a download's progress window
 	Shown while the torrent is downloading.	Shown while the torrent is downloading.
@@ -4808,7 +4808,7 @@
 #. Scheduler: checkbox before the queue's start time (a time box follows)
 	Start at	Start at
 #. text in the Options window
-#. Options → General: checkbox; DDM starts when the computer starts (the user signs in)
+#. Options → General: checkbox; DDownloader starts when the computer starts (the user signs in)
 	Start DDownloader with the computer	Start DDownloader with the computer
 #. button in a dialog box; button in the Download video window
 	Start Download	Start Download
@@ -4838,19 +4838,19 @@
 #. event log entry, past tense: the download started (just now)
 	Started	Started
 #. text in the Options window
-#. the same tooltip where no notification area (system tray) shows DDM's icon (some Linux desktops): its window starts minimized instead
+#. the same tooltip where no notification area (system tray) shows DDownloader's icon (some Linux desktops): its window starts minimized instead
 	Started with the computer, it starts minimized: no notification area shows its icon here	Started with the computer, it starts minimized: no notification area shows its icon here
 #. text in the Options window
-#. tooltip of "Start DDownloader with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Start DDownloader with the computer": started with the computer, DDownloader's window stays hidden, its icon in the notification area (system tray)
 	Started with the computer, it waits in the notification area	Started with the computer, it waits in the notification area
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces from the peers
 #. the trailing ... means it is still going on: keep it
 	Starting...	Starting...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
 	Starting... {percent}	Starting... {percent}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
 	Starting... {percent} · {wait}	Starting... {percent} · {wait}
 #. text in the Options window; text in the Subscriptions window (Tasks → Subscriptions...)
@@ -4939,7 +4939,7 @@
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. window title (Tasks → Subscriptions…): channels, playlists and podcasts whose new items download by themselves
 	Subscriptions	Subscriptions
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. a subscription's settings: the subtitles chosen in Download video saved with each video
 #. a torrent's file: subtitles whose language its name doesn't say
 #. label before the list of a video's subtitle languages
@@ -4956,7 +4956,7 @@
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 	Subtitles in {language} couldn't be downloaded: {site} refused (too many requests).	Subtitles in {language} couldn't be downloaded: {site} refused (too many requests).
 #. text in the download list (sizes, speeds, status)
-#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDM
+#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDownloader
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 	Subtitles in {language} couldn't be downloaded: {site} refused its automatic translation.	Subtitles in {language} couldn't be downloaded: {site} refused its automatic translation.
 #. text in the Add torrent window
@@ -4971,8 +4971,8 @@
 #. text in the Options window; text in the dates and times (the Scheduler window, the download list, Statistics)
 	Sunday	Sunday
 #. link (opens a web page) in the Options window; link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Options: link at the bottom to DDownloader's website; keep the short name DDM as it is
-	Support DDM	Support DDM
+#. Options: link at the bottom to DDownloader's website; keep the short name DDownloader as it is
+	Support DDownloader	Support DDownloader
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Suriname	Suriname
@@ -5031,13 +5031,13 @@
 #. button in "Why is it slow?": untick "Leave room for other apps"
 	Take all the speed	Take all the speed
 #. text in the Options window
-#. Options → General: group box over the list of web browsers whose downloads DDM takes
+#. Options → General: group box over the list of web browsers whose downloads DDownloader takes
 	Take downloads from these browsers:	Take downloads from these browsers:
 #. text in the Options window
-#. Options → General: checkbox; downloads started in web browsers are handed to DDM (off: the browsers keep them all)
+#. Options → General: checkbox; downloads started in web browsers are handed to DDownloader (off: the browsers keep them all)
 	Take downloads from web browsers	Take downloads from web browsers
 #. text in the Options window
-#. Options → File types: over the list of file extensions DDM takes from the browsers
+#. Options → File types: over the list of file extensions DDownloader takes from the browsers
 	Take these file types from the browsers:	Take these file types from the browsers:
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -5104,14 +5104,14 @@
 #. in Download video, on macOS and Linux (no button: the system installs it)
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).
 #. text in the settings
-#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
+#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDownloader can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks
 #. text in extension.rs
-#. a check of Test browser integration: the browsers find DDM's helper program
+#. a check of Test browser integration: the browsers find DDownloader's helper program
 	The browsers can find DDownloader	The browsers can find DDownloader
 #. text in remote.rs
 #. remote control page (on a phone): what the certificate is, said plainly
-	The certificate was made by DDM on your computer. It vouches only for addresses on your home network.	The certificate was made by DDM on your computer. It vouches only for addresses on your home network.
+	The certificate was made by DDownloader on your computer. It vouches only for addresses on your home network.	The certificate was made by DDownloader on your computer. It vouches only for addresses on your home network.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 	The changes apply when you click OK.	The changes apply when you click OK.
@@ -5122,7 +5122,7 @@
 #. Options → Accounts: the sign-in code ran out before it was used
 	the code expired: sign in again	the code expired: sign in again
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair wasn't clicked on both computers in time
+#. Options → Remote → Pair with DDownloader: Pair wasn't clicked on both computers in time
 	The code ran out.	The code ran out.
 #. text in the Options window
 	The codes differ: not paired.	The codes differ: not paired.
@@ -5167,7 +5167,7 @@
 	the download link has expired (refresh the download address)	the download link has expired (refresh the download address)
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
-	The download list could not be saved: {error}. Changes are kept while DDM runs.	The download list could not be saved: {error}. Changes are kept while DDM runs.
+	The download list could not be saved: {error}. Changes are kept while DDownloader runs.	The download list could not be saved: {error}. Changes are kept while DDownloader runs.
 #. text in a dialog box
 	The download queue is done.	The download queue is done.
 #. text in errors.rs
@@ -5251,7 +5251,7 @@
 #. why a Metalink can't be used: it lists no file
 	the Metalink lists no files	the Metalink lists no files
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: it lists more files than DDM takes (10,000)
+#. why a Metalink can't be used: it lists more files than DDownloader takes (10,000)
 	the Metalink lists too many files	the Metalink lists too many files
 #. text in the Add Metalink window (a Metalink's files to download)
 #. why a Metalink is refused: a file's name in it would be saved outside the chosen folder (a "../" name, an absolute path); {name} = that name
@@ -5296,7 +5296,7 @@
 #. text in the Add torrent window
 #. a magnet link's lookup ran out of time: the peers that answered had no file list
 	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't play, with the reason
 #. {error} = an error message (keep the braces as they are)
 	The player couldn't start: {error}	The player couldn't start: {error}
@@ -5328,7 +5328,7 @@
 	the secure connection failed	the secure connection failed
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
-	The selected download is not complete. Are you sure you want to delete\nit from DDM list of downloads?	The selected download is not complete. Are you sure you want to delete\nit from DDM list of downloads?
+	The selected download is not complete. Are you sure you want to delete\nit from DDownloader list of downloads?	The selected download is not complete. Are you sure you want to delete\nit from DDownloader list of downloads?
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the server answered the start page with an error; {status} is its number (404)
 	The server answered with error {status}. Check the start address.	The server answered with error {status}. Check the start address.
@@ -5352,7 +5352,7 @@
 #. "Why is it slow?" headline: the server doesn't split the file into parts (no ranges)
 	The server sends it over one connection	The server sends it over one connection
 #. text in network.rs
-#. "Why is it slow?" headline: the server gives this download no more, whatever DDM does
+#. "Why is it slow?" headline: the server gives this download no more, whatever DDownloader does
 	The server sends no faster	The server sends no faster
 #. text in errors.rs
 	the server sent a web page instead of the file (sign-in needed or the link expired?)	the server sent a web page instead of the file (sign-in needed or the link expired?)
@@ -5360,12 +5360,12 @@
 	the server sent an unexpected part of the file ({detail})	the server sent an unexpected part of the file ({detail})
 #. text in the Options window
 #. Options → Add an account: under "Sign in in the browser", before it is pressed: what happens then
-	The service's page opens in your browser, and a code shows here: type it there and allow DDM.	The service's page opens in your browser, and a code shows here: type it there and allow DDM.
+	The service's page opens in your browser, and a code shows here: type it there and allow DDownloader.	The service's page opens in your browser, and a code shows here: type it there and allow DDownloader.
 #. text in the Download video window
-#. the Download video window and the browser's quality menu: the site changed and DDM's video tools (yt-dlp) can't read the video yet, even after updating themselves
-	The site changed and DDM can't read this video yet. Try again later.	The site changed and DDM can't read this video yet. Try again later.
+#. the Download video window and the browser's quality menu: the site changed and DDownloader's video tools (yt-dlp) can't read the video yet, even after updating themselves
+	The site changed and DDownloader can't read this video yet. Try again later.	The site changed and DDownloader can't read this video yet. Try again later.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
-	The site changed: DDM can't read it.	The site changed: DDM can't read it.
+	The site changed: DDownloader can't read it.	The site changed: DDownloader can't read it.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. {time} = a time of day (keep the braces as they are)
 	The site refused. Next try {time}.	The site refused. Next try {time}.
@@ -5377,13 +5377,13 @@
 	The site wants you signed in, even with {browser}'s cookies. Sign in to it in {browser}, then look the page up again.	The site wants you signed in, even with {browser}'s cookies. Sign in to it in {browser}, then look the page up again.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though the browser's extension passed the page's cookies
-	The site's bot check (Cloudflare) refused DDM, even with your browser's cookies for this page. Try again later, or from another browser.	The site's bot check (Cloudflare) refused DDM, even with your browser's cookies for this page. Try again later, or from another browser.
+	The site's bot check (Cloudflare) refused DDownloader, even with your browser's cookies for this page. Try again later, or from another browser.	The site's bot check (Cloudflare) refused DDownloader, even with your browser's cookies for this page. Try again later, or from another browser.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though it had the cookies of the browser chosen in Options; {browser} = its name
-	The site's bot check (Cloudflare) refused DDM, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	The site's bot check (Cloudflare) refused DDM, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.
+	The site's bot check (Cloudflare) refused DDownloader, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	The site's bot check (Cloudflare) refused DDownloader, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away and no browser cookies were used
-	The site's bot check (Cloudflare) refused DDM. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	The site's bot check (Cloudflare) refused DDM. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.
+	The site's bot check (Cloudflare) refused DDownloader. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	The site's bot check (Cloudflare) refused DDownloader. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the start page is one robots.txt keeps robots from
 	The site's robots.txt asks robots not to visit the start page. Untick Follow the site's robots.txt to grab it anyway.	The site's robots.txt asks robots not to visit the start page. Untick Follow the site's robots.txt to grab it anyway.
@@ -5400,8 +5400,8 @@
 #. crash report window: the symbols couldn't be downloaded; the report still works
 	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).
 #. text in the Options window
-#. Options → Accounts (Linux): the system keyring is locked (DDM never unlocks it: that would ask for its password), so the sign-ins stay in DDM's settings folder, which only the user's account may read
-	The system keyring is locked and DDM doesn't unlock it, so sign-ins and passwords are kept in DDM's settings, which only you can read.	The system keyring is locked and DDM doesn't unlock it, so sign-ins and passwords are kept in DDM's settings, which only you can read.
+#. Options → Accounts (Linux): the system keyring is locked (DDownloader never unlocks it: that would ask for its password), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
+	The system keyring is locked and DDownloader doesn't unlock it, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	The system keyring is locked and DDownloader doesn't unlock it, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 	The system's DNS	The system's DNS
@@ -5435,7 +5435,7 @@
 #. Update now failed (headline), for a reason not named here (the detail shows on hover)
 	The update couldn't be installed. Nothing changed.	The update couldn't be installed. Nothing changed.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline): the downloaded file isn't the one DDM's publisher signed
+#. Update now failed (headline): the downloaded file isn't the one DDownloader's publisher signed
 	The update failed its safety check and wasn't installed.	The update failed its safety check and wasn't installed.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	The update is open in your system's package installer.	The update is open in your system's package installer.
@@ -5458,7 +5458,7 @@
 #. {version} = a version number (keep the braces as they are)
 	The update to {to} didn't finish. You still have {version}.	The update to {to} didn't finish. You still have {version}.
 #. message or event log entry in the main window
-#. the kind of file View → Theme → Add a theme file lists: DDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
+#. the kind of file View → Theme → Add a theme file lists: DDownloader's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
 	Themes and colour schemes	Themes and colour schemes
 #. text in the Options window
 #. Options → Archives check box
@@ -5510,7 +5510,7 @@
 #. tooltip on the Scheduler's date when it is in the past
 	This date has passed: the queue will not start	This date has passed: the queue will not start
 #. text in remote.rs
-#. remote control page (on a phone): label of the box naming this phone (shown in DDM's list of paired devices)
+#. remote control page (on a phone): label of the box naming this phone (shown in DDownloader's list of paired devices)
 	This device's name	This device's name
 #. text in the speed graphs (a download's progress window, the main window's status bar)
 #. tooltip of the speed graph in a download's progress window
@@ -5530,7 +5530,7 @@
 	This file is too large to be a torrent.	This file is too large to be a torrent.
 #. text in after.rs
 #. why a file couldn't be converted: it isn't a video or sound file ffmpeg reads (damaged, or another kind)
-	This file isn't a video or sound file DDM can read	This file isn't a video or sound file DDM can read
+	This file isn't a video or sound file DDownloader can read	This file isn't a video or sound file DDownloader can read
 #. text in a dialog box
 	This folder does not exist:	This folder does not exist:
 #. message or event log entry in the main window
@@ -5584,7 +5584,7 @@
 	this program isn't {name}	this program isn't {name}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed (headline): the new version's release lacks this copy's file
-	This release has no file for your copy of DDM.	This release has no file for your copy of DDM.
+	This release has no file for your copy of DDownloader.	This release has no file for your copy of DDownloader.
 #. text in errors.rs
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 	this site lets only browsers through; Alt+click the link	this site lets only browsers through; Alt+click the link
@@ -5644,7 +5644,7 @@
 	Through {service}	Through {service}
 #. message or event log entry in the main window
 #. event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
-	Through {service}: the service downloads the torrent, then DDM its files	Through {service}: the service downloads the torrent, then DDM its files
+	Through {service}: the service downloads the torrent, then DDownloader its files	Through {service}: the service downloads the torrent, then DDownloader its files
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 	Thursday	Thursday
 #. text in the Scheduler window
@@ -5714,7 +5714,7 @@
 #. text in errors.rs
 	too many redirects	too many redirects
 #. text in the Options window
-#. Options → Remote → Pair with DDM: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
+#. Options → Remote → Pair with DDownloader: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 	Too many tries. Pairing is locked for {time}.	Too many tries. Pairing is locked for {time}.
 #. text in the toolbar and its Customize toolbar window (View → Toolbar)
@@ -5769,8 +5769,8 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Trinidad and Tobago	Trinidad and Tobago
-#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Remote → Pair with DDM: button: start pairing again
+#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Remote → Pair with DDownloader: button: start pairing again
 #. button in Download video: try at once to get what it needs for videos (it was offline)
 #. button: try the update again after it failed
 #. button of the DDownloader Player window: install it again after a failure
@@ -5828,7 +5828,7 @@
 #. step 4 of turning on the Safari extension; the quoted switch name is what Safari's settings show in this language: use Apple's own words for it, or keep the English name when unsure
 	Turn on "Show features for web developers".	Turn on "Show features for web developers".
 #. tooltip (why a control is greyed) in the Options window
-#. why Options → Remote → Pair with DDM... is greyed; keep "LAN Boost" as it is
+#. why Options → Remote → Pair with DDownloader... is greyed; keep "LAN Boost" as it is
 	Turn on LAN Boost first.	Turn on LAN Boost first.
 #. text in extension.rs
 #. the headline of the window that shows how to turn on the Safari extension
@@ -5875,7 +5875,7 @@
 #. text in the Options window
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
-	Type this code at {page} and allow DDM; waiting for you (the code expires in {time}).	Type this code at {page} and allow DDM; waiting for you (the code expires in {time}).
+	Type this code at {page} and allow DDownloader; waiting for you (the code expires in {time}).	Type this code at {page} and allow DDownloader; waiting for you (the code expires in {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 	Type what to find, and tick at least one place to look	Type what to find, and tick at least one place to look
@@ -5954,8 +5954,8 @@
 #. the trailing ... means it opens a window: keep it
 	Use another program...	Use another program...
 #. button in helpers.rs
-#. Video helpers: button: go back to the copy DDM downloads and checks itself
-	Use DDM's own copy	Use DDM's own copy
+#. Video helpers: button: go back to the copy DDownloader downloads and checks itself
+	Use DDownloader's own copy	Use DDownloader's own copy
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 	Use Download page.	Use Download page.
@@ -6128,21 +6128,21 @@
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): waiting in a queue for its turn
 #. a download's status (state it is in, not a command): waiting in a queue
-#. Subscriptions window, Last check column: waiting for the video tools DDM is getting
+#. Subscriptions window, Last check column: waiting for the video tools DDownloader is getting
 	Waiting	Waiting
 #. text in network.rs
 #. why a download waits; {time} when the data plan's cheap hours start
 #. {time} = a time of day (keep the braces as they are)
 	Waiting for cheap hours, from {time}.	Waiting for cheap hours, from {time}.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared waits on the phone until DDM can be reached
-	Waiting for DDM	Waiting for DDM
+#. remote control page (on a phone): a link shared waits on the phone until DDownloader can be reached
+	Waiting for DDownloader	Waiting for DDownloader
 #. text in the Options window
 #. Options → Remote → Pair a device: how long the code stays valid; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 	Waiting for the device. The code works for {time}.	Waiting for the device. The code works for {time}.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
-#. Subscriptions window: a check waits for the video tools DDM is getting
+#. Subscriptions window: a check waits for the video tools DDownloader is getting
 	Waiting for the video tools	Waiting for the video tools
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 	Waiting for the video tools.	Waiting for the video tools.
@@ -6151,7 +6151,7 @@
 #. the trailing ... means it is still going on: keep it
 	Waiting for your password...	Waiting for your password...
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair was clicked here; waiting for the other computer's click; {device} = its name
+#. Options → Remote → Pair with DDownloader: Pair was clicked here; waiting for the other computer's click; {device} = its name
 #. the trailing ... means it is still going on: keep it
 	Waiting for {device}...	Waiting for {device}...
 #. text in after.rs
@@ -6161,7 +6161,7 @@
 #. a download's status in the list: its sending to a folder waits for the one before it
 	Waiting to send	Waiting to send
 #. text in autohelpers.rs
-#. a video download's log entry: DDM is still getting what it needs for videos (it was offline); the video starts by itself once that is done
+#. a video download's log entry: DDownloader is still getting what it needs for videos (it was offline); the video starts by itself once that is done
 	Waiting until everything is ready: the video then starts by itself	Waiting until everything is ready: the video then starts by itself
 #. text in network.rs
 #. why a download waits; it starts again by itself
@@ -6271,8 +6271,8 @@
 #. the Scheduler, under "Wake the computer to run this queue" (Windows): "Allow wake timers" is on when plugged in, off on battery
 	Windows allows wake timers only while plugged in	Windows allows wake timers only while plugged in
 #. text in the Options window
-#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDM's settings, encrypted so that only this Windows account can read them
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDM's settings, encrypted for your Windows account.	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDM's settings, encrypted for your Windows account.
+#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDownloader's settings, encrypted so that only this Windows account can read them
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDownloader's settings, encrypted for your Windows account.	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDownloader's settings, encrypted for your Windows account.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 	Windows refused	Windows refused
@@ -6295,7 +6295,7 @@
 	Write dates and times	Write dates and times
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed and the code is void now
-	Wrong code. Show a new code in DDM and try again.	Wrong code. Show a new code in DDM and try again.
+	Wrong code. Show a new code in DDownloader and try again.	Wrong code. Show a new code in DDownloader and try again.
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
@@ -6319,7 +6319,7 @@
 #. {version} = a version number (keep the braces as they are)
 	You have the latest version of DDownloader ({version}).	You have the latest version of DDownloader ({version}).
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the new version's line, when DDM was installed by the Linux system's package manager (pacman, ...), which DDM can't update itself
+#. Check for updates, under the new version's line, when DDownloader was installed by the Linux system's package manager (pacman, ...), which DDownloader can't update itself
 #. {version} = a version number (keep the braces as they are)
 	You have version {version}, from your system's package manager: update it there.	You have version {version}, from your system's package manager: update it there.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -6333,7 +6333,7 @@
 #. "Why is it slow?" headline: the user's internet connection (or Wi-Fi) is full
 	Your connection is full	Your connection is full
 #. text in the Options window
-	Your default browser isn't one DDM knows: a current Chrome's User-Agent	Your default browser isn't one DDM knows: a current Chrome's User-Agent
+	Your default browser isn't one DDownloader knows: a current Chrome's User-Agent	Your default browser isn't one DDownloader knows: a current Chrome's User-Agent
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 	Your default browser's User-Agent: {browser}	Your default browser's User-Agent: {browser}
@@ -6350,9 +6350,9 @@
 #. "Why is it slow?"; {speed} what this server gives the download
 	Your line has room, but this server gives it {speed} however many connections ask.	Your line has room, but this server gives it {speed} however many connections ask.
 #. text in helpers.rs
-#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDM can use
+#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDownloader can use
 #. {version} = a version number (keep the braces as they are)
-	Your own program ({version}) is too old: DDM needs {oldest} or newer	Your own program ({version}) is too old: DDM needs {oldest} or newer
+	Your own program ({version}) is too old: DDownloader needs {oldest} or newer	Your own program ({version}) is too old: DDownloader needs {oldest} or newer
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -6395,7 +6395,7 @@
 	{algorithm}: checked when the download finishes	{algorithm}: checked when the download finishes
 #. text in the Download video window
 #. the Download video window: Chrome 127 and later (and Edge, Brave) on Windows encrypt their cookies so only they can read them; {browser} = its name
-	{browser} keeps its cookies locked to itself on Windows, so DDM can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} keeps its cookies locked to itself on Windows, so DDM can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.
+	{browser} keeps its cookies locked to itself on Windows, so DDownloader can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} keeps its cookies locked to itself on Windows, so DDownloader can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.
 #. text in extension.rs
 #. a check of Test browser integration: {browser} is a browser's name
 	{browser}: the extension connected	{browser}: the extension connected
@@ -6408,7 +6408,7 @@
 	{browser}: the extension {version} from the Chrome Web Store connected	{browser}: the extension {version} from the Chrome Web Store connected
 #. text in extension.rs
 #. {version} = a version number (keep the braces as they are)
-	{browser}: the extension {version} loaded from DDM's folder connected	{browser}: the extension {version} loaded from DDM's folder connected
+	{browser}: the extension {version} loaded from DDownloader's folder connected	{browser}: the extension {version} loaded from DDownloader's folder connected
 #. text in whereis.rs
 #. the tooltip of where a download's server is: {cdn} is a content delivery network's name (Cloudflare…)
 	{cdn} serves this file: the place is its server's, often near you, not the site owner's.	{cdn} serves this file: the place is its server's, often near you, not the site owner's.
@@ -6424,16 +6424,16 @@
 #. {count} = a number (keep the braces as they are)
 	{count}, {speed}	{count}, {speed}
 #. text in the Options window
-#. Options → Remote → Pair with DDM: done; {device} = the other computer's name
+#. Options → Remote → Pair with DDownloader: done; {device} = the other computer's name
 	{device} is paired.	{device} is paired.
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
-	{device} is paired. It can control DDM now.	{device} is paired. It can control DDM now.
+	{device} is paired. It can control DDownloader now.	{device} is paired. It can control DDownloader now.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: the other computer clicked Pair already; {device} = its name
+#. Options → Remote → Pair with DDownloader: the other computer clicked Pair already; {device} = its name
 	{device} is ready.	{device} is ready.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: compare the code shown with the other computer's; {device} = its name
+#. Options → Remote → Pair with DDownloader: compare the code shown with the other computer's; {device} = its name
 	{device} shows this code too:	{device} shows this code too:
 #. text in remote.rs
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
@@ -6461,16 +6461,16 @@
 #. text in the Checksum window
 	{file} could not be read to check it	{file} could not be read to check it
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: one of its files has no address DDM downloads from; {file} = that file's name
+#. why a Metalink can't be used: one of its files has no address DDownloader downloads from; {file} = that file's name
 	{file} in the Metalink has no HTTP, HTTPS or FTP address	{file} in the Metalink has no HTTP, HTTPS or FTP address
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {file} is one of DDM's files
+#. Update now failed (headline); {file} is one of DDownloader's files
 	{file} is in use by another program. Nothing changed.	{file} is in use by another program. Nothing changed.
 #. text in a dialog box
 	{file} is no longer where it was saved (moved or deleted). Redownload, in its right-click menu, gets it again.	{file} is no longer where it was saved (moved or deleted). Redownload, in its right-click menu, gets it again.
 #. text in the File missing window (a finished download whose file was deleted or moved)
 #. File missing window: {file} = the downloaded file's name; it finished, but another program deleted or moved it since. Redownload, Locate..., Open folder and Cancel are its buttons
-	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDM where it is now.	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDM where it is now.
+	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDownloader where it is now.	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDownloader where it is now.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 	{file}: the file does NOT match its checksum ({algorithm})	{file}: the file does NOT match its checksum ({algorithm})
@@ -6538,7 +6538,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
-	{name} is a 7z or RAR archive. DDM extracts those with 7-Zip, which isn't installed.	{name} is a 7z or RAR archive. DDM extracts those with 7-Zip, which isn't installed.
+	{name} is a 7z or RAR archive. DDownloader extracts those with 7-Zip, which isn't installed.	{name} is a 7z or RAR archive. DDownloader extracts those with 7-Zip, which isn't installed.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in Archive password: {name} is the archive's file name
 #. {name} = a file name (keep the braces as they are)
@@ -6548,9 +6548,9 @@
 #. {name} = a file name (keep the braces as they are)
 	{name} isn't offered as {how}.	{name} isn't offered as {how}.
 #. text in errors.rs
-#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDM can use
+#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDownloader can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
-	{name} {version} is too old: DDM needs {oldest} or newer	{name} {version} is too old: DDM needs {oldest} or newer
+	{name} {version} is too old: DDownloader needs {oldest} or newer	{name} {version} is too old: DDownloader needs {oldest} or newer
 #. text in the Options window
 #. a number of connections the app learned by itself for a server
 #. {n} = a number (keep the braces as they are)
@@ -6569,7 +6569,7 @@
 #. {n} = a number (keep the braces as they are)
 	{n} of {total} links ticked	{n} of {total} links ticked
 #. text in the download list (sizes, speeds, status)
-#. a torrent's status while the user's debrid service downloads it, before DDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
+#. a torrent's status while the user's debrid service downloads it, before DDownloader gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
 	{percent} at {service}	{percent} at {service}
 #. text in the Statistics window (Downloads → Statistics)
 #. Statistics, in a tooltip: {percent} = a site's or a kind of file's share, like "12.5%"
@@ -6577,15 +6577,15 @@
 #. text in errors.rs
 	{problem} ({cause})	{problem} ({cause})
 #. text in errors.rs
-#. a debrid service's error: too many requests; DDM waits and retries
-	{service} asks to slow down; DDM will try again in a minute	{service} asks to slow down; DDM will try again in a minute
+#. a debrid service's error: too many requests; DDownloader waits and retries
+	{service} asks to slow down; DDownloader will try again in a minute	{service} asks to slow down; DDownloader will try again in a minute
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 	{service} asks you to allow this computer first: see its email	{service} asks you to allow this computer first: see its email
 #. text in errors.rs
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} can't get this torrent: nobody shares it, or its link can't be read
 #. text in errors.rs
-	{service} can't reach this file host right now; DDM will try again later	{service} can't reach this file host right now; DDM will try again later
+	{service} can't reach this file host right now; DDownloader will try again later	{service} can't reach this file host right now; DDownloader will try again later
 #. text in errors.rs
 #. a debrid service's error: it isn't answering
 	{service} is not responding; try again later	{service} is not responding; try again later
@@ -6614,7 +6614,7 @@
 #. a debrid service's error: the account has no premium (or it ended)
 	{service}: this needs a premium account	{service}: this needs a premium account
 #. text in errors.rs
-	{service}: too many downloads at once through your account; DDM will try again	{service}: too many downloads at once through your account; DDM will try again
+	{service}: too many downloads at once through your account; DDownloader will try again	{service}: too many downloads at once through your account; DDownloader will try again
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 	{service}: your limit for this file host is used up for now	{service}: your limit for this file host is used up for now
@@ -6626,7 +6626,7 @@
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 	{site} didn't answer	{site} didn't answer
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: a subtitle site ({site}) asked DDM to wait (too many requests)
+#. Find subtitles: a subtitle site ({site}) asked DDownloader to wait (too many requests)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 	{site} is busy	{site} is busy
 #. text in the download list (sizes, speeds, status)
@@ -6670,7 +6670,7 @@
 #. RSS feeds window, under the rules: a rule's article is a torrent the list already has
 	{title}: already in the list	{title}: already in the list
 #. message or event log entry in the main window
-#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDM never writes into them unasked)
+#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDownloader never writes into them unasked)
 	{title}: not added: files of its names are already in {folder}	{title}: not added: files of its names are already in {folder}
 #. message or event log entry in the main window
 #. RSS feeds window, under the rules: a rule's article could not be added, with why
@@ -7242,7 +7242,7 @@ key	Type a name	Type a name
 key	Up / Down	Up / Down
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	&About DDM	&About DDM
+menu	&About DDownloader	&About DDownloader
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Add new download	&Add new download
@@ -7301,7 +7301,7 @@ menu	&Exit	&Exit
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Import	&Import
 #. menu command in the main window
-#. View menu: submenu choosing how large DDM draws its windows and text (100 % to 200 %), as a browser's zoom
+#. View menu: submenu choosing how large DDownloader draws its windows and text (100 % to 200 %), as a browser's zoom
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Interface size	&Interface size
 #. menu command in the main window
@@ -7435,8 +7435,8 @@ menu	Adwaita	Adwaita
 #. View → Theme: a style theme's name (Windows 7's glassy look), a name: keep "Aero" as written
 menu	Aero	Aero
 #. menu command in the main window
-#. View → Draw with: a greyed note under the choices; the choice takes effect when DDM is started again
-menu	Applies the next time DDM starts	Applies the next time DDM starts
+#. View → Draw with: a greyed note under the choices; the choice takes effect when DDownloader is started again
+menu	Applies the next time DDownloader starts	Applies the next time DDownloader starts
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 menu	Aqua	Aqua
@@ -7508,7 +7508,7 @@ menu	Check for &updates...	Check for &updates...
 #. the trailing ... means it opens a window: keep it
 menu	Choose c&olumns...	Choose c&olumns...
 #. menu command in the main window
-#. View → Theme: DDM's own look, the default (the classic download manager's layout, Windows 11's controls)
+#. View → Theme: DDownloader's own look, the default (the classic download manager's layout, Windows 11's controls)
 menu	Classic	Classic
 #. menu command in the main window
 #. Downloads menu: removes the part files of downloads no longer in the list (left by a crash, a power cut, a removed download)
@@ -7532,11 +7532,11 @@ menu	Create new queue	Create new queue
 menu	Cu&t	Cu&t
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	DDM &Home Page	DDM &Home Page
+menu	DDownloader &Home Page	DDownloader &Home Page
 #. menu command in the main window
 #. View menu: submenu with the notification-area (tray) icon's settings
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	DDM &tray icon	DDM &tray icon
+menu	DDownloader &tray icon	DDownloader &tray icon
 #. menu command in the main window; menu command in the Site grabber window (Tasks → Run site grabber)
 #. verb: deletes the category
 #. verb: deletes the queue
@@ -7563,7 +7563,7 @@ menu	Download in order	Download in order
 #. right-click menu of a download the site's bot check (Cloudflare) refused: open its address in the web browser, which downloads the file itself (and keeps it)
 menu	Download with the browser	Download with the browser
 #. menu command in the main window
-#. View menu: submenu choosing what draws DDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
+#. View menu: submenu choosing what draws DDownloader's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
 menu	Draw with	Draw with
 #. menu command in the main window
 #. verb: save the download list to a file
@@ -7637,19 +7637,19 @@ menu	Hide drop target	Hide drop target
 #. View → Theme: black and white with strong edges, for low vision
 menu	High contrast	High contrast
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDM's log
+#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDownloader's log
 menu	It couldn't start: the log says why	It couldn't start: the log says why
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDM started again with OpenGL
+#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDownloader started again with OpenGL
 menu	Its first frame didn't show within 10 seconds	Its first frame didn't show within 10 seconds
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: DDM crashed or was closed while starting with it
+#. View → Draw with: a greyed note under "… didn't start here"; why: DDownloader crashed or was closed while starting with it
 menu	Its last start ended before its first frame	Its last start ended before its first frame
 #. menu command in the main window
 #. right-click menu of a torrent watched without saving (Add torrent → Watch now): keep it as a normal download in its folder
 menu	Keep it	Keep it
 #. menu command in the main window
-#. Downloads → Speed Limiter, a check item: DDM yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
+#. Downloads → Speed Limiter, a check item: DDownloader yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
 menu	Leave room for other apps	Leave room for other apps
 #. menu command in the main window
 #. View → Theme: a style theme's name (Windows XP's look), a name: keep "Luna" as written
@@ -7720,7 +7720,7 @@ menu	OpenGL	OpenGL
 #. the trailing ... means it opens a window: keep it
 menu	Other folder...	Other folder...
 #. menu command in the main window
-#. Send to: the phones paired with DDM (Options → Remote), whose page offers the file to save
+#. Send to: the phones paired with DDownloader (Options → Remote), whose page offers the file to save
 menu	Phone	Phone
 #. menu command in the main window
 #. right-click menu, first item for a finished video or sound file: plays it in the DDownloader Player
@@ -7804,12 +7804,12 @@ menu	Send to	Send to
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Show &drop target	Show &drop target
 #. menu command in the main window
-menu	Show DDM	Show DDM
+menu	Show DDownloader	Show DDownloader
 #. menu command in the main window
 #. right-click menu of a download: opens its progress window (or brings it back from the notification area)
 menu	Show progress	Show progress
 #. menu command in the main window
-#. View → Tray icon: a check item; every running download's progress as one bar on DDM's taskbar button (Windows)
+#. View → Tray icon: a check item; every running download's progress as one bar on DDownloader's taskbar button (Windows)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Show progress on the &taskbar button	Show progress on the &taskbar button
 #. menu command in the main window
@@ -7838,9 +7838,9 @@ menu	Stop converting and sending	Stop converting and sending
 #. menu command in the main window
 menu	Stop Download	Stop Download
 #. menu command in the main window
-#. Help menu: opens DDownloader's website in the browser; keep the short name DDM as it is
+#. Help menu: opens DDownloader's website in the browser; keep the short name DDownloader as it is
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	Su&pport DDM	Su&pport DDM
+menu	Su&pport DDownloader	Su&pport DDownloader
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Tell a &friend	Tell a &friend
@@ -7852,7 +7852,7 @@ menu	The &theme's own icons	The &theme's own icons
 #. View → Draw with: a greyed note under "… didn't start here"; why: the graphics card stopped working twice (a driver update or reset)
 menu	The graphics card was lost twice in 10 minutes	The graphics card was lost twice in 10 minutes
 #. menu command in the main window
-#. View menu: submenu choosing DDM's look (colours, sizes, icons): Classic, Native…
+#. View menu: submenu choosing DDownloader's look (colours, sizes, icons): Classic, Native…
 menu	Theme	Theme
 #. menu command in the main window
 #. noun: the toolbar (submenu of View with its settings)
@@ -7964,5 +7964,5 @@ update step	Download	Download
 #. a step of an update, shown in a row with the others: putting the new version in place
 update step	Install	Install
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. a step of an update, shown in a row with the others: DDM closes and the new version starts
+#. a step of an update, shown in a row with the others: DDownloader closes and the new version starts
 update step	Restart	Restart

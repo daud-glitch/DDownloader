@@ -72,7 +72,7 @@ impl FontSize {
     }
 }
 
-/// Read by its name; one this build doesn't know (a later DDM's size) is Normal, rather than
+/// Read by its name; one this build doesn't know (a later DDownloader's size) is Normal, rather than
 /// the settings it is saved with failing to read.
 impl<'de> serde::Deserialize<'de> for FontSize {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {

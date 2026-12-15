@@ -15,7 +15,7 @@
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	Are you sure you want to delete {n} download from DDM list of downloads?|Are you sure you want to delete these {n} downloads from DDM list of downloads?	გსურთ DDM-ის ჩამოტვირთვების სიიდან {n} ჩამოტვირთვის წაშლა?|გსურთ DDM-ის ჩამოტვირთვების სიიდან ამ {n} ჩამოტვირთვის წაშლა?
+@plural	Are you sure you want to delete {n} download from DDownloader list of downloads?|Are you sure you want to delete these {n} downloads from DDownloader list of downloads?	გსურთ DDownloader-ის ჩამოტვირთვების სიიდან {n} ჩამოტვირთვის წაშლა?|გსურთ DDownloader-ის ჩამოტვირთვების სიიდან ამ {n} ჩამოტვირთვის წაშლა?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -106,7 +106,7 @@
 #, machine
 @plural	{n} download complete|{n} downloads complete	{n} ჩამოტვირთვა დასრულდა|{n} ჩამოტვირთვა დასრულდა
 #. count in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDM resumes after restarting; {n} how many
+#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDownloader resumes after restarting; {n} how many
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download will pause and resume after the restart.|{n} downloads will pause and resume after the restart.	{n} ჩამოტვირთვა შეჩერდება და გადატვირთვის შემდეგ გაგრძელდება.|{n} ჩამოტვირთვა შეჩერდება და გადატვირთვის შემდეგ გაგრძელდება.
@@ -247,7 +247,7 @@
 	"{what}" isn't an IP address.	"{what}" არ არის IP მისამართი.
 #. message or event log entry in the main window
 #. View → Toolbar: the buttons' icons as glossy, shaded, colourful pictures
-#. View → Tray icon: DDM's icon in the notification area in full colour, the default (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area in full colour, the default (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&3D style	&3D სტილი
@@ -267,7 +267,7 @@
 #, machine
 	&Delete	&წაშლა
 #. message or event log entry in the main window
-#. View → Tray icon: DDM's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Flat style	&ბრტყელი სტილი
@@ -286,7 +286,7 @@
 #, machine
 	&New queue	&ახალი რიგი
 #. message or event log entry in the main window
-#. View → DDM tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
+#. View → DDownloader tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Notify when downloads complete	&შეტყობინება ჩამოტვირთვების დასრულებისას
@@ -359,13 +359,13 @@
 #, machine
 	<< Hide details	<< დეტალების დამალვა
 #. text in the Options window
-#. Options → General → Customize DDM menu items: when the browsers' menus change
+#. Options → General → Customize DDownloader menu items: when the browsers' menus change
 #, machine
 	A browser changes its menu when you next switch to it.	ბრაუზერი მენიუს შეცვლის, როცა შემდეგ ჯერზე მასზე გადახვალთ.
 #. text in network.rs
-#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDM holds its downloads to {speed}
+#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDownloader holds its downloads to {speed}
 #, machine
-	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDM leaves it room and downloads at {speed}. It takes everything back when the line is free.	ზარი, ნაკადი ან თამაში იყენებს თქვენს კავშირს: მისი დაყოვნება {ms} მწმ-ით გაიზარდა, ამიტომ DDM მას ადგილს უთმობს და {speed} სიჩქარით ჩამოტვირთავს. როცა ხაზი თავისუფალია, ყველაფერს უკან იბრუნებს.
+	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDownloader leaves it room and downloads at {speed}. It takes everything back when the line is free.	ზარი, ნაკადი ან თამაში იყენებს თქვენს კავშირს: მისი დაყოვნება {ms} მწმ-ით გაიზარდა, ამიტომ DDownloader მას ადგილს უთმობს და {speed} სიჩქარით ჩამოტვირთავს. როცა ხაზი თავისუფალია, ყველაფერს უკან იბრუნებს.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. a subscription's settings: the day after "Only after" can't be read
 #, machine
@@ -373,7 +373,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives DDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Debrid სერვისი ფაილების ჰოსტინგის ბმულს თქვენი საკუთარი ფასიანი ანგარიშით ჩამოტვირთავს და DDM-ს პირდაპირ ბმულს აძლევს. გამოიყენეთ მხოლოდ თქვენი ანგარიში: ანგარიშის ან მისი ბმულების გაზიარება არღვევს სერვისების პირობებს და ანგარიში შეიძლება შეჩერდეს. ბრაუზერის მიერ უკვე დაწყებული ჩამოტვირთვები უცვლელი რჩება.
+	A debrid service downloads a file host's link with your own paid account and gives DDownloader a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Debrid სერვისი ფაილების ჰოსტინგის ბმულს თქვენი საკუთარი ფასიანი ანგარიშით ჩამოტვირთავს და DDownloader-ს პირდაპირ ბმულს აძლევს. გამოიყენეთ მხოლოდ თქვენი ანგარიში: ანგარიშის ან მისი ბმულების გაზიარება არღვევს სერვისების პირობებს და ანგარიში შეიძლება შეჩერდეს. ბრაუზერის მიერ უკვე დაწყებული ჩამოტვირთვები უცვლელი რჩება.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -447,7 +447,7 @@
 #, machine
 	A single-file torrent keeps its name	ერთფაილიანი ტორენტი ინარჩუნებს სახელს
 #. text in the Add torrent window
-#. Add trackers: DDM never contacts a tracker on this computer or the local network
+#. Add trackers: DDownloader never contacts a tracker on this computer or the local network
 #, machine
 	A tracker on this computer or the local network is never contacted: {line}	ამ კომპიუტერზე ან ლოკალურ ქსელში არსებულ ტრეკერთან კავშირი არასოდეს მყარდება: {line}
 #. text in a dialog box
@@ -529,7 +529,7 @@
 #, machine
 	Add browser	ბრაუზერის დამატება
 #. text in the Options window
-#. Options → General: button that adds a browser (its program) to the browsers DDM takes downloads from
+#. Options → General: button that adds a browser (its program) to the browsers DDownloader takes downloads from
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Add browser...	ბრაუზერის დამატება...
@@ -592,7 +592,7 @@
 #, machine
 	Add to queue:	რიგში დამატება:
 #. button in the Options window
-#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDM's extension to the browsers installed
+#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDownloader's extension to the browsers installed
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Add to your browser...	თქვენს ბრაუზერში დამატება...
@@ -630,9 +630,9 @@
 #, machine
 	Added.	დამატებულია.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link or .torrent file was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link or .torrent file was added; DDownloader reads the torrent's files first
 #, machine
-	Added. DDM is reading the torrent: it joins the list in a moment.	დამატებულია. DDM კითხულობს ტორენტს: ის მალე შეუერთდება სიას.
+	Added. DDownloader is reading the torrent: it joins the list in a moment.	დამატებულია. DDownloader კითხულობს ტორენტს: ის მალე შეუერთდება სიას.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. Subscriptions window, State column: a new item being added to the list
 #, machine
@@ -775,7 +775,7 @@
 #, machine
 	Already reported as issue #{number}: {title}	უკვე მოხსენებულია, როგორც საკითხი #{number}: {title}
 #. checkbox in crashui.rs
-#. crash report window: checkbox; the .dmp file holds what DDM had in memory
+#. crash report window: checkbox; the .dmp file holds what DDownloader had in memory
 #, machine
 	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords	ასევე დაურთეთ ავარიის მონაცემები (.dmp): ის შეიძლება შეიცავდეს მისამართებს, ქუქი-ფაილებს და პაროლებს
 #. text in a dialog box
@@ -838,7 +838,7 @@
 #, machine
 	Anguilla	ანგილია
 #. text in network.rs
-#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDM leaves it room
+#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDownloader leaves it room
 #, machine
 	Another app needs the line	სხვა აპს ხაზი სჭირდება
 #. text in the Options window
@@ -921,7 +921,7 @@
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Are you sure you want to delete "{name}" from DDM list of downloads?	დარწმუნებული ხართ, რომ გსურთ „{name}“-ის წაშლა DDM-ის ჩამოტვირთვების სიიდან?
+	Are you sure you want to delete "{name}" from DDownloader list of downloads?	დარწმუნებული ხართ, რომ გსურთ „{name}“-ის წაშლა DDownloader-ის ჩამოტვირთვების სიიდან?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -946,7 +946,7 @@
 #, machine
 	As the browser sends them: name=value; name2=value2	როგორც ბრაუზერი აგზავნის: name=value; name2=value2
 #. option (radio button) in the Options window
-#. Options → Regional: dates and times written the way of DDM's language (the system's region's own way when that is in the same language)
+#. Options → Regional: dates and times written the way of DDownloader's language (the system's region's own way when that is in the same language)
 #, machine
 	As the language and the system's region write them	როგორც ენა და სისტემის რეგიონი წერენ
 #. text in the theme picker (View → Theme → Choose a theme...)
@@ -965,7 +965,7 @@
 #, machine
 	Ask for the quality next time	ხარისხის შესახებ შემდეგ ჯერზე კითხვა
 #. text in the Options window
-#. Options → Downloads: checkbox; after Batch download (and lists of links), DDM asks which queue they go to
+#. Options → Downloads: checkbox; after Batch download (and lists of links), DDownloader asks which queue they go to
 #, machine
 	Ask for the queue after a batch download	რიგის კითხვა პაკეტური ჩამოტვირთვის შემდეგ
 #. checkbox in the Options window
@@ -976,7 +976,7 @@
 #, machine
 	Ask it with:	ჰკითხეთ ასე:
 #. text in the Options window
-#. Options → Downloads: what DDM does when an address already in the list is added again: ask each time
+#. Options → Downloads: what DDownloader does when an address already in the list is added again: ask each time
 #, machine
 	Ask what to do	კითხვა, რა გაკეთდეს
 #. message or event log entry in the main window
@@ -1012,7 +1012,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	At {time}	{time} საათზე
-#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Site grabber: a file type to collect
 #. Link grabber: a filter button: links to sound files (music)
 #. the DDownloader Player's right-click menu: the submenu of the video's sound tracks
@@ -1050,7 +1050,7 @@
 #, machine
 	Austria	ავსტრია
 #. checkbox in the Options window; text in the Options window
-#. checkbox: the User-Agent is the default browser's, which DDM finds itself
+#. checkbox: the User-Agent is the default browser's, which DDownloader finds itself
 #, machine
 	Automatic	ავტომატური
 #. text in remote.rs
@@ -1188,7 +1188,7 @@
 #, machine
 	Browser integration isn't set up on this computer, so no browser can reach DDownloader yet.	ბრაუზერის ინტეგრაცია ამ კომპიუტერზე არ არის დაყენებული, ამიტომ არცერთ ბრაუზერს არ შეუძლია DDownloader-თან დაკავშირება.
 #. window title in the Options window
-#. window title: the commands DDM adds to the browsers' right-click menu
+#. window title: the commands DDownloader adds to the browsers' right-click menu
 #, machine
 	Browser menu items	ბრაუზერის მენიუს ელემენტები
 #. page title in the Options window
@@ -1199,12 +1199,12 @@
 #. a country's name (where a download's server is)
 #, machine
 	Brunei	ბრუნეი
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Buffering...	ბუფერიზაცია...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video: {percent} of the wait done
 #, machine
 	Buffering... {percent}	ბუფერიზაცია... {percent}
@@ -1267,9 +1267,9 @@
 #, machine
 	Can't be cancelled now.	ახლა გაუქმება შეუძლებელია.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the update's progress once Cancel is greyed out: DDM closes and starts again by itself
+#. Check for updates, under the update's progress once Cancel is greyed out: DDownloader closes and starts again by itself
 #, machine
-	Can't be cancelled now. DDM restarts when done.	ახლა გაუქმება შეუძლებელია. დასრულებისას DDM თავად გადაიტვირთება.
+	Can't be cancelled now. DDownloader restarts when done.	ახლა გაუქმება შეუძლებელია. დასრულებისას DDownloader თავად გადაიტვირთება.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1352,7 +1352,7 @@
 #. link after "Windows' power options don't allow wake timers": opens Power Options' advanced settings, where it can be changed
 #, machine
 	Change	შეცვლა
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the video's chapters
 #, machine
 	Chapters	თავები
@@ -1386,7 +1386,7 @@
 #, machine
 	Check for updates	განახლებების შემოწმება
 #. checkbox in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. check box in the update window: look for a new version every time DDM starts
+#. check box in the update window: look for a new version every time DDownloader starts
 #, machine
 	Check for updates at every start	ყოველი გაშვებისას შეამოწმეთ განახლებები
 #. button in the Subscriptions window (Tasks → Subscriptions...)
@@ -1398,9 +1398,9 @@
 #, machine
 	Check on VirusTotal	შემოწმება VirusTotal-ზე
 #. text in the Options window
-#. tooltip of the close-setting: checked keeps DDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+#. tooltip of the close-setting: checked keeps DDownloader running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps DDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDM	მონიშვნის შემთხვევაში, ფანჯრის დახურვისას DDM გააგრძელებს მუშაობას: ის დაიმალება შეტყობინებების ზონაში, თუ ხელმისაწვდომია, ან მინიმიზირდება დავალებათა ზოლში, ხოლო ჩამოტვირთვები გაგრძელდება; მოუნიშნავის შემთხვევაში, დახურვისას DDM გამოირთვება.
+	Checked, closing the window keeps DDownloader running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDownloader	მონიშვნის შემთხვევაში, ფანჯრის დახურვისას DDownloader გააგრძელებს მუშაობას: ის დაიმალება შეტყობინებების ზონაში, თუ ხელმისაწვდომია, ან მინიმიზირდება დავალებათა ზოლში, ხოლო ჩამოტვირთვები გაგრძელდება; მოუნიშნავის შემთხვევაში, დახურვისას DDownloader გამოირთვება.
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -1438,7 +1438,7 @@
 #, machine
 	Checking {percent}	მტკიცდება {percent}
 #. text in the Checksum window; text in a dialog box; text in safety.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the Link grabber window
-#. Download File Info, where the file's size will show: DDM is asking the server for the file's name and size (short: the column is about 90 pixels wide)
+#. Download File Info, where the file's size will show: DDownloader is asking the server for the file's name and size (short: the column is about 90 pixels wide)
 #. File Properties → Safety, while the finished file is being looked at
 #. Subscriptions window, Last check column: being checked now
 #. the trailing ... means it is still going on: keep it
@@ -1487,7 +1487,7 @@
 #, machine
 	Choose how far to follow links and which files to collect.	აირჩიეთ, რა სიღრმით მიჰყვეს ბმულებს და რომელი ფაილები შეაგროვოს.
 #. text in remote.rs
-#. remote control page (on a phone): the video's quality is chosen in DDM's Download video window on the computer
+#. remote control page (on a phone): the video's quality is chosen in DDownloader's Download video window on the computer
 #, machine
 	Choose on the computer	აირჩიეთ კომპიუტერზე
 #. text in the Options window
@@ -1542,7 +1542,7 @@
 #, machine
 	Client	კლიენტი
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Clock off by {n} min	საათი {n} წთ-ით განსხვავდება
@@ -1591,7 +1591,7 @@
 #, machine
 	Code:	კოდი:
 #. button in the Options window
-#. Options → Remote → Pair with DDM: button: the other computer shows another code (stops this pairing)
+#. Options → Remote → Pair with DDownloader: button: the other computer shows another code (stops this pairing)
 #, machine
 	Codes differ	კოდები განსხვავდება
 #. checkbox in the Site grabber window (Tasks → Run site grabber)
@@ -1660,7 +1660,7 @@
 #, machine
 	Congo	კონგო
 #. text in the Options window
-#. Options → Remote → Pair with DDM: connecting to the computer picked; {device} = its name
+#. Options → Remote → Pair with DDownloader: connecting to the computer picked; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connecting to {device}...	კავშირი მყარდება: {device}...
@@ -1806,7 +1806,7 @@
 #, machine
 	Couldn't move it: {error}	გადატანა ვერ მოხერხდა: {error}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: the server's answer wasn't what DDM expects
+#. Check for updates: why it couldn't check: the server's answer wasn't what DDownloader expects
 #, machine
 	Couldn't read the update server's answer.	განახლების სერვერის პასუხი ვერ წაიკითხა.
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
@@ -1899,18 +1899,18 @@
 #, machine
 	DDownloader can't open its window: this system lacks {libraries}.	DDownloader-ს არ შეუძლია ფანჯრის გახსნა: ამ სისტემას აკლია {libraries}.
 #. text in crashui.rs
-#. crash report window heading: DDM crashed and is gone
+#. crash report window heading: DDownloader crashed and is gone
 #, machine
 	DDownloader closed unexpectedly	DDownloader მოულოდნელად დაიხურა
 #. text in crashui.rs
 #, machine
 	DDownloader crash report	DDownloader ავარიის ანგარიში
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
 #, machine
 	DDownloader downloads this file in order while you watch or listen.	DDownloader ამ ფაილს თანმიმდევრულად ჩამოტვირთავს, სანამ უყურებთ ან უსმენთ.
 #. text in crashui.rs
-#. crash report window heading: an internal error, DDM still running
+#. crash report window heading: an internal error, DDownloader still running
 #, machine
 	DDownloader hit an internal error	DDownloader-ში შიდა შეცდომა მოხდა
 #. text in wake.rs
@@ -1919,7 +1919,7 @@
 #, machine
 	DDownloader is running the queue "{queue}"	DDownloader ამუშავებს რიგს „{queue}“
 #. text in crashui.rs
-#. crash report window heading: DDM's window doesn't answer (frozen)
+#. crash report window heading: DDownloader's window doesn't answer (frozen)
 #, machine
 	DDownloader stopped responding	DDownloader აღარ პასუხობს
 #. text in crashui.rs
@@ -1931,7 +1931,7 @@
 #, machine
 	DDownloader {version} is available	DDownloader {version} ხელმისაწვდომია
 #. text in helpers.rs
-#. Video helpers: {version} = the version of DDM's own copy
+#. Video helpers: {version} = the version of DDownloader's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	DDownloader's own copy, version {version}	DDownloader-ის საკუთარი ასლი, ვერსია {version}
@@ -1939,11 +1939,11 @@
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
 	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	DDownloader-ის X11 ფანჯარას სჭირდება {libraries}, რომელიც ამ სისტემას აკლია: ის იხსნება Wayland-ზე, სადაც მისი მენიუები შეიძლება გაიხსნას მათი სათაურებისგან მოშორებით.
-#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Archives: group box title: DDM's own video and sound player
+#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Archives: group box title: DDownloader's own video and sound player
 #, machine
 	DDownloader Player	DDownloader Player (დამკვრელი)
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it couldn't be installed, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -1972,99 +1972,99 @@
 	Day, month, year	დღე, თვე, წელი
 #. text in gallerydlg.rs
 #, machine
-	DDM can download this gallery's files.	DDM-ს შეუძლია ამ გალერეის ფაილების ჩამოტვირთვა.
+	DDownloader can download this gallery's files.	DDownloader-ს შეუძლია ამ გალერეის ფაილების ჩამოტვირთვა.
 #. text in the Options window
 #. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
 #, machine
-	DDM can't be reached on the network now: Options → Remote says why.	DDM-თან დაკავშირება ქსელში ახლა შეუძლებელია: პარამეტრები → დისტანციური მართვა გეტყვით მიზეზს.
+	DDownloader can't be reached on the network now: Options → Remote says why.	DDownloader-თან დაკავშირება ქსელში ახლა შეუძლებელია: პარამეტრები → დისტანციური მართვა გეტყვით მიზეზს.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {folder} is DDM's folder, like "C:\\Program Files\\DDownloader"
+#. Update now failed (headline); {folder} is DDownloader's folder, like "C:\\Program Files\\DDownloader"
 #, machine
-	DDM can't change its folder ({folder}).	DDM-ს თავისი საქაღალდის ({folder}) შეცვლა არ შეუძლია.
+	DDownloader can't change its folder ({folder}).	DDownloader-ს თავისი საქაღალდის ({folder}) შეცვლა არ შეუძლია.
 #. text in gallerydlg.rs
 #, machine
-	DDM can't read this address as a gallery. Add it as a file instead (Add URL).	DDM-ს არ შეუძლია ამ მისამართის გალერეად წაკითხვა. დაამატეთ ის ფაილად (URL-ის დამატება).
+	DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).	DDownloader-ს არ შეუძლია ამ მისამართის გალერეად წაკითხვა. დაამატეთ ის ფაილად (URL-ის დამატება).
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
-	DDM can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	სანამ {browser} ღიაა, DDM-ს არ შეუძლია {browser}-ის ქუქი-ფაილების წაკითხვა. დახურეთ {browser} და გვერდი ხელახლა მოძებნეთ, ან აირჩიეთ Firefox პარამეტრები → საიტის შესვლა განყოფილებაში.
+	DDownloader can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	სანამ {browser} ღიაა, DDownloader-ს არ შეუძლია {browser}-ის ქუქი-ფაილების წაკითხვა. დახურეთ {browser} და გვერდი ხელახლა მოძებნეთ, ან აირჩიეთ Firefox პარამეტრები → საიტის შესვლა განყოფილებაში.
 #. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one DDM downloads (not http, https, ftp or magnet)
+#. remote control page (on a phone): the address typed isn't one DDownloader downloads (not http, https, ftp or magnet)
 #, machine
-	DDM cannot download this address.	DDM-ს არ შეუძლია ამ მისამართის ჩამოტვირთვა.
+	DDownloader cannot download this address.	DDownloader-ს არ შეუძლია ამ მისამართის ჩამოტვირთვა.
 #. text in remote.rs
 #. remote control page (on a phone): adding a download failed
 #, machine
-	DDM could not add it.	DDM-მა ვერ დაამატა.
+	DDownloader could not add it.	DDownloader-მა ვერ დაამატა.
 #. text in remote.rs
 #. remote control page (on a phone): an action failed
 #, machine
-	DDM could not do it.	DDM-მა ვერ შეასრულა.
+	DDownloader could not do it.	DDownloader-მა ვერ შეასრულა.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates: headline when the check got no answer (the reason under it)
 #, machine
-	DDM couldn't check for updates	DDM-მა განახლებების შემოწმება ვერ შეძლო
+	DDownloader couldn't check for updates	DDownloader-მა განახლებების შემოწმება ვერ შეძლო
 #. text in the Download video window
 #. the Download video window (Linux, macOS): the key to the browser's cookies is in the system's keyring (GNOME Keyring, KWallet, the macOS keychain), which didn't give it; {browser} = its name
 #, machine
-	DDM couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDM-მა სისტემის გასაღებების ბრელოკიდან ვერ მიიღო {browser}-ის ქუქი-ფაილების გასაღები. განბლოკეთ გასაღებების ბრელოკი და გვერდი ხელახლა მოძებნეთ.
+	DDownloader couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDownloader-მა სისტემის გასაღებების ბრელოკიდან ვერ მიიღო {browser}-ის ქუქი-ფაილების გასაღები. განბლოკეთ გასაღებების ბრელოკი და გვერდი ხელახლა მოძებნეთ.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options; {browser} = its name, {error} = yt-dlp's words
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	DDM couldn't read {browser}'s cookies: {error}	DDM-მა ვერ წაიკითხა {browser}-ის ქუქი-ფაილები: {error}
+	DDownloader couldn't read {browser}'s cookies: {error}	DDownloader-მა ვერ წაიკითხა {browser}-ის ქუქი-ფაილები: {error}
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached while pairing
+#. remote control page (on a phone): DDownloader can't be reached while pairing
 #, machine
-	DDM does not answer. Check that it is running and on the same network.	DDM არ პასუხობს. შეამოწმეთ, რომ ის მუშაობს და იმავე ქსელშია.
+	DDownloader does not answer. Check that it is running and on the same network.	DDownloader არ პასუხობს. შეამოწმეთ, რომ ის მუშაობს და იმავე ქსელშია.
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached now; the page keeps trying by itself
+#. remote control page (on a phone): DDownloader can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
 #, machine
-	DDM does not answer. Trying again...	DDM არ პასუხობს. ხელახლა ვცდი...
+	DDownloader does not answer. Trying again...	DDownloader არ პასუხობს. ხელახლა ვცდი...
 #. text in the Download video window
 #. the Download video window: the browser chosen in Options has no cookies on this computer (not installed, or another profile); {browser} = its name
 #, machine
-	DDM found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDM-მა ამ კომპიუტერზე {browser}-ის ქუქი-ფაილები ვერ იპოვა. შეამოწმეთ ბრაუზერი და მისი პროფილი პარამეტრები → საიტის შესვლა განყოფილებაში.
+	DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDownloader-მა ამ კომპიუტერზე {browser}-ის ქუქი-ფაილები ვერ იპოვა. შეამოწმეთ ბრაუზერი და მისი პროფილი პარამეტრები → საიტის შესვლა განყოფილებაში.
 #. text in remote.rs
-#. remote control page (on a phone): what was shared holds no address DDM downloads
+#. remote control page (on a phone): what was shared holds no address DDownloader downloads
 #, machine
-	DDM found no link in what was shared.	DDM-მა გაზიარებულში ბმული ვერ იპოვა.
+	DDownloader found no link in what was shared.	DDownloader-მა გაზიარებულში ბმული ვერ იპოვა.
 #. text in remote.rs
-#. remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): DDownloader is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	DDM is in this phone's share menu: in any app, tap Share, then DDownloader.	DDM ამ ტელეფონის გაზიარების მენიუშია: ნებისმიერ აპში შეეხეთ „გაზიარებას“, შემდეგ DDownloader-ს.
+	DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.	DDownloader ამ ტელეფონის გაზიარების მენიუშია: ნებისმიერ აპში შეეხეთ „გაზიარებას“, შემდეგ DDownloader-ს.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link shared was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link shared was added; DDownloader reads the torrent's files first
 #, machine
-	DDM is reading the torrent: it joins the list in a moment.	DDM კითხულობს ტორენტს: ის მალე გამოჩნდება სიაში.
+	DDownloader is reading the torrent: it joins the list in a moment.	DDownloader კითხულობს ტორენტს: ის მალე გამოჩნდება სიაში.
 #. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in DDM; "Pair a device" is DDM's button
+#. remote control page (on a phone): no pairing code is shown in DDownloader; "Pair a device" is DDownloader's button
 #, machine
-	DDM shows no code now. Click Pair a device there first.	DDM ახლა არ აჩვენებს კოდს. ჯერ დააწკაპუნეთ „მოწყობილობის დაწყვილება“.
+	DDownloader shows no code now. Click Pair a device there first.	DDownloader ახლა არ აჩვენებს კოდს. ჯერ დააწკაპუნეთ „მოწყობილობის დაწყვილება“.
 #. text in extension.rs
 #. a check of Test browser integration: Options → General → Take downloads from web browsers is ticked
 #, machine
-	DDM takes downloads from web browsers	DDM იღებს ჩამოტვირთვებს ბრაუზერებიდან
+	DDownloader takes downloads from web browsers	DDownloader იღებს ჩამოტვირთვებს ბრაუზერებიდან
 #. message or event log entry in the main window
 #. the kind of file View → Theme → Export this theme writes
 #, machine
-	DDM themes	DDM-ის თემები
+	DDownloader themes	DDownloader-ის თემები
 #. text in a dialog box
 #, machine
-	DDM watches the line's delay while it downloads	DDM ჩამოტვირთვისას ხაზის დაყოვნებას აკვირდება
+	DDownloader watches the line's delay while it downloads	DDownloader ჩამოტვირთვისას ხაზის დაყოვნებას აკვირდება
 #. text in remote.rs
 #. remote control page (on a phone): after "Ask for the quality next time"
 #, machine
-	DDM will ask for the quality of the next video.	DDM შემდეგი ვიდეოს ხარისხს გკითხავთ.
+	DDownloader will ask for the quality of the next video.	DDownloader შემდეგი ვიდეოს ხარისხს გკითხავთ.
 #. text in the Options window
-#. Options → General: label before Edit...: which of DDM's commands the browsers' right-click menu shows
+#. Options → General: label before Edit...: which of DDownloader's commands the browsers' right-click menu shows
 #, machine
-	DDM's commands in the browsers' right-click menu	DDM-ის ბრძანებები ბრაუზერების მარჯვენა ღილაკის მენიუში
+	DDownloader's commands in the browsers' right-click menu	DDownloader-ის ბრძანებები ბრაუზერების მარჯვენა ღილაკის მენიუში
 #. text in the Options window
-#. Options → General: label before Edit...: DDM's download button over videos and sound players in web pages
+#. Options → General: label before Edit...: DDownloader's download button over videos and sound players in web pages
 #, machine
-	DDM's download button over videos in browsers	DDM-ის ჩამოტვირთვის ღილაკი ბრაუზერებში ვიდეოების თავზე
+	DDownloader's download button over videos in browsers	DDownloader-ის ჩამოტვირთვის ღილაკი ბრაუზერებში ვიდეოების თავზე
 #. page title in the Options window
 #, machine
 	Debrid service accounts	Debrid სერვისის ანგარიშები
@@ -2261,17 +2261,17 @@
 #, machine
 	Download all	ყველაფრის ჩამოტვირთვა
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all images with DDM	ყველა სურათის ჩამოტვირთვა DDM-ით
+	Download all images with DDownloader	ყველა სურათის ჩამოტვირთვა DDownloader-ით
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all links with DDM	ყველა ბმულის ჩამოტვირთვა DDM-ით
+	Download all links with DDownloader	ყველა ბმულის ჩამოტვირთვა DDownloader-ით
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all videos and audio with DDM	ყველა ვიდეოსა და აუდიოს ჩამოტვირთვა DDM-ით
+	Download all videos and audio with DDownloader	ყველა ვიდეოსა და აუდიოს ჩამოტვირთვა DDownloader-ით
 #. button in network.rs; text in network.rs
 #. button: start a download that waits for the network (metered, cheap hours, a cap) now
 #, machine
@@ -2328,9 +2328,9 @@
 #, machine
 	Download selected	არჩეულის ჩამოტვირთვა
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on selected text (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on selected text (as the browser extension names it)
 #, machine
-	Download selected links with DDM	არჩეული ბმულების ჩამოტვირთვა DDM-ით
+	Download selected links with DDownloader	არჩეული ბმულების ჩამოტვირთვა DDownloader-ით
 #. text in a download's progress window
 #. tab title: how the download is going
 #, machine
@@ -2351,9 +2351,9 @@
 #, machine
 	Download video from a page	ვიდეოს ჩამოტვირთვა გვერდიდან
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
 #, machine
-	Download with DDM	ჩამოტვირთვა DDM-ით
+	Download with DDownloader	ჩამოტვირთვა DDownloader-ით
 #. text in a download's progress window
 #. button of a download the site's bot check (Cloudflare) refused: open its address in the web browser, which downloads the file itself (and keeps it); the same words as the right-click item
 #, machine
@@ -2389,10 +2389,10 @@
 #, machine
 	Downloading and verifying the gallery helper...	გალერეის დამხმარე ჩამოიტვირთება და მოწმდება...
 #. text in helpers.rs
-#. Video helpers: DDM's own yt-dlp is being downloaded
+#. Video helpers: DDownloader's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading DDM's own copy...	DDM-ის ასლის ჩამოტვირთვა მიმდინარეობს...
+	Downloading DDownloader's own copy...	DDownloader-ის ასლის ჩამოტვირთვა მიმდინარეობს...
 #. text in gallerydlg.rs
 #. in Download a gallery, before gallery-dl is installed
 #, machine
@@ -2418,9 +2418,9 @@
 #, machine
 	Downloads	ჩამოტვირთვები
 #. page title in the Options window
-#. Options → File types: the page's title: which downloads DDM takes from the browsers
+#. Options → File types: the page's title: which downloads DDownloader takes from the browsers
 #, machine
-	Downloads DDM takes	ჩამოტვირთვები, რომლებსაც DDM იღებს
+	Downloads DDownloader takes	ჩამოტვირთვები, რომლებსაც DDownloader იღებს
 #. text in the tray icon's menu
 #. tray menu: a submenu of the downloads now running; choosing one shows its progress window
 #, machine
@@ -2523,11 +2523,11 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDM removes leftover part files by itself (see the Downloads menu).	ცარიელი: თითოეული ჩამოტვირთვა იწერება ნაწილობრივ ფაილში საკუთარი ფაილის გვერდით,\nრომელიც დასრულებისას ხდება თავად ფაილი. აქ მითითებული საქაღალდე ნაწილობრივ ფაილებს ინახავს.\nDDM თავად შლის დარჩენილ ნაწილობრივ ფაილებს (იხილეთ მენიუ ჩამოტვირთვები).
+	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDownloader removes leftover part files by itself (see the Downloads menu).	ცარიელი: თითოეული ჩამოტვირთვა იწერება ნაწილობრივ ფაილში საკუთარი ფაილის გვერდით,\nრომელიც დასრულებისას ხდება თავად ფაილი. აქ მითითებული საქაღალდე ნაწილობრივ ფაილებს ინახავს.\nDDownloader თავად შლის დარჩენილ ნაწილობრივ ფაილებს (იხილეთ მენიუ ჩამოტვირთვები).
 #. text in crashui.rs
-#. crash report window button: end the frozen DDM and start it again
+#. crash report window button: end the frozen DDownloader and start it again
 #, machine
-	End and restart DDM	DDM-ის დასრულება და გადატვირთვა
+	End and restart DDownloader	DDownloader-ის დასრულება და გადატვირთვა
 #. text in a download's progress window
 #. checkbox (progress window's When done tab, the Scheduler): end the dial-up connection once the download or the queue is done
 #, machine
@@ -2863,7 +2863,7 @@
 #. window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the DDownloader Player)
 #, machine
 	Find subtitles	სუბტიტრების ძიება
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -2880,7 +2880,7 @@
 #, machine
 	Finding subtitles...	სუბტიტრები იძებნება...
 #. text in a download's progress window
-#. progress window, a gallery's line: DDM is finding the files the gallery holds, which it then downloads
+#. progress window, a gallery's line: DDownloader is finding the files the gallery holds, which it then downloads
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Finding the gallery's files...	გალერეის ფაილები იძებნება...
@@ -2907,9 +2907,9 @@
 #, machine
 	First file:	პირველი ფაილი:
 #. text in remote.rs
-#. remote control page (on an Android phone): before the steps installing DDM's certificate
+#. remote control page (on an Android phone): before the steps installing DDownloader's certificate
 #, machine
-	First, let this phone trust your DDM (once):	ჯერ ამ ტელეფონს ენდობეთ თქვენს DDM-ს (ერთხელ):
+	First, let this phone trust your DDownloader (once):	ჯერ ამ ტელეფონს ენდობეთ თქვენს DDownloader-ს (ერთხელ):
 #. text in the Download video window
 #. a note in Download video while FLAC is chosen: FLAC keeps the site's (already lossy) sound exactly, it can't make it better, the file is only bigger
 #, machine
@@ -2934,7 +2934,7 @@
 #, machine
 	For example:  {address}	მაგალითად: {address}
 #. text in the Add torrent window
-#. Torrent settings, under the switch that makes DDM open magnet links and .torrent files (macOS, Linux)
+#. Torrent settings, under the switch that makes DDownloader open magnet links and .torrent files (macOS, Linux)
 #, machine
 	For your account only. Another app set as the default stays first.	მხოლოდ თქვენი ანგარიშისთვის. სხვა აპლიკაცია, რომელიც ნაგულისხმევად არის დაყენებული, პირველი რჩება.
 #. text in the Add torrent window
@@ -2945,7 +2945,7 @@
 #, machine
 	Forget every statistic counted so far? This can't be undone.	გსურთ აქამდე დათვლილი მთელი სტატისტიკის წაშლა? ამის გაუქმება შეუძლებელია.
 #. text in remote.rs
-#. remote control page (on a phone): menu command: unpair this phone or computer from DDM
+#. remote control page (on a phone): menu command: unpair this phone or computer from DDownloader
 #, machine
 	Forget this device	ამ მოწყობილობის დავიწყება
 #. text in remote.rs
@@ -3037,7 +3037,7 @@
 #, machine
 	from the command line	ბრძანების ხაზიდან
 #. text in a download's progress window
-#. a connection's state when it receives from another computer's DDM on the home network (LAN Boost): {device} = that computer's name
+#. a connection's state when it receives from another computer's DDownloader on the home network (LAN Boost): {device} = that computer's name
 #, machine
 	From {device}	{device}-დან
 #. text in a download's progress window
@@ -3053,7 +3053,7 @@
 #. text in the Batch download window
 #, machine
 	From:	დან:
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the video fills the screen (ticked while it does)
 #, machine
 	Full screen	სრული ეკრანი
@@ -3103,14 +3103,14 @@
 #, machine
 	Get a key	გასაღების მიღება
 #. text in remote.rs
-#. remote control page (on a phone): button: download DDM's own certificate (to install it on the phone)
+#. remote control page (on a phone): button: download DDownloader's own certificate (to install it on the phone)
 #, machine
-	Get DDM's certificate	DDM-ის სერტიფიკატის მიღება
+	Get DDownloader's certificate	DDownloader-ის სერტიფიკატის მიღება
 #. button in the Options window
 #, machine
 	Get System	სისტემის მიღება
 #. text in after.rs; text in autohelpers.rs; text in the Download video window
-#. Download video, while DDM gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
+#. Download video, while DDownloader gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Getting ready...	მომზადება...
@@ -3132,7 +3132,7 @@
 #, machine
 	Gibraltar	გიბრალტარი
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: GitHub (where DDM's releases are) refuses too many checks from one network for a while
+#. Check for updates: why it couldn't check: GitHub (where DDownloader's releases are) refuses too many checks from one network for a while
 #, machine
 	The update server is limiting checks right now. Try again in an hour.	GitHub ახლა შემოწმებებს ზღუდავს. სცადეთ ერთ საათში.
 #. checkbox in the Options window
@@ -3230,11 +3230,11 @@
 #, machine
 	Help	დახმარება
 #. window title in helpers.rs
-#. window title: where DDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
+#. window title: where DDownloader takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
 #, machine
 	Helpers	დამხმარეები
 #. button in gallerydlg.rs; button in the Download video window
-#. button in Download video: where DDM takes yt-dlp and ffmpeg from
+#. button in Download video: where DDownloader takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Helpers...	დამხმარეები...
@@ -3272,7 +3272,7 @@
 #, machine
 	Hindi	ჰინდი
 #. text in the Options window
-#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDM download a clicked link whatever its type, as the browser's right-click command "Download with DDM" does
+#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDownloader download a clicked link whatever its type, as the browser's right-click command "Download with DDownloader" does
 #, machine
 	Hold these keys while clicking a link to have DDownloader download it, whatever its type:	ბმულზე დაწკაპუნებისას დაიჭირეთ ეს კლავიშები, რომ ის DDownloader-ით ჩამოიტვირთოს, ტიპის მიუხედავად:
 #. text in the Options window
@@ -3367,11 +3367,11 @@
 #, machine
 	In its details, turn on Show in Share Sheet, and name it DDownloader.	დეტალებში ჩართეთ „Show in Share Sheet“ და დაარქვით სახელი DDownloader.
 #. text in remote.rs
-#. remote control page (on an iPhone): making a Shortcut that sends links to DDM; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
+#. remote control page (on an iPhone): making a Shortcut that sends links to DDownloader; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
 #, machine
 	In Shortcuts, make a shortcut with the action Open URLs, set to this address followed by Shortcut Input:	აპში „Shortcuts“ შექმენით მალსახმობი მოქმედებით „Open URLs“, რომელსაც მიეთითება ეს მისამართი, მას კი „Shortcut Input“ მოჰყვება:
 #. text in remote.rs
-#. remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
+#. remote control page (on an Android phone that trusts DDownloader): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
 #, machine
 	In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.	ბრაუზერის მენიუში შეეხეთ „Install app“-ს (ან „Add to Home screen“-ს). შემდეგ ნებისმიერ აპში შეეხეთ „Share“-ს, შემდეგ DDownloader-ს.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -3385,7 +3385,7 @@
 #, machine
 	In the list	სიაშია
 #. text in the Options window
-#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDM never unlocks it
+#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDownloader never unlocks it
 #, machine
 	in the locked keyring	დაბლოკილ საკვანძო რგოლში
 #. text in standard windows
@@ -3412,7 +3412,7 @@
 #, machine
 	Info hash	ინფო ჰეში
 #. text in remote.rs
-#. remote control page (on a phone): button: install DDM's page as an app on the phone
+#. remote control page (on a phone): button: install DDownloader's page as an app on the phone
 #, machine
 	Install	ინსტალაცია
 #. text in extracting archives (a download's log, the Archive password window)
@@ -3420,21 +3420,21 @@
 #, machine
 	Install 7-Zip (free), then right-click the download and choose Extract.	დააინსტალირეთ 7-Zip (უფასო), შემდეგ დააწკაპუნეთ ჩამოტვირთვაზე მარჯვენა ღილაკით და აირჩიეთ „ამოფუთვა“.
 #. checkbox in the Options window
-#. Options → Archives → DDownloader Player: checkbox; DDM installs its player by itself and keeps it up to date
+#. Options → Archives → DDownloader Player: checkbox; DDownloader installs its player by itself and keeps it up to date
 #, machine
 	Install and keep up to date	ინსტალაცია და განახლებულად შენახვა
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
 #, machine
 	Install DDownloader Player to play this.	ამის დასაკრავად დააინსტალირეთ DDownloader Player (დამკვრელი).
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
 #, machine
 	Install DDownloader Player to play this. Your system asks for your password.	ამის დასაკრავად დააინსტალირეთ DDownloader Player (დამკვრელი). სისტემა პაროლს მოგთხოვთ.
 #. text in remote.rs
-#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): the phone offers to install DDownloader's page as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.	დააინსტალირეთ DDM ამ ტელეფონზე. შემდეგ ნებისმიერ აპში შეეხეთ „Share“-ს, შემდეგ DDownloader-ს.
+	Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.	დააინსტალირეთ DDownloader ამ ტელეფონზე. შემდეგ ნებისმიერ აპში შეეხეთ „Share“-ს, შემდეგ DDownloader-ს.
 #. link (opens a web page) in extension.rs
 #. link in the browser extension's window: the tutorial that adds it without the browser's store
 #, machine
@@ -3443,23 +3443,23 @@
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
 	Install it from Download page.	დააინსტალირეთ ის ჩამოტვირთვის გვერდიდან.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
 #, machine
 	Install it with Homebrew (brew install mpv), then press Play again.	დააინსტალირეთ Homebrew-ით (brew install mpv), შემდეგ ხელახლა დააჭირეთ დაკვრას.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. the DDownloader Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window on Linux when DDownloader can't install the system's package itself: "mpv" is the package's name, not translated
 #, machine
 	Install the "mpv" package, then press Play again.	დააინსტალირეთ პაკეტი „mpv“, შემდეგ ხელახლა დააჭირეთ დაკვრას.
 #. button in gallerydlg.rs
-#. button in Download a gallery: download and install the free helper program DDM lists a gallery's files with
+#. button in Download a gallery: download and install the free helper program DDownloader lists a gallery's files with
 #, machine
 	Install the gallery helper	გალერეის დამხმარის ინსტალაცია
 #. text in unix.rs
-#. Linux, after a missing library's name, on a distribution DDM doesn't know
+#. Linux, after a missing library's name, on a distribution DDownloader doesn't know
 #, machine
 	Install what's missing from your distribution's packages.	დააინსტალირეთ ის, რაც თქვენს დისტრიბუციას აკლია, პაკეტებიდან.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window while it is installed; a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -3535,11 +3535,11 @@
 #. text in network.rs
 #. "Why is it slow?" when nothing slows it; {speed} its speed
 #, machine
-	It gets {speed}. Your line, the server and DDM all have room.	ის იღებს {speed}. თქვენს ხაზს, სერვერსა და DDM-ს ყველას აქვს რეზერვი.
+	It gets {speed}. Your line, the server and DDownloader all have room.	ის იღებს {speed}. თქვენს ხაზს, სერვერსა და DDownloader-ს ყველას აქვს რეზერვი.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared while DDM can't be reached (the phone away from home)
+#. remote control page (on a phone): a link shared while DDownloader can't be reached (the phone away from home)
 #, machine
-	It goes to DDM as soon as this phone is on the same network as the computer.	ის DDM-ს გადაეცემა, როგორც კი ეს ტელეფონი კომპიუტერთან ერთსა და იმავე ქსელში აღმოჩნდება.
+	It goes to DDownloader as soon as this phone is on the same network as the computer.	ის DDownloader-ს გადაეცემა, როგორც კი ეს ტელეფონი კომპიუტერთან ერთსა და იმავე ქსელში აღმოჩნდება.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -3555,7 +3555,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive DDM extracts	ის არ არის არქივი, რომელსაც DDM ამოიღებს
+	it is not an archive DDownloader extracts	ის არ არის არქივი, რომელსაც DDownloader ამოიღებს
 #. text in network.rs
 #. "Why is it slow?" headline
 #, machine
@@ -3676,7 +3676,7 @@
 #, machine
 	Keep it	დატოვება
 #. text in the Options window
-#. checkbox: closing keeps DDM running, in the notification area when available or else the taskbar, instead of quitting
+#. checkbox: closing keeps DDownloader running, in the notification area when available or else the taskbar, instead of quitting
 #, machine
 	Keep running when closing the window	ფანჯრის დახურვისას გაშვებული იყოს
 #. checkbox in the Add torrent window
@@ -3706,7 +3706,7 @@
 #. event log entry: a torrent watched without saving was kept (Keep it): it becomes a normal download in the usual folder
 #, machine
 	Kept	დარჩა
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown on the DDownloader Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
 #, machine
 	Kept in your downloads	შენახულია თქვენს ჩამოტვირთვებში
@@ -3718,13 +3718,13 @@
 #, machine
 	Keyboard shortcuts	კლავიატურის მალსახმობები
 #. window title in the Options window
-#. window title: the keys that force or prevent downloading with DDM
+#. window title: the keys that force or prevent downloading with DDownloader
 #, machine
 	Keys	კლავიშები
 #. text in the Options window
-#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDM download it
+#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDownloader download it
 #, machine
-	Keys that leave a link to the browser, or give it to DDM	კლავიშები, რომლებიც ბმულს ბრაუზერს უტოვებს ან DDM-ს გადასცემს
+	Keys that leave a link to the browser, or give it to DDownloader	კლავიშები, რომლებიც ბმულს ბრაუზერს უტოვებს ან DDownloader-ს გადასცემს
 #. button in the Options window
 #. the trailing ... means it opens a window: keep it
 #, machine
@@ -3754,13 +3754,13 @@
 #, machine
 	L&ine style	&ხაზოვანი სტილი
 #. text in the Options window
-#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDM as they are
+#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost is on: only your paired DDMs can reach DDM.	LAN Boost ჩართულია: DDM-ს მხოლოდ თქვენი დაწყვილებული DDM-ები წვდებიან.
+	LAN Boost is on: only your paired DDownloader apps can reach DDownloader.	LAN Boost ჩართულია: DDownloader-ს მხოლოდ თქვენი დაწყვილებული DDownloader-ები წვდებიან.
 #. text in the Options window
-#. Options → Remote check box (off by default): LAN Boost, other computers' DDMs on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDM as they are
+#. Options → Remote check box (off by default): LAN Boost, other computers' DDownloader apps on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost: share downloads with your other DDMs	LAN Boost: ჩამოტვირთვების გაზიარება თქვენს სხვა DDM-ებთან
+	LAN Boost: share downloads with your other DDownloader apps	LAN Boost: ჩამოტვირთვების გაზიარება თქვენს სხვა DDownloader-ებთან
 #. text in langpick.rs; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title (the interface language)
 #. Find subtitles window: label before the drop-down of the subtitles' language
@@ -3779,7 +3779,7 @@
 #, machine
 	Larger than (KB):	აღემატება (კბ):
 #. message or event log entry in the main window
-#. RSS: a feed bigger than DDM reads (5 MB)
+#. RSS: a feed bigger than DDownloader reads (5 MB)
 #, machine
 	larger than a feed can be	არხის დასაშვებ ზომაზე დიდია
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -3790,7 +3790,7 @@
 #, machine
 	Last file:	ბოლო ფაილი:
 #. text in the Options window
-#. column title: when the device last reached DDM
+#. column title: when the device last reached DDownloader
 #, machine
 	Last seen	ბოლოს ნახული
 #. text in a download's Properties window
@@ -3819,7 +3819,7 @@
 #, machine
 	Leave out addresses like:	გამოტოვდეს მისამართები, როგორიცაა:
 #. text in a dialog box
-#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDM yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
+#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDownloader yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
 #, machine
 	Leave room for other apps	სხვა აპებისთვის ადგილის დატოვება
 #. text in the Options window
@@ -3849,15 +3849,15 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control DDM	ნება მიეცით ტელეფონებსა და კომპიუტერებს ლოკალურ ქსელში, აკონტროლონ DDM
+	Let phones and computers on the local network control DDownloader	ნება მიეცით ტელეფონებსა და კომპიუტერებს ლოკალურ ქსელში, აკონტროლონ DDownloader
 #. checkbox in the Options window
 #. Options → Advanced / Socks: a SOCKS proxy looks the servers' names up itself (DNS through the proxy: SOCKS 4a, SOCKS 5 with remote names)
 #, machine
 	Let the proxy look up the servers' names (DNS through the proxy)	პროქსიმ თავად მოძებნოს სერვერების სახელები (DNS პროქსის გავლით)
 #. text in remote.rs
-#. remote control page (on an iPhone): before the button getting DDM's certificate
+#. remote control page (on an iPhone): before the button getting DDownloader's certificate
 #, machine
-	Let this iPhone trust your DDM (once):	ამ iPhone-მა ენდოს თქვენს DDM-ს (ერთხელ):
+	Let this iPhone trust your DDownloader (once):	ამ iPhone-მა ენდოს თქვენს DDownloader-ს (ერთხელ):
 #. option (radio button) in the Batch download window
 #. the * in the address runs through letters
 #, machine
@@ -3943,7 +3943,7 @@
 #, machine
 	List the rest	დანარჩენის ჩამოთვლა
 #. text in the Options window
-#. Options → Remote: label before the choice of the address DDM listens on
+#. Options → Remote: label before the choice of the address DDownloader listens on
 #, machine
 	Listen on:	მოსმენა:
 #. text in playlistdlg.rs
@@ -4023,10 +4023,10 @@
 #, machine
 	Look up the new address first	ჯერ მოძებნეთ ახალი მისამართი
 #. text in the Options window
-#. Options → Remote → Pair with DDM: no other DDM found yet
+#. Options → Remote → Pair with DDownloader: no other DDownloader found yet
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Looking for DDMs on this network...	ამ ქსელში DDM-ები იძებნება...
+	Looking for DDownloader apps on this network...	ამ ქსელში DDownloader-ები იძებნება...
 #. text in the Add torrent window
 #. while a magnet link's file list is fetched, before any peer is found
 #. the trailing ... means it is still going on: keep it
@@ -4212,7 +4212,7 @@
 #, machine
 	Minimize	მინიმიზაცია
 #. text in the Options window
-#. checkbox: the Minimize button hides DDM's windows to the notification area (system tray) instead of the taskbar
+#. checkbox: the Minimize button hides DDownloader's windows to the notification area (system tray) instead of the taskbar
 #, machine
 	Minimize to the notification area	შეტყობინებების არეში მინიმიზაცია
 #. text in the Options window
@@ -4503,11 +4503,11 @@
 #, machine
 	No addresses yet	ჯერ არ არის მისამართები
 #. text in extension.rs
-#. a check of Test browser integration (Linux, macOS): DDM found no browser it can connect to (one installed as a Flatpak isn't found)
+#. a check of Test browser integration (Linux, macOS): DDownloader found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser DDM can connect to was found	ვერ მოიძებნა ბრაუზერი, რომელთანაც DDM-ს შეუძლია დაკავშირება
+	No browser DDownloader can connect to was found	ვერ მოიძებნა ბრაუზერი, რომელთანაც DDownloader-ს შეუძლია დაკავშირება
 #. text in extension.rs
-#. a check of Test browser integration: no browser's extension has reached DDM
+#. a check of Test browser integration: no browser's extension has reached DDownloader
 #, machine
 	No browser's extension has connected yet	ბრაუზერის არცერთი გაფართოება ჯერ არ დაკავშირებულა
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -4518,7 +4518,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	No connection. Next try {time}.	კავშირი არ არის. შემდეგი მცდელობა: {time}.
-#. text in torrent downloads; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in torrent downloads; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. an error: the app has no folder for its own data
 #, machine
 	no data folder	მონაცემების საქაღალდე არ არის
@@ -4630,9 +4630,9 @@
 #, machine
 	No subtitles found	სუბტიტრები ვერ მოიძებნა
 #. text in the Options window
-#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in DDM's settings, which only you can read.	სისტემის საკვანძო რგოლმა არ უპასუხა, ამიტომ შესვლის მონაცემები და პაროლები ინახება DDM-ის პარამეტრებში, რომელთა წაკითხვა მხოლოდ თქვენ შეგიძლიათ.
+	No system keyring answered, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	სისტემის საკვანძო რგოლმა არ უპასუხა, ამიტომ შესვლის მონაცემები და პაროლები ინახება DDownloader-ის პარამეტრებში, რომელთა წაკითხვა მხოლოდ თქვენ შეგიძლიათ.
 #. message or event log entry in the main window
 #. event log entry: Add trackers changed nothing, the torrent had them all
 #, machine
@@ -4715,7 +4715,7 @@
 #, machine
 	Not a regular expression: {error}	არ არის რეგულარული გამოსახულება: {error}
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: what the site sent isn't a subtitle file DDM keeps (SRT, ASS, VTT)
+#. Find subtitles: what the site sent isn't a subtitle file DDownloader keeps (SRT, ASS, VTT)
 #, machine
 	Not a subtitle file	ეს არ არის სუბტიტრების ფაილი
 #. text in the Add torrent window
@@ -4767,7 +4767,7 @@
 #. value in a column's filter list in the download list
 #, machine
 	Not in a queue	რიგში არ არის
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
 #, machine
 	not installed	არ არის დაინსტალირებული
@@ -4785,17 +4785,17 @@
 	Not on media shorter than (seconds):	არა მედიაზე, რომელიც უფრო მოკლეა, ვიდრე (წამი):
 #. text in the Options window; text in the Scheduler window
 #, machine
-	Not on this system yet: DDM can't tell a metered connection here	ამ სისტემაში ჯერ მიუწვდომელია: DDM-ს აქ ლიმიტირებული კავშირის ამოცნობა არ შეუძლია
+	Not on this system yet: DDownloader can't tell a metered connection here	ამ სისტემაში ჯერ მიუწვდომელია: DDownloader-ს აქ ლიმიტირებული კავშირის ამოცნობა არ შეუძლია
 #. text in a dialog box
 #. tooltip of the greyed "Only while I'm using the computer" (Speed Limiter settings) on Linux and macOS
 #, machine
-	Not on this system yet: DDM can't tell here whether you are using the computer, so the limit applies all the time	ამ სისტემაზე ჯერ ხელმისაწვდომი არ არის: DDM აქ ვერ ხვდება, იყენებთ თუ არა კომპიუტერს, ამიტომ ლიმიტი მუდმივად მოქმედებს
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+	Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time	ამ სისტემაზე ჯერ ხელმისაწვდომი არ არის: DDownloader აქ ვერ ხვდება, იყენებთ თუ არა კომპიუტერს, ამიტომ ლიმიტი მუდმივად მოქმედებს
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown briefly on the DDownloader Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
 #, machine
 	Not saved. Press K to keep it.	არ არის შენახული. შესანახად დააჭირეთ K-ს.
 #. message or event log entry in the main window
-#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDM's window and tab
+#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDownloader's window and tab
 #, machine
 	Not sent: pair a phone first (Options, Remote)	არ გაიგზავნა: ჯერ დააწყვილეთ ტელეფონი (პარამეტრები, დისტანციური მართვა)
 #. text in debrid.rs
@@ -4842,7 +4842,7 @@
 #, machine
 	Nothing to watch yet	სანახავი ჯერ არაფერია
 #. text in safety.rs
-#. File Properties → Safety: nothing is wrong with the file as far as DDM can tell, and it wasn't looked up on VirusTotal (the button beside does that)
+#. File Properties → Safety: nothing is wrong with the file as far as DDownloader can tell, and it wasn't looked up on VirusTotal (the button beside does that)
 #, machine
 	Nothing unusual found	უჩვეულო არაფერი აღმოჩენილა
 #. text in the Scheduler window
@@ -4853,18 +4853,18 @@
 #, machine
 	Notify	შეტყობინება
 #. text in the tray icon's menu
-#. tray menu (and View → DDM tray icon): a check item; a small, quiet notification when a download completes
+#. tray menu (and View → DDownloader tray icon): a check item; a small, quiet notification when a download completes
 #, machine
 	Notify when downloads complete	შეტყობინება ჩამოტვირთვების დასრულებისას
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	November	ნოემბერი
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDM's total speed meanwhile, {ms} the line's delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDownloader's total speed meanwhile, {ms} the line's delay above its quickest
 #, machine
 	Now: another app needs the line (+{ms} ms), downloads at {speed}	ახლა: ხაზი სხვა აპს სჭირდება (+{ms} მწმ), ჩამოტვირთვა {speed} სიჩქარით მიმდინარეობს
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDM takes everything; {ms} its delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDownloader takes everything; {ms} its delay above its quickest
 #, machine
 	Now: the line is free (+{ms} ms), downloads take it all	ახლა: ხაზი თავისუფალია (+{ms} მწმ), ჩამოტვირთვები მას სრულად იყენებს
 #. text in the Site grabber window (Tasks → Run site grabber)
@@ -4890,7 +4890,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach DDM.	გამორთულია: ქსელში არაფერი ვერ მიწვდება DDM-ს.
+	Off: nothing on the network can reach DDownloader.	გამორთულია: ქსელში არაფერი ვერ მიწვდება DDownloader-ს.
 #. text in the Options window
 #, machine
 	Offer to download links copied to the clipboard	შემოთავაზება ბუფერში კოპირებული ბმულების ჩამოსატვირთად
@@ -4917,7 +4917,7 @@
 #. text in remote.rs
 #. remote control page (opened on a computer): what sends links there
 #, machine
-	On a computer, DDM's browser extension sends links and videos to DDM.	კომპიუტერზე DDM-ის ბრაუზერის გაფართოება DDM-ს უგზავნის ბმულებსა და ვიდეოებს.
+	On a computer, DDownloader's browser extension sends links and videos to DDownloader.	კომპიუტერზე DDownloader-ის ბრაუზერის გაფართოება DDownloader-ს უგზავნის ბმულებსა და ვიდეოებს.
 #. text in the Options window
 #. Options → Connection: checkbox before a number box (megabytes): on a metered connection (counted or charged data), bigger files wait for another connection
 #, machine
@@ -4935,7 +4935,7 @@
 #, machine
 	On macOS, only an administrator can schedule a wake	macOS-ზე, მხოლოდ ადმინისტრატორს შეუძლია გაღვიძების დაგეგმვა
 #. text in remote.rs
-#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDM's dialog, tab and button
+#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDownloader's dialog, tab and button
 #, machine
 	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.	კომპიუტერზე გახსენით პარამეტრები, შემდეგ დისტანციური მართვა და დააწკაპუნეთ „მოწყობილობის დაწყვილება“. შეიყვანეთ ნაჩვენები კოდი.
 #. text in the Options window
@@ -4965,7 +4965,7 @@
 #, machine
 	OneDrive for work or school	OneDrive სამუშაოსთვის ან სასწავლებლისთვის
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM is on the network now
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader is on the network now
 #, machine
 	Online	ონლაინ
 #. text in a download's Properties window
@@ -5006,13 +5006,13 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about DDM's own certificate: its fingerprint is the one above.	მხოლოდ დაწყვილებული მოწყობილობები ხედავენ ან ცვლიან რამეს. პირველად, ტელეფონის ბრაუზერი გაფრთხილებთ DDM-ის საკუთარი სერტიფიკატის შესახებ: მისი თითის ანაბეჭდი ზემოთ მოცემულია.
+	Only paired devices see or change anything. The first time, the phone's browser warns about DDownloader's own certificate: its fingerprint is the one above.	მხოლოდ დაწყვილებული მოწყობილობები ხედავენ ან ცვლიან რამეს. პირველად, ტელეფონის ბრაუზერი გაფრთხილებთ DDownloader-ის საკუთარი სერტიფიკატის შესახებ: მისი თითის ანაბეჭდი ზემოთ მოცემულია.
 #. option (radio button) in the Scheduler window
 #. Scheduler → Data plan: what waits for the cheap hours: only the downloads chosen with right-click → Wait for cheap hours
 #, machine
 	Only the files I choose	მხოლოდ ჩემ მიერ არჩეული ფაილები
 #. text in playlistdlg.rs
-#. in Download video, a list longer than DDM lists: only its first {n} videos are shown
+#. in Download video, a list longer than DDownloader lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Only the first {n} videos are listed.	ჩამოთვლილია მხოლოდ პირველი {n} ვიდეო.
@@ -5031,7 +5031,7 @@
 	Open anyway	მაინც გახსნა
 #. text in the tray icon's menu
 #, machine
-	Open DDM	გახსენით DDM
+	Open DDownloader	გახსენით DDownloader
 #. button in crashui.rs; button in a dialog box; text in the File missing window (a finished download whose file was deleted or moved); button in torrentfiles.rs
 #. crash report window button: show the report's file in its folder
 #. button in File missing: open the folder the file was saved in
@@ -5046,9 +5046,9 @@
 #, machine
 	Open Metalink file	Metalink ფაილის გახსნა
 #. text in the Options window
-#. Options → Remote → Pair with DDM: what to do on the other computer; "Pair with DDM" is this window's own title there
+#. Options → Remote → Pair with DDownloader: what to do on the other computer; "Pair with DDownloader" is this window's own title there
 #, machine
-	Open Pair with DDM on the other computer too.	გახსენით „დაწყვილება DDM-თან“ მეორე კომპიუტერზეც.
+	Open Pair with DDownloader on the other computer too.	გახსენით „დაწყვილება DDownloader-თან“ მეორე კომპიუტერზეც.
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 #, machine
@@ -5103,7 +5103,7 @@
 #, machine
 	Open {file}?	გაიხსნას {file}?
 #. message or event log entry in the main window
-#. a download's log: its file was opened though DDM warned about it
+#. a download's log: its file was opened though DDownloader warned about it
 #, machine
 	Opened anyway after a safety warning	მაინც გაიხსნა უსაფრთხოების გაფრთხილების შემდეგ
 #. message or event log entry in the main window
@@ -5185,8 +5185,8 @@
 #, machine
 	Pages waiting: {n}	მოლოდინში მყოფი გვერდები: {n}
 #. text in the Options window; text in remote.rs
-#. Options → Remote → Pair with DDM: button: the codes match, pair the two computers
-#. remote control page (on a phone): button: pair this phone with DDM
+#. Options → Remote → Pair with DDownloader: button: the codes match, pair the two computers
+#. remote control page (on a phone): button: pair this phone with DDownloader
 #, machine
 	Pair	დაწყვილება
 #. window title in the Options window
@@ -5201,20 +5201,20 @@
 #. text in remote.rs
 #. remote control page (on a phone): a link shared before this phone was paired
 #, machine
-	Pair this phone with DDM first: the link goes once it is paired.	ჯერ დააწყვილეთ ეს ტელეფონი DDM-თან: ბმული დაწყვილების შემდეგ გაიგზავნება.
+	Pair this phone with DDownloader first: the link goes once it is paired.	ჯერ დააწყვილეთ ეს ტელეფონი DDownloader-თან: ბმული დაწყვილების შემდეგ გაიგზავნება.
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
 	Pair with DDownloader	DDownloader-თან დაწყვილება
 #. window title in the Options window
-#. window title: Options → Remote → Pair with DDM... (LAN Boost: pairs this DDM with another computer's DDM on the home network; keep DDM as it is)
+#. window title: Options → Remote → Pair with DDownloader... (LAN Boost: pairs this DDownloader with another computer's DDownloader on the home network; keep DDownloader as it is)
 #, machine
-	Pair with DDM	დაწყვილება DDM-თან
+	Pair with DDownloader	დაწყვილება DDownloader-თან
 #. button in the Options window
-#. Options → Remote button: pairs this DDM with another computer's DDM on the home network (LAN Boost); keep DDM as it is
+#. Options → Remote button: pairs this DDownloader with another computer's DDownloader on the home network (LAN Boost); keep DDownloader as it is
 #. the trailing ... means it opens a window: keep it
 #, machine
-	Pair with DDM...	დაწყვილება DDM-თან...
+	Pair with DDownloader...	დაწყვილება DDownloader-თან...
 #. text in the Options window
 #. column title: when the device was paired
 #, machine
@@ -5250,7 +5250,7 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDM removes\nleftovers by itself. Empty it to write next to each file again.	ნაწილობრივი ფაილები აქ რჩება მათი ჩამოტვირთვის დასრულებამდე. თუ დისკი\nჩამოტვირთვის საქაღალდისგან განსხვავებულია, ფაილი შემდეგ გადაიკოპირება. DDM თავად შლის\nნარჩენებს. დატოვეთ ცარიელი, რომ ისევ თითოეული ფაილის გვერდით ჩაიწეროს.
+	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDownloader removes\nleftovers by itself. Empty it to write next to each file again.	ნაწილობრივი ფაილები აქ რჩება მათი ჩამოტვირთვის დასრულებამდე. თუ დისკი\nჩამოტვირთვის საქაღალდისგან განსხვავებულია, ფაილი შემდეგ გადაიკოპირება. DDownloader თავად შლის\nნარჩენებს. დატოვეთ ცარიელი, რომ ისევ თითოეული ფაილის გვერდით ჩაიწეროს.
 #. text in the Batch download window; text in a dialog box; text in the Options window; label in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: label of the box for the person's OpenSubtitles password
 #, machine
@@ -5290,7 +5290,7 @@
 #. Link grabber: where links came from: the clipboard (pasted with Ctrl+V)
 #, machine
 	Pasted	ჩასმული
-#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. verb: pause the download
 #. remote control page (on a phone): button: pause a download
 #. Subscriptions window: button that pauses the selected subscription (no checks, no downloads)
@@ -5366,13 +5366,13 @@
 #. a way of asking a DNS, in its name in messages: "Cloudflare (plain DNS)"
 #, machine
 	plain DNS	ჩვეულებრივი DNS
-#. text in library.rs; button in the Options window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in library.rs; button in the Options window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Library: an album page's button that plays it from its first track
 #. verb: plays the sound
 #. the DDownloader Player's right-click menu: plays the paused video
 #, machine
 	Play	დაკვრა
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. button of the DDownloader Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
 #, machine
 	Play in browser	დაკვრა ბრაუზერში
@@ -5384,7 +5384,7 @@
 #. Library: a show page's button that plays its next episode; {episode} is "S01E03"
 #, machine
 	Play {episode}	{episode}-ის დაკვრა
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
 #, machine
 	Playlist	დასაკრავი სია
@@ -5635,11 +5635,11 @@
 #, machine
 	Remember the last folder chosen for {category}	{category}-სთვის ბოლოს არჩეული საქაღალდის დამახსოვრება
 #. text in the Options window
-#. tab title: control DDM from a phone or another computer on the local network
+#. tab title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote	დისტანციური
 #. text in the Options window
-#. Options page title: control DDM from a phone or another computer on the local network
+#. Options page title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote control	დისტანციური მართვა
 #. button in the Options window; text in remote.rs; button in rssdlg.rs; button in the Subscriptions window (Tasks → Subscriptions...)
@@ -5699,9 +5699,9 @@
 #, machine
 	Reset...	ჩამოყრა...
 #. text in crashui.rs
-#. crash report window button: start DDM again
+#. crash report window button: start DDownloader again
 #, machine
-	Restart DDM	DDM-ის გადატვირთვა
+	Restart DDownloader	DDownloader-ის გადატვირთვა
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	ჩაშენებული კატეგორიების აღდგენა
@@ -5844,7 +5844,7 @@
 #, machine
 	Saudi Arabia	საუდის არაბეთი
 #. text in remote.rs
-#. remote control page (on a phone): button: save a file DDM sent to the phone
+#. remote control page (on a phone): button: save a file DDownloader sent to the phone
 #, machine
 	Save	შენახვა
 #. text in the Link grabber window
@@ -5973,7 +5973,7 @@
 #, machine
 	Send to	გაგზავნა
 #. text in the Options window
-#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDM then downloads the files from it (no connections to peers)
+#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDownloader then downloads the files from it (no connections to peers)
 #, machine
 	Send torrents and magnet links to the first account instead of to peers	ტორენტები და მაგნიტური ბმულები გაუგზავნეთ პირველ ანგარიშს თანატოლების ნაცვლად
 #. text in after.rs
@@ -5984,7 +5984,7 @@
 #. remote control page (on a phone): a link shared from another app is being sent
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Sending to DDM...	იგზავნება DDM-ში...
+	Sending to DDownloader...	იგზავნება DDownloader-ში...
 #. text in after.rs
 #. a download's status in the list: its file is being copied into a cloud service's folder (OneDrive…) or another folder; {percent} how far, a number
 #, machine
@@ -5999,15 +5999,15 @@
 #, machine
 	Sent	გაგზავნილი
 #. text in remote.rs
-#. remote control page (on a phone): a link shared from another app reached DDM
+#. remote control page (on a phone): a link shared from another app reached DDownloader
 #, machine
-	Sent to DDM	გაიგზავნა DDM-ში
+	Sent to DDownloader	გაიგზავნა DDownloader-ში
 #. message or event log entry in the main window
-#. a download's log: its file is offered to the paired phone, whose DDM page saves it
+#. a download's log: its file is offered to the paired phone, whose DDownloader page saves it
 #, machine
-	Sent to the paired phone: its DDM page saves it	გაიგზავნა დაწყვილებულ ტელეფონზე: მის DDM გვერდს შეაქვს შენახვა
+	Sent to the paired phone: its DDownloader page saves it	გაიგზავნა დაწყვილებულ ტელეფონზე: მის DDownloader გვერდს შეაქვს შენახვა
 #. text in remote.rs
-#. remote control page (on a phone): heading of the files DDM sent to this phone (right-click → Send to phone on the computer)
+#. remote control page (on a phone): heading of the files DDownloader sent to this phone (right-click → Send to phone on the computer)
 #, machine
 	Sent to this phone	ამ ტელეფონზე გაგზავნილი
 #. message or event log entry in the main window
@@ -6048,8 +6048,8 @@
 #, machine
 	Set a socks5:// proxy in Options → Proxy / Socks first	ჯერ დააყენეთ socks5:// პროქსი პარამეტრებში → პროქსი / SOCKS
 #. button in extension.rs; button in the Options window
-#. button in the browser extension's window: register DDM's helper with the browsers
-#. button in Test browser integration: register DDM's helper with the browsers
+#. button in the browser extension's window: register DDownloader's helper with the browsers
+#. button in Test browser integration: register DDownloader's helper with the browsers
 #, machine
 	Set it up	დააყენეთ
 #. message or event log entry in the main window
@@ -6080,7 +6080,7 @@
 #, machine
 	SHA-256:	SHA-256:
 #. text in remote.rs
-#. remote control page (on a phone): menu command: how to send links to DDM from the phone's other apps (its share menu)
+#. remote control page (on a phone): menu command: how to send links to DDownloader from the phone's other apps (its share menu)
 #, machine
 	Share from other apps	გაზიარება სხვა აპებიდან
 #. text in a download's progress window
@@ -6163,7 +6163,7 @@
 #, machine
 	Show the grabber's downloads	ამომღების ჩამოტვირთვების ჩვენება
 #. text in the Options window
-#. Options → General → Customize DDM menu items: over the commands to tick
+#. Options → General → Customize DDownloader menu items: over the commands to tick
 #, machine
 	Show these commands in the browsers' right-click menu:	ამ ბრძანებების ჩვენება ბრაუზერების კონტექსტურ მენიუში:
 #. text in a download's progress window
@@ -6423,7 +6423,7 @@
 #, machine
 	Start at	დაწყება
 #. text in the Options window
-#. Options → General: checkbox; DDM starts when the computer starts (the user signs in)
+#. Options → General: checkbox; DDownloader starts when the computer starts (the user signs in)
 #, machine
 	Start DDownloader with the computer	DDownloader-ის გაშვება კომპიუტერთან ერთად
 #. button in a dialog box; button in the Download video window
@@ -6464,23 +6464,23 @@
 #, machine
 	Started	დაწყებულია
 #. text in the Options window
-#. the same tooltip where no notification area (system tray) shows DDM's icon (some Linux desktops): its window starts minimized instead
+#. the same tooltip where no notification area (system tray) shows DDownloader's icon (some Linux desktops): its window starts minimized instead
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	კომპიუტერის გაშვებისას, ის მინიმალურ რეჟიმში ირთვება: აქ მისი ხატულა შეტყობინებების ზონაში არ ჩანს
 #. text in the Options window
-#. tooltip of "Start DDownloader with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Start DDownloader with the computer": started with the computer, DDownloader's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	კომპიუტერის გაშვებისას, ის შეტყობინებების ზონაში ელოდება
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces from the peers
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Starting...	იწყება...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
 #, machine
 	Starting... {percent}	იწყება... {percent}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
 #, machine
 	Starting... {percent} · {wait}	იწყება... {percent} · {wait}
@@ -6597,7 +6597,7 @@
 #. window title (Tasks → Subscriptions…): channels, playlists and podcasts whose new items download by themselves
 #, machine
 	Subscriptions	გამოწერები
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. a subscription's settings: the subtitles chosen in Download video saved with each video
 #. a torrent's file: subtitles whose language its name doesn't say
 #. label before the list of a video's subtitle languages
@@ -6618,7 +6618,7 @@
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused (too many requests).	{language} ენაზე სუბტიტრების ჩამოტვირთვა ვერ მოხერხდა: {site}-მა უარი თქვა (ძალიან ბევრი მოთხოვნა).
 #. text in the download list (sizes, speeds, status)
-#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDM
+#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDownloader
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused its automatic translation.	სუბტიტრები ენაზე {language} ვერ ჩამოიტვირთა: {site}-მა უარი თქვა მათ ავტომატურ თარგმანზე.
@@ -6638,9 +6638,9 @@
 #, machine
 	Sunday	კვირა
 #. link (opens a web page) in the Options window; link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDM as it is
+#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDownloader as it is
 #, machine
-	Support DDM	DDM-ის მხარდაჭერა
+	Support DDownloader	DDownloader-ის მხარდაჭერა
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6719,15 +6719,15 @@
 #, machine
 	Take all the speed	მთელი სიჩქარის გამოყენება
 #. text in the Options window
-#. Options → General: group box over the list of web browsers whose downloads DDM takes
+#. Options → General: group box over the list of web browsers whose downloads DDownloader takes
 #, machine
 	Take downloads from these browsers:	ჩამოტვირთვების მიღება ამ ბრაუზერებიდან:
 #. text in the Options window
-#. Options → General: checkbox; downloads started in web browsers are handed to DDM (off: the browsers keep them all)
+#. Options → General: checkbox; downloads started in web browsers are handed to DDownloader (off: the browsers keep them all)
 #, machine
 	Take downloads from web browsers	ჩამოტვირთვების მიღება ბრაუზერებიდან
 #. text in the Options window
-#. Options → File types: over the list of file extensions DDM takes from the browsers
+#. Options → File types: over the list of file extensions DDownloader takes from the browsers
 #, machine
 	Take these file types from the browsers:	ამ ტიპის ფაილების მიღება ბრაუზერებიდან:
 #. text in countries.rs
@@ -6818,17 +6818,17 @@
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	საუკეთესო ხარისხის ვარიანტებს, MP3-ს, Opus-სა და FLAC-ს ffmpeg სჭირდება: დააინსტალირეთ ის თქვენი სისტემის პაკეტების მენეჯერის (ან Homebrew-ის) მეშვეობით.
 #. text in the settings
-#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
+#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDownloader can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 #, machine
 	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks	ბრაუზერის პროქსი (VPN ან პროქსის გაფართოება) შესვლას ითხოვს, რომლის მონაცემებიც მხოლოდ ამ გაფართოებას აქვს: გამოიყენეთ VPN-ის საკუთარი აპი ან აირჩიეთ მისი ქსელის ადაპტერი ოფციებში → პროქსი / SOCKS
 #. text in extension.rs
-#. a check of Test browser integration: the browsers find DDM's helper program
+#. a check of Test browser integration: the browsers find DDownloader's helper program
 #, machine
 	The browsers can find DDownloader	ბრაუზერები DDownloader-ს პოულობენ
 #. text in remote.rs
 #. remote control page (on a phone): what the certificate is, said plainly
 #, machine
-	The certificate was made by DDM on your computer. It vouches only for addresses on your home network.	სერტიფიკატი შექმნა DDM-მა თქვენს კომპიუტერზე. ის მხოლოდ თქვენი სახლის ქსელის მისამართებს ადასტურებს.
+	The certificate was made by DDownloader on your computer. It vouches only for addresses on your home network.	სერტიფიკატი შექმნა DDownloader-მა თქვენს კომპიუტერზე. ის მხოლოდ თქვენი სახლის ქსელის მისამართებს ადასტურებს.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -6842,7 +6842,7 @@
 #, machine
 	the code expired: sign in again	კოდის ვადა ამოიწურა: ხელახლა შედით
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair wasn't clicked on both computers in time
+#. Options → Remote → Pair with DDownloader: Pair wasn't clicked on both computers in time
 #, machine
 	The code ran out.	კოდის ვადა ამოიწურა.
 #. text in the Options window
@@ -6904,7 +6904,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while DDM runs.	ჩამოტვირთვის სია ვერ შეინახა: {error}. ცვლილებები შენარჩუნებულია DDM-ის მუშაობისას.
+	The download list could not be saved: {error}. Changes are kept while DDownloader runs.	ჩამოტვირთვის სია ვერ შეინახა: {error}. ცვლილებები შენარჩუნებულია DDownloader-ის მუშაობისას.
 #. text in a dialog box
 #, machine
 	The download queue is done.	ჩამოტვირთვის რიგი დასრულებულია.
@@ -7022,7 +7022,7 @@
 #, machine
 	the Metalink lists no files	Metalink-ში ფაილები არ არის ჩამოთვლილი
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: it lists more files than DDM takes (10,000)
+#. why a Metalink can't be used: it lists more files than DDownloader takes (10,000)
 #, machine
 	the Metalink lists too many files	Metalink-ში ძალიან ბევრი ფაილია ჩამოთვლილი
 #. text in the Add Metalink window (a Metalink's files to download)
@@ -7083,7 +7083,7 @@
 #. a magnet link's lookup ran out of time: the peers that answered had no file list
 #, machine
 	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.	თანატოლებს, რომლებმაც უპასუხეს, შესაძლოა ფაილების სია ჯერ არ ჰქონდეთ. სცადეთ ძიება მოგვიანებით, როცა ამ ტორენტს მეტი ადამიანი გაანაწილებს.
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't play, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -7127,7 +7127,7 @@
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	The selected download is not complete. Are you sure you want to delete\nit from DDM list of downloads?	არჩეული ჩამოტვირთვა არ არის დასრულებული. დარწმუნებული ხართ, რომ გსურთ მისი წაშლა\nDDM-ის ჩამოტვირთვების სიიდან?
+	The selected download is not complete. Are you sure you want to delete\nit from DDownloader list of downloads?	არჩეული ჩამოტვირთვა არ არის დასრულებული. დარწმუნებული ხართ, რომ გსურთ მისი წაშლა\nDDownloader-ის ჩამოტვირთვების სიიდან?
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the server answered the start page with an error; {status} is its number (404)
 #, machine
@@ -7160,7 +7160,7 @@
 #, machine
 	The server sends it over one connection	სერვერი მას ერთი კავშირით გზავნის
 #. text in network.rs
-#. "Why is it slow?" headline: the server gives this download no more, whatever DDM does
+#. "Why is it slow?" headline: the server gives this download no more, whatever DDownloader does
 #, machine
 	The server sends no faster	სერვერი უფრო სწრაფად არ გზავნის
 #. text in errors.rs
@@ -7172,14 +7172,14 @@
 #. text in the Options window
 #. Options → Add an account: under "Sign in in the browser", before it is pressed: what happens then
 #, machine
-	The service's page opens in your browser, and a code shows here: type it there and allow DDM.	სერვისის გვერდი იხსნება თქვენს ბრაუზერში, აქ კი კოდი ჩნდება: აკრიფეთ იქ და დართეთ ნება DDM-ს.
+	The service's page opens in your browser, and a code shows here: type it there and allow DDownloader.	სერვისის გვერდი იხსნება თქვენს ბრაუზერში, აქ კი კოდი ჩნდება: აკრიფეთ იქ და დართეთ ნება DDownloader-ს.
 #. text in the Download video window
-#. the Download video window and the browser's quality menu: the site changed and DDM's video tools (yt-dlp) can't read the video yet, even after updating themselves
+#. the Download video window and the browser's quality menu: the site changed and DDownloader's video tools (yt-dlp) can't read the video yet, even after updating themselves
 #, machine
-	The site changed and DDM can't read this video yet. Try again later.	საიტი შეიცვალა და DDM-ს ამ ვიდეოს წაკითხვა ჯერ არ შეუძლია. სცადეთ მოგვიანებით.
+	The site changed and DDownloader can't read this video yet. Try again later.	საიტი შეიცვალა და DDownloader-ს ამ ვიდეოს წაკითხვა ჯერ არ შეუძლია. სცადეთ მოგვიანებით.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #, machine
-	The site changed: DDM can't read it.	საიტი შეიცვალა: DDM მას ვერ კითხულობს.
+	The site changed: DDownloader can't read it.	საიტი შეიცვალა: DDownloader მას ვერ კითხულობს.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. {time} = a time of day (keep the braces as they are)
 #, machine
@@ -7195,15 +7195,15 @@
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though the browser's extension passed the page's cookies
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with your browser's cookies for this page. Try again later, or from another browser.	საიტის ბოტებისგან დაცვამ (Cloudflare) DDM უარყო, ამ გვერდისთვის ბრაუზერის ქუქი-ფაილებითაც კი. სცადეთ მოგვიანებით ან სხვა ბრაუზერიდან.
+	The site's bot check (Cloudflare) refused DDownloader, even with your browser's cookies for this page. Try again later, or from another browser.	საიტის ბოტებისგან დაცვამ (Cloudflare) DDownloader უარყო, ამ გვერდისთვის ბრაუზერის ქუქი-ფაილებითაც კი. სცადეთ მოგვიანებით ან სხვა ბრაუზერიდან.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though it had the cookies of the browser chosen in Options; {browser} = its name
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	საიტის ბოტებისგან დაცვამ (Cloudflare) DDM უარყო, {browser}-ის ქუქი-ფაილებითაც კი. გამოიყენეთ ღილაკი ვიდეოს ჩამოტვირთვა ვიდეოს ზემოთ {browser}-ში ან სცადეთ გვერდი მოგვიანებით.
+	The site's bot check (Cloudflare) refused DDownloader, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	საიტის ბოტებისგან დაცვამ (Cloudflare) DDownloader უარყო, {browser}-ის ქუქი-ფაილებითაც კი. გამოიყენეთ ღილაკი ვიდეოს ჩამოტვირთვა ვიდეოს ზემოთ {browser}-ში ან სცადეთ გვერდი მოგვიანებით.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away and no browser cookies were used
 #, machine
-	The site's bot check (Cloudflare) refused DDM. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	საიტის ბოტებისგან დაცვამ (Cloudflare) DDM უარყო. თუ გვერდი თქვენს ბრაუზერში იხსნება, აირჩიეთ ეს ბრაუზერი პარამეტრები → საიტის შესვლა → ქუქი-ფაილები ვიდეო საიტებისთვის განყოფილებაში და გვერდი ხელახლა მოძებნეთ, ან გამოიყენეთ ღილაკი ვიდეოს ჩამოტვირთვა ვიდეოს ზემოთ.
+	The site's bot check (Cloudflare) refused DDownloader. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	საიტის ბოტებისგან დაცვამ (Cloudflare) DDownloader უარყო. თუ გვერდი თქვენს ბრაუზერში იხსნება, აირჩიეთ ეს ბრაუზერი პარამეტრები → საიტის შესვლა → ქუქი-ფაილები ვიდეო საიტებისთვის განყოფილებაში და გვერდი ხელახლა მოძებნეთ, ან გამოიყენეთ ღილაკი ვიდეოს ჩამოტვირთვა ვიდეოს ზემოთ.
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the start page is one robots.txt keeps robots from
 #, machine
@@ -7225,9 +7225,9 @@
 #, machine
 	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).	სიმბოლოების მოძიება ვერ მოხერხდა: ანგარიშის ზოგიერთ ხაზზე სახელების ნაცვლად მისამართებია ნაჩვენები (დეველოპერებს მათი წაკითხვა მაინც შეუძლიათ).
 #. text in the Options window
-#. Options → Accounts (Linux): the system keyring is locked (DDM never unlocks it: that would ask for its password), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts (Linux): the system keyring is locked (DDownloader never unlocks it: that would ask for its password), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and DDM doesn't unlock it, so sign-ins and passwords are kept in DDM's settings, which only you can read.	სისტემის საკვანძო რგოლი დაბლოკილია და DDM მას არ ხსნის, ამიტომ შესვლის მონაცემები და პაროლები DDM-ის პარამეტრების საქაღალდეში ინახება, რომლის წაკითხვაც მხოლოდ თქვენ შეგიძლიათ.
+	The system keyring is locked and DDownloader doesn't unlock it, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	სისტემის საკვანძო რგოლი დაბლოკილია და DDownloader მას არ ხსნის, ამიტომ შესვლის მონაცემები და პაროლები DDownloader-ის პარამეტრების საქაღალდეში ინახება, რომლის წაკითხვაც მხოლოდ თქვენ შეგიძლიათ.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -7271,7 +7271,7 @@
 #, machine
 	The update couldn't be installed. Nothing changed.	განახლების ინსტალაცია ვერ მოხერხდა. არაფერი შეცვლილა.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline): the downloaded file isn't the one DDM's publisher signed
+#. Update now failed (headline): the downloaded file isn't the one DDownloader's publisher signed
 #, machine
 	The update failed its safety check and wasn't installed.	განახლებამ უსაფრთხოების შემოწმება ვერ გაიარა და არ დაინსტალირდა.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -7298,7 +7298,7 @@
 #, machine
 	The update to {to} didn't finish. You still have {version}.	განახლება {to} ვერსიამდე არ დასრულდა. თქვენ კვლავ გაქვთ {version}.
 #. message or event log entry in the main window
-#. the kind of file View → Theme → Add a theme file lists: DDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
+#. the kind of file View → Theme → Add a theme file lists: DDownloader's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
 #, machine
 	Themes and colour schemes	თემები და ფერთა სქემები
 #. text in the Options window
@@ -7369,7 +7369,7 @@
 #, machine
 	This date has passed: the queue will not start	ეს თარიღი გავიდა: რიგი არ დაიწყება
 #. text in remote.rs
-#. remote control page (on a phone): label of the box naming this phone (shown in DDM's list of paired devices)
+#. remote control page (on a phone): label of the box naming this phone (shown in DDownloader's list of paired devices)
 #, machine
 	This device's name	ამ მოწყობილობის სახელი
 #. text in the speed graphs (a download's progress window, the main window's status bar)
@@ -7396,7 +7396,7 @@
 #. text in after.rs
 #. why a file couldn't be converted: it isn't a video or sound file ffmpeg reads (damaged, or another kind)
 #, machine
-	This file isn't a video or sound file DDM can read	ეს არ არის ვიდეო ან ხმოვანი ფაილი, რომლის წაკითხვაც DDM-ს შეუძლია
+	This file isn't a video or sound file DDownloader can read	ეს არ არის ვიდეო ან ხმოვანი ფაილი, რომლის წაკითხვაც DDownloader-ს შეუძლია
 #. text in a dialog box
 #, machine
 	This folder does not exist:	ეს საქაღალდე არ არსებობს:
@@ -7468,7 +7468,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed (headline): the new version's release lacks this copy's file
 #, machine
-	This release has no file for your copy of DDM.	ამ გამოშვებას თქვენი DDM-ის ასლისთვის ფაილი არ აქვს.
+	This release has no file for your copy of DDownloader.	ამ გამოშვებას თქვენი DDownloader-ის ასლისთვის ფაილი არ აქვს.
 #. text in errors.rs
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
@@ -7549,7 +7549,7 @@
 #. message or event log entry in the main window
 #. event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
 #, machine
-	Through {service}: the service downloads the torrent, then DDM its files	{service}-ის გავლით: სერვისი ჩამოტვირთავს ტორენტს, შემდეგ DDM მის ფაილებს
+	Through {service}: the service downloads the torrent, then DDownloader its files	{service}-ის გავლით: სერვისი ჩამოტვირთავს ტორენტს, შემდეგ DDownloader მის ფაილებს
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	Thursday	ხუთშაბათი
@@ -7643,7 +7643,7 @@
 #, machine
 	too many redirects	ძალიან ბევრი გადამისამართება
 #. text in the Options window
-#. Options → Remote → Pair with DDM: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
+#. Options → Remote → Pair with DDownloader: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Too many tries. Pairing is locked for {time}.	ძალიან ბევრი მცდელობა. დაწყვილება დაბლოკილია {time}-ით.
@@ -7716,8 +7716,8 @@
 #. a country's name (where a download's server is)
 #, machine
 	Trinidad and Tobago	ტრინიდადი და ტობაგო
-#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Remote → Pair with DDM: button: start pairing again
+#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Remote → Pair with DDownloader: button: start pairing again
 #. button in Download video: try at once to get what it needs for videos (it was offline)
 #. button: try the update again after it failed
 #. button of the DDownloader Player window: install it again after a failure
@@ -7794,7 +7794,7 @@
 #, machine
 	Turn on "Show features for web developers".	ჩართეთ „Show features for web developers“.
 #. tooltip (why a control is greyed) in the Options window
-#. why Options → Remote → Pair with DDM... is greyed; keep "LAN Boost" as it is
+#. why Options → Remote → Pair with DDownloader... is greyed; keep "LAN Boost" as it is
 #, machine
 	Turn on LAN Boost first.	ჯერ ჩართეთ LAN Boost.
 #. text in extension.rs
@@ -7857,7 +7857,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow DDM; waiting for you (the code expires in {time}).	ჩაწერეთ ეს კოდი {page}-ზე და დაუშვით DDM; გელოდებით (კოდი იწურება {time}-ში).
+	Type this code at {page} and allow DDownloader; waiting for you (the code expires in {time}).	ჩაწერეთ ეს კოდი {page}-ზე და დაუშვით DDownloader; გელოდებით (კოდი იწურება {time}-ში).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -7961,9 +7961,9 @@
 #, machine
 	Use another program...	სხვა პროგრამის გამოყენება...
 #. button in helpers.rs
-#. Video helpers: button: go back to the copy DDM downloads and checks itself
+#. Video helpers: button: go back to the copy DDownloader downloads and checks itself
 #, machine
-	Use DDM's own copy	DDM-ის საკუთარი ასლის გამოყენება
+	Use DDownloader's own copy	DDownloader-ის საკუთარი ასლის გამოყენება
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
@@ -8192,7 +8192,7 @@
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): waiting in a queue for its turn
 #. a download's status (state it is in, not a command): waiting in a queue
-#. Subscriptions window, Last check column: waiting for the video tools DDM is getting
+#. Subscriptions window, Last check column: waiting for the video tools DDownloader is getting
 #, machine
 	Waiting	ლოდინი
 #. text in network.rs
@@ -8201,16 +8201,16 @@
 #, machine
 	Waiting for cheap hours, from {time}.	ელოდება იაფ საათებს, {time}-დან.
 #. text in remote.rs
-#. remote control page (on a phone): a link shared waits on the phone until DDM can be reached
+#. remote control page (on a phone): a link shared waits on the phone until DDownloader can be reached
 #, machine
-	Waiting for DDM	DDM-ის მოლოდინი
+	Waiting for DDownloader	DDownloader-ის მოლოდინი
 #. text in the Options window
 #. Options → Remote → Pair a device: how long the code stays valid; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Waiting for the device. The code works for {time}.	მოწყობილობის მოლოდინში. კოდი მუშაობს {time} განმავლობაში.
 #. text in the Subscriptions window (Tasks → Subscriptions...)
-#. Subscriptions window: a check waits for the video tools DDM is getting
+#. Subscriptions window: a check waits for the video tools DDownloader is getting
 #, machine
 	Waiting for the video tools	ვიდეო ხელსაწყოების მოლოდინი
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -8222,7 +8222,7 @@
 #, machine
 	Waiting for your password...	პაროლის მოლოდინი...
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair was clicked here; waiting for the other computer's click; {device} = its name
+#. Options → Remote → Pair with DDownloader: Pair was clicked here; waiting for the other computer's click; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Waiting for {device}...	{device}-ის მოლოდინი...
@@ -8235,7 +8235,7 @@
 #, machine
 	Waiting to send	გაგზავნის რიგში
 #. text in autohelpers.rs
-#. a video download's log entry: DDM is still getting what it needs for videos (it was offline); the video starts by itself once that is done
+#. a video download's log entry: DDownloader is still getting what it needs for videos (it was offline); the video starts by itself once that is done
 #, machine
 	Waiting until everything is ready: the video then starts by itself	ლოდინი, სანამ ყველაფერი მზად იქნება: შემდეგ ვიდეო თავად დაიწყება
 #. text in network.rs
@@ -8386,9 +8386,9 @@
 #, machine
 	Windows allows wake timers only while plugged in	Windows გაღვიძების ტაიმერებს მხოლოდ კვების წყაროსთან მიერთებისას უშვებს
 #. text in the Options window
-#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDM's settings, encrypted so that only this Windows account can read them
+#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDownloader's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDM's settings, encrypted for your Windows account.	Windows-ის სერთიფიკატების მენეჯერმა არ უპასუხა, ამიტომ შესვლის მონაცემები და პაროლები ინახება DDM-ის პარამეტრებში, დაშიფრული თქვენი Windows ანგარიშისთვის.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDownloader's settings, encrypted for your Windows account.	Windows-ის სერთიფიკატების მენეჯერმა არ უპასუხა, ამიტომ შესვლის მონაცემები და პაროლები ინახება DDownloader-ის პარამეტრებში, დაშიფრული თქვენი Windows ანგარიშისთვის.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -8420,7 +8420,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
-	Wrong code. Show a new code in DDM and try again.	არასწორი კოდი. აჩვენეთ ახალი კოდი DDM-ში და სცადეთ ხელახლა.
+	Wrong code. Show a new code in DDownloader and try again.	არასწორი კოდი. აჩვენეთ ახალი კოდი DDownloader-ში და სცადეთ ხელახლა.
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
@@ -8451,7 +8451,7 @@
 #, machine
 	You have the latest version of DDownloader ({version}).	თქვენ გაქვთ DDownloader-ის უახლესი ვერსია ({version}).
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the new version's line, when DDM was installed by the Linux system's package manager (pacman, ...), which DDM can't update itself
+#. Check for updates, under the new version's line, when DDownloader was installed by the Linux system's package manager (pacman, ...), which DDownloader can't update itself
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	You have version {version}, from your system's package manager: update it there.	თქვენ გაქვთ {version} ვერსია, რომელიც სისტემის პაკეტების მენეჯერითაა დაყენებული: განაახლეთ იქ.
@@ -8470,7 +8470,7 @@
 	Your connection is full	თქვენი კავშირი სავსეა
 #. text in the Options window
 #, machine
-	Your default browser isn't one DDM knows: a current Chrome's User-Agent	თქვენი ნაგულისხმევი ბრაუზერი არ არის DDM-ისთვის ცნობილი: მიმდინარე Chrome-ის User-Agent
+	Your default browser isn't one DDownloader knows: a current Chrome's User-Agent	თქვენი ნაგულისხმევი ბრაუზერი არ არის DDownloader-ისთვის ცნობილი: მიმდინარე Chrome-ის User-Agent
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -8492,10 +8492,10 @@
 #, machine
 	Your line has room, but this server gives it {speed} however many connections ask.	თქვენს ხაზს რეზერვი აქვს, მაგრამ ეს სერვერი მას {speed}-ს აძლევს, რამდენი კავშირიც არ უნდა მოითხოვოს.
 #. text in helpers.rs
-#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDM can use
+#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDownloader can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: DDM needs {oldest} or newer	თქვენი პროგრამა ({version}) ძალიან ძველია: DDM-ს სჭირდება {oldest} ან უფრო ახალი
+	Your own program ({version}) is too old: DDownloader needs {oldest} or newer	თქვენი პროგრამა ({version}) ძალიან ძველია: DDownloader-ს სჭირდება {oldest} ან უფრო ახალი
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -8552,7 +8552,7 @@
 #. text in the Download video window
 #. the Download video window: Chrome 127 and later (and Edge, Brave) on Windows encrypt their cookies so only they can read them; {browser} = its name
 #, machine
-	{browser} keeps its cookies locked to itself on Windows, so DDM can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} Windows-ზე თავის ქუქი-ფაილებს მხოლოდ საკუთარი თავისთვის კეტავს, ამიტომ DDM-ს მათი წაკითხვა არ შეუძლია. აირჩიეთ Firefox პარამეტრები → საიტის შესვლა განყოფილებაში ან გამოიყენეთ ღილაკი ვიდეოს ჩამოტვირთვა ვიდეოს ზემოთ {browser}-ში.
+	{browser} keeps its cookies locked to itself on Windows, so DDownloader can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} Windows-ზე თავის ქუქი-ფაილებს მხოლოდ საკუთარი თავისთვის კეტავს, ამიტომ DDownloader-ს მათი წაკითხვა არ შეუძლია. აირჩიეთ Firefox პარამეტრები → საიტის შესვლა განყოფილებაში ან გამოიყენეთ ღილაკი ვიდეოს ჩამოტვირთვა ვიდეოს ზემოთ {browser}-ში.
 #. text in extension.rs
 #. a check of Test browser integration: {browser} is a browser's name
 #, machine
@@ -8569,7 +8569,7 @@
 #. text in extension.rs
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	{browser}: the extension {version} loaded from DDM's folder connected	{browser}: DDM-ის საქაღალდიდან ჩატვირთული გაფართოება {version} დაუკავშირდა
+	{browser}: the extension {version} loaded from DDownloader's folder connected	{browser}: DDownloader-ის საქაღალდიდან ჩატვირთული გაფართოება {version} დაუკავშირდა
 #. text in whereis.rs
 #. the tooltip of where a download's server is: {cdn} is a content delivery network's name (Cloudflare…)
 #, machine
@@ -8589,19 +8589,19 @@
 #, machine
 	{count}, {speed}	{count}, {speed}
 #. text in the Options window
-#. Options → Remote → Pair with DDM: done; {device} = the other computer's name
+#. Options → Remote → Pair with DDownloader: done; {device} = the other computer's name
 #, machine
 	{device} is paired.	{device} დაწყვილებულია.
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control DDM now.	{device} დაწყვილებულია. მას შეუძლია DDM-ის მართვა.
+	{device} is paired. It can control DDownloader now.	{device} დაწყვილებულია. მას შეუძლია DDownloader-ის მართვა.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: the other computer clicked Pair already; {device} = its name
+#. Options → Remote → Pair with DDownloader: the other computer clicked Pair already; {device} = its name
 #, machine
 	{device} is ready.	{device} მზადაა.
 #. text in the Options window
-#. Options → Remote → Pair with DDM: compare the code shown with the other computer's; {device} = its name
+#. Options → Remote → Pair with DDownloader: compare the code shown with the other computer's; {device} = its name
 #, machine
 	{device} shows this code too:	{device}-ზეც ნაჩვენებია ეს კოდი:
 #. text in remote.rs
@@ -8638,11 +8638,11 @@
 #, machine
 	{file} could not be read to check it	{file} ვერ წაიკითხა შესამოწმებლად
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: one of its files has no address DDM downloads from; {file} = that file's name
+#. why a Metalink can't be used: one of its files has no address DDownloader downloads from; {file} = that file's name
 #, machine
 	{file} in the Metalink has no HTTP, HTTPS or FTP address	Metalink-ში {file}-ს არ აქვს HTTP, HTTPS ან FTP მისამართი
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {file} is one of DDM's files
+#. Update now failed (headline); {file} is one of DDownloader's files
 #, machine
 	{file} is in use by another program. Nothing changed.	{file}-ს სხვა პროგრამა იყენებს. არაფერი შეცვლილა.
 #. text in a dialog box
@@ -8651,7 +8651,7 @@
 #. text in the File missing window (a finished download whose file was deleted or moved)
 #. File missing window: {file} = the downloaded file's name; it finished, but another program deleted or moved it since. Redownload, Locate..., Open folder and Cancel are its buttons
 #, machine
-	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDM where it is now.	{file} აღარ არის იქ, სადაც შეინახა: დასრულების შემდეგ ის წაიშალა ან გადატანილია. ჩამოტვირთეთ ხელახლა ან უჩვენეთ DDM-ს, სად არის ის ახლა.
+	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDownloader where it is now.	{file} აღარ არის იქ, სადაც შეინახა: დასრულების შემდეგ ის წაიშალა ან გადატანილია. ჩამოტვირთეთ ხელახლა ან უჩვენეთ DDownloader-ს, სად არის ის ახლა.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -8739,7 +8739,7 @@
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	{name} is a 7z or RAR archive. DDM extracts those with 7-Zip, which isn't installed.	{name} არის 7z ან RAR არქივი. DDM მათ ამოფუთავს 7-Zip-ით, რომელიც არ არის დაინსტალირებული.
+	{name} is a 7z or RAR archive. DDownloader extracts those with 7-Zip, which isn't installed.	{name} არის 7z ან RAR არქივი. DDownloader მათ ამოფუთავს 7-Zip-ით, რომელიც არ არის დაინსტალირებული.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in Archive password: {name} is the archive's file name
 #. {name} = a file name (keep the braces as they are)
@@ -8751,10 +8751,10 @@
 #, machine
 	{name} isn't offered as {how}.	{name} არ არის შემოთავაზებული როგორც {how}.
 #. text in errors.rs
-#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDM can use
+#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDownloader can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: DDM needs {oldest} or newer	{name} {version} ძალიან ძველია: DDM-ს სჭირდება {oldest} ან უფრო ახალი
+	{name} {version} is too old: DDownloader needs {oldest} or newer	{name} {version} ძალიან ძველია: DDownloader-ს სჭირდება {oldest} ან უფრო ახალი
 #. text in the Options window
 #. a number of connections the app learned by itself for a server
 #. {n} = a number (keep the braces as they are)
@@ -8777,7 +8777,7 @@
 #, machine
 	{n} of {total} links ticked	{total} ბმულიდან მონიშნულია {n}
 #. text in the download list (sizes, speeds, status)
-#. a torrent's status while the user's debrid service downloads it, before DDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
+#. a torrent's status while the user's debrid service downloads it, before DDownloader gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
 #, machine
 	{percent} at {service}	{service}-ზე {percent}
 #. text in the Statistics window (Downloads → Statistics)
@@ -8788,9 +8788,9 @@
 #, machine
 	{problem} ({cause})	{problem} ({cause})
 #. text in errors.rs
-#. a debrid service's error: too many requests; DDM waits and retries
+#. a debrid service's error: too many requests; DDownloader waits and retries
 #, machine
-	{service} asks to slow down; DDM will try again in a minute	{service} სიჩქარის შემცირებას ითხოვს; DDM ერთ წუთში ისევ სცდის
+	{service} asks to slow down; DDownloader will try again in a minute	{service} სიჩქარის შემცირებას ითხოვს; DDownloader ერთ წუთში ისევ სცდის
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 #, machine
@@ -8800,7 +8800,7 @@
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} ამ ტორენტს ვერ იღებს: მას არავინ აზიარებს, ან მისი ბმულის წაკითხვა შეუძლებელია
 #. text in errors.rs
 #, machine
-	{service} can't reach this file host right now; DDM will try again later	{service} ამჟამად ამ ფაილჰოსტთან დაკავშირებას ვერ ახერხებს; DDM მოგვიანებით ისევ სცდის
+	{service} can't reach this file host right now; DDownloader will try again later	{service} ამჟამად ამ ფაილჰოსტთან დაკავშირებას ვერ ახერხებს; DDownloader მოგვიანებით ისევ სცდის
 #. text in errors.rs
 #. a debrid service's error: it isn't answering
 #, machine
@@ -8839,7 +8839,7 @@
 	{service}: this needs a premium account	{service}: ამისთვის პრემიუმ ანგარიშია საჭირო
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; DDM will try again	{service}: თქვენი ანგარიშით ერთდროულად ძალიან ბევრი ჩამოტვირთვა მიმდინარეობს; DDM ხელახლა სცდის
+	{service}: too many downloads at once through your account; DDownloader will try again	{service}: თქვენი ანგარიშით ერთდროულად ძალიან ბევრი ჩამოტვირთვა მიმდინარეობს; DDownloader ხელახლა სცდის
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -8854,7 +8854,7 @@
 #, machine
 	{site} didn't answer	{site}-მა არ უპასუხა
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: a subtitle site ({site}) asked DDM to wait (too many requests)
+#. Find subtitles: a subtitle site ({site}) asked DDownloader to wait (too many requests)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	{site} is busy	{site} დაკავებულია
@@ -8910,7 +8910,7 @@
 #, machine
 	{title}: already in the list	{title}: უკვე სიაშია
 #. message or event log entry in the main window
-#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDM never writes into them unasked)
+#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDownloader never writes into them unasked)
 #, machine
 	{title}: not added: files of its names are already in {folder}	{title}: არ დაემატა: ამ სახელის ფაილები უკვე არის {folder}-ში
 #. message or event log entry in the main window
@@ -9033,7 +9033,7 @@ extension	Audio only {type}	მხოლოდ აუდიო {type}
 #, machine
 extension	Audio only, original {type}	მხოლოდ აუდიო, ორიგინალი {type}
 #. text in the browser extension
-#. the name this browser gets in the other DDM's list of paired devices
+#. the name this browser gets in the other DDownloader's list of paired devices
 #, machine
 extension	Browser extension	ბრაუზერის გაფართოება
 #. text in the browser extension
@@ -9066,7 +9066,7 @@ extension	Close	დახურვა
 #, machine
 extension	Could not look it up	ვერ მოიძებნა
 #. text in the browser extension
-#. pairing failed: the other DDM didn't answer
+#. pairing failed: the other DDownloader didn't answer
 #, machine
 extension	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.	დაკავშირება ვერ მოხერხდა. გახსენით მისი მისამართი ამ ბრაუზერში, გააგრძელეთ უსაფრთხოების გაფრთხილების შემდეგ და სცადეთ ხელახლა.
 #. text in the browser extension
@@ -9112,7 +9112,7 @@ extension	DDownloader runs on Windows, Mac and Linux computers. Install it on on
 #. text in the browser extension
 #. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
 #, machine
-extension	DDM is getting ready for videos. Try again in a moment.	DDM ვიდეოებისთვის ემზადება. სცადეთ ცოტა ხანში.
+extension	DDownloader is getting ready for videos. Try again in a moment.	DDownloader ვიდეოებისთვის ემზადება. სცადეთ ცოტა ხანში.
 #. text in the browser extension
 #. item in the right-click menu of the extension's toolbar button: leave this site's downloads to the browser from now on
 #, machine
@@ -9120,7 +9120,7 @@ extension	Don't take downloads from this site	ამ საიტიდან �
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all images with DDM	ყველა სურათის ჩამოტვირთვა DDM-ით
+extension	Download all images with DDownloader	ყველა სურათის ჩამოტვირთვა DDownloader-ით
 #. text in the browser extension
 #. a button in the extension's toolbar panel: sends every link in the current tab to DDownloader's link grabber
 #, machine
@@ -9128,11 +9128,11 @@ extension	Download all links from this page	ამ გვერდის ყვ�
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the links of the whole page; keep the name DDownloader as it is
 #, machine
-extension	Download all links with DDM	ყველა ბმულის ჩამოტვირთვა DDM-ით
+extension	Download all links with DDownloader	ყველა ბმულის ჩამოტვირთვა DDownloader-ით
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all videos and audio with DDM	ყველა ვიდეოსა და აუდიოს ჩამოტვირთვა DDM-ით
+extension	Download all videos and audio with DDownloader	ყველა ვიდეოსა და აუდიოს ჩამოტვირთვა DDownloader-ით
 #. text in the browser extension
 #. the label of the download button shown on a music site's, a podcast's or a radio's player bar (a sound playing with no video to point at); keep it short, like 'Download video'
 #, machine
@@ -9144,7 +9144,7 @@ extension	Download DDownloader	DDownloader-ის ჩამოტვირთვ
 #. text in the browser extension
 #. command in the browser's right-click menu on selected text: download the links in the selection; keep the name DDownloader as it is
 #, machine
-extension	Download selected links with DDM	არჩეული ბმულების ჩამოტვირთვა DDM-ით
+extension	Download selected links with DDownloader	არჩეული ბმულების ჩამოტვირთვა DDownloader-ით
 #. text in the browser extension
 #. label of a switch on the extension's options page, under More: the app downloads through the same proxy as this browser (one a VPN or proxy extension set)
 #, machine
@@ -9160,7 +9160,7 @@ extension	Download video from this page	ვიდეოს ჩამოტვი
 #. text in the browser extension
 #. command in the browser's right-click menu on a link, picture, video or sound; keep the name DDownloader as it is
 #, machine
-extension	Download with DDM	ჩამოტვირთვა DDM-ით
+extension	Download with DDownloader	ჩამოტვირთვა DDownloader-ით
 #. text in the browser extension
 #. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the browser doesn't run the extension in private (incognito) windows
 #, machine
@@ -9174,7 +9174,7 @@ extension	Downloads go to another DDownloader	ჩამოტვირთვე�
 #, machine
 extension	Downloads go to the DDownloader at {address}.	ჩამოტვირთვები მიდის {address} მისამართზე არსებულ DDownloader-ში.
 #. text in the browser extension
-#. the toolbar button's status while downloads go to another DDM
+#. the toolbar button's status while downloads go to another DDownloader
 #, machine
 extension	Downloads go to {address}	ჩამოტვირთვები გადადის {address}-ზე
 #. text in the browser extension
@@ -9324,9 +9324,9 @@ extension	Open DDownloader's Options	DDownloader-ის პარამეტრ
 #. text in the browser extension
 #. last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name DDownloader as it is
 #, machine
-extension	Open in DDM…	DDM-ში გახსნა…
+extension	Open in DDownloader…	DDownloader-ში გახსნა…
 #. text in the browser extension
-#. button: open the other DDM's address in a tab (to accept its certificate once)
+#. button: open the other DDownloader's address in a tab (to accept its certificate once)
 #, machine
 extension	Open it	გახსნა
 #. text in the browser extension
@@ -9358,11 +9358,11 @@ extension	Open the video's own page and try there	გახსენით ვ�
 #, machine
 extension	Original {type}	ორიგინალი {type}
 #. text in the browser extension
-#. button: pair this browser with the other DDM using the code
+#. button: pair this browser with the other DDownloader using the code
 #, machine
 extension	Pair	დაწყვილება
 #. text in the browser extension
-#. placeholder of the box for the 8-digit code the other DDM shows
+#. placeholder of the box for the 8-digit code the other DDownloader shows
 #, machine
 extension	Pairing code	დაწყვილების კოდი
 #. text in the browser extension
@@ -9418,23 +9418,23 @@ extension	Sends the files, links and videos you download in your browser to the 
 #. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name DDownloader as it is
 #, machine
-extension	Sent to DDM	გაგზავნილია DDM-ში
+extension	Sent to DDownloader	გაგზავნილია DDownloader-ში
 #. text in the browser extension
 #. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name DDownloader as it is
 #, machine
 extension	Something is blocking DDownloader	რაღაც ბლოკავს DDownloader-ს
 #. text in the browser extension
-#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDM as it is
+#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDownloader as it is
 #, machine
-extension	Starting as soon as DDM is ready…	დაიწყება, როგორც კი DDM მზად იქნება…
+extension	Starting as soon as DDownloader is ready…	დაიწყება, როგორც კი DDownloader მზად იქნება…
 #. text in the browser extension
 #. a button in the extension's toolbar panel: opens the extension's status page
 #, machine
 extension	Status and help	სტატუსი და დახმარება
 #. text in the browser extension
-#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of DDownloader)
+#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDownloader as it is (the short name of DDownloader)
 #, machine
-extension	Support DDM	DDM-ის მხარდაჭერა
+extension	Support DDownloader	DDownloader-ის მხარდაჭერა
 #. text in the browser extension
 #. in the menu of qualities under the download button over a video: the user picked a quality from the list the page gave, and the app's own look-up of the video doesn't offer it, so nothing was downloaded; the app's list is shown under it
 #, machine
@@ -9464,7 +9464,7 @@ extension	The last download couldn't go to DDownloader	ბოლო ჩამო
 #, machine
 extension	The site sent too much sign-in data. Sign out of the site and back in, then try again.	საიტმა ძალიან ბევრი შესვლის მონაცემი გამოაგზავნა. გამოდით საიტიდან და ისევ შედით, შემდეგ სცადეთ ხელახლა.
 #. text in the browser extension
-#. pairing failed: the other DDM shows no pairing code; Pair a device is its button
+#. pairing failed: the other DDownloader shows no pairing code; Pair a device is its button
 #, machine
 extension	There's no code to enter yet: click Pair a device there first.	შესაყვანი კოდი ჯერ არ არის: ჯერ იქ დააწკაპუნეთ „მოწყობილობის დაწყვილებაზე“.
 #. text in the browser extension
@@ -9544,7 +9544,7 @@ extension	Wait a moment, then try again.	დაელოდეთ ცოტა �
 #, machine
 extension	When it's off, downloads stay in the browser. The extension's button has the same switch.	გამორთვისას ჩამოტვირთვები ბრაუზერში რჩება. გაფართოების ღილაკს იგივე გადამრთველი აქვს.
 #. text in the browser extension
-#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDM…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
+#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDownloader…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
 #, machine
 extension	Whole playlist…	მთელი პლეილისტი…
 #. text in the browser extension
@@ -9671,7 +9671,7 @@ key	Up / Down	ზემოთ / ქვემოთ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About DDM	DDM-ის &შესახებ
+menu	&About DDownloader	DDownloader-ის &შესახებ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9745,7 +9745,7 @@ menu	&Exit	&გასვლა
 #, machine
 menu	&Import	&იმპორტი
 #. menu command in the main window
-#. View menu: submenu choosing how large DDM draws its windows and text (100 % to 200 %), as a browser's zoom
+#. View menu: submenu choosing how large DDownloader draws its windows and text (100 % to 200 %), as a browser's zoom
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	&Interface size	ინტერფეისის &ზომა
@@ -9917,9 +9917,9 @@ menu	Adwaita	Adwaita
 #, machine
 menu	Aero	Aero
 #. menu command in the main window
-#. View → Draw with: a greyed note under the choices; the choice takes effect when DDM is started again
+#. View → Draw with: a greyed note under the choices; the choice takes effect when DDownloader is started again
 #, machine
-menu	Applies the next time DDM starts	გამოიყენება DDM-ის შემდეგი გაშვებისას
+menu	Applies the next time DDownloader starts	გამოიყენება DDownloader-ის შემდეგი გაშვებისას
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 #, machine
@@ -10012,7 +10012,7 @@ menu	Check for &updates...	&განახლებების შემოწ
 #, machine
 menu	Choose c&olumns...	სვეტების &არჩევა...
 #. menu command in the main window
-#. View → Theme: DDM's own look, the default (the classic download manager's layout, Windows 11's controls)
+#. View → Theme: DDownloader's own look, the default (the classic download manager's layout, Windows 11's controls)
 #, machine
 menu	Classic	კლასიკური
 #. menu command in the main window
@@ -10045,12 +10045,12 @@ menu	Cu&t	&ამოჭრა
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	DDM &Home Page	DDM-ის &მთავარი გვერდი
+menu	DDownloader &Home Page	DDownloader-ის &მთავარი გვერდი
 #. menu command in the main window
 #. View menu: submenu with the notification-area (tray) icon's settings
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	DDM &tray icon	DDM &უჯრის ხატულა
+menu	DDownloader &tray icon	DDownloader &უჯრის ხატულა
 #. menu command in the main window; menu command in the Site grabber window (Tasks → Run site grabber)
 #. verb: deletes the category
 #. verb: deletes the queue
@@ -10085,7 +10085,7 @@ menu	Download in order	თანმიმდევრული ჩამოტ�
 #, machine
 menu	Download with the browser	ბრაუზერით ჩამოტვირთვა
 #. menu command in the main window
-#. View menu: submenu choosing what draws DDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
+#. View menu: submenu choosing what draws DDownloader's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
 #, machine
 menu	Draw with	დახატვა
 #. menu command in the main window
@@ -10181,15 +10181,15 @@ menu	Hide drop target	ჩამოშვების სამიზნის �
 #, machine
 menu	High contrast	მაღალი კონტრასტი
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDM's log
+#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDownloader's log
 #, machine
 menu	It couldn't start: the log says why	ვერ გაეშვა: მიზეზი ჟურნალშია
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDM started again with OpenGL
+#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDownloader started again with OpenGL
 #, machine
 menu	Its first frame didn't show within 10 seconds	მისი პირველი კადრი 10 წამში არ გამოჩნდა
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: DDM crashed or was closed while starting with it
+#. View → Draw with: a greyed note under "… didn't start here"; why: DDownloader crashed or was closed while starting with it
 #, machine
 menu	Its last start ended before its first frame	მისი ბოლო გაშვება პირველ კადრამდე დასრულდა
 #. menu command in the main window
@@ -10197,7 +10197,7 @@ menu	Its last start ended before its first frame	მისი ბოლო გ�
 #, machine
 menu	Keep it	დატოვება
 #. menu command in the main window
-#. Downloads → Speed Limiter, a check item: DDM yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
+#. Downloads → Speed Limiter, a check item: DDownloader yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
 #, machine
 menu	Leave room for other apps	სხვა აპებისთვის ადგილის დატოვება
 #. menu command in the main window
@@ -10290,7 +10290,7 @@ menu	OpenGL	OpenGL
 #, machine
 menu	Other folder...	სხვა საქაღალდე...
 #. menu command in the main window
-#. Send to: the phones paired with DDM (Options → Remote), whose page offers the file to save
+#. Send to: the phones paired with DDownloader (Options → Remote), whose page offers the file to save
 #, machine
 menu	Phone	ტელეფონი
 #. menu command in the main window
@@ -10400,13 +10400,13 @@ menu	Send to	გაგზავნა
 menu	Show &drop target	&ჩამოგდების სამიზნის ჩვენება
 #. menu command in the main window
 #, machine
-menu	Show DDM	DDM-ის ჩვენება
+menu	Show DDownloader	DDownloader-ის ჩვენება
 #. menu command in the main window
 #. right-click menu of a download: opens its progress window (or brings it back from the notification area)
 #, machine
 menu	Show progress	მიმდინარეობის ჩვენება
 #. menu command in the main window
-#. View → Tray icon: a check item; every running download's progress as one bar on DDM's taskbar button (Windows)
+#. View → Tray icon: a check item; every running download's progress as one bar on DDownloader's taskbar button (Windows)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Show progress on the &taskbar button	პროგრესის ჩვენება &ამოცანების ზოლის ღილაკზე
@@ -10444,10 +10444,10 @@ menu	Stop converting and sending	გადაყვანისა და გა
 #, machine
 menu	Stop Download	ჩამოტვირთვის შეჩერება
 #. menu command in the main window
-#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDM as it is
+#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDownloader as it is
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Su&pport DDM	DDM-ის &მხარდაჭერა
+menu	Su&pport DDownloader	DDownloader-ის &მხარდაჭერა
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10462,7 +10462,7 @@ menu	The &theme's own icons	თემის საკუთარი &ხატ�
 #, machine
 menu	The graphics card was lost twice in 10 minutes	გრაფიკულმა ბარათმა 10 წუთში ორჯერ შეწყვიტა მუშაობა
 #. menu command in the main window
-#. View menu: submenu choosing DDM's look (colours, sizes, icons): Classic, Native…
+#. View menu: submenu choosing DDownloader's look (colours, sizes, icons): Classic, Native…
 #, machine
 menu	Theme	თემა
 #. menu command in the main window
@@ -10606,6 +10606,6 @@ update step	Download	ჩამოტვირთვა
 #, machine
 update step	Install	ინსტალაცია
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. a step of an update, shown in a row with the others: DDM closes and the new version starts
+#. a step of an update, shown in a row with the others: DDownloader closes and the new version starts
 #, machine
 update step	Restart	გადატვირთვა

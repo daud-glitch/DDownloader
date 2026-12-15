@@ -92,7 +92,7 @@ pub(super) async fn worker(
             return Ok(());
         };
         // Its part: inside what the server holds when it holds only parts of the file
-        // (another DDM still downloading it, `take_work`).
+        // (another DDownloader still downloading it, `take_work`).
         let at = after.take();
         let (picked, a) = match take_work(&ctx, id, picked, at, floor) {
             Work::Go(picked, a) => (picked, a),
@@ -556,7 +556,7 @@ pub(super) async fn receive(
                 // Pay first: the wait is when other connections may split this segment, and
                 // the claim below then grants only what still belongs to it. Stop ends the
                 // wait (under a low limit it is seconds long; Stop used to wait it out). Bytes
-                // from another computer's DDM on the home network don't count: a speed limit
+                // from another computer's DDownloader on the home network don't count: a speed limit
                 // leaves room on the internet line, which they never cross.
                 let free = src.peer;
                 let paid = async {

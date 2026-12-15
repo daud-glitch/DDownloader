@@ -313,7 +313,7 @@ pub fn title(f: Finding) -> String {
         Finding::OwnLimit(_) => t("The Speed Limiter holds it"),
         // i18n: "Why is it slow?" headline: the limit for all downloads together (Speed Limiter settings)
         Finding::AllLimit(_) => t("The limit for all downloads holds it"),
-        // i18n: "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDM leaves it room
+        // i18n: "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDownloader leaves it room
         Finding::OtherApps { .. } => t("Another app needs the line"),
         // i18n: "Why is it slow?" headline
         Finding::Disk(_) => t("Your disk is the limit"),
@@ -334,7 +334,7 @@ pub fn title(f: Finding) -> String {
         Finding::PerConnection { .. } => t("The server limits each connection"),
         // i18n: "Why is it slow?" headline: the user's internet connection (or Wi-Fi) is full
         Finding::Line { .. } => t("Your connection is full"),
-        // i18n: "Why is it slow?" headline: the server gives this download no more, whatever DDM does
+        // i18n: "Why is it slow?" headline: the server gives this download no more, whatever DDownloader does
         Finding::ServerTotal(_) => t("The server sends no faster"),
         // i18n: "Why is it slow?" headline
         Finding::Unstable(_) => t("Connections keep dropping"),
@@ -365,9 +365,9 @@ pub fn sentence(f: Finding, facts: &Facts) -> String {
             &[("speed", &speed(l))],
         ),
         Finding::OtherApps { limit, queue } => fmt(
-            // i18n: "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDM holds its downloads to {speed}
+            // i18n: "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDownloader holds its downloads to {speed}
             t(
-                "A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDM leaves it room and downloads at {speed}. It takes everything back when the line is free.",
+                "A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDownloader leaves it room and downloads at {speed}. It takes everything back when the line is free.",
             ),
             &[
                 ("ms", &crate::i18n::integer(queue.as_millis() as u64)),
@@ -442,7 +442,7 @@ pub fn sentence(f: Finding, facts: &Facts) -> String {
         ),
         Finding::Fine(rate) => fmt(
             // i18n: "Why is it slow?" when nothing slows it; {speed} its speed
-            t("It gets {speed}. Your line, the server and DDM all have room."),
+            t("It gets {speed}. Your line, the server and DDownloader all have room."),
             &[("speed", &speed(rate))],
         ),
     }

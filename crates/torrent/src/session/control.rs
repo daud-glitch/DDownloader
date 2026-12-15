@@ -42,7 +42,7 @@ impl Torrents {
 
     /// Write a torrent's piece map (`<hash>.bitv`, librqbit's) as the session has it now.
     /// librqbit writes it only every 16 MiB downloaded, when the torrent finishes, and when the
-    /// session itself goes away, which DDM's exit never waited for: the next session found the
+    /// session itself goes away, which DDownloader's exit never waited for: the next session found the
     /// pieces since the last write missing (a small torrent paused at 40 % came back at 0 %)
     /// and fetched them again. Written in place, as librqbit's own writer does (it keeps the
     /// file open); only over a map librqbit made (after the torrent's first check).

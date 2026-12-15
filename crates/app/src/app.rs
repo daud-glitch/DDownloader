@@ -122,7 +122,7 @@ pub(crate) enum View {
     /// A Site grabber project's downloads (its id, app/sitegrab.rs); never saved
     /// (`remember_layout`).
     Grabber(u64),
-    /// The Library (crate::library) in the list's place; never saved (`remember_layout`: a DDM
+    /// The Library (crate::library) in the list's place; never saved (`remember_layout`: a DDownloader
     /// from before it couldn't read the settings).
     Library,
 }

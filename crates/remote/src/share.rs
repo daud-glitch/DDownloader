@@ -1,12 +1,12 @@
 //! What a phone's share sheet sends (Android's Web Share Target, an iPhone's shortcut): a
 //! title, a text and an address, filled as each app likes. YouTube puts its link in the text,
 //! a browser in the address or the text, WhatsApp in the text after a message: the first
-//! address DDM downloads is taken, wherever it is.
+//! address DDownloader downloads is taken, wherever it is.
 
 /// The longest address taken (as `/api/add`).
 const MAX_URL: usize = 8192;
 
-/// The address to download from a share's fields: `url` when it is one DDM downloads, else the
+/// The address to download from a share's fields: `url` when it is one DDownloader downloads, else the
 /// first such address in `text`, then in `title`. None when none holds one.
 pub fn pick_link(title: &str, text: &str, url: &str) -> Option<String> {
     let url = url.trim();
@@ -16,7 +16,7 @@ pub fn pick_link(title: &str, text: &str, url: &str) -> Option<String> {
     [text, title, url].into_iter().find_map(first_in)
 }
 
-/// An address DDM downloads: http, https, ftp, ftps, or a magnet link.
+/// An address DDownloader downloads: http, https, ftp, ftps, or a magnet link.
 fn downloadable(s: &str) -> bool {
     if s.is_empty() || s.len() > MAX_URL || s.chars().any(char::is_whitespace) {
         return false;
@@ -84,7 +84,7 @@ mod tests {
             pick_link("A video", "watch this", "https://youtu.be/abc").as_deref(),
             Some("https://youtu.be/abc")
         );
-        // Not an address DDM downloads: looked for in the text instead.
+        // Not an address DDownloader downloads: looked for in the text instead.
         assert_eq!(
             pick_link("", "https://x.test/a.zip", "content://media/1").as_deref(),
             Some("https://x.test/a.zip")

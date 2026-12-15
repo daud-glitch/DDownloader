@@ -21,7 +21,7 @@
 //! its bytes sooner (more is left than that connection receives while the new request waits for
 //! its first byte), and as much of it as makes both end together.
 //!
-//! A connection to a server that holds only parts of the file (another DDM still downloading
+//! A connection to a server that holds only parts of the file (another DDownloader still downloading
 //! it) takes work only inside them ([`Planner::assign_within`], `within.rs`).
 
 use serde::{Deserialize, Serialize};

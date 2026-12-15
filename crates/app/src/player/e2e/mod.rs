@@ -1,5 +1,5 @@
 //! The DDownloader Player end to end with the real player, headless (`--vo=null --ao=null`: no window,
-//! no sound): torrents streamed from DDM's loopback server out of real librqbit sessions, the
+//! no sound): torrents streamed from DDownloader's loopback server out of real librqbit sessions, the
 //! player run by [`super::session`] as the app runs it, and asked over its JSON IPC by a second
 //! client (what plays, where, its tracks, its title). Ignored: they need the player
 //! (`MDM_TEST_MPV=<mpv.exe>`, else it is installed into a temporary folder, from the network), and
@@ -24,7 +24,7 @@ mod net;
 mod speed;
 mod subs_found;
 
-/// The player for the tests: `MDM_TEST_MPV`, else DDM's own install of the newest release in a
+/// The player for the tests: `MDM_TEST_MPV`, else DDownloader's own install of the newest release in a
 /// temporary folder (once per run), else (Linux) the system's.
 async fn the_player() -> Found {
     if let Some(exe) = std::env::var_os("MDM_TEST_MPV").map(PathBuf::from) {
@@ -337,7 +337,7 @@ async fn fetch(url: &str) -> Vec<u8> {
         .to_vec()
 }
 
-/// A torrent from the web in a session as DDM's (DHT, trackers, web seeds), `only` its files
+/// A torrent from the web in a session as DDownloader's (DHT, trackers, web seeds), `only` its files
 /// (None: all).
 async fn from_the_web(
     dir: &Path,

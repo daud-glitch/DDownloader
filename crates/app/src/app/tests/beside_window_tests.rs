@@ -323,7 +323,7 @@ fn what_is_dropped_is_sorted_beside_the_window() {
 }
 
 /// The browser's quality menu takes yt-dlp and ffmpeg as last found beside the window
-/// (`videodlg::found_tools`): not looked at yet, or yt-dlp still coming (DDM gets it by
+/// (`videodlg::found_tools`): not looked at yet, or yt-dlp still coming (DDownloader gets it by
 /// itself), the Download video window does it (`use-window`, an answer the extension already
 /// follows); no data folder to put it in, `no-ytdlp`; else its program, and the merged
 /// qualities with ffmpeg.

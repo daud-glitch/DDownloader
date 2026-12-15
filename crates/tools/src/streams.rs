@@ -1,5 +1,5 @@
-//! A video's streams downloaded by DDM's engine (#769). yt-dlp looks the page up and chooses the
-//! formats (its `-f`); DDM's engine downloads each stream as it downloads any file, over the
+//! A video's streams downloaded by DDownloader's engine (#769). yt-dlp looks the page up and chooses the
+//! formats (its `-f`); DDownloader's engine downloads each stream as it downloads any file, over the
 //! connections Options → Connection gives, under the speed limits, with pause and resume and
 //! retries, into the very file yt-dlp would have written (`<stem>.f<id>.<ext>` for a stream it
 //! merges, `<stem>.<ext>` for a choice of one). yt-dlp then does what it does after its own

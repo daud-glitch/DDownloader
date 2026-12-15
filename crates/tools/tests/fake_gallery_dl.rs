@@ -1,13 +1,13 @@
-//! #769: a gallery's files come down through DDM's engine, against a fake gallery-dl and the lab
+//! #769: a gallery's files come down through DDownloader's engine, against a fake gallery-dl and the lab
 //! server. gallery-dl lists the files (their addresses, the names it gives them, the headers its
-//! extractor wants), DDM's engine downloads them into those very places, several at once, under
+//! extractor wants), DDownloader's engine downloads them into those very places, several at once, under
 //! the gallery's speed limit (a change applying at once), paused and resumed like a file; what
 //! the engine can't download (a video gallery-dl hands to yt-dlp, a text, a file the engine is
 //! refused) gallery-dl downloads itself afterwards, skipping every file already there; a gallery
 //! downloaded again skips them all. A gallery-dl that can't list them downloads them itself.
 //!
 //! One program, two roles (no test harness, `harness = false`):
-//! - run as `fake-gallery-dl[.exe]` (a copy of itself): it is gallery-dl, as far as DDM drives
+//! - run as `fake-gallery-dl[.exe]` (a copy of itself): it is gallery-dl, as far as DDownloader drives
 //!   it (`gallery.json` beside it says the gallery's files and how it behaves);
 //! - run plainly (`cargo test`): it runs the checks.
 
@@ -43,7 +43,7 @@ fn gallery(home: &Path) -> Value {
     serde_json::from_str(&text).expect("gallery.json is JSON")
 }
 
-/// gallery-dl as DDM drives it: `--directory`, `--range 1-N`, the browser's `--user-agent`, and
+/// gallery-dl as DDownloader drives it: `--directory`, `--range 1-N`, the browser's `--user-agent`, and
 /// either the listing (`--no-download`, `--print file:FORMAT` with `-o url-metadata=…`,
 /// `-o path-metadata=…`) or its own download, skipping what is there (`# path`) and printing
 /// each file it saves. Each run's arguments are added to `runs.txt` beside it.
@@ -354,7 +354,7 @@ fn checks(me: &Path) {
     );
     assert!(
         log.iter().any(|t| t.starts_with(
-            "members.jpg: gallery-dl downloads it itself (DDM's downloader couldn't download it:"
+            "members.jpg: gallery-dl downloads it itself (DDownloader's downloader couldn't download it:"
         )),
         "{log:?}"
     );
@@ -385,7 +385,7 @@ fn checks(me: &Path) {
             .cloned()
             .collect()
     };
-    // The engine's (gallery-dl's own session has its cookie), as gallery-dl asks: DDM's
+    // The engine's (gallery-dl's own session has its cookie), as gallery-dl asks: DDownloader's
     // User-Agent, the site or the extractor's own as the Referer.
     for (name, referer) in [
         ("rhea.jpg", "https://gallery.example/"),
@@ -610,7 +610,7 @@ fn code_page_checks(me: &Path, lab: &LabServer) {
 }
 
 /// A gallery-dl that can't list the files for the engine downloads them all itself, as before:
-/// one older than `--print` (DDM doesn't ask it), one that refuses the option (argparse), one
+/// one older than `--print` (DDownloader doesn't ask it), one that refuses the option (argparse), one
 /// that doesn't fill in the addresses.
 fn older_gallery_dl_checks(me: &Path, lab: &LabServer) {
     // Each file it downloads itself taking a moment, as a real one's do: the job is seen
@@ -624,12 +624,12 @@ fn older_gallery_dl_checks(me: &Path, lab: &LabServer) {
         (
             "system",
             json!({"no_print": true}),
-            Some("This gallery-dl can't list the files for DDM's downloader"),
+            Some("This gallery-dl can't list the files for DDownloader's downloader"),
         ),
         (
             "1.30.0",
             json!({"no_meta": true}),
-            Some("gallery-dl listed no addresses for DDM's downloader"),
+            Some("gallery-dl listed no addresses for DDownloader's downloader"),
         ),
     ] {
         let (tools, out) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());

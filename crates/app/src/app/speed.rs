@@ -146,7 +146,7 @@ impl App {
         let torrents = self.torrent_speed();
         let files = self.file_speed();
         // "Leave room for other apps" (app/network.rs): while the line's delay says someone
-        // else needs it, DDM's total is held lower; none at all while the line is free.
+        // else needs it, DDownloader's total is held lower; none at all while the line is free.
         self.network_line(files + torrents);
         let rate = crate::network::lower(user, self.backoff_limit(files + torrents));
         // The torrents' limit moves in eighths of the cap, at most every 3 s: librqbit starts

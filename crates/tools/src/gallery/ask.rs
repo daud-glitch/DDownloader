@@ -1,5 +1,5 @@
 //! What a gallery download asks gallery-dl: whether it reads an address, the gallery's name, its
-//! arguments to list the files for DDM's engine or download them itself, the browser's context.
+//! arguments to list the files for DDownloader's engine or download them itself, the browser's context.
 
 use super::*;
 
@@ -49,7 +49,7 @@ pub struct Ask {
     /// At most this many files, the first ones gallery-dl lists (on most sites the newest).
     pub limit: Option<u64>,
     /// Bytes/s, for the files gallery-dl downloads itself (#708: it takes a limit only as it
-    /// starts). DDM's engine keeps to the gallery's own limit instead (#769: its options'
+    /// starts). DDownloader's engine keeps to the gallery's own limit instead (#769: its options'
     /// `speed_limit`, then [`GalleryJob::set_speed_limit`]).
     pub rate: Option<u64>,
 }
@@ -62,7 +62,7 @@ pub struct Ask {
 /// headers its extractor wants for it (`_http_headers`; `null`, or `None`, when there are none).
 pub const LISTED: &str = "MDMG\t{gdl_url!j}\t{gdl_path.path!j}\t{extension!j}\t{_http_headers!j}";
 
-/// gallery-dl's arguments to list a gallery's files in `folder` for DDM's engine (#769):
+/// gallery-dl's arguments to list a gallery's files in `folder` for DDownloader's engine (#769):
 /// nothing downloaded and nothing slept for (`--sleep` waits before each file, downloaded or
 /// not). Both spellings of the metadata options: newer releases call them `metadata-url` and
 /// `metadata-path`, and a release ignores a name it doesn't know.
@@ -95,7 +95,7 @@ fn range(ask: &Ask) -> Vec<String> {
 }
 
 /// gallery-dl's arguments to download a gallery's files into `folder` itself (all of them, or
-/// those DDM's engine left it: it skips every file already there), at most `rate` bytes/s.
+/// those DDownloader's engine left it: it skips every file already there), at most `rate` bytes/s.
 pub(super) fn download_args(folder: &Path, ask: &Ask, rate: Option<u64>) -> Vec<String> {
     let mut a: Vec<String> = vec![
         // The files right in `folder` (the gallery's own), not in subfolders of the site's.
@@ -114,7 +114,7 @@ pub(super) fn download_args(folder: &Path, ask: &Ask, rate: Option<u64>) -> Vec<
 }
 
 /// The browser's context (`FromBrowser::args`, made for yt-dlp) as gallery-dl takes it: its
-/// cookies, and its User-Agent or DDM's (`--user-agent`, or `-o user-agent=…` before 1.24); no
+/// cookies, and its User-Agent or DDownloader's (`--user-agent`, or `-o user-agent=…` before 1.24); no
 /// Referer, which gallery-dl has no option for.
 pub(super) fn browser_args(theirs: Vec<String>, accepts: Accepts) -> Vec<String> {
     let mut out = Vec::new();

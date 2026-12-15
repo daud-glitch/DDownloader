@@ -3,12 +3,12 @@
 //! storage created every file of the torrent when it started and wrote those bytes into them, so
 //! an unticked episode showed in the folder (at its full size when the shared piece was its last,
 //! empty all the same). This storage, librqbit's own for the ticked files, keeps an unticked
-//! file's bytes in DDM's torrent data instead (`parts/<hash>/`, as libtorrent's part file does):
+//! file's bytes in DDownloader's torrent data instead (`parts/<hash>/`, as libtorrent's part file does):
 //! the file isn't created, nor a folder only unticked files are in. Ticked later, the file is
 //! made and what was kept goes into it; unticked once nothing but what its neighbours share is
-//! in it (none of its own pieces downloaded), a file DDM made leaves the folder again. An
+//! in it (none of its own pieces downloaded), a file DDownloader made leaves the folder again. An
 //! unticked file already there with something in it (an earlier choice's download, or the
-//! person's own file Add torrent asked about) is left untouched; an empty one (DDM 2.0 made
+//! person's own file Add torrent asked about) is left untouched; an empty one (DDownloader 2.0 made
 //! them) is taken away.
 //!
 //! What is kept of a file: its first piece's part ("head", from its start to the end of the piece
@@ -108,7 +108,7 @@ impl Registry {
         }
     }
 
-    /// Files unticked now: each one DDM made that holds nothing but what its ticked neighbours
+    /// Files unticked now: each one DDownloader made that holds nothing but what its ticked neighbours
     /// share (`have`: the torrent's pieces there) leaves the folder, what they share kept aside.
     /// Returns the files taken out.
     pub(crate) fn park(
@@ -292,7 +292,7 @@ struct Shared {
     /// Each file's path in the torrent's folder.
     names: Vec<PathBuf>,
     routes: RwLock<Routes>,
-    /// Files DDM made (they weren't there when it opened them): only those leave the folder when
+    /// Files DDownloader made (they weren't there when it opened them): only those leave the folder when
     /// unticked (`park`), never one that was there already.
     made: Mutex<BTreeSet<usize>>,
 }
@@ -563,7 +563,7 @@ impl TorrentStorage for Storage {
                     // Never write shared-piece bytes into an existing unticked file.
                     // Keep it untouched and route those bytes to private torrent storage.
                     Some(m) if m.len() > 0 => Route::Parked,
-                    // Empty: what librqbit made of an unticked file before (DDM 2.0): taken away.
+                    // Empty: what librqbit made of an unticked file before (DDownloader 2.0): taken away.
                     Some(_) => {
                         if std::fs::remove_file(&path).is_ok() {
                             remove_empty_parents(&path, &w.folder);

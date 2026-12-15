@@ -310,7 +310,7 @@ impl VideoDialog {
         };
         // A playlist's quality chosen, a list or a video looked up: Save to follows (#611).
         self.follow_sound();
-        // Helpers... open: on Close, the helpers are read again (another program, or DDM's own),
+        // Helpers... open: on Close, the helpers are read again (another program, or DDownloader's own),
         // beside the window (#743): taken once read (`take_tools`).
         if let Some(h) = &mut self.helpers
             && !matches!(h.show(ctx, rt), Outcome::Open)
@@ -425,7 +425,7 @@ impl VideoDialog {
     }
 
     /// Save to goes to the Music category's folder when the choice turns sound-only, back to
-    /// Video's when it turns video again, but only while it holds the folder DDM put there: a
+    /// Video's when it turns video again, but only while it holds the folder DDownloader put there: a
     /// folder the user typed or picked is theirs (#611).
     pub(super) fn follow_sound(&mut self) {
         let Some(sound) = self.sound_only() else {

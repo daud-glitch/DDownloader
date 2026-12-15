@@ -25,7 +25,7 @@ pub(super) fn dmg(file: &Path, here: &Here, sh: &Shared) -> Result<Next, Failure
         .to_owned();
     let parent = bundle.parent().unwrap_or(Path::new("/")).to_owned();
     let local = tools::writable(&parent);
-    // Beside the app when its folder can be changed (a rename then swaps them), else in DDM's
+    // Beside the app when its folder can be changed (a rename then swaps them), else in DDownloader's
     // own folder for the administrator to copy.
     let staged = if local {
         bundle.with_extension("app.new")
@@ -86,7 +86,7 @@ pub(super) fn dmg(file: &Path, here: &Here, sh: &Shared) -> Result<Next, Failure
 
 /// The app `name` copied out of disk image `dmg` (attached at `mount`, read-only, not shown in
 /// Finder) to `to`, without the download's quarantine: the release's signed checksum list
-/// vouched for it, as DDM's own update. Every program bounded; the image is detached whatever
+/// vouched for it, as DDownloader's own update. Every program bounded; the image is detached whatever
 /// happens.
 fn copy_from_image(
     dmg: &Path,

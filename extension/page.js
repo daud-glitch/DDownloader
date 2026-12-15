@@ -2,7 +2,7 @@
 //  - a link clicked with Options' keys for it held (Options → General → Keys...; Alt unless changed)
 //    is the browser's to download: background.js leaves its download alone;
 //  - a link clicked with Options' keys to force it held (Ctrl+Alt unless changed; Command+Option on
-//    a Mac) goes to DDM whatever its type, as Download with DDM in the right-click menu does: the
+//    a Mac) goes to DDownloader whatever its type, as Download with DDownloader in the right-click menu does: the
 //    page and the browser do nothing else with the click (message `force`);
 //  - Safari only: it has no downloads API, so background.js can't take a download from the
 //    browser. The click on a link to a file type Options lists is held here instead and offered
@@ -99,7 +99,7 @@
     const name = a.getAttribute("download") || "";
     tell({ type: "link", url: a.href, ...(name ? { name } : {}) }).then((reply) => {
       if (reply && reply.taken) return;
-      // Not the app's (Options, an excluded site, DDM not running): the click as it was, its
+      // Not the app's (Options, an excluded site, DDownloader not running): the click as it was, its
       // Cmd/Shift/Ctrl too (a new tab or window stays one). This one isn't trusted, so `note`
       // leaves it alone.
       const keys = { ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey };
@@ -111,7 +111,7 @@
     });
   };
 
-  // Forced to DDM: neither the page's own handling of the click (a script that would open
+  // Forced to DDownloader: neither the page's own handling of the click (a script that would open
   // something else) nor the browser's (the tab Ctrl opens) happens. The link's `download` name
   // goes with it.
   const force = (e, a) => {
@@ -127,7 +127,7 @@
     if (!a) return;
     const k = held(e);
     // The primary button only (a middle click opens a tab, as it always does). FTP too: browsers
-    // no longer download it, DDM does.
+    // no longer download it, DDownloader does.
     if (keys.force && k === keys.force && e.type === "click" && e.button === 0 && /^(https?|ftps?|ftpes):/i.test(a.href)) {
       return force(e, a);
     }

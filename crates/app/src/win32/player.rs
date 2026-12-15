@@ -1,4 +1,4 @@
-//! The DDownloader Player's window (another program, mpv): its pipe for DDM's messages, and DDM's own
+//! The DDownloader Player's window (another program, mpv): its pipe for DDownloader's messages, and DDownloader's own
 //! icon on its title bar and taskbar button.
 
 use super::*;
@@ -33,7 +33,7 @@ unsafe extern "system" fn visible_cb(hwnd: HWND, lparam: LPARAM) -> windows_sys:
     1
 }
 
-/// Give the player's window (process `pid`) DDM's icon, drawn for its title bar and taskbar button
+/// Give the player's window (process `pid`) DDownloader's icon, drawn for its title bar and taskbar button
 /// at its display's scale: it is "DDownloader Player", not another program. False while it has no
 /// window yet (the caller tries again).
 pub fn brand_player_window(pid: u32) -> bool {
@@ -50,7 +50,7 @@ pub fn brand_player_window(pid: u32) -> bool {
         return false;
     }
     let (small, big) = window_icons(v.found);
-    // SAFETY: icons DDM keeps for its life (`window_icon`), sent to a window that may belong to a
+    // SAFETY: icons DDownloader keeps for its life (`window_icon`), sent to a window that may belong to a
     // busy process: never waited on for long.
     unsafe {
         let mut out = 0usize;

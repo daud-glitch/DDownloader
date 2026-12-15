@@ -1,8 +1,8 @@
 //! The remote control's certificates.
 //!
-//! DDM is its own small certificate authority, made once on this computer and good only for
+//! DDownloader is its own small certificate authority, made once on this computer and good only for
 //! local network names (`remote/ca.der`): a phone may install it (the page offers it), and then
-//! trusts DDM's page as it trusts any site: no warning, and the page can be installed as an app
+//! trusts DDownloader's page as it trusts any site: no warning, and the page can be installed as an app
 //! that the phone's share sheet sends links to. The authority's own key is thrown away as soon
 //! as it has signed the issuer under it (`remote/issuer.der`, its key `issuer-key.der`, readable
 //! by the user only), whose name constraints (private addresses, `localhost`, this computer's
@@ -10,9 +10,9 @@
 //! checks: whoever took that key could vouch for no web site, only for local names.
 //!
 //! The server's certificate (`remote/cert.der`, `key.der`) is signed by the issuer for the
-//! addresses DDM listens on, and made again when they change, or 30 days before its 800 days
+//! addresses DDownloader listens on, and made again when they change, or 30 days before its 800 days
 //! run out (under the limit Apple's systems accept). Its fingerprint, shown in Options, is how a
-//! device that hasn't installed the authority can tell it talks to this DDM when its browser
+//! device that hasn't installed the authority can tell it talks to this DDownloader when its browser
 //! warns.
 
 use std::net::IpAddr;
@@ -33,7 +33,7 @@ pub struct Identity {
     pub config: Arc<rustls::ServerConfig>,
     /// SHA-256 of the server's certificate, as `AB:CD:…` (what browsers show).
     pub fingerprint: String,
-    /// The authority's certificate (DER), what a phone installs to trust DDM.
+    /// The authority's certificate (DER), what a phone installs to trust DDownloader.
     pub ca: Vec<u8>,
 }
 

@@ -39,7 +39,7 @@ pub fn same(a: &[u8], b: &[u8]) -> bool {
     aws_lc_rs::constant_time::verify_slices_are_equal(a, b).is_ok()
 }
 
-/// The token DDM `from` sends with its requests to DDM `to`, both ids, under their pair's
+/// The token DDownloader `from` sends with its requests to DDownloader `to`, both ids, under their pair's
 /// `key`: one for each direction, so one side's can't be played back as the other's.
 pub fn token(key: &[u8], from: &str, to: &str) -> String {
     hex::encode(mac(
@@ -48,14 +48,14 @@ pub fn token(key: &[u8], from: &str, to: &str) -> String {
     ))
 }
 
-/// The `Authorization` header DDM `from` sends to `to`.
+/// The `Authorization` header DDownloader `from` sends to `to`.
 pub fn authorization(key: &[u8], from: &str, to: &str) -> String {
-    format!("DDM-Peer {from} {}", token(key, from, to))
+    format!("DDownloader-Peer {from} {}", token(key, from, to))
 }
 
-/// An `Authorization` header's sender and token (`DDM-Peer <id> <token>`).
+/// An `Authorization` header's sender and token (`DDownloader-Peer <id> <token>`).
 pub fn parse_authorization(header: &str) -> Option<(&str, &str)> {
-    let rest = header.trim().strip_prefix("DDM-Peer ")?;
+    let rest = header.trim().strip_prefix("DDownloader-Peer ")?;
     let (id, token) = rest.trim().split_once(' ')?;
     let ok = |s: &str| !s.is_empty() && s.len() <= 128 && s.bytes().all(|b| b.is_ascii_hexdigit());
     (ok(id) && ok(token.trim())).then(|| (id, token.trim()))
@@ -76,8 +76,8 @@ mod tests {
         let h = authorization(&k, "aa", "bb");
         assert_eq!(parse_authorization(&h), Some(("aa", ab.as_str())));
         assert_eq!(parse_authorization("Bearer x"), None);
-        assert_eq!(parse_authorization("DDM-Peer aa"), None);
-        assert_eq!(parse_authorization("DDM-Peer a;a 00"), None);
+        assert_eq!(parse_authorization("DDownloader-Peer aa"), None);
+        assert_eq!(parse_authorization("DDownloader-Peer a;a 00"), None);
     }
 
     #[test]

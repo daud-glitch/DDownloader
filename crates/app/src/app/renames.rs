@@ -172,7 +172,7 @@ impl App {
 
     /// Download `id`'s deferred rename, done beside the window (`deferred_rename_beside`), as it
     /// came back. `notify_ui`: a failure is told in a window, and the archive offered for
-    /// extraction (not as DDM exits).
+    /// extraction (not as DDownloader exits).
     pub(super) fn apply_deferred_renamed(
         &mut self,
         id: u64,
@@ -280,7 +280,7 @@ impl App {
             Err(hold) => {
                 drop(hold);
                 // Keep `item.rename_on_complete` persisted in `downloads.json` while waiting
-                // for `torrent_host` so quitting DDM before it starts does not lose it.
+                // for `torrent_host` so quitting DDownloader before it starts does not lose it.
                 if !self.deferred_torrent_queue.contains(&id) {
                     self.deferred_torrent_queue.push(id);
                 }

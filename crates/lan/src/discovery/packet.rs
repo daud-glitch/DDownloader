@@ -1,23 +1,23 @@
 //! Discovery's packets (pure, tested without a network). One line of text each:
 //!
-//! - `DDM-LAN/2 hello <port> <minute> <nonce> <tag>...`: a DDM asks who of its paired DDMs is
+//! - `DDownloader-LAN/2 hello <port> <minute> <nonce> <tag>...`: a DDownloader asks who of its paired DDownloader apps is
 //!   there; `reply` the same, answering one. Each tag is the first 8 bytes of HMAC-SHA-256 under
-//!   one pair's key of the nonce, the port and the minute: only that pair's other DDM can tell it,
+//!   one pair's key of the nonce, the port and the minute: only that pair's other DDownloader can tell it,
 //!   and to anyone else the packet is random bytes, a port and the time (a new nonce each time,
 //!   the tags padded with random ones to a multiple of `PAD`, so neither the computer nor how many
-//!   DDMs it is paired with can be told). A hello is judged (`judge`) by its tags first (one that
+//!   DDownloader apps it is paired with can be told). A hello is judged (`judge`) by its tags first (one that
 //!   isn't from a pair leaves no trace), then taken within `FRESH` minutes of this clock and once
-//!   (`Seen`); what it says of an address is believed only once that DDM answered there
-//!   (`Inner::announced`), and one from a pair at a time too far off makes this DDM ask that
-//!   DDM its time (`Inner::off_time`).
-//! - `DDM-LAN/2 pair <port> <id> <name>`: a DDM whose Pair window is open, by its computer's name
+//!   (`Seen`); what it says of an address is believed only once that DDownloader answered there
+//!   (`Inner::announced`), and one from a pair at a time too far off makes this DDownloader ask that
+//!   DDownloader its time (`Inner::off_time`).
+//! - `DDownloader-LAN/2 pair <port> <id> <name>`: a DDownloader whose Pair window is open, by its computer's name
 //!   (only then, as the person asked for).
 
 use std::collections::VecDeque;
 
 use crate::keys::mac;
 
-/// The UDP port DDMs announce themselves on (beside the remote control's TCP 8463).
+/// The UDP port DDownloader apps announce themselves on (beside the remote control's TCP 8463).
 pub const PORT: u16 = 8464;
 
 /// The most tags in one packet.
@@ -32,7 +32,7 @@ pub const MOST_BYTES: usize = 1400;
 /// How many minutes apart a hello and its receiver's clock may be.
 pub const FRESH: u64 = 5;
 
-const MAGIC: &str = "DDM-LAN/2";
+const MAGIC: &str = "DDownloader-LAN/2";
 
 /// A packet read.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -183,7 +183,7 @@ pub enum Verdict {
     /// From these pairs (indexes into the keys), fresh and new: taken.
     Taken(Vec<usize>),
     /// From these pairs, but sent at a time more than `FRESH` minutes from this clock's (that
-    /// DDM's clock is off, or it was played back later).
+    /// DDownloader's clock is off, or it was played back later).
     OffTime(Vec<usize>),
 }
 
@@ -353,12 +353,12 @@ mod tests {
         for bad in [
             &b""[..],
             b"M-SEARCH * HTTP/1.1",
-            b"DDM-LAN/2 hello 0 1 0909090909090909",
-            b"DDM-LAN/2 hello 8463 1 09",
-            b"DDM-LAN/2 hello 8463 x 0909090909090909",
-            b"DDM-LAN/2 hello 8463 1 0909090909090909 zz",
-            b"DDM-LAN/2 pair 8463 short 41",
-            b"DDM-LAN/1 hello 8463 0909090909090909",
+            b"DDownloader-LAN/2 hello 0 1 0909090909090909",
+            b"DDownloader-LAN/2 hello 8463 1 09",
+            b"DDownloader-LAN/2 hello 8463 x 0909090909090909",
+            b"DDownloader-LAN/2 hello 8463 1 0909090909090909 zz",
+            b"DDownloader-LAN/2 pair 8463 short 41",
+            b"DDownloader-LAN/1 hello 8463 0909090909090909",
         ] {
             assert_eq!(parse(bad), None, "{:?}", String::from_utf8_lossy(bad));
         }

@@ -97,7 +97,7 @@ impl Choice {
     /// resolution (merged or not), `audio` for the sound as the site has it, `mp3-<kbps>` (`0`:
     /// its best variable bitrate), `opus`, `flac`; none for a format offered by its ID (a plain
     /// file, a stream's variant by bitrate). The browser's quality menu matches the list it reads
-    /// from the page itself with DDM's by it, row for row.
+    /// from the page itself with DDownloader's by it, row for row.
     pub fn key(&self) -> Option<String> {
         let s = self.selector.as_str();
         let height = s

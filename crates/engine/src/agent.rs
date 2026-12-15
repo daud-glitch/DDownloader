@@ -1,8 +1,8 @@
-//! The User-Agent DDM sends for the links it is given by hand (#668): the one the default browser
+//! The User-Agent DDownloader sends for the links it is given by hand (#668): the one the default browser
 //! of this computer sends today, at the version installed, so a site sees the browser its user
 //! has rather than a program or a browser from years ago. The app finds that browser once, off
 //! the interface's thread (win32.rs, unix.rs), and hands it here (`set_automatic`); until then,
-//! or when none is found, DDM speaks as a current Chrome on this system (`fallback`).
+//! or when none is found, DDownloader speaks as a current Chrome on this system (`fallback`).
 //!
 //! A User-Agent typed in Options, or the one a browser hands over with its download (the
 //! extension's), always wins over this one: the download's `Options::automatic_agent` says which.
@@ -10,19 +10,19 @@
 use std::sync::RwLock;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-/// DDM's User-Agent before #668: Internet Explorer 11's, as IDM 6.42 sends it (lab S1, D-007).
-/// Still asked with once when a site turns a browser's User-Agent away on DDM's connection
+/// DDownloader's User-Agent before #668: Internet Explorer 11's, as IDM 6.42 sends it (lab S1, D-007).
+/// Still asked with once when a site turns a browser's User-Agent away on DDownloader's connection
 /// (#372: a bot check that sees a browser's name on a connection that isn't a browser's lets
 /// this one through), and a setting saved with it means "automatic" (it was the default).
 pub const IE11_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 6.1; Trident/7.0; rv:11.0) like Gecko";
 
-/// DDM's own name, as its helpers ask with: what a download asks with when a server hangs up on
+/// DDownloader's own name, as its helpers ask with: what a download asks with when a server hangs up on
 /// a browser's User-Agent without answering (a check that a browser's name comes on a browser's
 /// TLS, as Hetzner's speed servers make: IE 11's is turned away the same way, a program's name
 /// is served).
 pub const OWN_USER_AGENT: &str = concat!("DDownloader/", env!("CARGO_PKG_VERSION"));
 
-/// A browser whose User-Agent DDM knows how to write.
+/// A browser whose User-Agent DDownloader knows how to write.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Browser {
     Chrome,
@@ -34,7 +34,7 @@ pub enum Browser {
     Chromium,
     Firefox,
     /// LibreWolf counts as Firefox does; Waterfox, Floorp and Zen count their own versions but
-    /// send Firefox's User-Agent (at the Firefox they are built on: DDM's estimate of today's).
+    /// send Firefox's User-Agent (at the Firefox they are built on: DDownloader's estimate of today's).
     FirefoxFork,
     Safari,
 }
@@ -57,7 +57,7 @@ impl Browser {
     /// The browser `name` is: an executable's file name without its extension (`msedge`), a
     /// `.desktop` file's ID (`com.google.Chrome.desktop`, `firefox_firefox.desktop`), a program
     /// (`google-chrome-stable`) or a macOS bundle ID (`com.brave.Browser`); case ignored. None
-    /// for anything else (an unknown browser: DDM then speaks as Chrome).
+    /// for anything else (an unknown browser: DDownloader then speaks as Chrome).
     pub fn named(name: &str) -> Option<Browser> {
         let n = name.to_ascii_lowercase();
         let has = |w: &str| n.contains(w);
@@ -135,7 +135,7 @@ pub fn this_arch() -> &'static str {
 pub struct Found {
     pub browser: Browser,
     /// Its version as installed ("157.0.8103.39", Brave's "157.1.99.55", Opera's "122.0.5643.24",
-    /// Firefox's "160.0", Safari's "26.1"); None when it couldn't be read (DDM's estimate then).
+    /// Firefox's "160.0", Safari's "26.1"); None when it couldn't be read (DDownloader's estimate then).
     pub version: Option<String>,
     /// Firefox built by Ubuntu (its snap) names Ubuntu in its platform: "X11; Ubuntu; Linux …".
     pub ubuntu: bool,
@@ -166,7 +166,7 @@ const FOUR_WEEKS: u64 = 28 * 24 * 3600;
 const A_YEAR: u64 = 365 * 24 * 3600;
 
 /// A browser's current stable major version at `now` (seconds since 1970), counted from one
-/// known release in its rhythm: what DDM says when it can't read the installed version. Never
+/// known release in its rhythm: what DDownloader says when it can't read the installed version. Never
 /// before the known one, never more than two years past it (a clock far off).
 fn estimate(known: (u32, u64), every: u64, now: u64) -> u32 {
     let steps = now.saturating_sub(known.1) / every;
@@ -199,8 +199,8 @@ fn safari_version(v: &str) -> String {
 }
 
 /// The User-Agent `found` sends on `os` (`arch`: this processor, `this_arch`), at `now` (seconds
-/// since 1970, for the versions DDM estimates): the reduced User-Agents browsers send today,
-/// whose minor version numbers are zeros. Nothing found, or a browser DDM doesn't know: a
+/// since 1970, for the versions DDownloader estimates): the reduced User-Agents browsers send today,
+/// whose minor version numbers are zeros. Nothing found, or a browser DDownloader doesn't know: a
 /// current Chrome's on this system.
 pub fn user_agent(found: Option<&Found>, os: Os, arch: &str, now: u64) -> String {
     let browser = found.map_or(Browser::Chrome, |f| f.browser);
@@ -263,14 +263,14 @@ fn now() -> u64 {
 /// looked for yet.
 static AUTOMATIC: RwLock<Option<(Option<String>, String)>> = RwLock::new(None);
 
-/// The default browser the app found (None: none, or one DDM doesn't know): from now on the
+/// The default browser the app found (None: none, or one DDownloader doesn't know): from now on the
 /// automatic User-Agent is the one it sends.
 pub fn set_automatic(found: Option<Found>) {
     let agent = user_agent(found.as_ref(), Os::this(), this_arch(), now());
     *AUTOMATIC.write().unwrap() = Some((found.map(|f| f.label()), agent));
 }
 
-/// The User-Agent DDM sends for a link given by hand when the user set none: the default
+/// The User-Agent DDownloader sends for a link given by hand when the user set none: the default
 /// browser's (`set_automatic`), else a current Chrome's on this system (`fallback`).
 pub fn automatic() -> String {
     match &*AUTOMATIC.read().unwrap() {

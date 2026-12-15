@@ -38,14 +38,14 @@ pub(super) fn js_runtime(dirs: &[PathBuf], home: Option<&Path>) -> Option<(&'sta
 /// The folders of `path` (a PATH value) a helper can walk, in their order (#508): yt-dlp looks
 /// through the PATH folders, and one Windows refused to open ("[WinError 448] The path cannot be
 /// traversed because it contains an untrusted mount point": a junction Redirection Guard
-/// doesn't trust) ended the look-up. A folder DDM can't open (gone, refused, not a folder) is
+/// doesn't trust) ended the look-up. A folder DDownloader can't open (gone, refused, not a folder) is
 /// left out; one reached through a junction or link is given as the folder it leads to, so the
 /// helper crosses no mount point on its way, even when Windows holds the helper to stricter
-/// rules than DDM. Every other folder stays as it was written.
+/// rules than DDownloader. Every other folder stays as it was written.
 ///
 /// On Linux and macOS the package managers' folders follow, when the PATH lacks them (#659): a
 /// helper found there ([`crate::system`]) looks there for its own tools too (yt-dlp for Deno
-/// and ffmpeg), even when DDM was opened from Finder, whose PATH has no Homebrew.
+/// and ffmpeg), even when DDownloader was opened from Finder, whose PATH has no Homebrew.
 pub(super) fn usable_dirs(path: &std::ffi::OsStr) -> Vec<PathBuf> {
     #[allow(unused_mut)]
     let mut dirs: Vec<PathBuf> = std::env::split_paths(path)
@@ -106,7 +106,7 @@ pub(super) fn child_path(path: &std::ffi::OsStr) -> Option<std::ffi::OsString> {
     std::env::join_paths(usable_dirs(path)).ok()
 }
 
-/// Give `cmd` the PATH of [`child_path`]: of the one it was given, else of DDM's own. Every
+/// Give `cmd` the PATH of [`child_path`]: of the one it was given, else of DDownloader's own. Every
 /// helper starts here ([`spawn`]), and ffmpeg, started by yt-dlp, inherits it.
 pub(super) fn with_usable_path(cmd: &mut Command) {
     let is_path = |k: &std::ffi::OsStr| {

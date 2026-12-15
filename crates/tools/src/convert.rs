@@ -1,4 +1,4 @@
-//! Converting a finished video or sound file with ffmpeg (DDM's own copy, the person's, or the
+//! Converting a finished video or sound file with ffmpeg (DDownloader's own copy, the person's, or the
 //! system's: [`crate::ffmpeg::installed`]): to MP3, to M4A, to an MP4 any phone plays (H.264 and
 //! AAC, at most 1920 pixels a side), or to a smaller video (720p).
 //!

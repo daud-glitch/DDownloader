@@ -100,7 +100,7 @@ pub(super) fn unique_ids(formats: &[Fmt]) -> Vec<String> {
 
 /// Whether the choices made of `formats` (`resolve::choices`, which keeps the last of the
 /// formats equal in size) come out the same in any order: formats tied for a height's place, or
-/// for the sound's, must make the same line (frame rate shown, sound or not, type). DDM's order
+/// for the sound's, must make the same line (frame rate shown, sound or not, type). DDownloader's order
 /// ([`worse_first`]) is yt-dlp's for every stream of the corpus, but isn't proven equal: where
 /// it would decide something, the stream is left to yt-dlp.
 pub(super) fn ties_are_harmless(formats: &[Format]) -> bool {

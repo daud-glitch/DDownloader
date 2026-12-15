@@ -160,7 +160,7 @@ fn choices_with_and_without_merging() {
     ];
     assert_eq!(keys, want.map(|k| Some(k.to_owned())));
     assert_eq!(plain[0].key().as_deref(), Some("v360"));
-    // A format by its ID, or a selector DDM never makes: nothing to match.
+    // A format by its ID, or a selector DDownloader never makes: nothing to match.
     let by = |selector: &str| Choice {
         label: String::new(),
         selector: selector.into(),

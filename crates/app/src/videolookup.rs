@@ -1,11 +1,11 @@
-//! The browser's quality menu over a video (the extension's button, crates/nmhost): DDM looks
+//! The browser's quality menu over a video (the extension's button, crates/nmhost): DDownloader looks
 //! the video up with yt-dlp on a thread of its own and answers at once with a token
 //! (`video_lookup`); the browser asks how it goes (`video_poll`) and sends the choice made there
-//! (`video_pick`), a place in the list DDM offered, which DDM downloads with its own selector for
+//! (`video_pick`), a place in the list DDownloader offered, which DDownloader downloads with its own selector for
 //! it and the look-up's own browser context.
 //!
 //! Faster than a look-up and a download each running yt-dlp on the page:
-//! - an HLS stream's playlist DDM can read exactly as yt-dlp would is read by DDM itself
+//! - an HLS stream's playlist DDownloader can read exactly as yt-dlp would is read by DDownloader itself
 //!   (`mdm_tools::manifest`), and its qualities offered a second and more sooner; yt-dlp looks
 //!   it up at the same time, for the download;
 //! - yt-dlp's look-up is kept as it answered (`InfoSlot`), and the download chosen from it
@@ -18,8 +18,8 @@
 //!   stopped when its page is left (`video_cancel`, [`Lookups::cancel`]) while nothing else
 //!   holds it and it has found nothing yet;
 //! - each answer says whether merged qualities are offered (`merge`) and what each choice is
-//!   (`key`), so the menu can show the qualities it reads from the page itself at once, as DDM
-//!   will offer them, and put DDM's in their place row for row when they come.
+//!   (`key`), so the menu can show the qualities it reads from the page itself at once, as DDownloader
+//!   will offer them, and put DDownloader's in their place row for row when they come.
 //!
 //! Nothing else is shared between look-ups (a private window's never meets another's, a failure
 //! is never reused), and none is kept past 10 minutes.
@@ -56,7 +56,7 @@ pub enum Found {
     Looking,
     /// A video, with the choices offered for it (none: nothing this can download).
     Video(Video, Vec<Choice>),
-    /// A list of videos (a playlist, a channel): chosen from in DDM's window.
+    /// A list of videos (a playlist, a channel): chosen from in DDownloader's window.
     List,
     /// yt-dlp's error.
     Failed(String),
@@ -483,7 +483,7 @@ fn title_of<'a>(v: &'a Video, address: &str, context: &'a mdm_ipc::Command) -> &
     crate::videodlg::page_title(context, v, address).unwrap_or(&v.title)
 }
 
-/// The answer for look-up `token` as it stands: the choices labelled in DDM's language, an
+/// The answer for look-up `token` as it stands: the choices labelled in DDownloader's language, an
 /// error in its words (as the Download video window says them).
 fn answer(token: &str, s: &Search) -> VideoLookupAnswer {
     match &*lock(&s.found) {
@@ -556,12 +556,12 @@ impl Drop for Ended {
 /// gave it.
 type Kept = (Result<Looked, String>, Option<mdm_tools::proc::LookedUp>);
 
-/// A look-up's two readings at once, the first answer taking the menu: DDM's own of a stream's
+/// A look-up's two readings at once, the first answer taking the menu: DDownloader's own of a stream's
 /// playlists (`fast`, on the runtime `rt`, 5 s at most; preferred, and much the quicker), and
 /// yt-dlp's (`slow`, on this thread), started at once whatever the other does (a slow playlist
 /// server never holds it up) and kept for the download either way (`info`). An answer once
 /// written stays (the browser may be showing its choices, and picks by place in them); a
-/// failure of yt-dlp's waits for DDM's reading, which may still bring the video.
+/// failure of yt-dlp's waits for DDownloader's reading, which may still bring the video.
 fn settle(
     found: &Shared,
     info: &InfoSlot,
@@ -596,7 +596,7 @@ fn settle(
 /// Run `job` with yt-dlp `exe` on a thread of its own, as the Download video window looks a
 /// video up (`rt`: a plain file's size from its server, and an HLS stream's playlists): its
 /// state written when yt-dlp answers (within its 90 s, twice that without the cookies), or
-/// sooner when DDM reads the stream itself ([`settle`]), its place given back as the thread
+/// sooner when DDownloader reads the stream itself ([`settle`]), its place given back as the thread
 /// ends. A look-up forgotten meanwhile (10 minutes, or 20 newer ones) ends all the same, with
 /// nothing to read it.
 pub fn run(job: Job, exe: PathBuf, rt: tokio::runtime::Handle) -> std::io::Result<()> {
@@ -619,7 +619,7 @@ pub fn run(job: Job, exe: PathBuf, rt: tokio::runtime::Handle) -> std::io::Resul
                 info: info.clone(),
             };
             let began = Instant::now();
-            // A stream's playlist DDM reads exactly as yt-dlp would (as Options' proxy and the
+            // A stream's playlist DDownloader reads exactly as yt-dlp would (as Options' proxy and the
             // browser's request for it); none for anything else.
             let fast = {
                 let (address, browser) = (address.clone(), browser.clone());
@@ -627,7 +627,7 @@ pub fn run(job: Job, exe: PathBuf, rt: tokio::runtime::Handle) -> std::io::Resul
                 async move { mdm_tools::manifest::fetch(&address, &browser, &opts).await }
             };
             // yt-dlp's look-up all the same (the click asked for the video): kept for the
-            // download, and the menu's answer when DDM can't read the stream.
+            // download, and the menu's answer when DDownloader can't read the stream.
             settle(&found, &info, merge, &rt, fast, || {
                 crate::videodlg::look_up_kept(&exe, &address, &browser, &rt, Some(&stop))
             });

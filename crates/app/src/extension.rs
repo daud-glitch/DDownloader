@@ -289,7 +289,7 @@ impl Extension {
             let fix = winui::button(
                 ui,
                 r(o, fix_x, y - 4.0, fix_w, 25.0),
-                // i18n: button in the browser extension's window: register DDM's helper with the browsers
+                // i18n: button in the browser extension's window: register DDownloader's helper with the browsers
                 "Set it up",
                 ButtonKind::Accent,
                 false,
@@ -337,7 +337,7 @@ impl Extension {
             crate::help::open_page(mdm_ipc::extension::GUIDE_DOC);
         }
         // As wide as their labels in this language (#192), Don't ask again only while no
-        // extension has reached DDM.
+        // extension has reached DDownloader.
         let row: Vec<(&str, f32)> = if self.connected {
             vec![("Close", 90.0)]
         } else {
@@ -519,7 +519,7 @@ pub enum Registration {
     Ready,
     /// A browser's folder (or the registry) has no manifest.
     Missing,
-    /// No browser DDM knows was found to register with (Linux and macOS find them by their
+    /// No browser DDownloader knows was found to register with (Linux and macOS find them by their
     /// folders; Windows registers for every browser at once).
     #[cfg_attr(windows, allow(dead_code))]
     NoBrowser,
@@ -541,7 +541,7 @@ pub fn registered() -> bool {
     registration() == Registration::Ready
 }
 
-/// Why the last registration failed, in the system's words (Linux and macOS, where DDM
+/// Why the last registration failed, in the system's words (Linux and macOS, where DDownloader
 /// registers itself at each start).
 fn register_error() -> Option<String> {
     #[cfg(windows)]
@@ -619,7 +619,7 @@ pub fn checks(settings: &crate::settings::Settings) -> Vec<Check> {
         check(
             settings.advanced_integration,
             // i18n: a check of Test browser integration: Options → General → Take downloads from web browsers is ticked
-            "DDM takes downloads from web browsers",
+            "DDownloader takes downloads from web browsers",
             Some("options"),
         ),
         check(
@@ -633,14 +633,14 @@ pub fn checks(settings: &crate::settings::Settings) -> Vec<Check> {
     out.push(match &registration {
         Registration::Ready | Registration::Missing => check(
             registration == Registration::Ready,
-            // i18n: a check of Test browser integration: the browsers find DDM's helper program
+            // i18n: a check of Test browser integration: the browsers find DDownloader's helper program
             "The browsers can find DDownloader",
             Some("not-installed"),
         ),
         Registration::NoBrowser => check(
             false,
-            // i18n: a check of Test browser integration (Linux, macOS): DDM found no browser it can connect to (one installed as a Flatpak isn't found)
-            "No browser DDM can connect to was found",
+            // i18n: a check of Test browser integration (Linux, macOS): DDownloader found no browser it can connect to (one installed as a Flatpak isn't found)
+            "No browser DDownloader can connect to was found",
             Some("not-installed"),
         ),
         Registration::HelperMissing(path) => {
@@ -673,7 +673,7 @@ pub fn checks(settings: &crate::settings::Settings) -> Vec<Check> {
             offer: true,
             ..check(
                 false,
-                // i18n: a check of Test browser integration: no browser's extension has reached DDM
+                // i18n: a check of Test browser integration: no browser's extension has reached DDownloader
                 "No browser's extension has connected yet",
                 None,
             )
@@ -690,9 +690,9 @@ pub fn checks(settings: &crate::settings::Settings) -> Vec<Check> {
     out
 }
 
-/// A copy of the extension that reached DDM, in words: its browser, its version, and which copy
+/// A copy of the extension that reached DDownloader, in words: its browser, its version, and which copy
 /// it is when that matters (a Chromium browser can have the Chrome Web Store's and the one loaded
-/// from DDM's folder, and should keep one: the extension says so itself).
+/// from DDownloader's folder, and should keep one: the extension says so itself).
 fn seen_text(s: &mdm_ipc::extension::Seen) -> String {
     let name = if s.browser.is_empty() {
         crate::i18n::t("Your browser").to_owned()
@@ -707,9 +707,9 @@ fn seen_text(s: &mdm_ipc::extension::Seen) -> String {
         (false, "store") => {
             crate::i18n::t("{browser}: the extension {version} from the Chrome Web Store connected")
         }
-        // i18n: a check of Test browser integration: {browser} is a browser's name, {version} the extension's version number; this copy was loaded by hand from DDM's own folder (Load unpacked)
+        // i18n: a check of Test browser integration: {browser} is a browser's name, {version} the extension's version number; this copy was loaded by hand from DDownloader's own folder (Load unpacked)
         (false, "unpacked") => {
-            crate::i18n::t("{browser}: the extension {version} loaded from DDM's folder connected")
+            crate::i18n::t("{browser}: the extension {version} loaded from DDownloader's folder connected")
         }
         // i18n: a check of Test browser integration: {browser} is a browser's name, {version} the extension's version number
         (false, _) => crate::i18n::t("{browser}: the extension {version} connected"),

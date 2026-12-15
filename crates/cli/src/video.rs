@@ -1,5 +1,5 @@
 //! `video-info` and `video-get`: a page's video looked up and downloaded with yt-dlp, its streams by
-//! DDM's engine (#769), its subtitles (#68).
+//! DDownloader's engine (#769), its subtitles (#68).
 
 use super::*;
 
@@ -88,7 +88,7 @@ pub(super) struct VideoGet {
     /// Put the subtitles into the video file instead of beside it (needs ffmpeg; MP4/MKV).
     #[arg(long)]
     embed_subs: bool,
-    /// Connections per stream (1 to 128), as `get`'s: DDM's engine downloads the streams
+    /// Connections per stream (1 to 128), as `get`'s: DDownloader's engine downloads the streams
     /// yt-dlp finds (#769), one in pieces (HLS, DASH) this many pieces at once.
     #[arg(short, long, default_value_t = Options::default().max_connections,
           value_parser = clap::value_parser!(u32).range(1..=MAX_CONNECTIONS_UNLOCKED as i64))]
@@ -247,7 +247,7 @@ fn subs_arg(langs: &str, automatic: bool, embed: bool) -> mdm_tools::video::Subs
     }
 }
 
-/// DDM's engine for a video's streams and a gallery's files (#769): this many connections
+/// DDownloader's engine for a video's streams and a gallery's files (#769): this many connections
 /// each (a gallery's files share them), through `route`.
 pub(super) fn video_engine(
     connections: u32,

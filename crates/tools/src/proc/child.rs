@@ -10,7 +10,7 @@ const WARNINGS_KEPT: usize = 50;
 
 /// A job of its own for one helper and every process it starts (#61): on Windows `yt-dlp.exe`
 /// is a launcher whose child does the work, and ffmpeg runs under that child. Closing the job
-/// (`Spawned::kill`, or DDM ending in any way) ends them all; ending the launcher alone left the
+/// (`Spawned::kill`, or DDownloader ending in any way) ends them all; ending the launcher alone left the
 /// download running, holding its file and the bandwidth.
 #[cfg(windows)]
 fn new_job() -> Option<win32job::Job> {

@@ -1,7 +1,7 @@
-// Links shared to DDM from another app: the phone's share sheet opens /share with what was
+// Links shared to DDownloader from another app: the phone's share sheet opens /share with what was
 // shared (Android's installed app, from the manifest's share_target; an iPhone's shortcut opens
-// /share#<link>). DDM finds the link in it (/api/share). Shared while DDM can't be reached (away
-// from home, the computer asleep), it waits on the phone and goes once DDM answers. A video's
+// /share#<link>). DDownloader finds the link in it (/api/share). Shared while DDownloader can't be reached (away
+// from home, the computer asleep), it waits on the phone and goes once DDownloader answers. A video's
 // page asks for its quality, unless one was chosen for every video.
 'use strict';
 
@@ -48,9 +48,9 @@ function showShared(state, item, detail, byDefault) {
   card.hidden = false;
   card.dataset.state = state;
   $('shared-title').textContent = {
-    sending: T('Sending to DDM...'),
-    sent: T('Sent to DDM'),
-    waiting: T('Waiting for DDM'),
+    sending: T('Sending to DDownloader...'),
+    sent: T('Sent to DDownloader'),
+    waiting: T('Waiting for DDownloader'),
     failed: T('No link to send'),
   }[state];
   let link = item ? (item.url || item.text || item.title) : '';
@@ -64,7 +64,7 @@ $('shared-close').addEventListener('click', () => { $('shared').hidden = true; }
 $('shared-again').addEventListener('click', () => {
   store.drop(QUALITY);
   $('shared-again').hidden = true;
-  toast(T('DDM will ask for the quality of the next video.'));
+  toast(T('DDownloader will ask for the quality of the next video.'));
 });
 
 // Send `item`; `opts` the category and start chosen in Add.
@@ -81,25 +81,25 @@ async function sendShared(item, opts) {
     }
     // A video's page answers with the quality it is downloaded in.
     const label = j && j.quality ? (QUALITIES.find(([k]) => k === j.quality) || [, ''])[1] : '';
-    const note = label ? T(label) : (j && j.pending ? T('DDM is reading the torrent: it joins the list in a moment.') : '');
+    const note = label ? T(label) : (j && j.pending ? T('DDownloader is reading the torrent: it joins the list in a moment.') : '');
     showShared('sent', item, note, !!label && store.get(QUALITY) === j.quality);
     refresh();
     return true;
   } catch (e) {
-    if (e.code === 'no-link' || e.code === 'unsupported') { showShared('failed', item, T('DDM found no link in what was shared.')); return true; }
+    if (e.code === 'no-link' || e.code === 'unsupported') { showShared('failed', item, T('DDownloader found no link in what was shared.')); return true; }
     if (e.code === 'not-paired' || unreachable(e) || e.code === 'no-answer' || e.code === 'stopped') {
       const list = waiting();
       if (!list.some((x) => x.at === item.at)) list.push(item);
       keepWaiting(list);
-      showShared('waiting', item, T('It goes to DDM as soon as this phone is on the same network as the computer.'));
+      showShared('waiting', item, T('It goes to DDownloader as soon as this phone is on the same network as the computer.'));
       return false;
     }
-    showShared('failed', item, T('DDM could not add it.'));
+    showShared('failed', item, T('DDownloader could not add it.'));
     return true;
   }
 }
 
-// The links waiting on the phone, sent in turn while DDM answers.
+// The links waiting on the phone, sent in turn while DDownloader answers.
 let flushing = false;
 async function sendWaiting() {
   if (flushing || !token) return;

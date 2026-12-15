@@ -3,7 +3,7 @@
 //! ([`Icon::gradient`]) so that no two neighbouring buttons share a hue. IDM's own images and
 //! palette are never used (D-001).
 //!
-//! View → Toolbar → 3D style draws the toolbar's buttons with DDM's own glossy pictures instead
+//! View → Toolbar → 3D style draws the toolbar's buttons with DDownloader's own glossy pictures instead
 //! (assets/icons/toolbar3d, drawn by tools/icon/toolbar_3d.py), at the size each is shown at.
 
 use std::sync::atomic::{AtomicU8, Ordering};
@@ -37,7 +37,7 @@ impl ToolbarIcons {
     }
 }
 
-/// A settings file's style; one this DDM doesn't know (a later one's) reads as the default.
+/// A settings file's style; one this DDownloader doesn't know (a later one's) reads as the default.
 impl<'de> serde::Deserialize<'de> for ToolbarIcons {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         let saved = <serde_json::Value as serde::Deserialize>::deserialize(d)?;
@@ -152,7 +152,7 @@ pub enum Icon {
     StopQueue,
     /// Language (ours): the interface language, View → Language... Lucide "languages".
     Language,
-    /// Grabber (ours): the site grabber, Tasks → Run site grabber. DDM's own globe and arrow.
+    /// Grabber (ours): the site grabber, Tasks → Run site grabber. DDownloader's own globe and arrow.
     Grabber,
     /// Download complete's drag handle: drag the file out (IDM's hand-and-arrows grip). Windows
     /// only, as the handle is (dialogs.rs).
@@ -392,7 +392,7 @@ impl Icon {
     /// replace: the toolbar's. The 3D style's pictures go by it too. Grabber's (`tb-grabber`)
     /// is the 3D picture's only: it isn't one of the needs a set can fill yet
     /// (`themeicons::NEEDS`; none of the built-in sets draws it), so a theme with a set shows
-    /// DDM's own Grabber icon among its own.
+    /// DDownloader's own Grabber icon among its own.
     fn need(self) -> Option<&'static str> {
         Some(match self {
             Icon::AddUrl => "tb-add-url",
@@ -589,7 +589,7 @@ mod tests {
         }
     }
 
-    /// The style reads back from the settings file; an unknown one (a later DDM's) is Neon.
+    /// The style reads back from the settings file; an unknown one (a later DDownloader's) is Neon.
     #[test]
     fn the_style_reads_back_and_an_unknown_one_is_neon() {
         for style in [ToolbarIcons::Neon, ToolbarIcons::ThreeD, ToolbarIcons::Own] {

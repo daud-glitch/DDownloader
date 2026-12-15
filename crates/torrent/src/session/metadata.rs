@@ -13,14 +13,14 @@ pub(crate) const RETRY_CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 
 impl Torrents {
     /// The file list, without downloading. A magnet asks the swarm, for at most `wait`; how
-    /// that goes counts in `lookup`, if given, and DDM's log says how it ended.
+    /// that goes counts in `lookup`, if given, and DDownloader's log says how it ended.
     pub async fn metadata(
         &self,
         src: &Source,
         wait: Duration,
         lookup: Option<&Lookup>,
     ) -> Result<Meta, TorrentError> {
-        // Counted whether or not someone watches: DDM's log says how a magnet's lookup went.
+        // Counted whether or not someone watches: DDownloader's log says how a magnet's lookup went.
         let own = Lookup::default();
         let lookup = lookup.unwrap_or(&own);
         let t0 = std::time::Instant::now();
@@ -31,7 +31,7 @@ impl Torrents {
         }
         // A magnet link, or a .torrent's bytes.
         let add: Result<String, _> = match src {
-            // Only the trackers DDM may contact (#40, `trackers`).
+            // Only the trackers DDownloader may contact (#40, `trackers`).
             Source::Magnet(m) => {
                 let m = trackers::filter_magnet(m, self.proxied);
                 lookup

@@ -3,7 +3,7 @@
 //! OpenSubtitles account, and the subtitle files it wrote (a later pick may replace one of those,
 //! never a file of the person's own).
 //!
-//! The OpenSubtitles key and password live in the system's keychain as DDM's other sign-ins do
+//! The OpenSubtitles key and password live in the system's keychain as DDownloader's other sign-ins do
 //! (`crate::secrets`' store: Credential Manager, the Secret Service, the macOS keychain), under
 //! an account name of their own (`subtitles/<data folder's hash>/…`, which the settings' sweep of
 //! its own entries never touches; `--forget-sign-ins` removes them with the rest). Without a
@@ -69,7 +69,7 @@ impl Prefs {
         self.languages.truncate(LANGUAGES);
     }
 
-    /// DDM wrote `path`.
+    /// DDownloader wrote `path`.
     pub fn wrote(&mut self, path: &Path) {
         self.written.retain(|p| p != path);
         self.written.push(path.to_owned());
@@ -79,7 +79,7 @@ impl Prefs {
         }
     }
 
-    /// Whether DDM wrote `path` (it may be replaced).
+    /// Whether DDownloader wrote `path` (it may be replaced).
     pub fn ours(&self, path: &Path) -> bool {
         self.written.iter().any(|p| p == path)
     }
@@ -103,7 +103,7 @@ fn store() -> &'static dyn Store {
     }
 }
 
-/// The keychain's service: DDM's, or a test run's own (`MDM_KEYCHAIN_SERVICE=DDM-test-…`, as the
+/// The keychain's service: DDownloader's, or a test run's own (`MDM_KEYCHAIN_SERVICE=DDM-test-…`, as the
 /// settings take it).
 fn service() -> String {
     std::env::var("MDM_KEYCHAIN_SERVICE")
@@ -149,7 +149,7 @@ pub fn keep(name: &str, label: &str, secret: &str) -> String {
         });
         match kept {
             Ok(()) => return format!("{REF}{service}/{account}"),
-            Err(f) => tracing::warn!("subtitles: the key stays in DDM's own file ({f})"),
+            Err(f) => tracing::warn!("subtitles: the key stays in DDownloader's own file ({f})"),
         }
     }
     crate::settings::sealed::seal(secret)

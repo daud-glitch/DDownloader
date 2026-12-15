@@ -26,11 +26,11 @@ impl Drop for Remove {
 /// Whether `rest`, a file name after `<stem>.` (lower case), is one yt-dlp writes for a download
 /// saved as `<stem>.%(ext)s`: an unfinished run's (`<ext>.part`, `<ext>.ytdl`,
 /// `<ext>.part-Frag<N>[.part]`, each also for one stream of a merged choice as `f<id>.<ext>…`,
-/// that stream once whole, `f<id>.<ext>`, and a merge's `temp.<ext>`; DDM's engine's part file
+/// that stream once whole, `f<id>.<ext>`, and a merge's `temp.<ext>`; DDownloader's engine's part file
 /// and resume state for such a stream, `f<id>.<ext>.ddm.part` and `.ddm.json`, #769, also under
 /// their former names, `.mdm.part` and `.mdm.json`); with `outputs`, also the finished file
 /// (`<ext>`) and its subtitles (`<language>.<srt|vtt…>`). Nothing else: another download's files
-/// (DDM's own `.ddm.part`), a file merely named alike.
+/// (DDownloader's own `.ddm.part`), a file merely named alike.
 pub(super) fn yt_dlp_leftover(rest: &str, outputs: bool) -> bool {
     let media = |s: &str| MEDIA.contains(&s);
     let word = |s: &str| {
@@ -96,7 +96,7 @@ pub fn own_files(dir: &Path, stem: &str, outputs: bool) -> Vec<PathBuf> {
         .collect()
 }
 
-/// The pieces folders DDM's engine left in `dir` for a video saved as `<stem>.%(ext)s` (#769):
+/// The pieces folders DDownloader's engine left in `dir` for a video saved as `<stem>.%(ext)s` (#769):
 /// `<stem>.<ext>.ddm.pieces` or, for one stream of a merged choice, `<stem>.f<id>.<ext>.ddm.pieces`
 /// (also under the former `.mdm.pieces`), letter case aside. Any other folder is left alone.
 pub fn own_folders(dir: &Path, stem: &str) -> Vec<PathBuf> {

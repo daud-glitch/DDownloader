@@ -4,7 +4,7 @@
 const ext = globalThis.browser ?? globalThis.chrome;
 // See background/core.js: the site's extension page (English only), no /help/browser-help.
 const HELP = "https://www.ddownloader.tech/extension";
-// Support DDM: the maintainer's GitHub Sponsors page, a plain link in each page's footer (a new
+// Support DDownloader: the maintainer's GitHub Sponsors page, a plain link in each page's footer (a new
 // tab, opened only by a click).
 const SUPPORT = "https://www.ddownloader.tech";
 const t = (key, ...subs) => ext.i18n.getMessage(key, subs) || key;

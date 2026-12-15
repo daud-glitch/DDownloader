@@ -1,4 +1,4 @@
-//! What DDM downloaded, day by day and site by site, all of it and on metered connections
+//! What DDownloader downloaded, day by day and site by site, all of it and on metered connections
 //! (the data plan's caps count one or the other), with the downloads that wait for the network
 //! and those let through anyway: `network.json` in the data folder, written atomically
 //! (craft-atomic) on a thread of its own, as the statistics are.
@@ -225,7 +225,7 @@ impl Store {
             .queue(p, json);
     }
 
-    /// Written before DDM closes.
+    /// Written before DDownloader closes.
     pub fn flush(&mut self) {
         if self.dirty {
             self.save();

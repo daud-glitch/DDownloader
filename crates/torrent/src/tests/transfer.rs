@@ -347,7 +347,7 @@ async fn two_torrents_added_at_once_are_both_there() {
 }
 
 /// A torrent of many files with names in other scripts (German, Russian, Japanese, Arabic,
-/// an emoji): it pauses midway, picks up again in a new session (DDM restarted) from what
+/// an emoji): it pauses midway, picks up again in a new session (DDownloader restarted) from what
 /// it had, arrives whole under the same names, and removing it with its files deletes them.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn many_files_with_any_names_pause_restart_finish_and_go() {
@@ -410,7 +410,7 @@ async fn many_files_with_any_names_pause_restart_finish_and_go() {
     assert!(had < 600_000, "paused midway: {had}");
     leecher.stop().await;
 
-    // DDM again: the torrent is there, paused, with what it had; started, it finishes.
+    // DDownloader again: the torrent is there, paused, with what it had; started, it finishes.
     let leecher = Torrents::start(leecher_cfg).await.unwrap();
     assert!(leecher.has(&h), "kept for the next session");
     let deadline = std::time::Instant::now() + Duration::from_secs(20);

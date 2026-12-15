@@ -4,7 +4,7 @@
 //!
 //! - `links`: what a server's headers say (RFC 6249 duplicates, Metalinks, hashes)
 //! - `networks`: known mirror networks and their public lists, published hash files
-//! - `known`: the same file this DDM downloads from another address
+//! - `known`: the same file this DDownloader downloads from another address
 //! - `probe`: a quick look at a candidate (latency, a small range, the same bytes?)
 //! - `proof`: when another server's bytes may go into the file (pure rules)
 //! - `schedule`: which server a free connection asks, when one is too slow (pure rules)
@@ -12,12 +12,12 @@
 //! - `discover`: the above run together, in the background, for one download
 //! - `live`: what a running download's servers are doing, for its progress window
 //!
-//! More kinds of sources plug in as a [`Finder`] (`Options::finders`): another computer's DDM on
+//! More kinds of sources plug in as a [`Finder`] (`Options::finders`): another computer's DDownloader on
 //! the home network that has the file, say. A finder only names candidates; they are probed and
 //! proven like the others, and one marked `needs_hash` is used only when the file's hash or
-//! piece hashes are known. A candidate that holds only parts of the file (a DDM still
+//! piece hashes are known. A candidate that holds only parts of the file (a DDownloader still
 //! downloading it) says which ([`Have`]): it is probed there and asked only for those, the new
-//! ones as they come. A finder may name candidates later too ([`Finder::later`]: a DDM that
+//! ones as they come. A finder may name candidates later too ([`Finder::later`]: a DDownloader that
 //! starts the same file after this one).
 
 use std::future::Future;
@@ -56,7 +56,7 @@ pub struct FileFacts {
     /// The user's country (ISO 3166 two letters, upper case), when known: servers there first.
     pub country: Option<String>,
     /// The main server's validators for it, when it sent them (`ETag`, `Last-Modified`): a
-    /// finder whose sources know theirs (another DDM's download of it) matches them.
+    /// finder whose sources know theirs (another DDownloader's download of it) matches them.
     pub etag: Option<String>,
     pub modified: Option<String>,
 }
@@ -72,7 +72,7 @@ pub enum Origin {
     Described,
     /// A mirror network's public list (`networks`).
     Network,
-    /// The same file this DDM downloads from another address (`known`).
+    /// The same file this DDownloader downloads from another address (`known`).
     Elsewhere,
     /// Another kind of source, from a plugged-in [`Finder`].
     Peer,
@@ -110,11 +110,11 @@ pub struct Candidate {
     /// On the local network: asked directly, never through the proxy (which can't reach it).
     pub local: bool,
     /// The only certificate authorities (DER) its HTTPS certificate is trusted from, when there
-    /// are some (another DDM's own): not the system's, for its connections carry its own token.
+    /// are some (another DDownloader's own): not the system's, for its connections carry its own token.
     pub roots: Vec<Vec<u8>>,
     /// What it holds when it has only parts of the file (None: all of it).
     pub have: Option<Arc<dyn Have>>,
-    /// The hash its own copy has, when it says (another DDM's SHA-256 of its finished file):
+    /// The hash its own copy has, when it says (another DDownloader's SHA-256 of its finished file):
     /// not an authority's, so it proves nothing by itself; the finished file is checked against
     /// it too, and on a mismatch what this server sent comes again from the main server.
     pub vouched: Option<Hash>,
@@ -144,7 +144,7 @@ impl Candidate {
     }
 }
 
-/// What a source that holds only parts of the file has now (another DDM still downloading it):
+/// What a source that holds only parts of the file has now (another DDownloader still downloading it):
 /// asked again and again while it is used, so new parts are taken as they arrive.
 pub trait Have: Send + Sync + std::fmt::Debug {
     /// The ranges `[from, to)` it holds now, in order, merged; None once it holds the whole
@@ -172,7 +172,7 @@ pub struct Found {
 }
 
 /// Finds other servers with the same file. The built-in ones read the server's headers, a
-/// Metalink beside the file, mirror networks' lists and this DDM's other downloads; more plug in
+/// Metalink beside the file, mirror networks' lists and this DDownloader's other downloads; more plug in
 /// through `Options::finders`.
 ///
 /// A finder may report a hash or piece hashes only when they come from the file's own
@@ -183,7 +183,7 @@ pub trait Finder: Send + Sync + std::fmt::Debug {
     fn name(&self) -> &str;
     /// Candidates for `file`; it may take a few seconds (the download goes on meanwhile).
     fn find<'a>(&'a self, file: &'a FileFacts) -> Pin<Box<dyn Future<Output = Found> + Send + 'a>>;
-    /// Candidates that turn up while `file` downloads, after `find` (another DDM that starts
+    /// Candidates that turn up while `file` downloads, after `find` (another DDownloader that starts
     /// the same file later): each is probed and proven as it comes. The stream ends, or is
     /// dropped with the download. None: this finder names none later.
     fn later(&self, file: &FileFacts) -> Option<Later> {

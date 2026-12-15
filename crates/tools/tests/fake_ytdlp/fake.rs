@@ -205,7 +205,7 @@ pub(super) fn fake_ytdlp() -> ExitCode {
     }
     // #569: the format asked for, for the checks.
     std::fs::write(dir.join("format.txt"), &format).unwrap();
-    // #769: a choice whose streams DDM's engine downloaded: merged as yt-dlp merges them.
+    // #769: a choice whose streams DDownloader's engine downloaded: merged as yt-dlp merges them.
     if let Some(info) = after("--load-info-json")
         .and_then(|f| std::fs::read_to_string(f).ok())
         .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())

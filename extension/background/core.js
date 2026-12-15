@@ -9,17 +9,17 @@ const VERSION = ext.runtime.getManifest().version;
 // work" table answers the common failures. There is no /help/browser-help page on the site.
 const HELP = "https://www.ddownloader.tech/extension";
 const action = ext.action ?? ext.browserAction;
-// The extension's own page that says how things stand: what the toolbar button opens when DDM
+// The extension's own page that says how things stand: what the toolbar button opens when DDownloader
 // can't be reached, and its right-click menu's Help.
 const STATUS_PAGE = "install.html";
 // The toolbar button's two looks: in colour while it takes downloads, grey with an X while it
-// doesn't (off, DDM not reached, this copy standing aside). tools/icon/build_icon.py draws them.
+// doesn't (off, DDownloader not reached, this copy standing aside). tools/icon/build_icon.py draws them.
 const ICONS = {
   on: { 16: "icons/icon-16.png", 24: "icons/icon-24.png", 32: "icons/icon-32.png" },
   off: { 16: "icons/icon-off-16.png", 24: "icons/icon-off-24.png", 32: "icons/icon-off-32.png" },
 };
 // The copies of this extension a Chromium browser can have, the preferred first: the Chrome Web
-// Store's (it updates itself) and the one loaded unpacked from DDM's folder
+// Store's (it updates itself) and the one loaded unpacked from DDownloader's folder
 // (crates/ipc/src/extension.rs STORE_ID and UNPACKED_ID; a test keeps them the same). With both
 // in one browser, only the first acts; the other stands aside and says to remove it (`copyState`).
 const STORE_COPY = "plmckdlgphkcfkifahbkonbibfedckih";

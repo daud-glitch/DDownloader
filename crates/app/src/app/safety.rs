@@ -15,7 +15,7 @@ impl App {
         if i.status != Status::Complete {
             return;
         }
-        // A file DDM's engine downloaded: marked on its part file, looked at again now (videos,
+        // A file DDownloader's engine downloaded: marked on its part file, looked at again now (videos,
         // galleries and torrents are marked their own way, as their files are made).
         let plain = i.video.is_none() && i.torrent.is_none() && i.gallery.is_none();
         let referrer = i.context.referer.clone().or_else(|| i.page.clone());
@@ -99,7 +99,7 @@ impl App {
         }
     }
 
-    /// Once, at start: the warnings of the files saved with facts, the hashes DDM's exit cut
+    /// Once, at start: the warnings of the files saved with facts, the hashes DDownloader's exit cut
     /// short taken up again, and the lookups that hadn't been made.
     fn safety_resume(&mut self) {
         let mut again = Vec::new();
@@ -307,7 +307,7 @@ impl App {
                     if let Some(f) = item.safety.as_mut() {
                         f.trusted = true;
                     }
-                    // i18n: a download's log: its file was opened though DDM warned about it
+                    // i18n: a download's log: its file was opened though DDownloader warned about it
                     item.note(crate::i18n::t("Opened anyway after a safety warning").to_owned());
                 }
                 safety::gate_set(held.id, Vec::new());

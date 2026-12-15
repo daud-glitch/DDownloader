@@ -17,7 +17,7 @@ struct Speed {
 }
 
 /// The speed test (measured, not assumed): a series of two 2-minute episodes (MP4, 1.2 Mbit/s,
-/// its index at the end: the worst case) on a slow web seed (DDM's lab server: 200 ms before each
+/// its index at the end: the worst case) on a slow web seed (DDownloader's lab server: 200 ms before each
 /// answer; the session receiving 250 KB/s in all, 1.7 times the video's rate), streamed with none of the
 /// player's tuning (as a torrent downloads by default: rarest pieces first; the player's own
 /// defaults) and with all of it. Measured each time from a new session: the first frame; a seek to

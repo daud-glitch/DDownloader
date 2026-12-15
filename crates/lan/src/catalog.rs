@@ -1,5 +1,5 @@
-//! What this DDM offers its paired DDMs: the files in its own download list, nothing else (the
-//! app hands them over as the list changes), and how another DDM's question is matched to one of
+//! What this DDownloader offers its paired DDownloader apps: the files in its own download list, nothing else (the
+//! app hands them over as the list changes), and how another DDownloader's question is matched to one of
 //! them: the same size, and the same address (the one given or where it led, with the same
 //! `ETag` and `Last-Modified` when both know them), or the same SHA-256.
 
@@ -22,7 +22,7 @@ pub struct Entry {
     pub sha256: Option<String>,
 }
 
-/// Another DDM's question: the file it downloads.
+/// Another DDownloader's question: the file it downloads.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Ask {
     pub url: String,

@@ -134,7 +134,7 @@ fn the_library_plays_from_where_it_was_left() {
             .to_string(),
     )
     .unwrap();
-    // The player the app finds: this one, as if DDM had installed it.
+    // The player the app finds: this one, as if DDownloader had installed it.
     std::fs::write(
         data.join("tools").join("mpv").join("current.json"),
         serde_json::json!({ "version": format!("{major}.{minor}.0"), "exe": mpv }).to_string(),

@@ -2,15 +2,15 @@
 //! shortly before a queue's start time, and kept awake while that queue runs.
 //!
 //! The times are worked out here, the same on every system; the waking itself is the system's:
-//! - Windows: a waitable timer that resumes the computer (`win32::wake_at`), owned by DDM's
-//!   process, as the Scheduler's starts are (DDM has to be running, in the tray if need be).
+//! - Windows: a waitable timer that resumes the computer (`win32::wake_at`), owned by DDownloader's
+//!   process, as the Scheduler's starts are (DDownloader has to be running, in the tray if need be).
 //!   Windows' power options must allow wake timers; when they don't, the Scheduler says so.
 //! - Linux: the clock chip's wake alarm (`/sys/class/rtc/rtc0/wakealarm`), which only an
 //!   administrator may set unless they let users set it (the guide shows how). A systemd user
 //!   timer can't wake the system (`WakeSystem=` needs the system manager), nor can `rtcwake`
 //!   or a timer on an alarm clock without root or CAP_WAKE_ALARM.
 //! - macOS: `pmset schedule wake` and IOKit's scheduled power events need an administrator;
-//!   DDM never asks for one by itself, so the option says why.
+//!   DDownloader never asks for one by itself, so the option says why.
 //!
 //! While a queue with the option runs, the computer is kept from sleeping (Windows: a power
 //! request; Linux: logind's sleep and idle inhibitor; macOS: `caffeinate`), so a computer woken
@@ -27,7 +27,7 @@ use crate::queue::{Queue, Schedule};
 /// The computer is woken this long before the start, so the network is back by then.
 pub const LEAD: Duration = Duration::seconds(60);
 
-/// Whether this computer can be woken by DDM, and if not, why.
+/// Whether this computer can be woken by DDownloader, and if not, why.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Support {
     // macOS never can (see unix::wake_support).
@@ -308,8 +308,8 @@ impl Waker {
         self.refused = Some((std::time::Instant::now(), n + 1));
     }
 
-    /// Cancel the wake (DDM is quitting: Linux's alarm would outlive it). The computer may sleep
-    /// again: waited for at most a second (the system lets go of it when DDM ends anyway).
+    /// Cancel the wake (DDownloader is quitting: Linux's alarm would outlive it). The computer may sleep
+    /// again: waited for at most a second (the system lets go of it when DDownloader ends anyway).
     pub fn clear(&mut self) {
         self.wanted = None;
         if std::mem::take(&mut self.armed) {
@@ -464,7 +464,7 @@ impl Holder {
                 Ok(_) => {}
                 Err(_) => {
                     tracing::warn!(
-                        "wake: the system hasn't answered within {limit:?}; DDM's hold ends with it"
+                        "wake: the system hasn't answered within {limit:?}; DDownloader's hold ends with it"
                     );
                     return false;
                 }

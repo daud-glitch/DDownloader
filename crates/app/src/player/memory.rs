@@ -1,9 +1,9 @@
-//! What the DDownloader Player remembers between plays, in DDM's data folder (`player/`): where each
+//! What the DDownloader Player remembers between plays, in DDownloader's data folder (`player/`): where each
 //! file was left (a torrent's file by its hash and index, so a torrent that finished and plays
 //! from the disk goes on from the same place; any other file by its path), which files were
 //! played to their end (the Library's watched mark), and the volume. And the player's own
 //! settings folder (`player/config`): mpv reads only it, never the person's own mpv settings,
-//! and DDM writes its keys there.
+//! and DDownloader writes its keys there.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -218,7 +218,7 @@ fn trim<V>(map: &mut BTreeMap<String, V>, kept: usize, at: impl Fn(&V) -> i64) {
 /// The player's own keys, in its settings folder (mpv's input.conf syntax), over mpv's defaults:
 /// the wheel and the arrows up and down change the volume (as most players do), N and P go to the
 /// next and the previous file, K keeps a torrent watched without saving and D finds subtitles
-/// (MPC-HC's key; DDM hears both).
+/// (MPC-HC's key; DDownloader hears both).
 const INPUT_CONF: &str = "\
 # DDownloader Player's keys (written by DDownloader; changes are replaced).
 WHEEL_UP add volume 5
@@ -237,7 +237,7 @@ MBTN_LEFT_DBL cycle fullscreen
 ESC set fullscreen no
 ";
 
-/// The player's right-click menu (mpv 0.42 reads `menu.conf`, as DDM installs it; an older one goes on
+/// The player's right-click menu (mpv 0.42 reads `menu.conf`, as DDownloader installs it; an older one goes on
 /// without): the few commands people look for, in the interface's language, Find subtitles
 /// among them. Fields are separated by tabs; `&` marks a letter key, so a label's own is doubled.
 fn menu_conf() -> String {
@@ -299,7 +299,7 @@ fn menu_conf() -> String {
     s
 }
 
-/// The player's settings folder under `dir`, written as DDM wants it (each play: an older DDM's,
+/// The player's settings folder under `dir`, written as DDownloader wants it (each play: an older DDownloader's,
 /// or a hand-edited one, is put right; the menu in the interface's language).
 pub fn config_dir(dir: &Path) -> std::io::Result<PathBuf> {
     let config = dir.join("config");

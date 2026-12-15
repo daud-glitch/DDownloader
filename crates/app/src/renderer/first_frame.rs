@@ -1,10 +1,10 @@
-//! The first frame's clock: each main-window pass begun and done, DDM's own work (a dialog of
+//! The first frame's clock: each main-window pass begun and done, DDownloader's own work (a dialog of
 //! the system's, a file read) left out of the time to the first frame.
 
 use super::*;
 
 /// The start of every main-window pass: the system's API's device checked (see `gpu::poll`).
-/// The pass itself is DDM's own work, not the API's (see [`FirstFrameClock`]).
+/// The pass itself is DDownloader's own work, not the API's (see [`FirstFrameClock`]).
 pub fn frame_begin() {
     own_work_begin();
     #[cfg(gpu)]
@@ -40,16 +40,16 @@ pub fn frame_done(ctx: &egui::Context) {
 // ---- The first frame's clock ----------------------------------------------------------------
 
 /// How long a watched start has been the graphics API's to bring its first frame: the time from
-/// the start of [`run`] to the first frame, less DDM's own work meanwhile (making the app:
+/// the start of [`run`] to the first frame, less DDownloader's own work meanwhile (making the app:
 /// loading the list, the fonts, the icons; and its passes' logic and layout), which isn't the
 /// API's. A slow computer just after it starts can spend more than [`FIRST_FRAME_WITHIN`] there
-/// alone, and that was counted as Direct3D drawing no first frame: DDM started again with OpenGL
+/// alone, and that was counted as Direct3D drawing no first frame: DDownloader started again with OpenGL
 /// and kept it (#280).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(super) struct FirstFrameClock {
     /// Counted before the stretch now running.
     counted: std::time::Duration,
-    /// Since when it runs; None while DDM's own work pauses it.
+    /// Since when it runs; None while DDownloader's own work pauses it.
     since: Option<std::time::Instant>,
 }
 
@@ -61,14 +61,14 @@ impl FirstFrameClock {
         }
     }
 
-    /// DDM's own work begins: not counted.
+    /// DDownloader's own work begins: not counted.
     pub(super) fn pause(&mut self, now: std::time::Instant) {
         if let Some(since) = self.since.take() {
             self.counted += now.saturating_duration_since(since);
         }
     }
 
-    /// DDM's own work is done: the API's turn again.
+    /// DDownloader's own work is done: the API's turn again.
     pub(super) fn resume(&mut self, now: std::time::Instant) {
         self.since.get_or_insert(now);
     }
@@ -90,7 +90,7 @@ fn with_clock<R>(f: impl FnOnce(&mut FirstFrameClock, std::time::Instant) -> R) 
     c.as_mut().map(|c| f(c, now))
 }
 
-/// DDM's own work begins (the app being made, a pass's logic and layout): the first-frame clock
+/// DDownloader's own work begins (the app being made, a pass's logic and layout): the first-frame clock
 /// stops until [`own_work_end`].
 pub fn own_work_begin() {
     if !DRAWN.load(Ordering::Relaxed) {
@@ -98,7 +98,7 @@ pub fn own_work_begin() {
     }
 }
 
-/// DDM's own work is done: the first-frame clock runs again.
+/// DDownloader's own work is done: the first-frame clock runs again.
 pub fn own_work_end() {
     if !DRAWN.load(Ordering::Relaxed) {
         with_clock(|c, now| c.resume(now));

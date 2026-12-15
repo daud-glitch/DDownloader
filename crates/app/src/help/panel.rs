@@ -24,12 +24,12 @@ pub struct Updates {
     result: Option<Result<Found, CheckError>>,
     /// Update now: the release file on its way (crate::update).
     job: Option<crate::update::Job>,
-    /// What Update now came to, when it didn't close DDM.
+    /// What Update now came to, when it didn't close DDownloader.
     status: Option<UpdateStatus>,
     /// Update now pressed by a test (`/show update-now`, feature `test-update`).
     press: bool,
     /// The window was closed while the new version goes in place, which can't stop: it finishes
-    /// out of sight and DDM restarts, or the window comes back with what went wrong.
+    /// out of sight and DDownloader restarts, or the window comes back with what went wrong.
     hidden: bool,
     /// The download's speed.
     rate: crate::update::Rate,
@@ -122,7 +122,7 @@ impl Updates {
 
     /// `weekly`: the automatic check (its switch is here, under the answer). `running`: the
     /// downloads running now, which pause for the update and continue after the restart.
-    /// `Done(true)`: the update is going in place, DDM closes for it (and starts again).
+    /// `Done(true)`: the update is going in place, DDownloader closes for it (and starts again).
     pub fn show(
         &mut self,
         ctx: &egui::Context,
@@ -134,7 +134,7 @@ impl Updates {
             self.result = Some(r);
             self.slot = None;
         }
-        // The release file arrived (checked) and is in place (on the job's thread): DDM closes
+        // The release file arrived (checked) and is in place (on the job's thread): DDownloader closes
         // once the new copy (or the setup) has started.
         if let Some(res) = self.job.as_ref().and_then(crate::update::Job::result) {
             self.job = None;
@@ -249,7 +249,7 @@ impl Updates {
                     left + 22.0,
                     o.y + 26.0,
                     // i18n: Check for updates: headline when the check got no answer (the reason under it)
-                    crate::i18n::t("DDM couldn't check for updates"),
+                    crate::i18n::t("DDownloader couldn't check for updates"),
                     ink,
                 );
                 let words = e.words();
@@ -285,7 +285,7 @@ impl Updates {
             ui,
             o + vec2(12.0, bottom + 4.0),
             weekly,
-            // i18n: check box in the update window: look for a new version every time DDM starts
+            // i18n: check box in the update window: look for a new version every time DDownloader starts
             "Check for updates at every start",
             true,
             Some(o.x + first_at.0 - 8.0),
@@ -363,7 +363,7 @@ impl Updates {
         }
         let about = if managed {
             crate::i18n::fmt(
-                // i18n: Check for updates, under the new version's line, when DDM was installed by the Linux system's package manager (pacman, ...), which DDM can't update itself
+                // i18n: Check for updates, under the new version's line, when DDownloader was installed by the Linux system's package manager (pacman, ...), which DDownloader can't update itself
                 crate::i18n::t(
                     "You have version {version}, from your system's package manager: update it there.",
                 ),
@@ -510,8 +510,8 @@ impl Updates {
                 )
                 .to_owned(),
                 Phase::Replacing => crate::i18n::t(
-                    // i18n: Check for updates, under the update's progress once Cancel is greyed out: DDM closes and starts again by itself
-                    "Can't be cancelled now. DDM restarts when done.",
+                    // i18n: Check for updates, under the update's progress once Cancel is greyed out: DDownloader closes and starts again by itself
+                    "Can't be cancelled now. DDownloader restarts when done.",
                 )
                 .to_owned(),
             };
@@ -563,7 +563,7 @@ impl Updates {
             );
         } else if !managed && running > 0 && asset.is_some() {
             // What the person must know before Update now: their running downloads.
-            // i18n: Check for updates, under the notes: the downloads running now, which Update now pauses and DDM resumes after restarting; {n} how many
+            // i18n: Check for updates, under the notes: the downloads running now, which Update now pauses and DDownloader resumes after restarting; {n} how many
             let said = crate::i18n::tn(
                 running as u64,
                 "{n} download will pause and resume after the restart.",
@@ -621,7 +621,7 @@ impl Updates {
                 ui,
                 o + vec2(12.0, bottom + 4.0),
                 weekly,
-                // i18n: check box in the update window: look for a new version every time DDM starts
+                // i18n: check box in the update window: look for a new version every time DDownloader starts
                 "Check for updates at every start",
                 true,
                 Some(o.x + placed[0].0 - 8.0),

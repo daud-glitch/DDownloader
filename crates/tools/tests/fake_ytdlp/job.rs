@@ -49,7 +49,7 @@ pub(super) fn begin_checks(me: &Path) {
 pub(super) fn job_checks(me: &Path) {
     let none = Subs::default();
 
-    // Silent for 30 s (ffmpeg merging a long video): no timeout of DDM's own ends it.
+    // Silent for 30 s (ffmpeg merging a long video): no timeout of DDownloader's own ends it.
     let (p, files, _o) = download_as(me, "quiet:30", &none, "b", "Talk");
     assert!(matches!(p.state, State::Done(_)), "quiet: {:?}", p.state);
     assert_eq!(files, ["Talk.mp4"]);

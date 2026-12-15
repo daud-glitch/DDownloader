@@ -433,7 +433,7 @@ fn a_manual_proxy_is_used_for_http_and_https() {
 
 /// The toolbar's Stop All while the main queue runs: the downloads stop, and so does the queue
 /// (its "stopped" sound), which then starts nothing more; before, the queue started its next
-/// download at once. The queue starts with DDM (its "started" sound).
+/// download at once. The queue starts with DDownloader (its "started" sound).
 #[cfg(windows)]
 #[tokio::test(flavor = "multi_thread")]
 #[ignore = "opens the app's windows (off-screen): needs OpenGL or Direct3D; run with --ignored"]

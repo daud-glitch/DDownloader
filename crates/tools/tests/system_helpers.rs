@@ -81,7 +81,7 @@ fn check(root: &std::path::Path) {
             rt.block_on(mdm_tools::install_latest(&dir, &net, None)),
             Err(mdm_tools::Error::Adapter(mdm_engine::NetError::Down { .. }))
         ),
-        "the explicit way to DDM's own copy goes to the network"
+        "the explicit way to DDownloader's own copy goes to the network"
     );
     assert!(!dir.join("yt-dlp").exists(), "nothing installed on the way");
 
@@ -125,9 +125,9 @@ fn check(root: &std::path::Path) {
     gallery_dl(root, &dir, &rt, &net);
 }
 
-/// gallery-dl as yt-dlp (#571): the system's found, run with the options every release DDM
+/// gallery-dl as yt-dlp (#571): the system's found, run with the options every release DDownloader
 /// drives accepts (a distribution's may be old: Ubuntu 24.04's 1.26.9 refuses `--no-input`),
-/// passed over for DDM's own copy and for the person's.
+/// passed over for DDownloader's own copy and for the person's.
 #[cfg(unix)]
 fn gallery_dl(
     root: &std::path::Path,
@@ -159,14 +159,14 @@ fn gallery_dl(
             "https://x.test/g"
         ]
     );
-    // Helpers' Use DDM's own copy: an explicit install, to the network (refused here).
+    // Helpers' Use DDownloader's own copy: an explicit install, to the network (refused here).
     if gallery::asset().is_some() {
         assert!(
             matches!(
                 rt.block_on(gallery::install_latest(dir, net, None)),
                 Err(mdm_tools::Error::Adapter(mdm_engine::NetError::Down { .. }))
             ),
-            "the explicit way to DDM's own copy goes to the network"
+            "the explicit way to DDownloader's own copy goes to the network"
         );
     }
     assert!(
@@ -174,7 +174,7 @@ fn gallery_dl(
         "nothing installed on the way"
     );
 
-    // DDM's own copy wins, and the person's over both.
+    // DDownloader's own copy wins, and the person's over both.
     let own = Installed {
         version: "1.31.0".into(),
         exe: root.join("managed-gallery-dl"),

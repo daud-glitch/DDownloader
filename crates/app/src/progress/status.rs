@@ -174,8 +174,8 @@ impl Progress {
                 }
             }
         }
-        // Where its server is (#140): a file download's, and a video's whose streams DDM's engine
-        // downloads (#769; a torrent or a gallery has no single server of DDM's own). As the
+        // Where its server is (#140): a file download's, and a video's whose streams DDownloader's engine
+        // downloads (#769; a torrent or a gallery has no single server of DDownloader's own). As the
         // running download sees it, else as its last run did.
         let seen = snap
             .and_then(|s| s.server.as_ref())

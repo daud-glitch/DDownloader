@@ -84,7 +84,7 @@ function syncOpenedRule() {
 async function syncOpenedRuleNow() {
   const { paused } = await ext.storage.local.get({ paused: false });
   const { why } = await readStatus();
-  // Off, DDM not reached, or this copy standing aside (the other copy keeps its own rule).
+  // Off, DDownloader not reached, or this copy standing aside (the other copy keeps its own rule).
   const aside = (await copyState()).dormant;
   openedTypes = paused || aside || (why && why !== "update-app") ? [] : openedMimes(rules);
   const dnr = ext.declarativeNetRequest;

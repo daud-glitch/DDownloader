@@ -32,15 +32,15 @@ pub(super) fn reply_to(got: Result<(), Undelivered>) -> Reply {
     match got {
         Ok(()) => Reply::done(),
         Err(Undelivered::NotRunning(e)) => Reply::failed("not-running", e),
-        // The user chose "Download with the browser" for it in DDM a moment ago (#376): left to
-        // the browser as a download Options leave to it is (`why` "options": DDM was reached,
+        // The user chose "Download with the browser" for it in DDownloader a moment ago (#376): left to
+        // the browser as a download Options leave to it is (`why` "options": DDownloader was reached,
         // nothing to fix), with its own code in `declined`, which the status page words. An older
         // extension, not knowing the code, lets the browser keep it all the same.
         Err(Undelivered::Refused(e)) if e == mdm_ipc::HANDED_BACK => Reply {
             declined: Some(mdm_ipc::HANDED_BACK),
             ..Reply::failed(
                 "options",
-                "handed back to the browser by DDM after the site's bot check",
+                "handed back to the browser by DDownloader after the site's bot check",
             )
         },
         Err(Undelivered::Refused(e)) if e.starts_with("too-large") => Reply::failed("too-large", e),
@@ -188,7 +188,7 @@ pub(super) fn hands_over(m: &Message) -> bool {
 /// the time to the app's answer, all in milliseconds.
 pub(super) fn handed_line(waited_ms: u128, rules_ms: u128, total_ms: u128) -> String {
     format!(
-        "start time: browser integration: handed to DDM in {total_ms} ms ({rules_ms} ms reading Options; the message came {waited_ms} ms after the host started)"
+        "start time: browser integration: handed to DDownloader in {total_ms} ms ({rules_ms} ms reading Options; the message came {waited_ms} ms after the host started)"
     )
 }
 
@@ -224,7 +224,7 @@ pub(super) fn serve(copy: &str) -> io::Result<()> {
                 );
                 let hands = hands_over(&m);
                 let reply = answer(m, &rules);
-                // The host's part of the time from a click to the download (#3), for DDM's log:
+                // The host's part of the time from a click to the download (#3), for DDownloader's log:
                 // never the address or the file's name. One left to the browser has its own line.
                 if hands && reply.ok {
                     log_line(&handed_line(

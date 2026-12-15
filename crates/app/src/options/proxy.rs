@@ -1,4 +1,4 @@
-//! Options → Proxy / Socks: the system's proxy or DDM's own (its protocols, SOCKS), and the network
+//! Options → Proxy / Socks: the system's proxy or DDownloader's own (its protocols, SOCKS), and the network
 //! adapter every connection goes through.
 
 use super::*;
@@ -167,7 +167,7 @@ impl OptionsDialog {
         winui::etched_h(&p, o.x + 22.0, o.y + 159.0, 380.0);
         winui::etched_h(&p, o.x + 21.0, o.y + 187.0, 380.0);
         winui::etched_h(&p, o.x + 21.0, o.y + 242.0, 380.0);
-        // The script's address (http, https or file): DDM fetches and runs it (pacfetch.rs,
+        // The script's address (http, https or file): DDownloader fetches and runs it (pacfetch.rs,
         // mdm_engine::pac).
         let script = s.proxy_mode == 2;
         // i18n: noun: the web address (URL)
@@ -417,7 +417,7 @@ impl OptionsDialog {
 }
 
 /// A manual proxy's address read as (its kind in `PROXY_KINDS`, the proxy looks names up, the
-/// address without its scheme). An address without a scheme, or one DDM doesn't know, is HTTP's.
+/// address without its scheme). An address without a scheme, or one DDownloader doesn't know, is HTTP's.
 pub(super) fn proxy_kind(address: &str) -> (usize, bool, &str) {
     let address = address.trim();
     let Some((scheme, rest)) = address.split_once("://") else {

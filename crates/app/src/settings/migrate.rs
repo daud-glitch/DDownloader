@@ -1,4 +1,4 @@
-//! Settings an older DDM saved, read as this one means them: a list of browsers from before
+//! Settings an older DDownloader saved, read as this one means them: a list of browsers from before
 //! one was known, the former default User-Agent.
 
 use super::*;
@@ -22,7 +22,7 @@ impl Settings {
     }
 }
 
-/// A saved "User-Agent for manually added downloads": DDM's former default (Internet Explorer
+/// A saved "User-Agent for manually added downloads": DDownloader's former default (Internet Explorer
 /// 11's, before #668) or nothing is the automatic one (empty).
 pub(super) fn automatic_agent<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
     let saved = String::deserialize(d)?;

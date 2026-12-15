@@ -1,7 +1,7 @@
-//! This DDM's own id and the DDMs paired with it (`lan/me.json`, `lan/peers.json` in the data
+//! This DDownloader's own id and the DDownloader apps paired with it (`lan/me.json`, `lan/peers.json` in the data
 //! folder, readable by the user only). Each pair has a key of its own that both keep (the
 //! requests' tokens and the announcements' tags come from it) and each side keeps the other's
-//! certificate authority, the only one its connections to that DDM trust. The keys live in the
+//! certificate authority, the only one its connections to that DDownloader trust. The keys live in the
 //! system's keychain (a [`KeyStore`] the app gives); only where there is none (a portable copy,
 //! no keychain answering) are they in `peers.json`.
 
@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::keys;
 
-/// This DDM: its id among DDMs, and the secret its files' ids are made with (they never say
+/// This DDownloader: its id among DDownloader apps, and the secret its files' ids are made with (they never say
 /// where a file is).
 #[derive(Clone, Serialize, Deserialize)]
 pub struct Me {
@@ -42,7 +42,7 @@ impl Me {
         me
     }
 
-    /// The id another DDM asks a file of this one's by: the same for the same file while it is
+    /// The id another DDownloader asks a file of this one's by: the same for the same file while it is
     /// in the list, and nothing of its path.
     pub fn file_id(&self, path: &std::path::Path) -> String {
         let key = hex::decode(&self.secret).unwrap_or_default();
@@ -57,14 +57,14 @@ impl Me {
 
 /// Where the pairs' keys are kept instead of `peers.json` (the system's keychain).
 pub trait KeyStore: Send + Sync {
-    /// The key kept for paired DDM `id`.
+    /// The key kept for paired DDownloader `id`.
     fn get(&self, id: &str) -> Option<Vec<u8>>;
     /// Keep it; false when it couldn't be (it stays in `peers.json` then).
     fn put(&self, id: &str, key: &[u8]) -> bool;
     fn delete(&self, id: &str);
 }
 
-/// A DDM paired with this one.
+/// A DDownloader paired with this one.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Peer {
     pub id: String,
@@ -117,7 +117,7 @@ impl Peer {
     }
 }
 
-/// The paired DDMs.
+/// The paired DDownloader apps.
 pub struct Peers {
     path: Option<PathBuf>,
     list: Vec<Peer>,
@@ -129,7 +129,7 @@ pub struct Peers {
 impl Peers {
     /// The list kept at `path` (None: in memory only, tests), its keys in `keys`. A key still
     /// in the file moves into the key store; one the store can't give back now (a locked
-    /// keyring) leaves its DDM unpaired until it can.
+    /// keyring) leaves its DDownloader unpaired until it can.
     pub fn load(path: Option<PathBuf>, keys: Option<std::sync::Arc<dyn KeyStore>>) -> Peers {
         let mut list: Vec<Peer> = path
             .as_ref()
@@ -174,19 +174,19 @@ impl Peers {
         }
     }
 
-    /// The paired DDMs whose key is at hand: everything keyed (tokens, announcements' tags) uses
+    /// The paired DDownloader apps whose key is at hand: everything keyed (tokens, announcements' tags) uses
     /// these only. One whose key the keychain can't give now (locked) isn't among them: a tag
     /// under an empty key would be anyone's to make, and would tell that the pair exists.
     pub fn list(&self) -> Vec<Peer> {
         self.list.iter().filter(|p| p.keyed()).cloned().collect()
     }
 
-    /// All the paired DDMs, as Options lists them (those without their key too).
+    /// All the paired DDownloader apps, as Options lists them (those without their key too).
     pub fn all(&self) -> Vec<Peer> {
         self.list.clone()
     }
 
-    /// Paired DDM `id`, its key at hand.
+    /// Paired DDownloader `id`, its key at hand.
     pub fn get(&self, id: &str) -> Option<&Peer> {
         self.list.iter().find(|p| p.id == id && p.keyed())
     }
@@ -281,7 +281,7 @@ mod tests {
     }
 
     /// With a key store, the pair's key is never in `peers.json`: one written there before moves
-    /// into the store at the next start; removing the DDM deletes it from the store.
+    /// into the store at the next start; removing the DDownloader deletes it from the store.
     #[test]
     fn keys_live_in_the_key_store_not_the_file() {
         let dir = tempfile::tempdir().unwrap();
@@ -314,9 +314,9 @@ mod tests {
         assert_eq!(store.get("ef"), None);
     }
 
-    /// Finding: a keychain that can't give a key now (locked) left the DDM with an empty key, and
+    /// Finding: a keychain that can't give a key now (locked) left the DDownloader with an empty key, and
     /// discovery tagged announcements under it (anyone could make those, and they told the pair
-    /// exists). Such a DDM is still listed in Options, and used for nothing keyed.
+    /// exists). Such a DDownloader is still listed in Options, and used for nothing keyed.
     #[test]
     fn a_key_the_keychain_cant_give_is_never_used() {
         let dir = tempfile::tempdir().unwrap();

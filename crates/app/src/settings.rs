@@ -77,13 +77,13 @@ pub struct Settings {
     /// View → Follow the system's dark mode (IDM 6.37): follow Windows' dark app mode; off = always light.
     pub dark_mode_support: bool,
     /// View → Always dark (#60): dark whatever the system says (a desktop that reports no
-    /// preference, or a dark DDM on a light desktop).
+    /// preference, or a dark DDownloader on a light desktop).
     pub always_dark: bool,
     /// The look (#45): a built-in theme's id ("classic", the default) or a theme file's name in
     /// the data folder's `themes` folder (crate::themefile).
     pub theme: String,
     /// View → Draw with (#89): OpenGL or Direct3D (Windows only), used from the next start.
-    /// None: DDM's default (`renderer::DEFAULT`), which may change.
+    /// None: DDownloader's default (`renderer::DEFAULT`), which may change.
     pub renderer: Option<crate::renderer::Api>,
     /// View → Interface size (#262), percent: one of `crate::scale::STEPS` (100 to 200). Every
     /// window drawn that much larger than the display's own scale makes it.
@@ -93,7 +93,7 @@ pub struct Settings {
     /// doesn't change look on an update; a dense screen can choose Smooth.
     pub smooth_text: bool,
     /// View → Font: how large the download list writes its rows (the theme's own size, Normal,
-    /// by default; a size a later DDM saved reads as Normal), and its file names in bold (off).
+    /// by default; a size a later DDownloader saved reads as Normal), and its file names in bold (off).
     pub list_font: crate::list::FontSize,
     pub list_bold_names: bool,
     /// Scheduler → Download limits: "Download no more than `limits_mb` MBytes every
@@ -112,7 +112,7 @@ pub struct Settings {
     /// The language has been chosen once (in the installer's wizard or the first start's
     /// picker); until then the first start asks (langpick.rs).
     pub language_asked: bool,
-    /// The video helpers (yt-dlp, ffmpeg) were offered once, at a start (DDM up to 2.0). They
+    /// The video helpers (yt-dlp, ffmpeg) were offered once, at a start (DDownloader up to 2.0). They
     /// come by themselves now (autohelpers.rs); kept so the settings read and save as before.
     pub helpers_asked: bool,
     /// The browser extension is offered at each start until a browser has it, unless "Don't ask
@@ -126,7 +126,7 @@ pub struct Settings {
     /// notification area, as closing the main window does (#63). Off by default (1.0): Minimize
     /// leaves the window in the taskbar, as IDM's does, and only the × hides it in the tray (the
     /// owner found the taskbar button vanishing on a minimize confusing). Only where a tray shows
-    /// DDM's icon; on, only a minimize asked in the window (its title bar's button, its system
+    /// DDownloader's icon; on, only a minimize asked in the window (its title bar's button, its system
     /// menu) hides it, never a click on its taskbar button (win32::main_minimize_to_tray).
     pub minimize_to_tray: bool,
     /// The settings were saved once Minimize to the notification area was off by default:
@@ -134,9 +134,9 @@ pub struct Settings {
     /// as that version's default, so it is turned off once as the list loads (store.rs).
     #[serde(default)]
     pub minimize_default_off: bool,
-    /// General: closing the main window keeps DDM running, hidden in the notification area (else
+    /// General: closing the main window keeps DDownloader running, hidden in the notification area (else
     /// closing quits). On by default, for existing lists too, in every copy. Only where a tray
-    /// shows DDM's icon.
+    /// shows DDownloader's icon.
     pub close_to_tray: bool,
     pub advanced_integration: bool,
     /// General: "Capture downloads from the following browsers" (name, on).
@@ -167,11 +167,11 @@ pub struct Settings {
     /// File types: files smaller than this (KB) stay with the browser; 0 takes any size.
     pub capture_min_kb: u64,
     /// General → Keys...: the keys that, held while clicking a link in the browser, leave it to
-    /// the browser, and those that have DDM take it whatever its type
+    /// the browser, and those that have DDownloader take it whatever its type
     /// (`mdm_ipc::capture::KEY_CHOICES`; "" none). The extension's page.js goes by them.
     pub key_prevent: String,
     pub key_force: String,
-    /// General → Customize DDM menu items...: the right-click items the browsers don't show
+    /// General → Customize DDownloader menu items...: the right-click items the browsers don't show
     /// (`mdm_ipc::capture::MENU_ITEMS`' names; empty: all of them).
     pub browser_menu_hidden: Vec<String>,
     /// Options → Regional: how dates and times are written.
@@ -217,7 +217,7 @@ pub struct Settings {
     /// "User-Agent for manually added downloads": the user's, or empty for the automatic one
     /// (the default browser's, #668: `mdm_engine::agent::automatic`). Saved before #668 as
     /// Internet Explorer 11's, the default then: read as empty (`own_user_agent`), which an older
-    /// DDM reads as its default again.
+    /// DDownloader reads as its default again.
     #[serde(deserialize_with = "automatic_agent")]
     pub user_agent: String,
     /// Connection: per-server connection limits (server, number).
@@ -284,7 +284,7 @@ pub struct Settings {
     /// Where it listens: "" every local network address, `127.0.0.1` this computer only, or
     /// one address (`mdm_remote::addrs::chosen`).
     pub remote_listen: String,
-    /// Options → Remote, LAN Boost (beyond IDM, crates/lan): the paired DDMs on the home network
+    /// Options → Remote, LAN Boost (beyond IDM, crates/lan): the paired DDownloader apps on the home network
     /// give each other the files they have or are downloading. Off by default; on the remote
     /// control's listener, address and port.
     pub lan_boost: bool,
@@ -294,7 +294,7 @@ pub struct Settings {
     /// Torrents keep sharing after they finish (D-018: off; a finished torrent stops, like any
     /// download).
     pub torrent_keep_sharing: bool,
-    /// Windows opens magnet links and .torrent files with DDM (D-018: opt-in, current user).
+    /// Windows opens magnet links and .torrent files with DDownloader (D-018: opt-in, current user).
     pub torrent_associations: bool,
     /// Torrent settings → Network (#40, `torrent_config`): accept incoming connections, map
     /// the port with the router's UPnP, a fixed port (0: any, picked at each start), the DHT,
@@ -351,12 +351,12 @@ pub struct Settings {
     /// or glossy 3D pictures (`crate::icons::ToolbarIcons`). A theme with an icon set of its own,
     /// or one inking its icons in one colour (High contrast), keeps its own.
     pub toolbar_icons: crate::icons::ToolbarIcons,
-    /// View → DDM tray icon: shown (any style; true, the default) or Don't show (false). Off,
-    /// DDM has no notification-area icon, and closing the window leaves it in the taskbar (the
+    /// View → DDownloader tray icon: shown (any style; true, the default) or Don't show (false). Off,
+    /// DDownloader has no notification-area icon, and closing the window leaves it in the taskbar (the
     /// Dock), as when the shell has none. Kept as it was before the styles: a settings file from
     /// then reads as the 3D style (shown) or Don't show.
     pub tray_icon: bool,
-    /// View → DDM tray icon → 3D style (the full-colour app icon, the default) / Classic style
+    /// View → DDownloader tray icon → 3D style (the full-colour app icon, the default) / Classic style
     /// (the mark alone, in one colour for the taskbar), when the icon is shown (`tray_icon`).
     pub tray_style: crate::tray::TrayStyle,
     /// View → Tray icon → Show download speed in the tray tooltip: how many downloads run and how
@@ -393,7 +393,7 @@ pub struct Settings {
     /// Each theme's own choices (beyond IDM): its accent colour and its toolbar's icons, by the
     /// theme's id, taken back when it is picked again (`crate::look`).
     pub theme_looks: Vec<crate::look::ThemeLook>,
-    /// View → DDM tray icon → Notify when a download completes (beyond IDM): a small, quiet
+    /// View → DDownloader tray icon → Notify when a download completes (beyond IDM): a small, quiet
     /// notification by the tray icon (no sound; held back while the system's Do not disturb or
     /// focus is on), for downloads whose Download complete window doesn't open. Off.
     pub notify_complete: bool,

@@ -1,4 +1,4 @@
-//! DDM's own temporary files that no download owns any more (beyond IDM, which leaves them): part
+//! DDownloader's own temporary files that no download owns any more (beyond IDM, which leaves them): part
 //! and state files (`<file>.ddm.part`, `<file>.ddm.json`) and the engine's pieces folders
 //! (`<file>.ddm.pieces`, #769), with their former `.mdm.` names, left by a crash, a power cut, a
 //! row removed while its drive was unplugged, or a list restored from an older copy. Found and
@@ -41,7 +41,7 @@ fn key(p: &Path) -> String {
     p.to_string_lossy().to_lowercase()
 }
 
-/// Whether `name` (lowercase) is one of DDM's temporary names: a file's part or state, or a
+/// Whether `name` (lowercase) is one of DDownloader's temporary names: a file's part or state, or a
 /// pieces folder (`dir`).
 fn ddm_name(name: &str, dir: bool) -> bool {
     if dir {
@@ -53,7 +53,7 @@ fn ddm_name(name: &str, dir: bool) -> bool {
     }
 }
 
-/// The leftovers `plan` finds, each with its size: DDM's temporary names in its folders that no
+/// The leftovers `plan` finds, each with its size: DDownloader's temporary names in its folders that no
 /// download owns, older than `plan.older_than`. Reads the disk: beside the window.
 pub fn find(plan: &Plan) -> Vec<(PathBuf, u64)> {
     // Per folder, the names its downloads' temporary files start with (`<name>.`, a video's
@@ -89,7 +89,7 @@ pub fn find(plan: &Plan) -> Vec<(PathBuf, u64)> {
         };
         let mine = prefixes.get(&key(folder));
         for e in entries.flatten() {
-            // Never a link: what it points at isn't DDM's to remove.
+            // Never a link: what it points at isn't DDownloader's to remove.
             let Ok(meta) = std::fs::symlink_metadata(e.path()) else {
                 continue;
             };
@@ -191,7 +191,7 @@ mod tests {
         std::fs::write(p, vec![0u8; bytes]).unwrap();
     }
 
-    /// Only DDM's own names that no download owns go; a download's own files, the user's files
+    /// Only DDownloader's own names that no download owns go; a download's own files, the user's files
     /// and other programs' `.part` files stay, and so does one too new to be a leftover.
     #[test]
     fn only_unowned_ddm_files_go() {
@@ -206,7 +206,7 @@ mod tests {
         std::fs::create_dir_all(d.join("Clip.f137.mp4.ddm.pieces")).unwrap();
         let in_temp = mdm_engine::naming::part_path_in(&d.join("intemp.iso"), Some(&temp));
         touch(&in_temp, 3);
-        // Not DDM's: the user's file, a browser's and yt-dlp's part files.
+        // Not DDownloader's: the user's file, a browser's and yt-dlp's part files.
         touch(&d.join("photo.jpg"), 1);
         touch(&d.join("film.mkv.part"), 1);
         touch(&d.join("Clip.f137.mp4.part"), 1);

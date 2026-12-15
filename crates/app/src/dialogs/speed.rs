@@ -177,7 +177,7 @@ impl SpeedSettings {
                     c,
                 );
                 // Whether someone is at the computer is Windows' to say (its last input,
-                // win32::idle_seconds); Linux and macOS have no such question DDM asks yet, so
+                // win32::idle_seconds); Linux and macOS have no such question DDownloader asks yet, so
                 // the box is greyed there and the limit applies all the time.
                 let can_tell = cfg!(windows);
                 let only = winui::checkbox_light(
@@ -190,7 +190,7 @@ impl SpeedSettings {
                 if !can_tell {
                     // i18n: tooltip of the greyed "Only while I'm using the computer" (Speed Limiter settings) on Linux and macOS
                     let why = crate::i18n::t(
-                        "Not on this system yet: DDM can't tell here whether you are using the computer, so the limit applies all the time",
+                        "Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time",
                     );
                     only.on_hover_text(why).on_disabled_hover_text(why);
                 }
@@ -255,7 +255,7 @@ impl SpeedSettings {
 /// The room "Leave room for other apps" and its line take under the limits.
 const ROOM_ROWS: f32 = 48.0;
 
-// i18n: Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDM yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
+// i18n: Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDownloader yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
 const LEAVE_ROOM: &str = crate::i18n::mark("Leave room for other apps");
 
 /// "Leave room for other apps"' line: what it does now.
@@ -263,7 +263,7 @@ fn room_now() -> String {
     let s = crate::network::status();
     match (s.yielding, s.queue) {
         (Some(y), _) => crate::i18n::fmt(
-            // i18n: Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDM's total speed meanwhile, {ms} the line's delay above its quickest
+            // i18n: Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDownloader's total speed meanwhile, {ms} the line's delay above its quickest
             crate::i18n::t("Now: another app needs the line (+{ms} ms), downloads at {speed}"),
             &[
                 ("ms", &crate::i18n::integer(y.queue.as_millis() as u64)),
@@ -271,13 +271,13 @@ fn room_now() -> String {
             ],
         ),
         (None, Some(q)) => crate::i18n::fmt(
-            // i18n: Speed Limiter settings, under "Leave room for other apps": the line is free, DDM takes everything; {ms} its delay above its quickest
+            // i18n: Speed Limiter settings, under "Leave room for other apps": the line is free, DDownloader takes everything; {ms} its delay above its quickest
             crate::i18n::t("Now: the line is free (+{ms} ms), downloads take it all"),
             &[("ms", &crate::i18n::integer(q.as_millis() as u64))],
         ),
         // i18n: Speed Limiter settings, under "Leave room for other apps", while nothing downloads
         (None, None) => {
-            crate::i18n::t("DDM watches the line's delay while it downloads").to_owned()
+            crate::i18n::t("DDownloader watches the line's delay while it downloads").to_owned()
         }
     }
 }

@@ -98,7 +98,7 @@ pub fn taskbar_progress(title: &str, progress: Option<f64>) {
 }
 
 /// Its own button on the taskbar, beside the main window's: the taskbar groups windows by their
-/// AppUserModelID, and a progress window that shares DDM's is only one more thumbnail of DDM's
+/// AppUserModelID, and a progress window that shares DDownloader's is only one more thumbnail of DDownloader's
 /// button (the person reported Minimize "losing" the download's window: the button it went to
 /// brought back the main window). A window with an id of its own is a button of its own, there
 /// whether the window is shown or minimized. Set while the window is still hidden, before it is

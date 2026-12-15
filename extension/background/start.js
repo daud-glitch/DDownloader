@@ -8,7 +8,7 @@ ext.runtime.onInstalled.addListener(async (details) => {
   // Firefox says when it was loaded as a temporary add-on (gone when Firefox closes): the status
   // page says so.
   if (details.temporary !== undefined) await ext.storage.local.set({ temporary: Boolean(details.temporary) }).catch(() => {});
-  // A copy after this one in the browser asks again whether to stand aside: told first, as DDM
+  // A copy after this one in the browser asks again whether to stand aside: told first, as DDownloader
   // may take a while to answer below.
   tellOtherCopies();
   // Whether the Chrome Web Store's copy is here too, then the items Options showed when last
@@ -18,8 +18,8 @@ ext.runtime.onInstalled.addListener(async (details) => {
   await createMenus();
   // Hello: the app learns the extension is there (its offer window says Connected).
   const r = await refreshRules();
-  // Installed where DDM isn't (or can't be reached): the status page, once, says what to do and
-  // turns green by itself once DDM answers.
+  // Installed where DDownloader isn't (or can't be reached): the status page, once, says what to do and
+  // turns green by itself once DDownloader answers.
   if (details.reason === "install" && !r && !state.dormant) await openStatusPage();
   injectOpenTabs();
 });
@@ -31,7 +31,7 @@ ext.runtime.onStartup.addListener(() => {
   showStatus();
 });
 
-// Back in the browser (from DDM's Options, where its keys or right-click items may have changed):
+// Back in the browser (from DDownloader's Options, where its keys or right-click items may have changed):
 // the rules asked again when a few seconds old, so the next click and the next right-click go by
 // them.
 if (ext.windows && ext.windows.onFocusChanged) {

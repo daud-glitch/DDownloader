@@ -575,7 +575,7 @@ impl App {
         }
     }
 
-    /// At start: what an earlier run left of Watch now (DDM closed or crashed while one played).
+    /// At start: what an earlier run left of Watch now (DDownloader closed or crashed while one played).
     /// Kept ones move to the usual folder; the rest go with their files; a temporary folder left
     /// without its download goes too.
     fn clean_watched(&mut self) {
@@ -590,7 +590,7 @@ impl App {
                 })
                 .map(|i| i.id);
             match id {
-                // Stopped first if it started again with DDM; then moved, or gone.
+                // Stopped first if it started again with DDownloader; then moved, or gone.
                 Some(id) => self.finish_watch(id),
                 None => {
                     player::watch::forget(&w.hash);

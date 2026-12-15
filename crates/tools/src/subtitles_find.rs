@@ -5,7 +5,7 @@
 //!   without a key: `gestdown`) by default; OpenSubtitles.com with the person's own API key, and
 //!   their login for more downloads a day (`opensubtitles`: its API takes a key on every request,
 //!   and an open-source program can't keep one of its own secret). Each is asked with a short
-//!   time limit; one down never holds the others (`search`). A polite User-Agent naming DDM
+//!   time limit; one down never holds the others (`search`). A polite User-Agent naming DDownloader
 //!   ([`crate::USER_AGENT`]), the providers' 429s and their `Retry-After` respected, searches kept
 //!   for a while (`cache`).
 //! - **Matching** (`rank`): by the file's OpenSubtitles hash first ([`moviehash`]: its size and
@@ -85,7 +85,7 @@ pub struct OpenSubtitles {
 /// What a search may ask and how.
 #[derive(Clone, Debug)]
 pub struct Config {
-    /// DDM's own connection settings (Options' proxy, DNS and network adapter), as DDM itself.
+    /// DDownloader's own connection settings (Options' proxy, DNS and network adapter), as DDownloader itself.
     pub net: mdm_engine::Options,
     /// Gestdown's address ([`GESTDOWN`]); None: not asked.
     pub gestdown: Option<String>,
@@ -98,7 +98,7 @@ pub struct Config {
 }
 
 impl Config {
-    /// The keyless providers only, with DDM's connection `net`.
+    /// The keyless providers only, with DDownloader's connection `net`.
     pub fn new(net: mdm_engine::Options) -> Config {
         Config {
             net,
@@ -223,7 +223,7 @@ pub enum Problem {
     KeyRefused,
     /// The day's downloads are used up; when they come back (the provider's words), if said.
     Quota(Option<String>),
-    /// What came isn't a subtitle file DDM keeps (another format, a web page, an archive of
+    /// What came isn't a subtitle file DDownloader keeps (another format, a web page, an archive of
     /// something else).
     NotSubtitle,
     /// Larger than any subtitle file ([`MAX_DOWNLOAD`], [`MAX_FILE`]).

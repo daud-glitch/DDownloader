@@ -173,7 +173,7 @@ fn a_torrent_file_handed_over_opens_add_torrent() {
             .to_string(),
     )
     .unwrap();
-    let torrent = dir.path().join("DDM test.torrent");
+    let torrent = dir.path().join("DDownloader test.torrent");
     std::fs::write(&torrent, b"d4:infod4:name8:ddm testee").unwrap();
     let mut app = Command::new(APP)
         .env("MDM_DATA_DIR", &data)

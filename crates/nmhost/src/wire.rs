@@ -56,7 +56,7 @@ pub(super) struct Message {
     /// The button's menu: keep it off this site (a host name).
     pub(super) hide_site: Option<String>,
     /// The button's menu: open its settings in Options (`page`: the status page asks for
-    /// `general`, when DDM's Options take nothing from the browser).
+    /// `general`, when DDownloader's Options take nothing from the browser).
     pub(super) open_options: bool,
     pub(super) page: Option<String>,
     /// The right-click menu: these links of a page or its selection.
@@ -71,7 +71,7 @@ pub(super) struct Message {
     /// does what it says with this host.
     pub(super) open: bool,
     /// The extension left a download to the browser by Options' rules (it has them from
-    /// `rules`) without asking about it: for DDM's log. Under its own key, with no `url`: an
+    /// `rules`) without asking about it: for DDownloader's log. Under its own key, with no `url`: an
     /// older host takes it for an address it can't download, and hands nothing over.
     pub(super) declined: Option<Notice>,
     /// The video button's quality menu: look this video up (with the message's `cookies`,
@@ -173,7 +173,7 @@ pub(super) struct Reply {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) video_lookup: Option<bool>,
     /// The quality menu's answer: where the look-up is, or what became of the choice. Its
-    /// states are never a `why`: they say nothing of whether DDM is reachable.
+    /// states are never a `why`: they say nothing of whether DDownloader is reachable.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) lookup: Option<mdm_ipc::api::VideoLookupAnswer>,
     /// For `rules`: Options → General → Keys... (page.js holds a click by them).
@@ -187,7 +187,7 @@ pub(super) struct Reply {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) panel: Option<PanelLook>,
     /// For `hello` and `rules`, once the Chrome Web Store shows the extension's listing
-    /// (`listed_store_id`): its page. The copy loaded unpacked from DDM's folder, which never
+    /// (`listed_store_id`): its page. The copy loaded unpacked from DDownloader's folder, which never
     /// updates itself, then offers it once, quietly; absent until then (and from an older host),
     /// so nothing shows.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -195,7 +195,7 @@ pub(super) struct Reply {
 }
 
 /// Options → General → Keys...: the keys that leave a clicked link to the browser, and those
-/// that have DDM take it whatever its type (`mdm_ipc::capture::KEY_CHOICES`, "" none).
+/// that have DDownloader take it whatever its type (`mdm_ipc::capture::KEY_CHOICES`, "" none).
 #[derive(Debug, Serialize, PartialEq)]
 pub(super) struct ClickKeys {
     pub(super) prevent: &'static str,

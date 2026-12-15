@@ -1,6 +1,6 @@
 //! One download's search for other servers (`run`), in the background while it downloads from its
 //! main address: candidates from the server's headers and its redirects, a known mirror
-//! network's list, a Metalink beside the file, this DDM's other downloads and the plugged-in
+//! network's list, a Metalink beside the file, this DDownloader's other downloads and the plugged-in
 //! finders; the file's hash where its project publishes one; then the candidates the user's
 //! country first, a few looked at together (`probe`), the ones proven the same file
 //! (`proof::verdict`) given one by one as they are (`Ask::early`), the quickest to answer first.
@@ -116,7 +116,7 @@ impl Default for Report {
 }
 
 /// The options a candidate's connections are made with: the download's, but trusting only the
-/// authorities it brings when it brings some (another DDM's: its connections carry that pair's
+/// authorities it brings when it brings some (another DDownloader's: its connections carry that pair's
 /// token), and no proxy for one on the local network.
 pub(crate) fn own_options(opts: &Options, c: &Candidate) -> Options {
     if c.roots.is_empty() && !c.local {
@@ -255,7 +255,7 @@ pub(crate) async fn run(ask: &Ask) -> Report {
 }
 
 /// The built-in ways of finding other servers (see the module): the answers' headers, a mirror
-/// network's list, a Metalink beside the file, this DDM's other downloads. Their candidates go
+/// network's list, a Metalink beside the file, this DDownloader's other downloads. Their candidates go
 /// into `cands`, the redirects' addresses into `hops`, the file's hashes into `r`.
 async fn builtin(ask: &Ask, r: &mut Report, cands: &mut Vec<Candidate>, hops: &mut Vec<Url>) {
     let facts = &ask.facts;
@@ -344,7 +344,7 @@ async fn builtin(ask: &Ask, r: &mut Report, cands: &mut Vec<Candidate>, hops: &m
             }
         }
     }
-    // This DDM's other downloads of the same file.
+    // This DDownloader's other downloads of the same file.
     cands.extend(known::lookup(
         &facts.name,
         facts.size,
@@ -639,7 +639,7 @@ mod tests {
         );
     }
 
-    /// A candidate that brings its own authority (another DDM, whose requests carry its pair's
+    /// A candidate that brings its own authority (another DDownloader, whose requests carry its pair's
     /// token) is trusted by that authority alone: a server whose certificate comes from any
     /// other is refused, even one the download itself trusts.
     #[tokio::test]

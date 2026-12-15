@@ -55,7 +55,7 @@ pub(super) fn segment_bar(p: &egui::Painter, o: Pos2, item: &Item, segments: &[(
     }
 }
 
-/// What a video DDM's own downloader leaves to its helper program (#769) is doing, as one short
+/// What a video DDownloader's own downloader leaves to its helper program (#769) is doing, as one short
 /// line in plain words: no program's name, no protocol (the owner's rule: what people see says
 /// what happens, never how).
 pub(super) fn helper_line(why: &mdm_tools::streams::Helper) -> String {
@@ -68,7 +68,7 @@ pub(super) fn helper_line(why: &mdm_tools::streams::Helper) -> String {
             crate::i18n::t("This video is copy-protected and can't be saved").to_owned()
         }
         // A rare kind of video in pieces, a streaming server's own protocol, no address for
-        // DDM's downloader: to the person, it downloads.
+        // DDownloader's downloader: to the person, it downloads.
         // i18n: progress window, a video's line: the video is being downloaded (in the helper program's own way, which isn't named)
         Helper::Pieces(_) | Helper::Protocol(_) | Helper::NoAddress => {
             crate::i18n::t("Downloading the video").to_owned()
@@ -83,7 +83,7 @@ pub(super) fn gallery_line(f: &mdm_tools::gallery::Files) -> String {
     let done = crate::i18n::integer(f.done);
     match f.listed {
         Some(0) if f.listing => {
-            // i18n: progress window, a gallery's line: DDM is finding the files the gallery holds, which it then downloads
+            // i18n: progress window, a gallery's line: DDownloader is finding the files the gallery holds, which it then downloads
             crate::i18n::t("Finding the gallery's files...").to_owned()
         }
         Some(total) => crate::i18n::fmt(
@@ -190,7 +190,7 @@ pub(super) fn connections(ui: &mut Ui, p: &egui::Painter, o: Pos2, snap: Option<
             after_title,
         );
     }
-    // Each connection's server, and whether it is another computer's DDM (LAN Boost: named by
+    // Each connection's server, and whether it is another computer's DDownloader (LAN Boost: named by
     // its computer).
     let server_of = |id: u32| {
         live.as_ref().and_then(|l| {
@@ -235,7 +235,7 @@ pub(super) fn connections(ui: &mut Ui, p: &egui::Painter, o: Pos2, snap: Option<
                 &[("server", &server)],
             ),
             (ConnStatus::Receiving, Some((device, true))) => crate::i18n::fmt(
-                // i18n: a connection's state when it receives from another computer's DDM on the home network (LAN Boost): {device} = that computer's name
+                // i18n: a connection's state when it receives from another computer's DDownloader on the home network (LAN Boost): {device} = that computer's name
                 crate::i18n::t("From {device}"),
                 &[("device", &device)],
             ),

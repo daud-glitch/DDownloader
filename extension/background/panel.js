@@ -49,7 +49,7 @@ async function popupMessage(m) {
     if (!reply.ok && reply.why !== "options") explain(reply.why);
     return { ok: Boolean(reply.ok) };
   }
-  // The tab's links: DDM's Link grabber, as the page's right-click menu's Download all links.
+  // The tab's links: DDownloader's Link grabber, as the page's right-click menu's Download all links.
   if (m.type === "popup-all") {
     let links = [];
     let texts = [];

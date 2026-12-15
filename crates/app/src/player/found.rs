@@ -1,9 +1,9 @@
-//! The player as installed: found beside the window (DDM's own build, else the system's),
+//! The player as installed: found beside the window (DDownloader's own build, else the system's),
 //! installed one at a time, and kept up to date once per session.
 
 use super::*;
 
-/// The player found: its program, its version, and whether it is DDM's own.
+/// The player found: its program, its version, and whether it is DDownloader's own.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Found {
     pub exe: PathBuf,
@@ -17,7 +17,7 @@ pub struct Found {
 pub struct Look {
     pub player: Option<Found>,
     pub wanted: bool,
-    /// DDM's own build is there but doesn't run here (a Mac older than the build's macOS): the
+    /// DDownloader's own build is there but doesn't run here (a Mac older than the build's macOS): the
     /// window that gets the player says how to get the system's instead.
     pub unrunnable: bool,
 }
@@ -59,7 +59,7 @@ fn look() -> Look {
     };
     let found = |i: mdm_tools::Installed| {
         let own = !i.is_system();
-        // DDM's own on Windows by its version's name; elsewhere it is asked (a Mac's build may
+        // DDownloader's own on Windows by its version's name; elsewhere it is asked (a Mac's build may
         // not run on an older macOS: then the system's, Homebrew's, is looked for).
         let version = if own && cfg!(windows) {
             let mut p = i.version.split('.').filter_map(|n| n.parse().ok());
@@ -90,7 +90,7 @@ fn look() -> Look {
     }
 }
 
-/// Whether the player was chosen in the setup and is still missing where DDM installs it (the
+/// Whether the player was chosen in the setup and is still missing where DDownloader installs it (the
 /// background gets it, `autohelpers`). Never waits.
 pub fn wanted_but_missing() -> bool {
     mdm_tools::mpv::installs() && found(None).is_some_and(|l| l.wanted && l.player.is_none())
@@ -132,7 +132,7 @@ pub async fn install_player(
     res
 }
 
-/// Keep DDM's own player current, as yt-dlp is: once per session, after a first play, the
+/// Keep DDownloader's own player current, as yt-dlp is: once per session, after a first play, the
 /// newest release is fetched in the background (checked against GitHub's digest, switched
 /// atomically, the previous version kept; a player playing keeps its files). Quiet: a failure
 /// leaves the installed one.
@@ -147,7 +147,7 @@ pub(super) fn refresh_once(rt: &tokio::runtime::Handle) {
     }
     rt.spawn(async move {
         let look = dir.clone();
-        // DDM's own, and still wanted (Options: kept up to date).
+        // DDownloader's own, and still wanted (Options: kept up to date).
         let own = tokio::task::spawn_blocking(move || {
             mdm_tools::mpv::refreshable(&look) && mdm_tools::mpv::wanted(&look)
         })

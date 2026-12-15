@@ -187,7 +187,7 @@ pub fn open_with(path: &std::path::Path) -> Result<(), String> {
     };
     // SAFETY: COM for this thread (the shell's chooser wants a single-threaded apartment), undone
     // below when this call set it up; `info` and the NUL-terminated path it points to outlive the
-    // call, which returns once the chooser is closed. No owner window: one of DDM's windows would
+    // call, which returns once the chooser is closed. No owner window: one of DDownloader's windows would
     // be disabled meanwhile from another thread.
     let hr = unsafe {
         let com = CoInitializeEx(
@@ -259,10 +259,10 @@ pub fn program_description(program: &std::path::Path) -> Option<String> {
 }
 
 /// Options → General → "Launch … on startup": our entry under HKCU\…\Run (set or removed).
-/// Make DDM (on) or stop it being (off) what Windows opens magnet links and .torrent files
+/// Make DDownloader (on) or stop it being (off) what Windows opens magnet links and .torrent files
 /// with, for the current user (HKCU\Software\Classes; no admin). Off removes only what points
 /// at us. Windows keeps a choice the user made in "Open with" above this (it can't be set by
-/// programs), so another app chosen there stays in charge until the user picks DDM.
+/// programs), so another app chosen there stays in charge until the user picks DDownloader.
 pub fn set_torrent_handlers(on: bool) {
     use windows_sys::Win32::System::Registry::{
         HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegDeleteTreeW, RegGetValueW,

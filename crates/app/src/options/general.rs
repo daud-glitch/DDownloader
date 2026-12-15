@@ -1,9 +1,9 @@
 //! Options → General: browser integration (the browsers, the keys that hold a click, the download
-//! panels over videos), the DDM menu in the browser, and the window's own choices.
+//! panels over videos), the DDownloader menu in the browser, and the window's own choices.
 
 use super::*;
 
-// i18n: Options → General: group box over the list of web browsers whose downloads DDM takes
+// i18n: Options → General: group box over the list of web browsers whose downloads DDownloader takes
 pub(super) const BROWSERS_CAPTION: &str = crate::i18n::mark("Take downloads from these browsers:");
 
 /// General → Download panels → Edit...: a copy of the button's settings, kept on OK.
@@ -124,19 +124,19 @@ pub(super) const KEY_LABELS: [&str; 8] = [
     crate::i18n::mark("Ctrl+Alt+Shift"),
 ];
 
-/// Customize DDM menu items...: the browsers' right-click items (`mdm_ipc::capture::MENU_ITEMS`'
+/// Customize DDownloader menu items...: the browsers' right-click items (`mdm_ipc::capture::MENU_ITEMS`'
 /// order), named as the extension names them.
 pub(super) const MENU_LABELS: [&str; 5] = [
-    // i18n: Options → General → Customize DDM menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
-    crate::i18n::mark("Download with DDM"),
-    // i18n: Options → General → Customize DDM menu items: the browser's right-click command on selected text (as the browser extension names it)
-    crate::i18n::mark("Download selected links with DDM"),
-    // i18n: Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
-    crate::i18n::mark("Download all links with DDM"),
-    // i18n: Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
-    crate::i18n::mark("Download all images with DDM"),
-    // i18n: Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
-    crate::i18n::mark("Download all videos and audio with DDM"),
+    // i18n: Options → General → Customize DDownloader menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
+    crate::i18n::mark("Download with DDownloader"),
+    // i18n: Options → General → Customize DDownloader menu items: the browser's right-click command on selected text (as the browser extension names it)
+    crate::i18n::mark("Download selected links with DDownloader"),
+    // i18n: Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
+    crate::i18n::mark("Download all links with DDownloader"),
+    // i18n: Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
+    crate::i18n::mark("Download all images with DDownloader"),
+    // i18n: Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
+    crate::i18n::mark("Download all videos and audio with DDownloader"),
 ];
 
 impl OptionsDialog {
@@ -153,12 +153,12 @@ impl OptionsDialog {
             s.launch_on_startup = false;
         }
         // IDM's "Extend the availability of Manifest 2 Chrome extensions" is not here: a Chrome
-        // policy of IDM's time with no meaning for DDM's extension (Manifest 3).
+        // policy of IDM's time with no meaning for DDownloader's extension (Manifest 3).
         let checks: [(f32, &mut bool, &str); 6] = [
             (
                 94.0,
                 &mut s.launch_on_startup,
-                // i18n: Options → General: checkbox; DDM starts when the computer starts (the user signs in)
+                // i18n: Options → General: checkbox; DDownloader starts when the computer starts (the user signs in)
                 crate::i18n::mark("Start DDownloader with the computer"),
             ),
             (
@@ -169,33 +169,33 @@ impl OptionsDialog {
             (
                 133.0,
                 &mut s.advanced_integration,
-                // i18n: Options → General: checkbox; downloads started in web browsers are handed to DDM (off: the browsers keep them all)
+                // i18n: Options → General: checkbox; downloads started in web browsers are handed to DDownloader (off: the browsers keep them all)
                 crate::i18n::mark("Take downloads from web browsers"),
             ),
-            // DDM's: turns back on the delete confirmation that "Don't show this again"
+            // DDownloader's: turns back on the delete confirmation that "Don't show this again"
             // turned off.
             (
                 152.0,
                 &mut s.confirm_delete,
                 crate::i18n::mark("Confirm before deleting downloads"),
             ),
-            // DDM's (#63): Minimize hides the main window and progress windows in the tray too.
+            // DDownloader's (#63): Minimize hides the main window and progress windows in the tray too.
             (
                 172.0,
                 &mut s.minimize_to_tray,
-                // i18n: checkbox: the Minimize button hides DDM's windows to the notification area (system tray) instead of the taskbar
+                // i18n: checkbox: the Minimize button hides DDownloader's windows to the notification area (system tray) instead of the taskbar
                 crate::i18n::mark("Minimize to the notification area"),
             ),
-            // DDM's: the × hides the window in the notification area, or quits. The browsers'
+            // DDownloader's: the × hides the window in the notification area, or quits. The browsers'
             // group below starts after it, its list scrolling.
             (
                 191.0,
                 &mut s.close_to_tray,
-                // i18n: checkbox: closing keeps DDM running, in the notification area when available or else the taskbar, instead of quitting
+                // i18n: checkbox: closing keeps DDownloader running, in the notification area when available or else the taskbar, instead of quitting
                 crate::i18n::mark("Keep running when closing the window"),
             ),
         ];
-        // Greyed where no tray shows DDM's icon (some Linux desktops): nothing could bring the
+        // Greyed where no tray shows DDownloader's icon (some Linux desktops): nothing could bring the
         // window back from there.
         let tray = crate::tray::available();
         for (i, (y, v, label)) in checks.into_iter().enumerate() {
@@ -205,18 +205,18 @@ impl OptionsDialog {
             // Where a start with the session leaves the window (#226).
             if i == 0 && enabled && check.hovered() {
                 check.on_hover_text(if crate::can_start_in_tray() {
-                    // i18n: tooltip of "Start DDownloader with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
+                    // i18n: tooltip of "Start DDownloader with the computer": started with the computer, DDownloader's window stays hidden, its icon in the notification area (system tray)
                     crate::i18n::t("Started with the computer, it waits in the notification area")
                 } else {
-                    // i18n: the same tooltip where no notification area (system tray) shows DDM's icon (some Linux desktops): its window starts minimized instead
+                    // i18n: the same tooltip where no notification area (system tray) shows DDownloader's icon (some Linux desktops): its window starts minimized instead
                     crate::i18n::t(
                         "Started with the computer, it starts minimized: no notification area shows its icon here",
                     )
                 });
             } else if i == 5 && check.hovered() {
-                // i18n: tooltip of the close-setting: checked keeps DDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+                // i18n: tooltip of the close-setting: checked keeps DDownloader running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
                 check.on_hover_text(crate::i18n::t(
-                    "Checked, closing the window keeps DDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDM",
+                    "Checked, closing the window keeps DDownloader running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDownloader",
                 ));
             }
         }
@@ -269,7 +269,7 @@ impl OptionsDialog {
             // i18n: Options → General: button that takes the selected browser the user added off the list
             crate::i18n::mark("Remove browser")
         } else {
-            // i18n: Options → General: button that adds a browser (its program) to the browsers DDM takes downloads from
+            // i18n: Options → General: button that adds a browser (its program) to the browsers DDownloader takes downloads from
             crate::i18n::mark("Add browser...")
         };
         // Both as wide as their labels in this language (#192), within the group box.
@@ -322,7 +322,7 @@ impl OptionsDialog {
                 program.display().to_string(),
             ));
         }
-        // DDM's: what stands between a browser and DDM, checked in order.
+        // DDownloader's: what stands between a browser and DDownloader, checked in order.
         if winui::button_light(
             ui,
             r(o, test_at.0, 328.0, test_at.1, 21.0),
@@ -340,8 +340,8 @@ impl OptionsDialog {
         let fit_right =
             |label: &str| winui::buttons_to_right(&p, 392.0, 0.0, &[(label, 73.0)], 160.0)[0];
         let keys_at = fit_right("Keys...");
-        // i18n: Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDM download it
-        let label = crate::i18n::t("Keys that leave a link to the browser, or give it to DDM");
+        // i18n: Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDownloader download it
+        let label = crate::i18n::t("Keys that leave a link to the browser, or give it to DDownloader");
         // Inside the browsers' group box: it starts no further out than the group's frame.
         let (rect, cut) = winui::text_right_within(
             &p,
@@ -366,8 +366,8 @@ impl OptionsDialog {
             self.sub = Some(Sub::Keys(KeysEdit::from(&self.s)));
         }
         // The browsers' right-click items (the extension builds its menu from them, Sub::Menu).
-        // i18n: Options → General: label before Edit...: which of DDM's commands the browsers' right-click menu shows
-        let label = crate::i18n::t("DDM's commands in the browsers' right-click menu");
+        // i18n: Options → General: label before Edit...: which of DDownloader's commands the browsers' right-click menu shows
+        let label = crate::i18n::t("DDownloader's commands in the browsers' right-click menu");
         let menu_at = fit_right("Edit...");
         let (rect, cut) =
             winui::text_right(&p, o.x + menu_at.0 - 6.0, o.y + 419.0, label, LIGHT_TEXT());
@@ -387,8 +387,8 @@ impl OptionsDialog {
             self.sub = Some(Sub::Menu(menu_shown(&self.s)));
         }
         // The download button over videos in the browsers (our own panel, Sub::Panels).
-        // i18n: Options → General: label before Edit...: DDM's download button over videos and sound players in web pages
-        let label = crate::i18n::t("DDM's download button over videos in browsers");
+        // i18n: Options → General: label before Edit...: DDownloader's download button over videos and sound players in web pages
+        let label = crate::i18n::t("DDownloader's download button over videos in browsers");
         let panels_at = fit_right("Edit...");
         let (rect, cut) = winui::text_right(
             &p,
@@ -681,7 +681,7 @@ pub(super) fn panels_dialog(ui: &mut Ui, o: Pos2, e: &mut PanelsEdit) -> Outcome
 }
 
 /// General → Keys...: the keys that, held while clicking a link in a browser, leave it to the
-/// browser, and those that have DDM take it whatever its type (the extension's page.js goes by
+/// browser, and those that have DDownloader take it whatever its type (the extension's page.js goes by
 /// them); the two differ. And "Also take files the browser would open".
 pub(super) fn keys_dialog(ui: &mut Ui, o: Pos2, e: &mut KeysEdit) -> Outcome<()> {
     let p = ui.painter().clone();
@@ -717,7 +717,7 @@ pub(super) fn keys_dialog(ui: &mut Ui, o: Pos2, e: &mut KeysEdit) -> Outcome<()>
         &p,
         o.x + 14.0,
         o.y + y,
-        // i18n: Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDM download a clicked link whatever its type, as the browser's right-click command "Download with DDM" does
+        // i18n: Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDownloader download a clicked link whatever its type, as the browser's right-click command "Download with DDownloader" does
         crate::i18n::t(
             "Hold these keys while clicking a link to have DDownloader download it, whatever its type:",
         ),
@@ -757,8 +757,8 @@ pub(super) fn keys_dialog(ui: &mut Ui, o: Pos2, e: &mut KeysEdit) -> Outcome<()>
     ok_cancel(ui, o, 272.0, 213.0, e.valid())
 }
 
-/// General → Customize DDM menu items → Edit...: which commands the browsers' right-click menu
-/// shows; the extension builds its menu again when it next asks DDM (its rules).
+/// General → Customize DDownloader menu items → Edit...: which commands the browsers' right-click menu
+/// shows; the extension builds its menu again when it next asks DDownloader (its rules).
 pub(super) fn menu_dialog(ui: &mut Ui, o: Pos2, shown: &mut [bool; 5]) -> Outcome<()> {
     let p = ui.painter().clone();
     winui::text_in_window(
@@ -766,7 +766,7 @@ pub(super) fn menu_dialog(ui: &mut Ui, o: Pos2, shown: &mut [bool; 5]) -> Outcom
         &p,
         o.x + 14.0,
         o.y + 22.0,
-        // i18n: Options → General → Customize DDM menu items: over the commands to tick
+        // i18n: Options → General → Customize DDownloader menu items: over the commands to tick
         crate::i18n::t("Show these commands in the browsers' right-click menu:"),
         LIGHT_TEXT(),
     );
@@ -777,7 +777,7 @@ pub(super) fn menu_dialog(ui: &mut Ui, o: Pos2, shown: &mut [bool; 5]) -> Outcom
         &p,
         o.x + 14.0,
         o.y + 150.0,
-        // i18n: Options → General → Customize DDM menu items: when the browsers' menus change
+        // i18n: Options → General → Customize DDownloader menu items: when the browsers' menus change
         crate::i18n::t("A browser changes its menu when you next switch to it."),
         LIGHT_TEXT(),
         o.x + 386.0,

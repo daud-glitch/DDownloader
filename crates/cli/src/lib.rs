@@ -68,7 +68,7 @@ enum Cmd {
     /// Install (or update) gallery-dl for image galleries: its checksum list is verified against
     /// its author's signing key, the program against that list (Windows and Linux x86-64).
     InstallGalleryDl,
-    /// Download an image gallery's files: gallery-dl lists them, DDM's engine downloads them
+    /// Download an image gallery's files: gallery-dl lists them, DDownloader's engine downloads them
     /// (needs `install-gallery-dl`).
     GalleryGet(GalleryGet),
     /// What video a page holds, and the choices to download (needs `install-ytdlp`).
@@ -219,7 +219,7 @@ pub fn main(args: Vec<OsString>) -> ExitCode {
     main_with(args, None)
 }
 
-/// Does the command line `args` (as [`main_with`] takes them) download a link with DDM's own
+/// Does the command line `args` (as [`main_with`] takes them) download a link with DDownloader's own
 /// User-Agent (`get`, `resume`)? The app waits for the default browser's (#668) only for these.
 pub fn downloads(args: &[OsString]) -> bool {
     Cli::try_parse_from(std::iter::once(OsString::from(NAME)).chain(args.iter().cloned()))

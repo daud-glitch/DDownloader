@@ -1,4 +1,4 @@
-//! What DDM keeps an eye on beside the downloads: the network adapter and the route connections
+//! What DDownloader keeps an eye on beside the downloads: the network adapter and the route connections
 //! take, debrid accounts, downloads to resume after a network failure, an assistive technology, the
 //! clipboard and new versions.
 
@@ -9,7 +9,7 @@ impl App {
     /// everything running stops (its connections were held to the route before, or to none;
     /// sockets that are bound can't leak, this is so they don't wait for a timeout) and the
     /// torrent session with it; what was stopped so starts again once the route lets it.
-    /// Each frame (#44): the debrid accounts set up again when they, or DDM's network settings
+    /// Each frame (#44): the debrid accounts set up again when they, or DDownloader's network settings
     /// (the API calls take the same proxy, DNS and adapter), changed; then the services' host
     /// lists read, off the window's thread. No account: no request at all.
     pub(super) fn debrid_tick(&mut self) {
@@ -236,7 +236,7 @@ impl App {
 
     /// IDM looks for a new version once a week; so do we (off: the switch in Check for updates). Found: the
     /// update window says so; otherwise nothing shows.
-    /// The automatic update check: a few seconds after every start, then once a day while DDM
+    /// The automatic update check: a few seconds after every start, then once a day while DDownloader
     /// runs (it was at most once a week). A new version's window comes to the front, as apps
     /// announce theirs. Not in off-screen test runs (their windows stay as asked).
     pub(super) fn auto_update_check(&mut self, ctx: &egui::Context) {
@@ -290,7 +290,7 @@ impl App {
     }
 }
 
-/// Whether the clipboard monitor takes a copied text (trimmed): an address DDM downloads of a
+/// Whether the clipboard monitor takes a copied text (trimmed): an address DDownloader downloads of a
 /// type it takes, or a magnet link (Add torrent) when torrents are among those types, as a
 /// .torrent's address is.
 pub(super) fn clipboard_catches(settings: &crate::settings::Settings, text: &str) -> bool {

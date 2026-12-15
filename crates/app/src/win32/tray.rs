@@ -12,7 +12,7 @@ pub(super) const TRAY_ICON_IDS: u32 = 16;
 /// Shell_NotifyIcon giving up on a busy Explorer, not the shell's answer.
 pub(super) const TRAY_SLOW: std::time::Duration = std::time::Duration::from_millis(1500);
 
-/// What the shell said of DDM's notification-area icon ([`tray_icon_ask`]).
+/// What the shell said of DDownloader's notification-area icon ([`tray_icon_ask`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TrayAnswer {
     /// No taskbar (no `Shell_TrayWnd` window): Explorer isn't running, or a shell without a

@@ -40,7 +40,7 @@ pub struct GalleryDialog {
     /// The helper as found (read again after an install or Helpers, not every frame); None
     /// until the look beside the window answers (`looking`).
     tool: Option<Option<mdm_tools::Installed>>,
-    /// The look for it under way, off the window's thread (#743: DDM's tools folder may be on a
+    /// The look for it under way, off the window's thread (#743: DDownloader's tools folder may be on a
     /// drive slow to answer).
     looking: Option<Arc<Mutex<Option<Option<mdm_tools::Installed>>>>>,
 }
@@ -241,7 +241,7 @@ impl GalleryDialog {
                 && winui::button(
                     ui,
                     r(o, x, 57.0, w, 21.0),
-                    // i18n: button in Download a gallery: download and install the free helper program DDM lists a gallery's files with
+                    // i18n: button in Download a gallery: download and install the free helper program DDownloader lists a gallery's files with
                     "Install the gallery helper",
                     ButtonKind::Normal,
                     false,
@@ -270,14 +270,14 @@ impl GalleryDialog {
             let (msg, color) = if *ok {
                 // i18n: in Download a gallery: gallery-dl can read the address
                 (
-                    crate::i18n::t("DDM can download this gallery's files."),
+                    crate::i18n::t("DDownloader can download this gallery's files."),
                     winui::TEXT(),
                 )
             } else {
                 // i18n: in Download a gallery: gallery-dl has no way to read the address
                 (
                     crate::i18n::t(
-                        "DDM can't read this address as a gallery. Add it as a file instead (Add URL).",
+                        "DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).",
                     ),
                     winui::ERROR(),
                 )

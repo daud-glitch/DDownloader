@@ -1,4 +1,4 @@
-//! The same file downloaded from elsewhere: the downloads of this DDM register the file they get
+//! The same file downloaded from elsewhere: the downloads of this DDownloader register the file they get
 //! (its name, size and address) while they run and for a while after, and a new download of a
 //! file of that name and size learns the other address as a candidate. It is proven like any
 //! other (the same bytes as its own server's, or the file's hash) before it is used, and asked

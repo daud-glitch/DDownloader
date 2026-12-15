@@ -3,7 +3,7 @@
 
 use std::time::Duration;
 
-/// The name DDM's grabber goes by in robots.txt groups (`User-agent: DDownloader`).
+/// The name DDownloader's grabber goes by in robots.txt groups (`User-agent: DDownloader`).
 pub const PRODUCT: &str = "DDownloader";
 
 /// The most of a robots.txt read (RFC 9309 asks for at least 500 KiB).

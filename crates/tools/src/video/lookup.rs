@@ -196,7 +196,7 @@ impl InfoSlot {
 }
 
 /// The browser's quality menu's look-up for the download chosen there (its first run only):
-/// the look-up, and the choice as the menu offered it (DDM's selector, its label, untranslated,
+/// the look-up, and the choice as the menu offered it (DDownloader's selector, its label, untranslated,
 /// and whether the menu's list had merged qualities). The page yt-dlp read must offer that very
 /// choice, or the run looks the page up itself.
 pub struct Preloaded {

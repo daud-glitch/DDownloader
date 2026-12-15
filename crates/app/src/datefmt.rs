@@ -177,7 +177,7 @@ pub fn number(n: i64, width: usize, digits: Option<&[char; 10]>) -> String {
     }
 }
 
-/// The text of field `letter` written `n` times for `t` (empty for letters DDM doesn't write:
+/// The text of field `letter` written `n` times for `t` (empty for letters DDownloader doesn't write:
 /// a week number, a time zone).
 pub fn field(letter: char, n: usize, t: NaiveDateTime, w: &Words) -> String {
     let num = |v: u32, width: usize| number(i64::from(v), width, w.digits);

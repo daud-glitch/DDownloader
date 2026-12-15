@@ -23,7 +23,7 @@ pub struct FileInfo {
     /// … category on last selected" says.
     pub remember: bool,
     pub(super) url_text: String,
-    /// The URL box holds no address DDM downloads: Start and Later wait.
+    /// The URL box holds no address DDownloader downloads: Start and Later wait.
     pub(super) url_bad: bool,
     /// Save As has been given the focus (once, when the dialog opens).
     pub(super) focused: bool,
@@ -276,7 +276,7 @@ impl FileInfo {
     }
 
     /// Whether Save As's folder is there, as looked at off the window's thread for the name it
-    /// shows now (None: not known yet). A name DDM gave has its free numbered name by then.
+    /// shows now (None: not known yet). A name DDownloader gave has its free numbered name by then.
     pub fn folder_found(&mut self) -> Option<bool> {
         self.place.folder(&mut self.save_as)
     }

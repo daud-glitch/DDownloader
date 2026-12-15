@@ -14,7 +14,7 @@ const MENUS = [
 ];
 const MENU_NAMES = MENUS.map(([name]) => name);
 
-// The items Options shows (Customize DDM menu items: the rules' `menu`), created anew (removed
+// The items Options shows (Customize DDownloader menu items: the rules' `menu`), created anew (removed
 // first: they persist, and a second create fails), in the browser's language (_locales, from the
 // app's catalogs by tools/extension/locales.py). Which ones were made is kept (`menus`), so they
 // are made again only when Options changes them (`syncMenus`), or always (`anew`: at install and
@@ -22,7 +22,7 @@ const MENU_NAMES = MENUS.map(([name]) => name);
 // its turn comes: an install's and the first answer's never cross.
 // The toolbar button's own right-click menu: only what a person needs beside its click. Don't take
 // downloads from this site; Help (the status page: how things stand, what to do, the help page);
-// and, for the copy loaded from DDM's folder once DDM says the Chrome Web Store lists the
+// and, for the copy loaded from DDownloader's folder once DDownloader says the Chrome Web Store lists the
 // extension (`storeOffer`), the store's page. No Options item: the browser adds its own to an
 // extension that has an options page. A copy standing aside for the store's (`copies`) keeps Help
 // only.
@@ -37,8 +37,8 @@ function toolbarMenus(r, aside) {
   return ["exclude", "help", ...store];
 }
 
-// The Chrome Web Store's page for the copy loaded unpacked from DDM's folder (it never updates
-// itself), once DDM says the store lists the extension (the rules' `store`; an older DDM says
+// The Chrome Web Store's page for the copy loaded unpacked from DDownloader's folder (it never updates
+// itself), once DDownloader says the store lists the extension (the rules' `store`; an older DDownloader says
 // nothing, nor one before the listing is public): offered once, in the toolbar button's menu and
 // on the status and options pages, never by a badge. "" otherwise: the store's copy, Firefox's,
 // Safari's.
@@ -197,9 +197,9 @@ function pageLinks(selectedOnly) {
   return { links, texts };
 }
 
-// When the user asked and it couldn't be done: DDM not reached opens the status page (live: it
-// says what is missing and turns green once DDM answers); anything else, the extension page's
-// "If it does not work" section (a link DDM refused has none of its own: the connection's).
+// When the user asked and it couldn't be done: DDownloader not reached opens the status page (live: it
+// says what is missing and turns green once DDownloader answers); anything else, the extension page's
+// "If it does not work" section (a link DDownloader refused has none of its own: the connection's).
 // The site page has only these sections (ddownloader-site/pages/extension.php), so a reason
 // with no section there opens the page top, not a dead #anchor.
 const CONNECTION = ["not-installed", "forbidden", "not-running", "host-failed"];
@@ -281,7 +281,7 @@ ext.contextMenus.onClicked.addListener(async (info, tab) => {
       if (!reply.ok && reply.why !== "options") explain(reply.why);
       return;
     }
-    // ftp links too: browsers no longer download them, DDM does. A magnet link opens DDM's Add
+    // ftp links too: browsers no longer download them, DDownloader does. A magnet link opens DDownloader's Add
     // torrent window (asked for only: a magnet clicked in a page stays the browser's to hand to
     // its program).
     if (!url || !(/^(https?|ftps?|ftpes):/i.test(url) || /^magnet:\?/i.test(url)) || url.length > URL_MAX) return;
@@ -289,7 +289,7 @@ ext.contextMenus.onClicked.addListener(async (info, tab) => {
     if (!reply.ok) explain(reply.why);
     return;
   }
-  // A page's links, pictures, or videos and sounds: to DDM's Link grabber, to tick there.
+  // A page's links, pictures, or videos and sounds: to DDownloader's Link grabber, to tick there.
   const grab = {
     "mdm-selected": [pageLinks, [true]],
     "mdm-all": [pageLinks, [false]],

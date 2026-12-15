@@ -4,7 +4,7 @@
 use super::*;
 
 /// Torrent settings (ours, D-018): sharing after a torrent finishes, whether Windows opens
-/// magnet links and .torrent files with DDM (both off by default), and the torrent engine's
+/// magnet links and .torrent files with DDownloader (both off by default), and the torrent engine's
 /// network (#40: what it does on the network is the person's to choose).
 pub struct TorrentSettings {
     pub(super) share: bool,
@@ -203,13 +203,13 @@ impl TorrentSettings {
                     o.x + 32.0,
                     o.y + 136.0,
                     // What the switch does is the system's: Windows asks per account, macOS and
-                    // Linux register DDM as the handler.
+                    // Linux register DDownloader as the handler.
                     if cfg!(windows) {
                         crate::i18n::t(
                             "For your Windows account only. Another app chosen in \"Open with\" stays first.",
                         )
                     } else {
-                        // i18n: Torrent settings, under the switch that makes DDM open magnet links and .torrent files (macOS, Linux)
+                        // i18n: Torrent settings, under the switch that makes DDownloader open magnet links and .torrent files (macOS, Linux)
                         crate::i18n::t(
                             "For your account only. Another app set as the default stays first.",
                         )

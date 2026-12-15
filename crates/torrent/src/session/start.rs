@@ -1,5 +1,5 @@
 //! A session started as Torrent settings say: its listener, its DHT (and how it is doing, in
-//! DDM's log), its port kept for the next one, and the saved torrents checked before librqbit
+//! DDownloader's log), its port kept for the next one, and the saved torrents checked before librqbit
 //! restores them.
 
 use super::*;
@@ -49,11 +49,11 @@ pub(crate) fn bootstrap_nodes(cfg: &Config) -> Vec<String> {
 /// The nodes the DHT knows once it is usable: a lookup asks the 8 closest to a torrent.
 pub(crate) const DHT_READY_NODES: usize = 8;
 
-/// How long the DHT may know fewer than [`DHT_READY_NODES`] before DDM's log says it reaches no
+/// How long the DHT may know fewer than [`DHT_READY_NODES`] before DDownloader's log says it reaches no
 /// one: a working network gets there in a second or two.
 pub(crate) const DHT_SILENT_AFTER: Duration = Duration::from_secs(30);
 
-/// How the DHT is doing, in DDM's log: once it knows enough nodes to look torrents up, or that
+/// How the DHT is doing, in DDownloader's log: once it knows enough nodes to look torrents up, or that
 /// it still doesn't after [`DHT_SILENT_AFTER`] (and later when it does). librqbit's own warnings
 /// can't tell: "error in bootstrap" names each public router that didn't answer, also while
 /// another one did, and its "no successful lookups, 0 errors" is the router's IPv6 lookup (no
@@ -94,7 +94,7 @@ pub(crate) fn watch_dht(session: &Session) {
 
 /// The file in the state folder that keeps the port picked when Torrent settings name none
 /// (#650): the next session listens on it again, so peers that learned it, and a router's or
-/// firewall's rule for it, still reach DDM.
+/// firewall's rule for it, still reach DDownloader.
 pub(crate) const PORT_FILE: &str = "listen-port";
 
 pub(crate) fn saved_port(state_dir: &Path) -> Option<u16> {
@@ -106,7 +106,7 @@ pub(crate) fn saved_port(state_dir: &Path) -> Option<u16> {
         .filter(|p| *p != 0)
 }
 
-/// Where the session listens, in DDM's log (#650): a listener on every address is one IPv6
+/// Where the session listens, in DDownloader's log (#650): a listener on every address is one IPv6
 /// socket that takes IPv4 too, which Windows' `netstat -p tcp` (IPv4 only) doesn't list.
 /// `saved_nodes`: the DHT started from the nodes the last session saved (`dht.json`).
 pub(crate) fn log_network(session: &Session, saved_nodes: bool) {
@@ -134,7 +134,7 @@ pub(crate) fn log_network(session: &Session, saved_nodes: bool) {
 /// Before librqbit restores its saved torrents (`session.json` and a `<hash>.torrent` for each,
 /// in `dir`), take out the ones the name check refuses, and those saved without their .torrent
 /// (whose names it can't check): the app adds those again itself, through `add` and its own
-/// copy. The rest keep only the trackers DDM may contact (`trackers`, `proxied`), in the list and
+/// copy. The rest keep only the trackers DDownloader may contact (`trackers`, `proxied`), in the list and
 /// in their .torrent. Rewritten through a temporary file; a list that can't be read is left to
 /// librqbit. Each one kept tells `parking` its chosen files and folder (its files are opened as
 /// the session restores it).
@@ -308,7 +308,7 @@ impl Torrents {
                 env!("CARGO_PKG_VERSION_MAJOR"),
                 env!("CARGO_PKG_VERSION_MINOR")
             )),
-            // Its HTTP clients (trackers, UPnP) with DDM's TLS setup: on a system without CA
+            // Its HTTP clients (trackers, UPnP) with DDownloader's TLS setup: on a system without CA
             // certificates librqbit's own can't be built and the session wouldn't start; with
             // it, plain HTTP trackers work and HTTPS ones fail saying why (mdm_engine::tls).
             configure_http_client: Some(Arc::new(mdm_engine::tls::configure)),
@@ -334,7 +334,7 @@ impl Torrents {
         .map_err(|e| engine(format!("{e:#}")))?;
         log_network(&session, saved_nodes);
         watch_dht(&session);
-        // The torrents' web seeds (BEP 19), served to the session as peers of DDM's own.
+        // The torrents' web seeds (BEP 19), served to the session as peers of DDownloader's own.
         webseed::start(&session, &cfg);
         if let (true, None, Some(addr)) = (listening, cfg.port, session.listen_addr())
             && saved != Some(addr.port())

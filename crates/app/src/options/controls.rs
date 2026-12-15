@@ -90,7 +90,7 @@ pub(super) fn tabs(ui: &mut Ui, o: Pos2, page: usize) -> Option<usize> {
         (4, crate::i18n::mark("Connection"), 330.0, 419.0, 349.0),
         (
             REMOTE_PAGE,
-            // i18n: tab title: control DDM from a phone or another computer on the local network
+            // i18n: tab title: control DDownloader from a phone or another computer on the local network
             crate::i18n::mark("Remote"),
             380.0,
             419.0,
@@ -528,19 +528,19 @@ pub(super) fn kept_text(kept: crate::secrets::Kept) -> Option<&'static str> {
         Kept::Portable => crate::i18n::mark(
             "This portable copy keeps sign-ins and passwords in its own settings, which only you can read.",
         ),
-        // i18n: Options → Accounts (Linux): the system keyring is locked (DDM never unlocks it: that would ask for its password), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+        // i18n: Options → Accounts (Linux): the system keyring is locked (DDownloader never unlocks it: that would ask for its password), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
         Kept::Locked => crate::i18n::mark(
-            "The system keyring is locked and DDM doesn't unlock it, so sign-ins and passwords are kept in DDM's settings, which only you can read.",
+            "The system keyring is locked and DDownloader doesn't unlock it, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.",
         ),
         #[cfg(windows)]
-        // i18n: Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDM's settings, encrypted so that only this Windows account can read them
+        // i18n: Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDownloader's settings, encrypted so that only this Windows account can read them
         Kept::Missing => crate::i18n::mark(
-            "Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDM's settings, encrypted for your Windows account.",
+            "Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDownloader's settings, encrypted for your Windows account.",
         ),
         #[cfg(not(windows))]
-        // i18n: Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+        // i18n: Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
         Kept::Missing => crate::i18n::mark(
-            "No system keyring answered, so sign-ins and passwords are kept in DDM's settings, which only you can read.",
+            "No system keyring answered, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.",
         ),
     })
 }

@@ -5,7 +5,7 @@
 /// second at most, only while its download runs and its figures move ([`glide_frame`]).
 pub(super) const GLIDE_FRAME: std::time::Duration = std::time::Duration::from_millis(40);
 
-/// The same while DDM's main window is shown: each frame draws it again too, about three times a
+/// The same while DDownloader's main window is shown: each frame draws it again too, about three times a
 /// progress window's work (measured: 25 a second then took 5 % of a core more, 12.5 half that).
 pub(super) const GLIDE_FRAME_MAIN: std::time::Duration = std::time::Duration::from_millis(80);
 

@@ -55,7 +55,7 @@ pub struct App {
     pub(super) extension: Option<crate::extension::Extension>,
     pub(super) extension_weighed: bool,
     /// What's new in this version (notes.rs), shown once after an update; whether this run has
-    /// weighed it, and whether DDM had run before this start (it isn't shown on a first start).
+    /// weighed it, and whether DDownloader had run before this start (it isn't shown on a first start).
     pub(super) whats_new: Option<crate::notes::WhatsNew>,
     pub(super) whats_new_weighed: bool,
     pub(super) ran_before: bool,
@@ -66,7 +66,7 @@ pub struct App {
     /// Options was asked for from outside (the extension's Button settings..., `/show`): it comes
     /// to the front once shown, or it would open behind the browser (#77).
     pub(super) raise_options: bool,
-    /// When DDM started (the update check waits a few seconds after it).
+    /// When DDownloader started (the update check waits a few seconds after it).
     pub(super) started: Instant,
     /// When this run last checked for updates by itself (seconds since the epoch).
     pub(super) update_checked_this_run: Option<i64>,
@@ -208,7 +208,7 @@ pub struct App {
     pub(super) torrent_host: crate::torrents::Host,
     /// The remote control (#141): paired phones and computers on the local network.
     pub remote: Option<mdm_remote::Remote>,
-    /// LAN Boost: the paired DDMs on the home network, on the remote control's listener; and
+    /// LAN Boost: the paired DDownloader apps on the home network, on the remote control's listener; and
     /// when the download list was last handed to it (`lan_catalog`).
     pub lan: Option<mdm_lan::Lan>,
     pub(super) lan_handed: Instant,
@@ -329,7 +329,7 @@ pub struct App {
     pub(super) trim_when_hidden: Option<Instant>,
     pub(super) trims_since_hidden: u32,
     /// Started with the session, the window hidden until the notification area is known
-    /// (#226, [`at_login`]): when, when DDM's tray icon was first seen, and when it was last
+    /// (#226, [`at_login`]): when, when DDownloader's tray icon was first seen, and when it was last
     /// looked at.
     pub(super) at_login: Option<Instant>,
     pub(super) at_login_icon: Option<Instant>,
@@ -399,7 +399,7 @@ pub struct App {
     pub(super) themes_looking: bool,
     /// Answers from beside the window for the window to act on (#743, `poll_beside`).
     pub(super) beside: Vec<std::sync::mpsc::Receiver<Beside>>,
-    /// Videos whose start waits for DDM's tools folder to be looked at a first time
+    /// Videos whose start waits for DDownloader's tools folder to be looked at a first time
     /// (`videodlg::found_tools`, #743): their ids, and whether their progress window opens.
     pub(super) tools_wait: Vec<(u64, bool)>,
     /// When `logic`'s every-2-seconds work last ran (crash state, torrents, #174).
@@ -464,11 +464,11 @@ impl Drop for App {
         self.extracts.stop();
         // A conversion or a copy stops; its temporary file goes with it.
         self.after.jobs.stop_all();
-        // A player streaming from DDM closes with it (its stream is gone).
+        // A player streaming from DDownloader closes with it (its stream is gone).
         player::shutdown();
         // Torrents stop with their pieces saved, so the next start goes on from them.
         self.torrent_host.shutdown(&self.rt);
-        // No wake for a queue DDM won't be there to start (Linux's alarm would outlive it).
+        // No wake for a queue DDownloader won't be there to start (Linux's alarm would outlive it).
         self.wake.clear();
         self.keep_unseen();
         // The feeds as last handed to their saver; the statistics as they are; the site
@@ -528,7 +528,7 @@ impl App {
         let zoom = crate::scale::startup(loaded.settings.interface_size);
         let sweep_at_start = loaded.whole && !loaded.items.is_empty();
         let mut settings = loaded.settings;
-        // DDM ran here before (its first start's questions were answered): an update's start,
+        // DDownloader ran here before (its first start's questions were answered): an update's start,
         // not a first one, before the installer's language below answers the first.
         let ran_before = settings.language_asked || settings.helpers_asked;
         if settings.limiter_on_startup {
@@ -560,7 +560,7 @@ impl App {
         }
         // "Launch on startup" is whatever the Run key says (the installer may have set it); on
         // Linux and macOS, the autostart entry / LaunchAgent.
-        // An entry written before #226 (by versions before 0.5.0, or by their installer) starts DDM
+        // An entry written before #226 (by versions before 0.5.0, or by their installer) starts DDownloader
         // with its window in front: written again, with the argument that starts it in the
         // notification area. Only an entry for this very program (not one a copy elsewhere
         // wrote), and never by a portable copy, which writes nothing outside its folder.
@@ -593,12 +593,12 @@ impl App {
         for q in &mut queues {
             q.running = q.schedule.start_on_startup;
         }
-        // Options → Sounds → "Queue processing started", for a queue that starts with DDM.
+        // Options → Sounds → "Queue processing started", for a queue that starts with DDownloader.
         if queues.iter().any(|q| q.running) {
             event_sound(&settings, 2);
         }
         let (mut next_id, mut items) = (loaded.next_id, loaded.items);
-        // Downloads started early behind a Download File Info that never got its answer (DDM
+        // Downloads started early behind a Download File Info that never got its answer (DDownloader
         // ended while it was open: a crash, a shutdown): never in the list, they leave no trace.
         // Their files go beside the window (a slow drive holds up no start).
         let unanswered = loaded.unanswered;
@@ -670,7 +670,7 @@ impl App {
             .filter(|i| i.status == Status::Complete && i.rename_on_complete.is_some())
             .map(|i| i.id)
             .collect();
-        // The video helpers in DDM's tools folder, looked at beside the window from now (#743):
+        // The video helpers in DDownloader's tools folder, looked at beside the window from now (#743):
         // the browser's quality menu and a video's start find them known.
         let _ = crate::videodlg::found_tools(Some(ctx));
         App {

@@ -35,11 +35,11 @@ fn each_release_gets_only_the_options_it_accepts() {
     assert_eq!(accepts("1.32.19"), (true, true));
     assert_eq!(accepts("1.31.0-dev"), (true, true));
     assert_eq!(accepts("2.0"), (true, true));
-    // One that can't be read: as recent as DDM's own.
+    // One that can't be read: as recent as DDownloader's own.
     assert_eq!(accepts("unknown"), (true, true));
     // The system's, not asked (#571): what every release from 1.20.0 accepts.
     assert_eq!(accepts("system"), (false, false));
-    // #769: the files' list for DDM's engine from `--print` (1.27.7) on; the system's is
+    // #769: the files' list for DDownloader's engine from `--print` (1.27.7) on; the system's is
     // asked for it too (one that refuses the options downloads the files itself).
     let listing = |v: &str| Accepts::of(v).listing;
     assert!(!listing("1.20.5") && !listing("1.26.9") && !listing("1.27.6"));
@@ -91,7 +91,7 @@ fn each_release_gets_only_the_options_it_accepts() {
     );
 }
 
-/// The browser's User-Agent (else DDM's) and cookies, as each release takes them.
+/// The browser's User-Agent (else DDownloader's) and cookies, as each release takes them.
 #[test]
 fn the_browsers_context_as_each_release_takes_it() {
     let theirs = || -> Vec<String> {
@@ -123,7 +123,7 @@ fn the_browsers_context_as_each_release_takes_it() {
     );
 }
 
-/// A gallery-dl chosen before #236 checked, too old for DDM: DDM's own copy instead.
+/// A gallery-dl chosen before #236 checked, too old for DDownloader: DDownloader's own copy instead.
 #[test]
 fn a_chosen_release_too_old_gives_way_to_mdms_own() {
     let dir = tempfile::tempdir().unwrap();
@@ -243,7 +243,7 @@ fn printed(url: &str, path: &Path, ext: Option<&str>, headers: &str) -> String {
 /// #769: gallery-dl's listing as `--print` writes it for a gallery's files (a Wikimedia
 /// Commons picture with a name of its site's, one whose extractor wants a header of its own,
 /// a video it hands to yt-dlp, a text, one whose type comes from the server): each one's
-/// address, place and headers, and which DDM's engine downloads.
+/// address, place and headers, and which DDownloader's engine downloads.
 #[test]
 fn its_listing_says_each_files_address_place_and_headers() {
     let folder = if cfg!(windows) {

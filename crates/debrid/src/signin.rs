@@ -70,7 +70,7 @@ pub async fn start(http: &Http, service: ServiceKind) -> Result<Code, Fault> {
     }
 }
 
-/// The page DDM opens in the browser for the user to type the code at comes from the
+/// The page DDownloader opens in the browser for the user to type the code at comes from the
 /// service's answer: it is opened only on the service's own site, over https. Anything else
 /// is a service that isn't answering as it should.
 fn own_page(service: ServiceKind, page: &str) -> Result<(), Fault> {

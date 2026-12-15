@@ -1,4 +1,4 @@
-//! One player from start to end: DDM's server for its torrent, the pieces it needs asked for
+//! One player from start to end: DDownloader's server for its torrent, the pieces it needs asked for
 //! ahead of it, the player started and heard (`talk`), what it measured, and its places kept.
 
 use super::*;
@@ -119,9 +119,9 @@ pub(super) fn warm_file(t: &Streamed, index: usize) -> Vec<tokio::task::JoinHand
     tasks
 }
 
-/// What one player does from start to end: DDM's server for a torrent, the player started and
+/// What one player does from start to end: DDownloader's server for a torrent, the player started and
 /// heard, its places and volume remembered as it closes. Err: it couldn't start (why, in words).
-/// `dir`: the player's data folder (`player/` in DDM's); `ipc_path`: its pipe or socket.
+/// `dir`: the player's data folder (`player/` in DDownloader's); `ipc_path`: its pipe or socket.
 #[allow(clippy::too_many_arguments)]
 pub(super) async fn session(
     rt: &tokio::runtime::Handle,
@@ -218,7 +218,7 @@ pub(super) async fn session(
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::piped());
-    // Its screenshots (S) go to the pictures folder, not DDM's program folder.
+    // Its screenshots (S) go to the pictures folder, not DDownloader's program folder.
     if let Some(d) = dirs::picture_dir().or_else(dirs::home_dir) {
         cmd.current_dir(d);
     }
@@ -228,7 +228,7 @@ pub(super) async fn session(
         player.version.0,
         player.version.1,
         kept.len(),
-        if plan.torrent.is_some() { "DDM's stream" } else { "the disk" }
+        if plan.torrent.is_some() { "DDownloader's stream" } else { "the disk" }
     );
     let started = std::time::Instant::now();
     let mut launched =
@@ -328,7 +328,7 @@ pub(super) async fn session(
     Ok(heard.measured)
 }
 
-/// Give the player's window DDM's icon once it has one (Windows), on a thread of its own.
+/// Give the player's window DDownloader's icon once it has one (Windows), on a thread of its own.
 #[cfg(windows)]
 fn brand_window(pid: u32) {
     crate::launch::spawn("player-icon", move || {

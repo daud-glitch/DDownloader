@@ -2,7 +2,7 @@
 //! one a player plays, else the one Play would start at), where it is or will be on the disk,
 //! its size, its folder's name (a release's words when the file's name has none) and its
 //! episode; and its OpenSubtitles hash, from the disk or from the torrent's first and last
-//! pieces (reading them through DDM's stream asks for them first). And the subtitle files Find
+//! pieces (reading them through DDownloader's stream asks for them first). And the subtitle files Find
 //! subtitles saved beside a torrent's files, for its next play.
 
 use std::path::{Path, PathBuf};

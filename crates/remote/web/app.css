@@ -208,7 +208,7 @@ h2 { font-size: 16px; font-weight: 600; margin: 0 0 10px; }
 .link-button { background: none; border: none; padding: 0; min-height: 32px; color: var(--accent); font-size: 13px; }
 .link-button:hover { background: none; text-decoration: underline; }
 
-/* Files DDM sent to this phone. */
+/* Files DDownloader sent to this phone. */
 .sent { list-style: none; margin: 0; padding: 0; }
 .sent li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
 .sent li:first-child { border-top: none; padding-top: 0; }

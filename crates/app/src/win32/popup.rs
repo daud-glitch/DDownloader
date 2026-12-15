@@ -109,8 +109,8 @@ pub fn popup_window(title: &str, kind: Popup) -> bool {
     // SAFETY: our own window, on its thread; the subclass proc lives as long as the program;
     // the DWM attributes are read from locals during the calls.
     unsafe {
-        // Done once (comctl32 5.8, which DDM links, has no GetWindowSubclass to ask by).
-        let done: Vec<u16> = "DDM.popup\0".encode_utf16().collect();
+        // Done once (comctl32 5.8, which DDownloader links, has no GetWindowSubclass to ask by).
+        let done: Vec<u16> = "DDownloader.popup\0".encode_utf16().collect();
         if !GetPropW(hwnd, done.as_ptr()).is_null() {
             return false;
         }

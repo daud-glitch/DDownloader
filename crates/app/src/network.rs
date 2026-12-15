@@ -1,11 +1,11 @@
-//! Network intelligence (beyond IDM): DDM understands the connection it runs on.
+//! Network intelligence (beyond IDM): DDownloader understands the connection it runs on.
 //!
 //! - `metered`: the system's word on what the connection costs; big downloads wait on a metered
 //!   one and go on by themselves on an unmetered one.
 //! - `probe` and `backoff`: "Leave room for other apps", a tiny round-trip probe and a
-//!   delay-based (LEDBAT-style) controller of DDM's total speed: it yields while someone else
+//!   delay-based (LEDBAT-style) controller of DDownloader's total speed: it yields while someone else
 //!   needs the line and takes it all back when they don't.
-//! - `plan` and `usage`: the data plan (cheap hours, caps a day and a month) and what DDM
+//! - `plan` and `usage`: the data plan (cheap hours, caps a day and a month) and what DDownloader
 //!   downloaded by day and site (`network.json`).
 //! - `gate`: which downloads wait, and why.
 //! - `diagnose` and `sample`: "Why is it slow?", from the engine's measurements.
@@ -37,7 +37,7 @@ pub use self::backoff::{Controller, Input, TARGET_ACTIVE, TARGET_AWAY, Yielding,
 pub use self::diagnose::{Conn, Facts, Fix, Sample, Swarm};
 pub use self::gate::{Item as GateItem, Now as GateNow, Reason, hold};
 pub use self::metered::{CAN_TELL, Known, Watch};
-// A connection's cost, read where DDM can tell it (Windows, Linux: win32/netcost, unix/netcost).
+// A connection's cost, read where DDownloader can tell it (Windows, Linux: win32/netcost, unix/netcost).
 #[cfg(not(target_os = "macos"))]
 pub use self::metered::Cost;
 pub use self::plan::{Cap, DataPlan, Room, cycle_start, next_cycle};
@@ -54,7 +54,7 @@ mod tests;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct NetSettings {
-    /// Speed Limiter → "Leave room for other apps": DDM yields while the line's delay says
+    /// Speed Limiter → "Leave room for other apps": DDownloader yields while the line's delay says
     /// someone else needs it. On.
     #[serde(rename = "net_leave_room")]
     pub leave_room: bool,
@@ -95,7 +95,7 @@ pub struct Network {
     /// A probe sample came since the controller last looked.
     pub fresh: bool,
     pub controller: Controller,
-    /// The limit "Leave room for other apps" holds DDM's total speed to now.
+    /// The limit "Leave room for other apps" holds DDownloader's total speed to now.
     pub limit: Option<u64>,
     pub store: Option<Store>,
     /// The downloads waiting, and why.
@@ -137,7 +137,7 @@ pub struct Status {
     pub cost: Known,
     /// The downloads waiting, and why.
     pub held: HashMap<u64, Reason>,
-    /// DDM yields now: its limit, and the delay that set it.
+    /// DDownloader yields now: its limit, and the delay that set it.
     pub yielding: Option<Yielding>,
     /// The line's queueing delay as last measured.
     pub queue: Option<Duration>,

@@ -1,6 +1,6 @@
 //! Sign-in secrets in the system's keychain (#44, secrets.rs). Linux: the Secret Service
 //! (GNOME Keyring, KeePassXC, KDE's wallet in its Secret Service mode) over D-Bus, its default
-//! collection only, and only while it is unlocked: DDM never unlocks it nor answers a prompt
+//! collection only, and only while it is unlocked: DDownloader never unlocks it nor answers a prompt
 //! (desktops that log in on their own often have a locked keyring, #164), so a locked or missing
 //! keyring leaves the secrets in the owner-only settings. macOS: the login keychain's generic
 //! passwords (SecItemAdd / SecItemCopyMatching, through security-framework).
@@ -33,7 +33,7 @@ mod secret_service {
     const COLLECTION: &str = "org.freedesktop.Secret.Collection";
     const ITEM: &str = "org.freedesktop.Secret.Item";
     const SESSION: &str = "org.freedesktop.Secret.Session";
-    /// Groups DDM's entries in Seahorse and the like.
+    /// Groups DDownloader's entries in Seahorse and the like.
     const SCHEMA: &str = "tech.ddownloader.app.Secret";
 
     /// The D-Bus error's kind; its text (the service's own words) is never kept.
@@ -118,7 +118,7 @@ mod secret_service {
             Ok(path)
         }
 
-        /// DDM's items of `service` (one account's, or all): (unlocked, locked).
+        /// DDownloader's items of `service` (one account's, or all): (unlocked, locked).
         fn find(
             &self,
             service: &str,

@@ -1,4 +1,4 @@
-//! A theme's icon set (#45): files named by what DDM needs them for (`tb-add-url`, `cat-music`,
+//! A theme's icon set (#45): files named by what DDownloader needs them for (`tb-add-url`, `cat-music`,
 //! `ft-pdf`…, the list in [`NEEDS`]), at 16 pixels and at 24 (drawn at 24 and up), pictures at
 //! 32 and 48 too (a screen at 150 % to 300 %, [`SIZES`]). A theme that
 //! has a set draws its icons where the classic look draws its own (the toolbar's outlines, the
@@ -30,7 +30,7 @@ mod tests;
 use self::recolour::*;
 pub use self::sets::*;
 
-/// Every icon DDM can take from a theme, with what it stands for (the Themes help page lists
+/// Every icon DDownloader can take from a theme, with what it stands for (the Themes help page lists
 /// them).
 pub const NEEDS: &[(&str, &str)] = &[
     ("tb-add-url", "Toolbar: Add URL"),

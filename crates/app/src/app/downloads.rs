@@ -53,7 +53,7 @@ impl StartLook {
         if !self.fresh && state.exists() {
             return Begin::Resume(state);
         }
-        // The folder the engine is about to make, DDM's to remove again once empty.
+        // The folder the engine is about to make, DDownloader's to remove again once empty.
         note_made(me.id, dest.parent());
         // A name nobody gave (the address's guess) is the server's to give: into the folder,
         // under its Content-Disposition name (#28); the row follows the file made. A name given
@@ -271,7 +271,7 @@ impl App {
             match then {
                 None => {
                     // Cancelled: a file that finished meanwhile goes too, with its windows, and
-                    // the folder DDM made for it once empty. On another thread: a slow or stuck
+                    // the folder DDownloader made for it once empty. On another thread: a slow or stuck
                     // disk took the window with it (#423).
                     let complete = item.status == Status::Complete;
                     let files = files_of(&old, complete);
@@ -429,7 +429,7 @@ impl App {
             // Other servers with the same file (Options → Connection), the user's country's
             // first.
             multi_source: self.settings.multi_source,
-            // LAN Boost: the paired DDMs on the home network that have the file (crates/lan).
+            // LAN Boost: the paired DDownloader apps on the home network that have the file (crates/lan).
             finders: self
                 .lan
                 .as_ref()
@@ -440,7 +440,7 @@ impl App {
             user_agent: given.map_or_else(mdm_engine::agent::automatic, str::to_owned),
             automatic_agent: given.is_none(),
             // A browser's User-Agent (handed over, or the automatic one) may be refused on this
-            // connection (#372): the one set in Options, else DDM's former one (Internet
+            // connection (#372): the one set in Options, else DDownloader's former one (Internet
             // Explorer 11's, which such bot checks let through), is tried once then. One the
             // user set is the user's choice: no other.
             agent_fallback: match (context.user_agent.is_some(), own) {

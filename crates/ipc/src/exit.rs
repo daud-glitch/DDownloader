@@ -6,7 +6,7 @@ use std::path::Path;
 use super::{DATA_DIR, data_dir, env_var_os, portable_dir};
 
 /// Whether the data folder was given rather than the profile's ([`data_dir`]): on the command
-/// line (`--data`), by `DDM_DATA_DIR`, or by portable mode.
+/// line (`--data`), by `DDownloader_DATA_DIR`, or by portable mode.
 fn data_dir_given() -> bool {
     DATA_DIR.get().is_some() || env_var_os("DATA_DIR").is_some() || portable_dir().is_some()
 }
@@ -18,7 +18,7 @@ fn data_dir_given() -> bool {
 /// Named objects are shared by every program of the session.
 ///
 /// One per running copy: by its data folder when one was given (a second copy with a list of
-/// its own, every test's copy), else by the program's own path (the installed DDM: the same name
+/// its own, every test's copy), else by the program's own path (the installed DDownloader: the same name
 /// for the user's `/exit` and for an administrator's uninstaller). None when neither is known.
 pub fn exit_signal_name() -> Option<String> {
     let key = if data_dir_given() {
@@ -56,7 +56,7 @@ mod tests {
 
     /// The exit signal's name is the same in the app and in `/exit` for any spelling of the same
     /// place, and differs between two places: a test's copy (its own data folder) never takes
-    /// the exit meant for another copy, nor for the user's DDM.
+    /// the exit meant for another copy, nor for the user's DDownloader.
     #[test]
     fn the_exit_signal_is_named_by_its_place() {
         assert_eq!(fnv1a(b""), 0xcbf2_9ce4_8422_2325);
@@ -66,7 +66,7 @@ mod tests {
         let name = signal_name(&dir);
         assert!(name.starts_with("Local\\DDownloader.Exit."), "{name}");
         assert_eq!(name.len(), "Local\\DDownloader.Exit.".len() + 16);
-        // A trailing separator, as a person may type DDM_DATA_DIR.
+        // A trailing separator, as a person may type DDownloader_DATA_DIR.
         let mut slash = dir.clone().into_os_string();
         slash.push(std::path::MAIN_SEPARATOR_STR);
         assert_eq!(signal_name(std::path::Path::new(&slash)), name);

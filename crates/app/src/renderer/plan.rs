@@ -101,7 +101,7 @@ impl Because {
 /// What to try: the override if any, else the setting (or [`DEFAULT`]) unless the system's API
 /// failed here before; then the other way. A graphics card's API falls back to OpenGL, then to
 /// the API on a software renderer (Remote Desktop, a virtual machine: no card's driver, and
-/// Windows' own OpenGL 1.1 can't draw DDM). Only OpenGL where wgpu isn't built.
+/// Windows' own OpenGL 1.1 can't draw DDownloader). Only OpenGL where wgpu isn't built.
 pub fn plan(setting: Option<Api>, overridden: Option<&str>, failed_before: bool) -> Plan {
     let forced = overridden.and_then(|o| {
         let a = parse(o);

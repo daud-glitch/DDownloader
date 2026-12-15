@@ -5,7 +5,7 @@ use super::*;
 
 /// Read the stream at `url` as yt-dlp would list it, asked as the browser asked for it (`from`:
 /// its page as the Referer, its User-Agent, its Cookie header) through `opts` (Options' proxy,
-/// DNS and network adapter, as DDM's own requests). None whenever the stream isn't one this
+/// DNS and network adapter, as DDownloader's own requests). None whenever the stream isn't one this
 /// reads exactly as yt-dlp does, or anything goes wrong: within [`BUDGET`] for both requests.
 pub async fn fetch(url: &str, from: &FromBrowser, opts: &mdm_engine::Options) -> Option<Video> {
     fetch_within(url, from, opts, BUDGET).await
@@ -24,7 +24,7 @@ pub(super) async fn fetch_within(
 }
 
 async fn read(url: &str, from: &FromBrowser, opts: &mdm_engine::Options) -> Option<Video> {
-    // An address yt-dlp and DDM can only read alike: a playlist's on the web, as written.
+    // An address yt-dlp and DDownloader can only read alike: a playlist's on the web, as written.
     let start = Url::parse(url).ok()?;
     if !matches!(start.scheme(), "http" | "https")
         || start.as_str() != url

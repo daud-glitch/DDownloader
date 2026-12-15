@@ -136,7 +136,7 @@ impl App {
                 self.speeds.total(),
             );
         } else if let Some(note) = crate::autohelpers::note(ui.ctx()) {
-            // The video helpers DDM gets by itself: coming, then ready for a moment. In the
+            // The video helpers DDownloader gets by itself: coming, then ready for a moment. In the
             // strip's right half, clear of the counts.
             let note = winui::ellipsize(p, &winui::tahoma(), &note, w / 2.0 - 18.0);
             winui::text_right(p, o.x + w - 10.0, baseline, &note, winui::MUTED());
@@ -709,7 +709,7 @@ impl App {
                 Popup::Node(node) => (self.node_entries(node), None),
                 Popup::DropTarget => (
                     vec![
-                        MenuEntry::Item("Show DDM", Cmd::ShowMain, true, false),
+                        MenuEntry::Item("Show DDownloader", Cmd::ShowMain, true, false),
                         MenuEntry::Item("&Add new download", Cmd::AddUrl, true, false),
                         MenuEntry::Sep,
                         MenuEntry::Item("Hide drop target", Cmd::ToggleDropTarget, true, false),

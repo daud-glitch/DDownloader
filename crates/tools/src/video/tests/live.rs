@@ -13,7 +13,7 @@ fn live_download() {
     let dir = tempfile::tempdir().unwrap();
     let format = std::env::var("MDM_LIVE_FORMAT").unwrap_or_else(|_| "worstaudio".into());
     let ffmpeg = std::env::var("MDM_LIVE_FFMPEG").ok().map(PathBuf::from);
-    // DDM's engine downloads the streams (#769), unless MDM_LIVE_YTDLP_ALONE is set.
+    // DDownloader's engine downloads the streams (#769), unless MDM_LIVE_YTDLP_ALONE is set.
     let rt = tokio::runtime::Runtime::new().unwrap();
     let engine =
         std::env::var_os("MDM_LIVE_YTDLP_ALONE")

@@ -204,7 +204,7 @@ impl App {
     /// Once a second: the waiting downloads weighed again (released when they may), and the
     /// running ones that must now wait stopped (a metered connection, cheap hours over, a cap).
     fn weigh_holds(&mut self) {
-        // Waiting before DDM last closed: weighed below with the others (one that may go now
+        // Waiting before DDownloader last closed: weighed below with the others (one that may go now
         // starts; one gone from the list is forgotten). The reason here is only a placeholder.
         let saved: Vec<u64> = self.net.store().saved.waiting.clone();
         for id in saved {
@@ -398,8 +398,8 @@ impl App {
         }
     }
 
-    /// "Leave room for other apps"' limit for DDM's total speed now (None: none), from the
-    /// line's delay and what DDM moves (`throughput`, bytes/s).
+    /// "Leave room for other apps"' limit for DDownloader's total speed now (None: none), from the
+    /// line's delay and what DDownloader moves (`throughput`, bytes/s).
     pub(super) fn backoff_limit(&mut self, throughput: f64) -> Option<u64> {
         let running = self.items.iter().any(|i| i.live.is_some());
         if !self.settings.network.leave_room || !running {
@@ -431,7 +431,7 @@ impl App {
         if limit.is_some() != self.net.limit.is_some() {
             match limit {
                 Some(l) => tracing::info!(
-                    "leave room: the line's delay rose ({:?}); DDM holds to {} KB/s",
+                    "leave room: the line's delay rose ({:?}); DDownloader holds to {} KB/s",
                     self.net.delays.queue(now),
                     l / 1024
                 ),

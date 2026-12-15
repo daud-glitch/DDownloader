@@ -7,7 +7,7 @@
 // {types, capture, captureOff, excludedSites, excludedAddresses, opened, minKb, keys, menu, store, at};
 // null until first asked. `captureOff`: why `capture` is false (a host before #208 doesn't say).
 // `keys`: Options → General → Keys... ({prevent, force}, page.js holds a click by them); `menu`:
-// the right-click items to show (Customize DDM menu items, MENUS' names).
+// the right-click items to show (Customize DDownloader menu items, MENUS' names).
 let rules = null;
 
 async function storedRules() {
@@ -17,7 +17,7 @@ async function storedRules() {
 
 // The key combinations Options offers (mdm_ipc::capture::KEY_CHOICES), "" none.
 const KEY_CHOICES = ["", "alt", "ctrl", "shift", "ctrl+alt", "alt+shift", "ctrl+shift", "ctrl+alt+shift"];
-// Options' defaults: Alt leaves a link to the browser, Ctrl+Alt has DDM take any link.
+// Options' defaults: Alt leaves a link to the browser, Ctrl+Alt has DDownloader take any link.
 const DEFAULT_KEYS = { prevent: "alt", force: "ctrl+alt" };
 
 // The keys the host said, each one Options offers (the same for both: the browser's). A host
@@ -39,7 +39,7 @@ function refreshRules() {
 }
 
 // The rules asked again when older than `ms` (and not asked in that time): a page that loads
-// (PAGE_RULES_MS), the browser's window getting the focus back (FOCUS_RULES_MS: from DDM's Options,
+// (PAGE_RULES_MS), the browser's window getting the focus back (FOCUS_RULES_MS: from DDownloader's Options,
 // where they may have changed). Once a minute otherwise, at a download (`currentRules`).
 const PAGE_RULES_MS = 15000;
 const FOCUS_RULES_MS = 5000;
@@ -63,21 +63,21 @@ async function askRules() {
       opened: reply.opened !== false,
       minKb: Number(reply.minKb) || 0,
       keys: keysOf(reply.keys),
-      // A host before Customize DDM menu items says none: all of them.
+      // A host before Customize DDownloader menu items says none: all of them.
       menu: Array.isArray(reply.menu) ? MENU_NAMES.filter((n) => reply.menu.includes(n)) : MENU_NAMES,
       // The Chrome Web Store's page once its listing is public (`storeOffer`); none from an
-      // older DDM, or before.
+      // older DDownloader, or before.
       store: typeof reply.store === "string" ? reply.store : "",
       at: Date.now(),
     };
     await ext.storage.local.set({ rules });
     await syncOpenedRule();
     await syncMenus();
-    // The toolbar button follows DDM's Options too (off there: OFF).
+    // The toolbar button follows DDownloader's Options too (off there: OFF).
     await showStatus();
     return rules;
   }
-  // No DDM on this computer, another one chosen: the app's default file types (the browser
+  // No DDownloader on this computer, another one chosen: the app's default file types (the browser
   // keeps the files it would open), its default keys and every right-click item.
   if (await remoteTarget()) {
     rules = { types: DEFAULT_TYPES, capture: true, excludedSites: "", excludedAddresses: [], opened: false, minKb: 0, keys: DEFAULT_KEYS, menu: MENU_NAMES, at: Date.now() };
@@ -149,7 +149,7 @@ function excludedBy(r, url) {
   return "";
 }
 
-// ---- downloads left to the browser: why, for the status page and DDM's log (#208) ----------
+// ---- downloads left to the browser: why, for the status page and DDownloader's log (#208) ----------
 
 // A host's refusal by Options names the rule (`declined`); one before #208 says it only in its
 // error text, by the rule's Rust name (mdm_ipc::capture::Declined).
@@ -177,7 +177,7 @@ function siteOf(url) {
 
 // The last download left to the browser by Options (or because the extension may not read the
 // site): kept for the status page ({why, name, site, at}; a private window's without its name or
-// site), and, when the extension decided alone (`told` false), told to the host for DDM's log.
+// site), and, when the extension decided alone (`told` false), told to the host for DDownloader's log.
 // The host logs its own refusals itself. A download taken later clears it.
 async function noteLeft(why, name, url, incognito, told) {
   const declined = incognito ? { why, name: "", site: "", at: Date.now() } : { why, name, site: siteOf(url), at: Date.now() };

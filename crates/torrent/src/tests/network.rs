@@ -51,7 +51,7 @@ async fn a_bound_session_sends_only_from_its_address() {
         Some(bound),
         "it listens on its address only"
     );
-    // Loopback trackers straight to the session: DDM's own `add` drops them (#40).
+    // Loopback trackers straight to the session: DDownloader's own `add` drops them (#40).
     let out = tmp.path().join("got");
     let added = leecher
         .session
@@ -193,7 +193,7 @@ async fn a_gone_address_sends_nothing() {
     assert!(dht.seen().is_empty(), "nothing was sent");
 }
 
-/// #40: a kept torrent keeps only the trackers DDM may contact, in session.json and in its
+/// #40: a kept torrent keeps only the trackers DDownloader may contact, in session.json and in its
 /// .torrent (whose info, so its hash, stays the same); with a proxy, UDP ones go too.
 /// #40: a fixed port is the one listened on; with a proxy nothing listens (incoming
 /// connections would go around it). Nothing else of the network is on (no DHT, UPnP, LSD).

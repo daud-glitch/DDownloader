@@ -15,7 +15,7 @@ pub struct Live {
     pub servers: Vec<String>,
     /// Each connection's server: its id ([`crate::download::ConnView::id`]) and the server.
     pub connections: Vec<(u32, String)>,
-    /// Which of those are other computers' DDMs on the home network, by their computer's name
+    /// Which of those are other computers' DDownloader apps on the home network, by their computer's name
     /// (as `servers` and `connections` name them).
     pub peers: Vec<String>,
 }
@@ -28,7 +28,7 @@ pub(crate) trait View: Send + Sync {
 static VIEWS: Mutex<Option<HashMap<PathBuf, Weak<dyn View>>>> = Mutex::new(None);
 
 /// The servers of the running download saving to `file`, when it uses more than one, or
-/// another computer's DDM.
+/// another computer's DDownloader.
 pub fn of(file: &Path) -> Option<Live> {
     let view = VIEWS.lock().unwrap().as_ref()?.get(file)?.upgrade()?;
     let live = view.live();

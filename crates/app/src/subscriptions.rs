@@ -1,5 +1,5 @@
 //! Subscriptions (beyond IDM): channels, playlists and podcasts followed, their new videos and
-//! episodes downloaded by themselves through DDM's own queue and engine.
+//! episodes downloaded by themselves through DDownloader's own queue and engine.
 //!
 //! - **What is followed** ([`Source`], `source.rs`): a YouTube channel (its videos, Shorts or
 //!   live streams as chosen) or playlist, a podcast (any RSS or Atom feed with sound or video
@@ -16,7 +16,7 @@
 //!   subscription is removed (the same address added again downloads nothing twice).
 //! - **Downloads** go through the list and its queues (`app/subs.rs`): quality, sound only,
 //!   subtitles, a folder per subscription and a naming pattern (`naming.rs`), "only after a
-//!   date", "keep the last N" (only files DDM downloaded for it), pause per subscription. A new
+//!   date", "keep the last N" (only files DDownloader downloaded for it), pause per subscription. A new
 //!   subscription takes only what comes from now on, or the latest few too: never the whole back
 //!   catalogue unasked.
 //!

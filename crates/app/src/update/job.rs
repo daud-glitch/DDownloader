@@ -154,7 +154,7 @@ async fn run(
         .map_err(|e| Failure::Other(e.to_string()))?
 }
 
-/// The release file, downloaded and checked (`mdm_tools::update::fetch_with`: DDM's engine,
+/// The release file, downloaded and checked (`mdm_tools::update::fetch_with`: DDownloader's engine,
 /// several connections, a try cut off by the network tried again, resuming, a try that goes
 /// quiet too), each try shown in the window.
 async fn download(

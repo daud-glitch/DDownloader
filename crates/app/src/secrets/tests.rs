@@ -51,7 +51,7 @@ fn secrets_from_before_move_to_the_keychain_and_read_back() {
         assert!(!before.contains(REF));
         let loaded = read(&before);
         assert_eq!(loaded, sample());
-        // Not confirmed yet: the list keeps them as before (nothing lost if DDM ends now).
+        // Not confirmed yet: the list keeps them as before (nothing lost if DDownloader ends now).
         let first = on_disk(&loaded);
         assert!(!first.contains(REF));
         assert_eq!(read(&first), sample());

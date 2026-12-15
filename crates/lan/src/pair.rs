@@ -1,4 +1,4 @@
-//! Pairing two DDMs, approved on both (`protocol` has the cryptography): Pair… is opened on both
+//! Pairing two DDownloader apps, approved on both (`protocol` has the cryptography): Pair… is opened on both
 //! computers, each lists the other (discovery's `pair` announcements), one is picked on either,
 //! both show the same six-digit code, and Pair is clicked on both. One side starts it
 //! (`start`, the initiator), the other answers (`answer`, the responder, on its listener).
@@ -30,10 +30,10 @@ pub const TRIES: usize = 3;
 pub const TRIES_WITHIN: Duration = Duration::from_secs(1800);
 pub const LOCKED_FOR: Duration = Duration::from_secs(600);
 
-/// The most DDMs the Pair window lists (a flood of announcements pushes the oldest out).
+/// The most DDownloader apps the Pair window lists (a flood of announcements pushes the oldest out).
 const FOUND_MOST: usize = 8;
 
-/// A DDM whose Pair window is open, as discovery heard it.
+/// A DDownloader whose Pair window is open, as discovery heard it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Found {
     pub id: String,
@@ -46,7 +46,7 @@ pub struct Found {
 pub enum Failure {
     /// The other side cancelled, or isn't pairing any more.
     Refused,
-    /// The other DDM couldn't be reached.
+    /// The other DDownloader couldn't be reached.
     Unreachable,
     /// The codes weren't approved in time.
     TimedOut,
@@ -58,7 +58,7 @@ pub enum Failure {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum View {
     Closed,
-    /// Looking: the DDMs found with their Pair window open.
+    /// Looking: the DDownloader apps found with their Pair window open.
     Looking(Vec<Found>),
     /// Connecting to the one picked.
     Joining(String),
@@ -99,7 +99,7 @@ pub struct State {
     found: Vec<(Found, Instant)>,
     pub(crate) session: Option<Session>,
     ended: Option<View>,
-    /// The last pairing that ended paired here: its DDM's id and the pair's key (the other side
+    /// The last pairing that ended paired here: its DDownloader's id and the pair's key (the other side
     /// may ask once more whether it did).
     pub(crate) recent: Option<(String, [u8; 32])>,
     /// When tries failed lately, and until when pairing is locked.
@@ -107,10 +107,10 @@ pub struct State {
     locked_until: Option<Instant>,
 }
 
-/// A DDM heard from with its window open drops off the list after this long.
+/// A DDownloader heard from with its window open drops off the list after this long.
 const FOUND_FOR: Duration = Duration::from_secs(5);
 
-/// A DDM id as compared: 32 hex digits, lower case.
+/// A DDownloader id as compared: 32 hex digits, lower case.
 pub(crate) fn id_of(id: &str) -> Option<String> {
     let id = id.trim();
     (id.len() == 32 && id.bytes().all(|b| b.is_ascii_hexdigit())).then(|| id.to_ascii_lowercase())
@@ -211,7 +211,7 @@ impl State {
         Some(found)
     }
 
-    /// Pair clicked here: the DDM to keep when the other side had approved already (the
+    /// Pair clicked here: the DDownloader to keep when the other side had approved already (the
     /// responder's side; the initiator's task tells the other side itself).
     pub(crate) fn approve_here(&mut self) -> Option<crate::peers::Peer> {
         let s = self.session.as_mut()?;
@@ -232,7 +232,7 @@ impl State {
         Some(told)
     }
 
-    /// Both approved: the session ends paired, its DDM to keep.
+    /// Both approved: the session ends paired, its DDownloader to keep.
     pub(crate) fn finish(&mut self) -> Option<crate::peers::Peer> {
         let s = self.session.take()?;
         let agreed = s.agreed?;

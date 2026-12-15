@@ -1,4 +1,4 @@
-//! The DDownloader Player's command line: what mpv is told, built from what DDM plays (pure, tested
+//! The DDownloader Player's command line: what mpv is told, built from what DDownloader plays (pure, tested
 //! here). Its own settings folder (the person's own mpv settings never apply), its window's title
 //! and controls, the streaming cache, the subtitles in the interface's language first, and the
 //! playlist: one group of per-file options per entry (`--{ … --}`: its title, where it starts, its
@@ -12,7 +12,7 @@ pub const PLAYER_NAME: &str = "DDownloader Player";
 /// One entry of the playlist as mpv is given it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Entry {
-    /// An address on DDM's loopback server, or a file on the disk.
+    /// An address on DDownloader's loopback server, or a file on the disk.
     pub target: String,
     /// The name shown (the window's title, the playlist): a video's file name. None: mpv's own
     /// (a song's tags).
@@ -28,7 +28,7 @@ pub struct Entry {
 pub enum Window {
     /// On the screen, as the person left it.
     Normal,
-    /// Far off the screens (DDM's off-screen test runs, `MDM_OFFSCREEN=1`): below and right of
+    /// Far off the screens (DDownloader's off-screen test runs, `MDM_OFFSCREEN=1`): below and right of
     /// them, where mpv never moves it back (it moves only a window above the screen).
     Offscreen,
     /// No window and no sound at all (the end-to-end tests).
@@ -38,7 +38,7 @@ pub enum Window {
 /// What the command line depends on beside the entries.
 #[derive(Clone, Debug)]
 pub struct Opts<'a> {
-    /// DDM's own settings folder for the player (input.conf...).
+    /// DDownloader's own settings folder for the player (input.conf...).
     pub config_dir: &'a Path,
     /// The JSON IPC's pipe (Windows) or socket.
     pub ipc: &'a str,
@@ -48,7 +48,7 @@ pub struct Opts<'a> {
     pub lang: &'a str,
     /// The player's version (major, minor): options newer than it are left out.
     pub version: (u32, u32),
-    /// It plays DDM's stream of a torrent still downloading: a cache that reads ahead, and no
+    /// It plays DDownloader's stream of a torrent still downloading: a cache that reads ahead, and no
     /// time limit while the first pieces come.
     pub streaming: bool,
     pub window: Window,
@@ -148,9 +148,9 @@ fn options(opts: &Opts<'_>) -> Vec<String> {
         format!(
             "--title=${{?media-title:{PLAYER_NAME} — ${{media-title}}}}${{!media-title:{PLAYER_NAME}}}"
         ),
-        // Never asked about its own settings again: DDM keeps the position and the volume.
+        // Never asked about its own settings again: DDownloader keeps the position and the volume.
         "--save-position-on-quit=no".into(),
-        // Never hand DDM's addresses to a video site's tool.
+        // Never hand DDownloader's addresses to a video site's tool.
         "--ytdl=no".into(),
         "--idle=no".into(),
         "--keep-open=no".into(),
@@ -186,10 +186,10 @@ fn options(opts: &Opts<'_>) -> Vec<String> {
             "--demuxer-max-bytes=256MiB".into(),
             "--demuxer-max-back-bytes=64MiB".into(),
             // The first frame as soon as it can be shown; after a stall, two seconds in hand
-            // before it plays on (DDM makes that longer after each stall: `Tuning::adaptive`).
+            // before it plays on (DDownloader makes that longer after each stall: `Tuning::adaptive`).
             "--cache-pause-initial=no".into(),
             "--cache-pause-wait=2".into(),
-            // A torrent's first pieces may take minutes: no time limit (DDM's server is local).
+            // A torrent's first pieces may take minutes: no time limit (DDownloader's server is local).
             "--network-timeout=0".into(),
         ]);
     }
@@ -339,7 +339,7 @@ mod tests {
         assert_eq!(subtitle_languages(""), "en,eng");
     }
 
-    /// A stream of a torrent: DDM's settings folder and pipe, the branded title, the cache for a
+    /// A stream of a torrent: DDownloader's settings folder and pipe, the branded title, the cache for a
     /// torrent, the remembered volume, the subtitles' languages; the playlist in groups.
     #[test]
     fn a_torrents_playlist_with_its_subtitles() {

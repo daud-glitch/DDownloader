@@ -2,7 +2,7 @@
 //! unticked files reaches the torrent's folder, not even the parts of the pieces they share with
 //! ticked ones (kept in the session's data, `parking`); the sizes and "done" are the ticked
 //! files' to the byte; ticking more later brings them whole; a recheck, a restart and Add
-//! trackers keep the choice; unticked before anything of theirs came, files DDM made leave the
+//! trackers keep the choice; unticked before anything of theirs came, files DDownloader made leave the
 //! folder.
 
 use std::collections::HashSet;
@@ -219,7 +219,7 @@ async fn only_the_ticked_files_reach_the_folder() {
     assert_eq!(s.done, size(e2));
     assert!(whole(&out, &pack, e3), "what was downloaded stays");
 
-    // DDM again: the choice survives, nothing more is fetched.
+    // DDownloader again: the choice survives, nothing more is fetched.
     leecher.stop().await;
     let leecher = session(state.clone()).await;
     assert!(leecher.has(&hash));
@@ -279,7 +279,7 @@ async fn a_complete_short_file_survives_deselection() {
 }
 
 /// Every file ticked, then most unticked before anything came (the Files tab of a paused
-/// torrent, while it still checks): the files DDM made leave the folder, and only the one
+/// torrent, while it still checks): the files DDownloader made leave the folder, and only the one
 /// still ticked downloads.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn files_unticked_before_anything_came_leave_the_folder() {
@@ -320,7 +320,7 @@ async fn files_unticked_before_anything_came_leave_the_folder() {
     pack.seeder.stop().await;
 }
 
-/// A torrent DDM 2.0 started: librqbit made every file, the unticked ones empty. Opened again,
+/// A torrent DDownloader 2.0 started: librqbit made every file, the unticked ones empty. Opened again,
 /// the empty unticked files leave the folder; one with something in it stays (it may be the
 /// person's, or hold a shared piece's part).
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]

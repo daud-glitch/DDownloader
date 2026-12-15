@@ -3,7 +3,7 @@
 //! `reveal` (the initiator's values, checked against the commitment in full; both screens show
 //! the code), `confirm` (the initiator's person approved; answered "waiting" until this side's
 //! has too, then "paired"), `cancel` (from the same address, with the pair's key once there is
-//! one). Only while this DDM's Pair window is open and not locked, one pairing at a time, never
+//! one). Only while this DDownloader's Pair window is open and not locked, one pairing at a time, never
 //! while this side is the initiator of its own, as often as `limit` lets each network.
 
 use std::net::IpAddr;

@@ -63,7 +63,7 @@ impl mdm_lan::peers::KeyStore for Keychain {
     }
 }
 
-/// On or off, the name the other DDMs show, and how they are found: on the local network, or
+/// On or off, the name the other DDownloader apps show, and how they are found: on the local network, or
 /// not at all when the remote control listens on this computer only (Options → Remote → Listen
 /// on), where nothing else can reach it either.
 pub fn config(settings: &Settings) -> mdm_lan::Config {
@@ -84,7 +84,7 @@ pub fn config(settings: &Settings) -> mdm_lan::Config {
 }
 
 /// Tests and screenshots: `MDM_LAN_DISCOVERY=127.0.0.1:41001>127.0.0.1:41002` has two copies
-/// of DDM on this computer find each other there (from the first address, to the others).
+/// of DDownloader on this computer find each other there (from the first address, to the others).
 fn test_discovery() -> Option<mdm_lan::Discovery> {
     let v = std::env::var("MDM_LAN_DISCOVERY").ok()?;
     let (bind, to) = v.split_once('>')?;
@@ -97,7 +97,7 @@ fn test_discovery() -> Option<mdm_lan::Discovery> {
         .then_some(mdm_lan::Discovery::Fixed { bind, to })
 }
 
-/// This computer's name as people know it (the other DDMs show it): Windows' computer name, the
+/// This computer's name as people know it (the other DDownloader apps show it): Windows' computer name, the
 /// host name elsewhere (`MDM_LAN_NAME` instead, for tests and screenshots).
 pub fn computer_name() -> String {
     let name = std::env::var("MDM_LAN_NAME")
@@ -115,7 +115,7 @@ pub fn computer_name() -> String {
     }
 }
 
-/// What the download list offers the paired DDMs: its finished files (still there, their
+/// What the download list offers the paired DDownloader apps: its finished files (still there, their
 /// SHA-256 once read) and the downloads under way (their running download says which parts
 /// they hold). Files only: not torrents, videos, galleries or a debrid service's folders.
 pub fn catalog(items: &[Item]) -> Vec<mdm_lan::Entry> {

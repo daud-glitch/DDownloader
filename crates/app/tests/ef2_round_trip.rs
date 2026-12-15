@@ -4,7 +4,7 @@
 //! answered by MDM_TEST_IMPORT_FROM), added from Link grabber (`/show grabber-add`, its Add to
 //! queue), and exported again (MDM_TEST_EXPORT_TO): the same list comes out. A second run imports
 //! that export and exports it once more: the same again, so a list goes back and forth between
-//! IDM and DDM and keeps what its downloads need.
+//! IDM and DDownloader and keeps what its downloads need.
 //!
 //! It opens windows, which needs OpenGL or Direct3D, so it runs on request:
 //! `cargo test -p mdm-app --test ef2_round_trip -- --ignored`.
@@ -108,6 +108,6 @@ fn an_idm_list_goes_in_and_out_unchanged() {
     assert_eq!(
         std::fs::read_to_string(&second).unwrap(),
         first_text,
-        "DDM's own export, imported then exported again"
+        "DDownloader's own export, imported then exported again"
     );
 }

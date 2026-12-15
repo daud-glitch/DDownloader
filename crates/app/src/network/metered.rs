@@ -1,7 +1,7 @@
 //! Is the connection metered? The system's own answer, watched on a thread of its own: Windows'
 //! connection cost (what Settings → Network → "Metered connection" sets, and what Windows sets by
 //! itself for a phone's hotspot or mobile data), NetworkManager's Metered property on Linux.
-//! macOS has no such question DDM can ask yet: it says so where the setting is.
+//! macOS has no such question DDownloader can ask yet: it says so where the setting is.
 
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -20,7 +20,7 @@ pub struct Cost {
     pub over_limit: bool,
 }
 
-/// What DDM knows of the cost.
+/// What DDownloader knows of the cost.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Known {
     /// Not asked yet.
@@ -59,7 +59,7 @@ pub fn ask() -> Known {
     {
         crate::unix::connection_cost().map_or(Known::CantTell, Known::Is)
     }
-    // macOS: Network.framework's "expensive" path would say; DDM doesn't ask it yet.
+    // macOS: Network.framework's "expensive" path would say; DDownloader doesn't ask it yet.
     #[cfg(not(any(windows, target_os = "linux")))]
     {
         Known::CantTell
@@ -74,7 +74,7 @@ pub struct Watch {
 
 impl Watch {
     /// The cost as last seen (the watch started if it isn't). The first look waits for the
-    /// system's first answer a moment (a download started at once, a queue at DDM's start, must
+    /// system's first answer a moment (a download started at once, a queue at DDownloader's start, must
     /// not slip through on a metered line): the question is asked on the watch's own thread,
     /// never on the window's (COM there is the window's).
     pub fn now(&self) -> Known {

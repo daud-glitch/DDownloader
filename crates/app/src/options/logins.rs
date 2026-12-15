@@ -214,7 +214,7 @@ impl OptionsDialog {
 }
 
 /// Sites Logins → Cookies for video sites' browser at first (#229): the one chosen, else the
-/// first browser whose extension reached DDM when yt-dlp reads it (DDM doesn't know the
+/// first browser whose extension reached DDownloader when yt-dlp reads it (DDownloader doesn't know the
 /// system's default browser), else Firefox, which yt-dlp reads on every system.
 pub(super) fn cookie_browser_at(s: &Settings) -> usize {
     let browsers = mdm_tools::proc::cookie_browsers();

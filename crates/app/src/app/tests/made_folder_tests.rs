@@ -1,6 +1,6 @@
 use super::{MADE_FOLDERS, note_made, prune_made};
 
-/// A download writing in `a\b\c` where only the downloads folder is there: DDM made `a`.
+/// A download writing in `a\b\c` where only the downloads folder is there: DDownloader made `a`.
 #[test]
 fn the_topmost_missing_folder_is_ddms() {
     let dir = tempfile::tempdir().unwrap();
@@ -17,7 +17,7 @@ fn the_topmost_missing_folder_is_ddms() {
     assert_eq!(made, [(id, dir.path().join("a"))]);
 }
 
-/// Only empty folders up to the one DDM made go; the user's file, a kept folder and the
+/// Only empty folders up to the one DDownloader made go; the user's file, a kept folder and the
 /// folder above stay.
 #[test]
 fn only_empty_folders_ddm_made_go() {

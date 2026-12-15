@@ -1,6 +1,6 @@
-//! How paired DDMs find each other on the local network, quietly: a `hello` broadcast when LAN
+//! How paired DDownloader apps find each other on the local network, quietly: a `hello` broadcast when LAN
 //! Boost is turned on, when the computer's addresses change and every few minutes, answered only
-//! by the DDMs it is tagged for (`packet`: nobody else can read it); a Pair window's `pair`
+//! by the DDownloader apps it is tagged for (`packet`: nobody else can read it); a Pair window's `pair`
 //! announcement every second while it is open. Nothing is sent or listened for while LAN Boost
 //! is off. IPv4 broadcast only (a home network has it; IPv6 has no broadcast): the limited
 //! broadcast and each private address's /24 one, which home routers use. Packets from anything
@@ -46,7 +46,7 @@ pub(crate) enum Targets {
     Fixed(Vec<SocketAddr>),
 }
 
-/// Starts discovery as `how` says (None: off, or its port is taken: paired DDMs are then found at
+/// Starts discovery as `how` says (None: off, or its port is taken: paired DDownloader apps are then found at
 /// their last addresses).
 pub(crate) fn start(inner: &Arc<Inner>, how: &Discovery) -> Option<Running> {
     let (bind, targets) = match how {
@@ -61,7 +61,7 @@ pub(crate) fn start(inner: &Arc<Inner>, how: &Discovery) -> Option<Running> {
         Ok(s) => s,
         Err(e) => {
             tracing::warn!(
-                "LAN Boost: discovery can't listen ({e}); paired DDMs at their last addresses"
+                "LAN Boost: discovery can't listen ({e}); paired DDownloader apps at their last addresses"
             );
             return None;
         }

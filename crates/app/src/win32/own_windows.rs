@@ -1,4 +1,4 @@
-//! DDM's own windows: found by title among the process's, the main window kept and brought
+//! DDownloader's own windows: found by title among the process's, the main window kept and brought
 //! forward, dialogs owned by it, a window shown without taking the keyboard, and the screen's work
 //! area.
 
@@ -314,8 +314,8 @@ pub(super) unsafe fn above_others(hwnd: HWND) {
 
 /// Whether a dialog asked for now is one of the main window's own (owned by it: kept above it, no
 /// taskbar button of its own), as IDM's dialogs opened from its window are: the main window is on
-/// the screen (shown, not minimized) and DDM is the program in front (one of its windows has the
-/// foreground: the user opened the dialog from DDM). Asked as the dialog is asked for, before its
+/// the screen (shown, not minimized) and DDownloader is the program in front (one of its windows has the
+/// foreground: the user opened the dialog from DDownloader). Asked as the dialog is asked for, before its
 /// window exists.
 ///
 /// Any other dialog is a window of its own: one that opens over another program (Download File

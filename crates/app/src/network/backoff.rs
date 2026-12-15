@@ -1,35 +1,35 @@
-//! "Leave room for other apps": a delay-based controller of DDM's total speed, in LEDBAT's
-//! spirit (RFC 6817). The probe (`probe.rs`) measures the round trip to the server DDM
+//! "Leave room for other apps": a delay-based controller of DDownloader's total speed, in LEDBAT's
+//! spirit (RFC 6817). The probe (`probe.rs`) measures the round trip to the server DDownloader
 //! downloads from; what it takes above its quickest is the time packets wait in queues on the
-//! way, which grows as the line fills. While that queueing delay is under a target, DDM takes
+//! way, which grows as the line fills. While that queueing delay is under a target, DDownloader takes
 //! everything (no limit at all). Above it, someone else needs the line (a call, a stream, a
-//! page): DDM lowers its total speed, more the further over the target; as the delay falls, it
+//! page): DDownloader lowers its total speed, more the further over the target; as the delay falls, it
 //! raises it again, and lets go entirely once the limit no longer holds anything back.
 //!
-//! Two guards keep it from costing speed for nothing: it acts only while DDM moves data, and a
-//! delay that doesn't fall when DDM has backed far off isn't DDM's to fix (an upload filling
+//! Two guards keep it from costing speed for nothing: it acts only while DDownloader moves data, and a
+//! delay that doesn't fall when DDownloader has backed far off isn't DDownloader's to fix (an upload filling
 //! the line's other direction, a slow Wi-Fi): it lets go and stays out for a minute.
 //!
 //! Pure: the time comes with each update, so the tests run it against a simulated line.
 
 use std::time::{Duration, Instant};
 
-/// The queueing delay DDM keeps to while someone is at the computer (a video call stays
-/// fluid), and while nobody is (a stream buffers; DDM takes more).
+/// The queueing delay DDownloader keeps to while someone is at the computer (a video call stays
+/// fluid), and while nobody is (a stream buffers; DDownloader takes more).
 pub const TARGET_ACTIVE: Duration = Duration::from_millis(50);
 pub const TARGET_AWAY: Duration = Duration::from_millis(120);
-/// The least DDM keeps moving while it yields, bytes/s.
+/// The least DDownloader keeps moving while it yields, bytes/s.
 const FLOOR: f64 = 48.0 * 1024.0;
-/// DDM moves less than this: it isn't what fills the line.
+/// DDownloader moves less than this: it isn't what fills the line.
 const ACTIVE: f64 = 64.0 * 1024.0;
 /// Over the target this long before acting (a single burst of delay isn't a queue).
 const ENGAGE_AFTER: Duration = Duration::from_millis(1500);
 /// Calm (under half the target) this long, the limit holding nothing back: let go.
 const RELEASE_AFTER: Duration = Duration::from_secs(4);
-/// Backed far off this long without the delay falling: not DDM's queue.
+/// Backed far off this long without the delay falling: not DDownloader's queue.
 const NOT_OURS_AFTER: Duration = Duration::from_secs(10);
 const COOL_DOWN: Duration = Duration::from_secs(60);
-/// No delay measured this long: DDM eases off its limit (no evidence, no holding back).
+/// No delay measured this long: DDownloader eases off its limit (no evidence, no holding back).
 const NO_SAMPLE: Duration = Duration::from_secs(3);
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -53,7 +53,7 @@ pub struct Input {
     pub now: Instant,
     /// The queueing delay now (None: no fresh measurement).
     pub queue: Option<Duration>,
-    /// DDM's total speed now, bytes/s.
+    /// DDownloader's total speed now, bytes/s.
     pub throughput: f64,
     pub target: Duration,
     /// The best total speed this line has given (bytes/s), when known: the floor is a part of
@@ -61,7 +61,7 @@ pub struct Input {
     pub line_best: Option<f64>,
 }
 
-/// Why DDM holds back, for the windows that say so.
+/// Why DDownloader holds back, for the windows that say so.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Yielding {
     pub limit: u64,
@@ -94,7 +94,7 @@ impl Default for Controller {
 }
 
 impl Controller {
-    /// The limit for DDM's total speed after this update (None: no limit).
+    /// The limit for DDownloader's total speed after this update (None: no limit).
     pub fn update(&mut self, i: Input) -> Option<u64> {
         let dt = self
             .last
@@ -140,7 +140,7 @@ impl Controller {
                     return None;
                 }
                 let q = i.queue.unwrap_or_default();
-                // Down from what DDM takes now, more the further over, to three quarters at
+                // Down from what DDownloader takes now, more the further over, to three quarters at
                 // most: the queue drains at a quarter of the line meanwhile (the delay falling,
                 // the limit holds still), and a download filling a deep buffer as it starts keeps
                 // 96 % of the line over its first seconds (85 % when cut to half: `sim`).
@@ -168,7 +168,7 @@ impl Controller {
                     Some(q) => {
                         let off = ((target - q.as_secs_f64()) / target).clamp(-1.5, 1.0);
                         // Multiplicative both ways, per second: at twice the target ×0.82 of
-                        // what DDM gets now (never of a limit above it: that cut nothing), at
+                        // what DDownloader gets now (never of a limit above it: that cut nothing), at
                         // no delay ×1.22; near the target almost still. Over the target while
                         // the queue drains already: held. Gentle on purpose: alone on a line
                         // with a deep buffer, the queue stays near the target and the line full
@@ -223,7 +223,7 @@ impl Controller {
         }
     }
 
-    /// The limit in force and the delay that set it, while DDM yields.
+    /// The limit in force and the delay that set it, while DDownloader yields.
     pub fn yielding(&self) -> Option<Yielding> {
         match self.state {
             State::Holding { limit, .. } => Some(Yielding {
@@ -250,8 +250,8 @@ pub fn lower(a: Option<u64>, b: Option<u64>) -> Option<u64> {
 
 #[cfg(test)]
 pub(crate) mod sim {
-    //! A line with a bottleneck and its buffer, as a fluid: DDM's flows fill whatever room the
-    //! line has (TCP), up to DDM's limit; another app sends `other` bytes/s; what doesn't fit
+    //! A line with a bottleneck and its buffer, as a fluid: DDownloader's flows fill whatever room the
+    //! line has (TCP), up to DDownloader's limit; another app sends `other` bytes/s; what doesn't fit
     //! waits in the buffer, and the delay is what waits divided by the line's speed.
 
     pub struct Line {
@@ -263,10 +263,10 @@ pub(crate) mod sim {
     }
 
     impl Line {
-        /// One step of `dt` seconds: DDM wants `limit` (None: all it can), the other app
-        /// `other`. Returns (DDM's bytes/s, the other app's, the queueing delay in s).
+        /// One step of `dt` seconds: DDownloader wants `limit` (None: all it can), the other app
+        /// `other`. Returns (DDownloader's bytes/s, the other app's, the queueing delay in s).
         pub fn step(&mut self, dt: f64, limit: Option<f64>, other: f64) -> (f64, f64, f64) {
-            // TCP fills the line and then the buffer: unlimited, DDM offers more than fits.
+            // TCP fills the line and then the buffer: unlimited, DDownloader offers more than fits.
             let ddm_offer = limit.unwrap_or(self.rate * 1.5);
             let offered = ddm_offer + other;
             let delivered = self.rate.min(offered + self.queued / dt);
@@ -290,7 +290,7 @@ mod tests {
     const MB: f64 = 1024.0 * 1024.0;
 
     /// Run the controller against a line for `secs`, the other app sending `other(t)`; returns
-    /// per step (t, DDM's speed, the other app's, delay) and the controller.
+    /// per step (t, DDownloader's speed, the other app's, delay) and the controller.
     fn run(
         line: &mut Line,
         c: &mut Controller,
@@ -330,9 +330,9 @@ mod tests {
         v.iter().map(&f).sum::<f64>() / v.len() as f64
     }
 
-    /// The measurements this design stands on: alone on a line with a deep buffer, DDM keeps
+    /// The measurements this design stands on: alone on a line with a deep buffer, DDownloader keeps
     /// the line full; when a call starts, the delay falls back near the target within seconds
-    /// and the call gets its speed; when it ends, DDM takes the line back.
+    /// and the call gets its speed; when it ends, DDownloader takes the line back.
     #[test]
     fn yields_to_a_call_and_takes_the_line_back() {
         // 4 MB/s, a 1 s buffer (bufferbloat), 20 ms round trip.
@@ -371,17 +371,17 @@ mod tests {
         );
         assert!(
             ddm_alone > 0.95,
-            "alone, DDM keeps the line: {ddm_alone:.3}"
+            "alone, DDownloader keeps the line: {ddm_alone:.3}"
         );
         assert!(call_got > 0.97, "the call gets its speed: {call_got:.3}");
         assert!(
             delay_during < 0.08,
             "the delay stays near the target: {delay_during:.3} s"
         );
-        assert!(ddm_after > 0.95, "DDM takes the line back: {ddm_after:.3}");
+        assert!(ddm_after > 0.95, "DDownloader takes the line back: {ddm_after:.3}");
     }
 
-    /// A line whose buffer never holds the target's worth: the delay never rises, DDM is never
+    /// A line whose buffer never holds the target's worth: the delay never rises, DDownloader is never
     /// limited.
     #[test]
     fn a_shallow_buffer_never_costs_speed() {
@@ -420,7 +420,7 @@ mod tests {
         assert!(ddm > 0.98, "{ddm}");
     }
 
-    /// A delay DDM can't lower (another app's upload fills the line's other direction): DDM
+    /// A delay DDownloader can't lower (another app's upload fills the line's other direction): DDownloader
     /// backs off, sees nothing change, and lets go for a minute.
     #[test]
     fn a_delay_that_is_not_ours_is_let_go() {
@@ -464,7 +464,7 @@ mod tests {
                 target: TARGET_ACTIVE,
                 line_best: None,
             });
-            assert_eq!(r, None, "DDM barely moves: not its queue");
+            assert_eq!(r, None, "DDownloader barely moves: not its queue");
         }
         let mut c = Controller::default();
         let mut limit = None;

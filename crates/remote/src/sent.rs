@@ -1,4 +1,4 @@
-//! Files DDM sends to the paired devices (right-click → Send to phone): each is offered on the
+//! Files DDownloader sends to the paired devices (right-click → Send to phone): each is offered on the
 //! page, which saves it from an address of its own (`/get/<id>/<key>/<name>`): a random key
 //! only paired devices are given (in the list they ask for with their token), for that one
 //! file, for a day. The browser's download asks for parts of it (HTTP ranges), so a phone that

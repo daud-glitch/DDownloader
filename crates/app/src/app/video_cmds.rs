@@ -196,7 +196,7 @@ impl App {
         }
         if let Some(ask) = &cmd.video_lookup {
             crate::videodlg::refresh_ytdlp(&self.rt);
-            // yt-dlp and ffmpeg as last found in DDM's tools folder, read beside the window
+            // yt-dlp and ffmpeg as last found in DDownloader's tools folder, read beside the window
             // (#743, `lookup_with`).
             return match lookup_with(crate::videodlg::found_tools(Some(&self.ui_ctx))) {
                 Ok((exe, merge)) => self
@@ -343,13 +343,13 @@ impl App {
         ); // not translated: a log line
     }
 
-    /// Start a video item: yt-dlp (installed and verified) finds it, DDM's engine downloads its
+    /// Start a video item: yt-dlp (installed and verified) finds it, DDownloader's engine downloads its
     /// streams (#769). Its place (a stem of its own if another row there has its stem, #442)
     /// and its folder are asked of the disk on the run's own thread as it starts
     /// (`StartLook::video`, `VideoJob::begin`; #743): the row runs from now, and follows.
     pub(super) fn start_video(&mut self, id: u64, show: bool) {
-        // yt-dlp and ffmpeg as last found in DDM's tools folder, read beside the window (#743).
-        // Not looked at yet (a moment after DDM starts): it starts once they are
+        // yt-dlp and ffmpeg as last found in DDownloader's tools folder, read beside the window (#743).
+        // Not looked at yet (a moment after DDownloader starts): it starts once they are
         // (`poll_tools_wait`).
         let Some((_, tool, ffmpeg)) = crate::videodlg::found_tools(Some(&self.ui_ctx)) else {
             if !self.tools_wait.iter().any(|(i, _)| *i == id) {
@@ -357,7 +357,7 @@ impl App {
             }
             return;
         };
-        // No yt-dlp yet, and DDM is getting it by itself (autohelpers.rs): the video waits,
+        // No yt-dlp yet, and DDownloader is getting it by itself (autohelpers.rs): the video waits,
         // "Waiting" in the list, and starts once it is there (`poll_tools_wait`).
         if tool.is_none() && crate::autohelpers::gets_ytdlp() {
             let new = !self.tools_wait.iter().any(|(i, _)| *i == id);
@@ -457,8 +457,8 @@ impl App {
         }
     }
 
-    /// The videos whose start waited for DDM's tools folder to be looked at a first time
-    /// (`start_video`, #743), or for yt-dlp, which DDM was getting (autohelpers.rs): started
+    /// The videos whose start waited for DDownloader's tools folder to be looked at a first time
+    /// (`start_video`, #743), or for yt-dlp, which DDownloader was getting (autohelpers.rs): started
     /// once it is there, unless stopped by hand or taken off the list meanwhile.
     pub(super) fn poll_tools_wait(&mut self) {
         if self.tools_wait.is_empty() {
@@ -545,7 +545,7 @@ impl App {
     }
 
     /// Start (or start again) a gallery: gallery-dl (installed and verified, or the person's)
-    /// lists its files, DDM's engine downloads them (#769). gallery-dl is looked for in DDM's
+    /// lists its files, DDownloader's engine downloads them (#769). gallery-dl is looked for in DDownloader's
     /// tools folder beside the window (#743: `current.json`, the program, or the person's own
     /// chosen in Helpers..., may be on a drive slow to answer), afresh each time (one installed a
     /// moment ago is found); the gallery starts once that answers ([`App::gallery_found`]).
@@ -693,10 +693,10 @@ pub(super) fn kept_lookup(
     })
 }
 
-/// What the browser's quality menu looks a video up with, as DDM's tools folder was last found
+/// What the browser's quality menu looks a video up with, as DDownloader's tools folder was last found
 /// beside the window (`videodlg::found_tools`, #743): yt-dlp's program and whether ffmpeg is
 /// there (the qualities that need merging offered); else its answer: not looked at yet (a
-/// moment after DDM starts), or yt-dlp still coming (DDM gets it by itself, autohelpers.rs), the
+/// moment after DDownloader starts), or yt-dlp still coming (DDownloader gets it by itself, autohelpers.rs), the
 /// Download video window does it (`use-window`: it shows yt-dlp coming and looks the page up
 /// once it is there); no data folder to put it in, yt-dlp isn't installed (`no-ytdlp`). Never
 /// touches the disk.

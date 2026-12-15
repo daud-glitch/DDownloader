@@ -103,7 +103,7 @@ pub fn start(ctx: &egui::Context) -> (Sender<Want>, Receiver<Made>) {
 }
 
 impl Grabber {
-    /// ffmpeg, looked for at most once a minute (DDM's tools folder, the person's own, the
+    /// ffmpeg, looked for at most once a minute (DDownloader's tools folder, the person's own, the
     /// system's on Linux and macOS).
     fn ffmpeg(&mut self) -> Option<PathBuf> {
         if let Some((exe, at)) = &self.ffmpeg

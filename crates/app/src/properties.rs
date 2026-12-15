@@ -472,7 +472,7 @@ impl Properties {
             );
         } else if !complete {
             // How the last try ended: its error, "Stopped" for one stopped (by the person, or
-            // as DDM closed; the Status line has its share), else the status.
+            // as DDownloader closed; the Status line has its share), else the status.
             let result = item.error.clone().unwrap_or_else(|| match item.status {
                 Status::Stopped => crate::i18n::t("Stopped").to_owned(),
                 _ => item.status_text(),

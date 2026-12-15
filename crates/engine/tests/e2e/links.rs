@@ -88,7 +88,7 @@ async fn a_one_time_link_is_read_from_the_kept_answer() {
 }
 
 /// #372: a server that refuses a browser's User-Agent with 403 (seen on a public
-/// PDF) is asked once more with DDM's own, and the download goes on.
+/// PDF) is asked once more with DDownloader's own, and the download goes on.
 #[tokio::test]
 async fn a_refused_browser_agent_is_asked_again_as_mdm() {
     let s = server("rate=20M&refuse_agent=Chrome").await;
@@ -113,7 +113,7 @@ async fn a_refused_browser_agent_is_asked_again_as_mdm() {
         matches!(refused, Err(mdm_engine::Error::Status(s)) if s.as_u16() == 403),
         "{refused:?}"
     );
-    // With it, the same download succeeds under DDM's agent, every connection.
+    // With it, the same download succeeds under DDownloader's agent, every connection.
     let out = Download::start(
         Request {
             url: s.url("/gen/2M/a.bin?seed=372").parse().unwrap(),
@@ -123,7 +123,7 @@ async fn a_refused_browser_agent_is_asked_again_as_mdm() {
         Options {
             user_agent: browser.to_owned(),
             automatic_agent: false,
-            agent_fallback: Some("DDM-test".to_owned()),
+            agent_fallback: Some("DDownloader-test".to_owned()),
             ..fast_opts()
         },
     )
@@ -142,7 +142,7 @@ async fn a_refused_browser_agent_is_asked_again_as_mdm() {
     assert!(
         log.iter()
             .filter(|e| e.status == 200 || e.status == 206)
-            .all(|e| e.user_agent.as_deref() == Some("DDM-test")),
+            .all(|e| e.user_agent.as_deref() == Some("DDownloader-test")),
         "{log:?}"
     );
 }
@@ -175,7 +175,7 @@ async fn handed_over(
     .await
 }
 
-/// #630: a site that refuses DDM the link (FileHippo's 412) while the browser's own download of
+/// #630: a site that refuses DDownloader the link (FileHippo's 412) while the browser's own download of
 /// it ended on another host (its CDN): the download goes on from there, without the link's
 /// cookie (another host) but with the page as Referer.
 #[tokio::test]

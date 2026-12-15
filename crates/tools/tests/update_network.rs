@@ -2,7 +2,7 @@
 //! its faults (a slow line, latency, connections cut, connections gone quiet, an outage), and
 //! the same 8 MiB file fetched three ways:
 //! - one plain request (what an updater that just asks for the file does);
-//! - 2.0.1's download: DDM's engine, one try, its default retries;
+//! - 2.0.1's download: DDownloader's engine, one try, its default retries;
 //! - today's (`mdm_tools::update::download`): the engine with more retries per connection, a try
 //!   cut off by the network tried again (resuming), a try gone quiet stopped and resumed.
 //!

@@ -103,5 +103,5 @@ impl Fmt {
     }
 }
 
-/// Doubt: something yt-dlp may read otherwise than DDM would. The stream is left to yt-dlp.
+/// Doubt: something yt-dlp may read otherwise than DDownloader would. The stream is left to yt-dlp.
 struct Doubt;

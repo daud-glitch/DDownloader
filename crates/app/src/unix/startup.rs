@@ -40,7 +40,7 @@ pub fn run_at_startup() -> bool {
         || former_startup_file().is_some_and(|f| f.is_file())
 }
 
-/// The startup entry for the program `exe`: started with the session, DDM waits in the
+/// The startup entry for the program `exe`: started with the session, DDownloader waits in the
 /// notification area (`/startup`, #226). A LaunchAgent on macOS, an XDG autostart entry on
 /// Linux.
 fn startup_entry(exe: &Path, macos: bool) -> String {
@@ -172,7 +172,7 @@ mod startup_tests {
         }
     }
 
-    /// The autostart entry and the LaunchAgent start DDM with `/startup` (#226), and name the
+    /// The autostart entry and the LaunchAgent start DDownloader with `/startup` (#226), and name the
     /// program as it is, quoting and all.
     #[test]
     fn the_startup_entries_start_mdm_in_the_tray() {

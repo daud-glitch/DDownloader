@@ -1,4 +1,4 @@
-//! Dragging a finished file out of DDM to another program (OLE drag and drop), on the window's
+//! Dragging a finished file out of DDownloader to another program (OLE drag and drop), on the window's
 //! thread.
 
 use super::*;

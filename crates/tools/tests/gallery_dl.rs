@@ -1,6 +1,6 @@
-//! Real gallery-dl releases against the lab server, as DDM starts them (#236: a distribution's
-//! gallery-dl may be older than DDM's own copy). Each release DDM can drive is chosen, reads an
-//! address (and says when it can't), and saves a picture with DDM's User-Agent; one older than
+//! Real gallery-dl releases against the lab server, as DDownloader starts them (#236: a distribution's
+//! gallery-dl may be older than DDownloader's own copy). Each release DDownloader can drive is chosen, reads an
+//! address (and says when it can't), and saves a picture with DDownloader's User-Agent; one older than
 //! `gallery::OLDEST` is refused when chosen.
 //!
 //! Ignored: it needs `MDM_TEST_GALLERYDLS`, the programs separated as in PATH (`:` or `;`):
@@ -54,7 +54,7 @@ fn every_release_mdm_can_drive_saves_a_gallery() {
         );
         lab.clear_log();
         let folder = data.path().join("gallery");
-        // gallery-dl downloading itself (no engine: every release DDM can drive does it).
+        // gallery-dl downloading itself (no engine: every release DDownloader can drive does it).
         let job = GalleryJob::start(
             &tool,
             &picture,
@@ -92,7 +92,7 @@ fn every_release_mdm_can_drive_saves_a_gallery() {
             .unwrap_or_else(|| panic!("{v}: no request"));
         assert_eq!(get.user_agent.as_deref(), Some(USER_AGENT), "{v}");
         rows.push(format!(
-            "{v}: chosen, reads and refuses addresses, saved {} with DDM's User-Agent",
+            "{v}: chosen, reads and refuses addresses, saved {} with DDownloader's User-Agent",
             saved[0].file_name().to_string_lossy()
         ));
     }

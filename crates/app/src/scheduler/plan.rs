@@ -1,5 +1,5 @@
 //! The Scheduler's Data plan page (beyond IDM, crate::network): cheap hours ("night bundle")
-//! when big or chosen downloads run, a monthly and a daily cap, and what DDM downloaded this
+//! when big or chosen downloads run, a monthly and a daily cap, and what DDownloader downloaded this
 //! month, by day and by site.
 
 use super::*;
@@ -56,7 +56,7 @@ impl Scheduler {
         );
         if !crate::network::CAN_TELL {
             let why =
-                crate::i18n::t("Not on this system yet: DDM can't tell a metered connection here");
+                crate::i18n::t("Not on this system yet: DDownloader can't tell a metered connection here");
             metered.on_hover_text(why).on_disabled_hover_text(why);
         }
         winui::etched_h(&p, o.x + 239.0, o.y + 76.0, 388.0);
@@ -226,7 +226,7 @@ impl Scheduler {
         self.usage(ui, o);
     }
 
-    /// What DDM downloaded: this month (against its cap) and today, the last 30 days as bars,
+    /// What DDownloader downloaded: this month (against its cap) and today, the last 30 days as bars,
     /// the busiest sites.
     fn usage(&mut self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();
@@ -302,7 +302,7 @@ impl Scheduler {
             egui::Stroke::new(1.0, grey),
         );
         // The busiest sites this month.
-        // i18n: Scheduler → Data plan: heading over the sites DDM downloaded the most from this month
+        // i18n: Scheduler → Data plan: heading over the sites DDownloader downloaded the most from this month
         text(
             &p,
             o.x + 239.0,

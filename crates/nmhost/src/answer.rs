@@ -3,9 +3,9 @@
 
 use super::*;
 
-/// Why the browser keeps a download DDM handed back to it (#376), for DDM's log.
+/// Why the browser keeps a download DDownloader handed back to it (#376), for DDownloader's log.
 pub(super) const HANDED_BACK_REASON: &str =
-    "handed back by DDM after the site's bot check (Download with the browser)";
+    "handed back by DDownloader after the site's bot check (Download with the browser)";
 
 /// The largest proxy auto-config script taken from the browser (#42).
 pub(super) const PAC_MAX: usize = 256 * 1024;
@@ -104,7 +104,7 @@ pub(super) fn answer(m: Message, rules: &mdm_ipc::capture::CaptureRules) -> Repl
             .map(|(l, t)| (l.clone(), link_text(t)))
             .unzip();
         if links.is_empty() {
-            return Reply::failed("refused", "no link DDM downloads");
+            return Reply::failed("refused", "no link DDownloader downloads");
         }
         let link_texts = if link_texts.iter().all(String::is_empty) {
             Vec::new()
@@ -131,7 +131,7 @@ pub(super) fn answer(m: Message, rules: &mdm_ipc::capture::CaptureRules) -> Repl
     if let Some(cmd) = panel_cmd {
         return delivered(&cmd);
     }
-    // A magnet link from the right-click menu (Download with DDM): the app's Add torrent window
+    // A magnet link from the right-click menu (Download with DDownloader): the app's Add torrent window
     // shows what it holds. Only when asked for: Options' file types don't apply to it.
     if m.explicit && is_magnet(&m.url) {
         return delivered(&mdm_ipc::Command {
@@ -220,12 +220,12 @@ pub(super) fn log_left(
     log_line(&left_line(browser, site, name, reason.as_ref(), private));
 }
 
-/// A line in DDM's log (`<data>/logs/ddm.log`, crates/crash/src/logs.rs), dated as the app's
+/// A line in DDownloader's log (`<data>/logs/ddm.log`, crates/crash/src/logs.rs), dated as the app's
 /// own lines: the host runs apart from the app, which may not be running at all. Appended
 /// whole, so it never splits a line the app writes at the same time. The log under its former
 /// name (`mdm.log`, DDownloader up to 0.6.5) takes today's first, as the app's start does.
 pub(super) fn log_line(message: &str) {
-    // Unit tests run without a data folder of their own: never into the real DDM's log
+    // Unit tests run without a data folder of their own: never into the real DDownloader's log
     // (tests/host.rs runs the program with its own and reads what it wrote).
     if cfg!(test) {
         return;
@@ -276,7 +276,7 @@ pub(super) fn verdict(
 pub(super) fn to_command(m: Message) -> mdm_ipc::Command {
     let some = |s: Option<String>| s.filter(|s| !s.is_empty());
     let from_browser = Some(browser(&m).to_owned()).filter(|b| !b.is_empty());
-    // The browser's own download waits for the answer, and goes on as the browser's when DDM
+    // The browser's own download waits for the answer, and goes on as the browser's when DDownloader
     // leaves it; one asked for from its right-click menu (`explicit`) has none.
     let browser_waits = !m.explicit;
     // The browser's file name, without its folder.
@@ -347,7 +347,7 @@ pub(super) fn is_magnet(url: &str) -> bool {
         && !url.chars().any(char::is_control)
 }
 
-/// The addresses DDM downloads (mdm_engine::supported): http(s), and ftp links sent from a page
+/// The addresses DDownloader downloads (mdm_engine::supported): http(s), and ftp links sent from a page
 /// (browsers no longer download ftp themselves).
 pub(super) fn downloadable(url: &str) -> bool {
     let scheme = url.split_once("://").map_or("", |(s, _)| s);

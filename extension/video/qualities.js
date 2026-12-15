@@ -22,7 +22,7 @@
   }
 
   // A size as the browser's language writes it ("178.8 MB"); "" when unknown. An estimate (a
-  // bitrate times the length, the page's own numbers before DDM's) as one: "~178.8 MB".
+  // bitrate times the length, the page's own numbers before DDownloader's) as one: "~178.8 MB".
   function sizeText(bytes, lang, approx) {
     const n = Number(bytes);
     if (!Number.isFinite(n) || n <= 0) return "";
@@ -230,7 +230,7 @@
   }
 
   // The whole list a YouTube watch page plays its video from (…&list=<id>), as its own page
-  // (/playlist?list=<id>), which DDM's window lists; null for none, or for a list only YouTube
+  // (/playlist?list=<id>), which DDownloader's window lists; null for none, or for a list only YouTube
   // makes as it plays (a mix, RD…; the queue, TLPQ…), which has no page of its own.
   function listPage(href) {
     try {
@@ -289,7 +289,7 @@
       took = now() - asked;
       if (!alive() || !r || r.gone) return null;
       if (r.late) return { state: "late" };
-      // Another DDM chosen meanwhile: the window, as for a click.
+      // Another DDownloader chosen meanwhile: the window, as for a click.
       s = r.fallback ? { state: "use-window" } : r.lookup;
     }
   }
@@ -297,7 +297,7 @@
   // The background's answer to a lookup or to a choice, as a lookup's state: null when there is
   // nothing to show (the extension gone); "late" past the minute, "unnamed" for a video it can't
   // tell, "feed" for a video in a feed no post names (#689), and "use-window" for no lookups here
-  // (another DDM, an older one) or an answer that isn't one.
+  // (another DDownloader, an older one) or an answer that isn't one.
   function replyState(r) {
     if (r && r.gone) return null;
     if (r && r.late) return { state: "late" };

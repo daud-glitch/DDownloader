@@ -490,14 +490,14 @@ pub fn move_part(from: &Path, to: &Path) -> std::io::Result<()> {
 }
 
 /// The part file's former name, `<dest>.mdm.part` (DDownloader up to 0.6.5, and Mister Download
-/// Manager, whose code DDM's is): still DDM's own. A name it holds is taken, Delete with its
+/// Manager, whose code DDownloader's is): still DDownloader's own. A name it holds is taken, Delete with its
 /// files removes it, and it takes today's name when its download goes on
 /// (`state::migrate_legacy`).
 pub fn legacy_part_path(dest: &Path) -> PathBuf {
     beside(dest, ".mdm.part")
 }
 
-/// Whether a part file of DDM's is at `dest`, under today's name or the former one, beside it or
+/// Whether a part file of DDownloader's is at `dest`, under today's name or the former one, beside it or
 /// in the temporary directory.
 pub fn has_part(dest: &Path) -> bool {
     part_paths(dest).iter().any(|p| p.exists()) || legacy_part_path(dest).exists()

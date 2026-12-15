@@ -3,8 +3,8 @@
 //! (of the converted file). What the list shows of each ("Converting 45%", "Waiting to send",
 //! "Conversion failed") and what each finished one changes ([`Event`], acted on by the app).
 //!
-//! A conversion waits while ffmpeg isn't there yet and DDM is getting it ("Getting ready...",
-//! `autohelpers`); where DDM has no ffmpeg of its own to get (Linux, macOS), it says to install
+//! A conversion waits while ffmpeg isn't there yet and DDownloader is getting it ("Getting ready...",
+//! `autohelpers`); where DDownloader has no ffmpeg of its own to get (Linux, macOS), it says to install
 //! the system's.
 
 use std::collections::{HashMap, VecDeque};
@@ -81,14 +81,14 @@ pub struct Jobs {
     sends: VecDeque<Work>,
     converting: Option<Running>,
     sending: Option<Running>,
-    /// A conversion waits for ffmpeg (DDM is getting it).
+    /// A conversion waits for ffmpeg (DDownloader is getting it).
     getting_ready: bool,
     /// The last failure of each download's work this session (its status in the list).
     failed: HashMap<u64, bool>,
     events: Vec<Event>,
 }
 
-/// ffmpeg's arguments, by its tools folder: DDM's own, the person's or the system's.
+/// ffmpeg's arguments, by its tools folder: DDownloader's own, the person's or the system's.
 fn ffmpeg() -> Option<PathBuf> {
     let dir = mdm_tools::tools_dir()?;
     mdm_tools::ffmpeg::installed(&dir).map(|i| i.exe)
@@ -188,9 +188,9 @@ impl Jobs {
         };
         if let Some(r) = self.converting.as_ref().filter(|r| r.work.id == id) {
             let f = f32::from_bits(r.progress.load(Ordering::Relaxed));
-            // 3.x: Lite lacked a capability and DDM is getting the full FFmpeg build.
+            // 3.x: Lite lacked a capability and DDownloader is getting the full FFmpeg build.
             if f >= 2.5 {
-                // i18n: a download's status in the list: conversion needs a fuller FFmpeg; DDM is downloading it
+                // i18n: a download's status in the list: conversion needs a fuller FFmpeg; DDownloader is downloading it
                 return Some(crate::i18n::t("Getting full FFmpeg...").to_owned());
             }
             return Some(match pct(r) {
@@ -300,7 +300,7 @@ impl Jobs {
         }
         let Some(exe) = ffmpeg() else {
             if mdm_tools::needed::installs_ffmpeg() {
-                // DDM gets it in the background (autohelpers): this one waits for it.
+                // DDownloader gets it in the background (autohelpers): this one waits for it.
                 if !self.getting_ready {
                     crate::autohelpers::nudge();
                 }
@@ -481,7 +481,7 @@ pub fn convert_words(e: &ConvertError) -> String {
         ConvertError::NotSmaller => t("This video is as small as it gets: the original is kept"),
         ConvertError::Stopped => CopyError::Stopped.words(),
         // i18n: why a file couldn't be converted: it isn't a video or sound file ffmpeg reads (damaged, or another kind)
-        ConvertError::Unreadable(_) => t("This file isn't a video or sound file DDM can read"),
+        ConvertError::Unreadable(_) => t("This file isn't a video or sound file DDownloader can read"),
         ConvertError::Failed(why) | ConvertError::Io(why) => why.clone(),
     }
 }

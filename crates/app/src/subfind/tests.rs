@@ -156,7 +156,7 @@ fn the_video_is_resolved() {
         ..ask.clone()
     };
     assert!(resolve(&song).is_none());
-    // A torrent DDM knows nothing of.
+    // A torrent DDownloader knows nothing of.
     let gone = Ask {
         video: Video::Torrent {
             hash: "00".repeat(20),

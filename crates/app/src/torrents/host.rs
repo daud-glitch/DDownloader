@@ -510,7 +510,7 @@ impl Host {
         rt.spawn(async move { t.stop().await });
     }
 
-    /// Stop the session as DDM exits, waiting for it (5 s at most): each torrent's pieces are
+    /// Stop the session as DDownloader exits, waiting for it (5 s at most): each torrent's pieces are
     /// saved for the next start (`Torrents::stop`). Ending the process without it lost what came
     /// since librqbit's last write of them (up to 16 MiB a torrent, fetched again).
     pub fn shutdown(&self, rt: &tokio::runtime::Handle) {

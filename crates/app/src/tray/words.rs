@@ -39,7 +39,7 @@ fn short_rate(bps: f64) -> String {
     crate::i18n::i18n().measure(crate::i18n::lang(), n, decimals, unit)
 }
 
-/// The tip: the app's name while nothing runs; else DDM's short name with how many run and how
+/// The tip: the app's name while nothing runs; else DDownloader's short name with how many run and how
 /// fast together, then each, with its part done and speed (`45% movie.mkv, 2.1 MB/sec`), its
 /// name shortened so that as many as Windows' tip holds show, the rest counted ("+3 more").
 pub fn tip_text(title: &str, rows: &[TipRow]) -> String {
@@ -49,7 +49,7 @@ pub fn tip_text(title: &str, rows: &[TipRow]) -> String {
     let len = |s: &str| s.encode_utf16().count();
     let total: f64 = rows.iter().map(|r| r.rate).sum();
     let mut tip = format!(
-        "DDM: {}",
+        "DDownloader: {}",
         crate::i18n::fmt(
             crate::i18n::t("{count}, {speed}"),
             &[

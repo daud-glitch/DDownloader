@@ -21,7 +21,7 @@ pub fn start(
     Some(remote)
 }
 
-/// The page's address as people open it (`DDM_REMOTE_URL`, #157): a container's own address
+/// The page's address as people open it (`DDownloader_REMOTE_URL`, #157): a container's own address
 /// isn't the server's.
 pub fn public_url() -> Option<String> {
     let url = mdm_ipc::env_var("REMOTE_URL")?;
@@ -29,7 +29,7 @@ pub fn public_url() -> Option<String> {
     url.starts_with("https://").then(|| url.to_owned())
 }
 
-/// The names `--hosts` gave a headless run (#157), over `DDM_REMOTE_HOSTS`.
+/// The names `--hosts` gave a headless run (#157), over `DDownloader_REMOTE_HOSTS`.
 static HOSTS: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
 /// Use `hosts` (names separated by commas) as [`config`]'s extra names.
@@ -39,7 +39,7 @@ pub fn set_hosts(hosts: Option<&str>) {
     }
 }
 
-/// Where and whether to listen, from `settings`; `DDM_REMOTE_HOSTS` (names separated by commas)
+/// Where and whether to listen, from `settings`; `DDownloader_REMOTE_HOSTS` (names separated by commas)
 /// adds the names a request may use besides the addresses (a server's, a reverse proxy's).
 pub fn config(settings: &Settings) -> mdm_remote::Config {
     let hosts = HOSTS
@@ -63,19 +63,19 @@ pub fn config(settings: &Settings) -> mdm_remote::Config {
 const PAGE: &[&str] = &[
     // i18n: remote control page (on a phone): its menu's button
     crate::i18n::mark("More"),
-    // i18n: remote control page (on a phone): menu command: unpair this phone or computer from DDM
+    // i18n: remote control page (on a phone): menu command: unpair this phone or computer from DDownloader
     crate::i18n::mark("Forget this device"),
     // i18n: remote control page (on a phone): title of the pairing screen
     crate::i18n::mark("Pair with DDownloader"),
-    // i18n: remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDM's dialog, tab and button
+    // i18n: remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDownloader's dialog, tab and button
     crate::i18n::mark(
         "On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.",
     ),
     // i18n: remote control page (on a phone): label of the pairing code's box (8 digits)
     crate::i18n::mark("Code"),
-    // i18n: remote control page (on a phone): label of the box naming this phone (shown in DDM's list of paired devices)
+    // i18n: remote control page (on a phone): label of the box naming this phone (shown in DDownloader's list of paired devices)
     crate::i18n::mark("This device's name"),
-    // i18n: remote control page (on a phone): button: pair this phone with DDM
+    // i18n: remote control page (on a phone): button: pair this phone with DDownloader
     crate::i18n::mark("Pair"),
     // i18n: remote control page (on a phone): label of the box where a download's address or a magnet link is typed
     crate::i18n::mark("Address or magnet link"),
@@ -105,15 +105,15 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
     crate::i18n::mark("Wrong code. Tries left: {n}"),
     // i18n: remote control page (on a phone): pairing failed and the code is void now
-    crate::i18n::mark("Wrong code. Show a new code in DDM and try again."),
-    // i18n: remote control page (on a phone): no pairing code is shown in DDM; "Pair a device" is DDM's button
-    crate::i18n::mark("DDM shows no code now. Click Pair a device there first."),
+    crate::i18n::mark("Wrong code. Show a new code in DDownloader and try again."),
+    // i18n: remote control page (on a phone): no pairing code is shown in DDownloader; "Pair a device" is DDownloader's button
+    crate::i18n::mark("DDownloader shows no code now. Click Pair a device there first."),
     // i18n: remote control page (on a phone): codes were tried too fast
     crate::i18n::mark("Wait a moment, then try again."),
-    // i18n: remote control page (on a phone): DDM can't be reached while pairing
-    crate::i18n::mark("DDM does not answer. Check that it is running and on the same network."),
-    // i18n: remote control page (on a phone): DDM can't be reached now; the page keeps trying by itself
-    crate::i18n::mark("DDM does not answer. Trying again..."),
+    // i18n: remote control page (on a phone): DDownloader can't be reached while pairing
+    crate::i18n::mark("DDownloader does not answer. Check that it is running and on the same network."),
+    // i18n: remote control page (on a phone): DDownloader can't be reached now; the page keeps trying by itself
+    crate::i18n::mark("DDownloader does not answer. Trying again..."),
     // i18n: remote control page (on a phone): free disk space on the computer; {size} e.g. "120 GB"
     crate::i18n::mark("{size} free"),
     // i18n: remote control page (on a phone): category choice: the category follows the file's type
@@ -131,30 +131,30 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
     crate::i18n::mark("{done} of {size}"),
     // i18n: remote control page (on a phone): an action failed
-    crate::i18n::mark("DDM could not do it."),
+    crate::i18n::mark("DDownloader could not do it."),
     // i18n: remote control page (on a phone): question before removing a download; {name} its file name
     crate::i18n::mark("Remove {name} from the list?"),
     // i18n: remote control page (on a phone): the file chosen is too large for a .torrent file
     crate::i18n::mark("This file is too large to be a torrent."),
-    // i18n: remote control page (on a phone): a magnet link or .torrent file was added; DDM reads the torrent's files first
-    crate::i18n::mark("Added. DDM is reading the torrent: it joins the list in a moment."),
+    // i18n: remote control page (on a phone): a magnet link or .torrent file was added; DDownloader reads the torrent's files first
+    crate::i18n::mark("Added. DDownloader is reading the torrent: it joins the list in a moment."),
     // i18n: remote control page (on a phone): a download was added
     crate::i18n::mark("Added."),
-    // i18n: remote control page (on a phone): the address typed isn't one DDM downloads (not http, https, ftp or magnet)
-    crate::i18n::mark("DDM cannot download this address."),
+    // i18n: remote control page (on a phone): the address typed isn't one DDownloader downloads (not http, https, ftp or magnet)
+    crate::i18n::mark("DDownloader cannot download this address."),
     // i18n: remote control page (on a phone): the file chosen isn't a .torrent file
     crate::i18n::mark("This is not a torrent file."),
     // i18n: remote control page (on a phone): adding a download failed
-    crate::i18n::mark("DDM could not add it."),
+    crate::i18n::mark("DDownloader could not add it."),
     // i18n: remote control page (on a phone): question before unpairing this phone
     crate::i18n::mark("Forget this device? It needs a new code to connect again."),
-    // i18n: remote control page (on a phone): menu command: how to send links to DDM from the phone's other apps (its share menu)
+    // i18n: remote control page (on a phone): menu command: how to send links to DDownloader from the phone's other apps (its share menu)
     crate::i18n::mark("Share from other apps"),
     // i18n: remote control page (on a phone): a button closing a notice or a file offered (screen readers, tooltip)
     crate::i18n::mark("Dismiss"),
     // i18n: remote control page (on a phone): after a video was sent in the quality chosen for every video: ask again next time
     crate::i18n::mark("Ask for the quality next time"),
-    // i18n: remote control page (on a phone): heading of the files DDM sent to this phone (right-click → Send to phone on the computer)
+    // i18n: remote control page (on a phone): heading of the files DDownloader sent to this phone (right-click → Send to phone on the computer)
     crate::i18n::mark("Sent to this phone"),
     // i18n: remote control page (on a phone): button: put what was copied (a link) into the address box and add it
     crate::i18n::mark("Paste"),
@@ -162,22 +162,22 @@ const PAGE: &[&str] = &[
     crate::i18n::mark("Download this video as"),
     // i18n: remote control page (on a phone): checkbox: the quality chosen is used for every video from now on, without asking
     crate::i18n::mark("Always use this for videos"),
-    // i18n: remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
+    // i18n: remote control page (on a phone): DDownloader is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
     crate::i18n::mark(
-        "DDM is in this phone's share menu: in any app, tap Share, then DDownloader.",
+        "DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.",
     ),
-    // i18n: remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
-    crate::i18n::mark("Install DDM on this phone. Then, in any app, tap Share, then DDownloader."),
-    // i18n: remote control page (on a phone): button: install DDM's page as an app on the phone
+    // i18n: remote control page (on a phone): the phone offers to install DDownloader's page as an app; "Share" and "DDownloader" as the phone shows them
+    crate::i18n::mark("Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader."),
+    // i18n: remote control page (on a phone): button: install DDownloader's page as an app on the phone
     crate::i18n::mark("Install"),
-    // i18n: remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
+    // i18n: remote control page (on an Android phone that trusts DDownloader): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
     crate::i18n::mark(
         "In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.",
     ),
-    // i18n: remote control page (on an Android phone): before the steps installing DDM's certificate
-    crate::i18n::mark("First, let this phone trust your DDM (once):"),
-    // i18n: remote control page (on a phone): button: download DDM's own certificate (to install it on the phone)
-    crate::i18n::mark("Get DDM's certificate"),
+    // i18n: remote control page (on an Android phone): before the steps installing DDownloader's certificate
+    crate::i18n::mark("First, let this phone trust your DDownloader (once):"),
+    // i18n: remote control page (on a phone): button: download DDownloader's own certificate (to install it on the phone)
+    crate::i18n::mark("Get DDownloader's certificate"),
     // i18n: remote control page (on an Android phone): where Android installs a certificate; use the names Android shows in the language; "&&" is the menu name's own ampersand (the page shows one)
     crate::i18n::mark(
         "Open Settings, then Security, Encryption && credentials, Install a certificate, CA certificate, and choose the file.",
@@ -186,15 +186,15 @@ const PAGE: &[&str] = &[
     crate::i18n::mark("Open this page again: Install shows here."),
     // i18n: remote control page (on a phone): what the certificate is, said plainly
     crate::i18n::mark(
-        "The certificate was made by DDM on your computer. It vouches only for addresses on your home network.",
+        "The certificate was made by DDownloader on your computer. It vouches only for addresses on your home network.",
     ),
-    // i18n: remote control page (on an iPhone): before the button getting DDM's certificate
-    crate::i18n::mark("Let this iPhone trust your DDM (once):"),
+    // i18n: remote control page (on an iPhone): before the button getting DDownloader's certificate
+    crate::i18n::mark("Let this iPhone trust your DDownloader (once):"),
     // i18n: remote control page (on an iPhone): where iOS installs and trusts a certificate; use the names iOS shows in the language
     crate::i18n::mark(
         "then Settings, Profile Downloaded, Install; then General, About, Certificate Trust Settings, and turn on DDownloader.",
     ),
-    // i18n: remote control page (on an iPhone): making a Shortcut that sends links to DDM; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
+    // i18n: remote control page (on an iPhone): making a Shortcut that sends links to DDownloader; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
     crate::i18n::mark(
         "In Shortcuts, make a shortcut with the action Open URLs, set to this address followed by Shortcut Input:",
     ),
@@ -205,40 +205,40 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on an iPhone): the other way to send a link; "Paste" is the page's button
     crate::i18n::mark("Or copy a link in any app, open this page and tap Paste."),
     // i18n: remote control page (opened on a computer): what sends links there
-    crate::i18n::mark("On a computer, DDM's browser extension sends links and videos to DDM."),
+    crate::i18n::mark("On a computer, DDownloader's browser extension sends links and videos to DDownloader."),
     // i18n: remote control page (on a phone): button closing a window
     crate::i18n::mark("Done"),
     // i18n: remote control page (on a phone): the clipboard is empty
     crate::i18n::mark("Nothing to paste."),
     // i18n: remote control page (on a phone): a link shared from another app is being sent
-    crate::i18n::mark("Sending to DDM..."),
-    // i18n: remote control page (on a phone): a link shared from another app reached DDM
-    crate::i18n::mark("Sent to DDM"),
-    // i18n: remote control page (on a phone): a link shared waits on the phone until DDM can be reached
-    crate::i18n::mark("Waiting for DDM"),
+    crate::i18n::mark("Sending to DDownloader..."),
+    // i18n: remote control page (on a phone): a link shared from another app reached DDownloader
+    crate::i18n::mark("Sent to DDownloader"),
+    // i18n: remote control page (on a phone): a link shared waits on the phone until DDownloader can be reached
+    crate::i18n::mark("Waiting for DDownloader"),
     // i18n: remote control page (on a phone): what was shared holds no link
     crate::i18n::mark("No link to send"),
     // i18n: remote control page (on a phone): after "Ask for the quality next time"
-    crate::i18n::mark("DDM will ask for the quality of the next video."),
-    // i18n: remote control page (on a phone): a magnet link shared was added; DDM reads the torrent's files first
-    crate::i18n::mark("DDM is reading the torrent: it joins the list in a moment."),
-    // i18n: remote control page (on a phone): what was shared holds no address DDM downloads
-    crate::i18n::mark("DDM found no link in what was shared."),
-    // i18n: remote control page (on a phone): a link shared while DDM can't be reached (the phone away from home)
+    crate::i18n::mark("DDownloader will ask for the quality of the next video."),
+    // i18n: remote control page (on a phone): a magnet link shared was added; DDownloader reads the torrent's files first
+    crate::i18n::mark("DDownloader is reading the torrent: it joins the list in a moment."),
+    // i18n: remote control page (on a phone): what was shared holds no address DDownloader downloads
+    crate::i18n::mark("DDownloader found no link in what was shared."),
+    // i18n: remote control page (on a phone): a link shared while DDownloader can't be reached (the phone away from home)
     crate::i18n::mark(
-        "It goes to DDM as soon as this phone is on the same network as the computer.",
+        "It goes to DDownloader as soon as this phone is on the same network as the computer.",
     ),
     // i18n: remote control page (on a phone): a link shared before this phone was paired
-    crate::i18n::mark("Pair this phone with DDM first: the link goes once it is paired."),
+    crate::i18n::mark("Pair this phone with DDownloader first: the link goes once it is paired."),
     // i18n: remote control page (on a phone): a video quality: the best the site has
     crate::i18n::mark("Best quality"),
     // i18n: remote control page (on a phone): a video's sound only, as an MP3
     crate::i18n::mark("Audio (MP3)"),
     // i18n: remote control page (on a phone): a video's sound only, as the site has it (not converted)
     crate::i18n::mark("Audio (original)"),
-    // i18n: remote control page (on a phone): the video's quality is chosen in DDM's Download video window on the computer
+    // i18n: remote control page (on a phone): the video's quality is chosen in DDownloader's Download video window on the computer
     crate::i18n::mark("Choose on the computer"),
-    // i18n: remote control page (on a phone): button: save a file DDM sent to the phone
+    // i18n: remote control page (on a phone): button: save a file DDownloader sent to the phone
     crate::i18n::mark("Save"),
     // i18n: remote control page (on a phone): the address was copied
     crate::i18n::mark("Copied."),
@@ -267,7 +267,7 @@ const KNOWN: &[&str] = &[
 const UNITS: &[&str] = &["{n} KB", "{n} MB", "{n} GB", "{n} KB/sec", "{n} MB/sec"];
 
 /// The page's texts in the first of `langs` (the browser's languages, most wanted first) that
-/// DDM speaks; else in DDM's own language.
+/// DDownloader speaks; else in DDownloader's own language.
 pub fn page_texts(langs: &str) -> mdm_remote::PageTexts {
     let i = crate::i18n::i18n();
     let lang = langs

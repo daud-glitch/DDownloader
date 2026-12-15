@@ -310,7 +310,7 @@ pub fn apply(ctx: &egui::Context) {
         // Ctrl + / Ctrl − / Ctrl 0 step through View → Interface size and are saved (scale.rs),
         // not egui's own 10 % steps.
         o.zoom_with_keyboard = false;
-        // Every window's theme (its caption) is DDM's to give: the main window's in
+        // Every window's theme (its caption) is DDownloader's to give: the main window's in
         // `apply_mode`, each dialog's in `dialogs::keep_theme`, the caption the theme's surface.
         // egui's own would set the mode's instead, behind them, and the caption would have to
         // be checked with DWM again and again (#633).

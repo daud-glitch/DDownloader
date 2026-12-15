@@ -1,5 +1,5 @@
-//! gallery-dl itself: its releases and their signature, which releases DDM can drive and what
-//! each accepts, the copy to use, and installing DDM's own.
+//! gallery-dl itself: its releases and their signature, which releases DDownloader can drive and what
+//! each accepts, the copy to use, and installing DDownloader's own.
 
 use super::*;
 
@@ -28,12 +28,12 @@ pub fn signed_by_gallery_dl(sums: &[u8], sig: &[u8]) -> bool {
     crate::signed_by(KEY, sums, sig)
 }
 
-/// The oldest gallery-dl DDM can drive: `--directory` (the files right in the gallery's own
+/// The oldest gallery-dl DDownloader can drive: `--directory` (the files right in the gallery's own
 /// folder) came in 1.20.0. Debian 11's 1.17 lacks it; Ubuntu 22.04's 1.20.5 and every later
 /// distribution's has it (#236).
 pub const OLDEST: &str = "1.20.0";
 
-/// What a gallery-dl release accepts of the options DDM passes, past those every release from
+/// What a gallery-dl release accepts of the options DDownloader passes, past those every release from
 /// [`OLDEST`] has (`--extractor-info`, `--sleep`, `--range`, `--limit-rate`, `--cookies`,
 /// `--proxy`, `--ignore-config`). Each release from 1.17 to 1.30 was asked in mdm-lab (#236):
 /// argparse refuses an option it doesn't know, so one too many fails the whole download, as
@@ -41,11 +41,11 @@ pub const OLDEST: &str = "1.20.0";
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Accepts {
     /// `--no-input` (1.27.1): never a question on the console. Without it the same holds, as
-    /// DDM gives it no input to read (`proc::spawn`): a question ends it instead of waiting.
+    /// DDownloader gives it no input to read (`proc::spawn`): a question ends it instead of waiting.
     pub no_input: bool,
     /// `--user-agent` (1.24.0); before it, the same setting as `-o user-agent=…`.
     pub user_agent: bool,
-    /// Worth asking for the files' list for DDM's engine (#769, [`listing_args`]): `--print`
+    /// Worth asking for the files' list for DDownloader's engine (#769, [`listing_args`]): `--print`
     /// came in 1.27.7 (Ubuntu 24.04's 1.26.9 lacks it; before 1.30.0 it still printed the paths
     /// and skipped the files already there, which the listing reads too). The system's copy,
     /// whose version isn't asked, is asked too: one that refuses the options (argparse's exit
@@ -56,7 +56,7 @@ pub struct Accepts {
 impl Accepts {
     /// For `version` as gallery-dl prints it (`1.26.9`, `1.31.0-dev`). A version that can't be
     /// read is taken as a recent one, as before #236. The system's copy (#571), whose version
-    /// isn't asked (finding it starts no program), gets what every release DDM drives accepts:
+    /// isn't asked (finding it starts no program), gets what every release DDownloader drives accepts:
     /// a distribution's may be one of the oldest.
     pub fn of(version: &str) -> Accepts {
         if version == crate::SYSTEM {
@@ -91,9 +91,9 @@ pub fn too_old(version: &str) -> bool {
     release(version).is_some_and(|have| Some(have) < release(OLDEST))
 }
 
-/// The gallery-dl to use: the person's own (`chosen`), else DDM's install in `dir`; on Linux
+/// The gallery-dl to use: the person's own (`chosen`), else DDownloader's install in `dir`; on Linux
 /// and macOS, else the system's (#571, as yt-dlp's: a package manager's or Homebrew's, kept up
-/// to date by it). A chosen one too old for DDM ([`too_old`], chosen before #236 checked) is
+/// to date by it). A chosen one too old for DDownloader ([`too_old`], chosen before #236 checked) is
 /// passed over; [`chosen_too_old`] names it, for the Helpers window to say so.
 pub fn installed(dir: &Path) -> Option<Installed> {
     let own = chosen::chosen(dir, chosen::Helper::GalleryDl)
@@ -105,7 +105,7 @@ pub fn installed(dir: &Path) -> Option<Installed> {
     own
 }
 
-/// The person's own gallery-dl when it is too old for DDM, so passed over.
+/// The person's own gallery-dl when it is too old for DDownloader, so passed over.
 pub fn chosen_too_old(dir: &Path) -> Option<Installed> {
     chosen::chosen(dir, chosen::Helper::GalleryDl).filter(|mine| too_old(&mine.version))
 }
@@ -129,8 +129,8 @@ struct Asset {
 }
 
 /// Install the latest gallery-dl into `dir` unless the installed one is as new, downloaded with
-/// DDM's engine (`net`), counted into `progress`. The person's own copy is theirs to update. A
-/// system copy doesn't count as installed here: this is the way to DDM's own instead (Helpers,
+/// DDownloader's engine (`net`), counted into `progress`. The person's own copy is theirs to update. A
+/// system copy doesn't count as installed here: this is the way to DDownloader's own instead (Helpers,
 /// #571), which then wins ([`installed`]).
 pub async fn install_latest(
     dir: &Path,

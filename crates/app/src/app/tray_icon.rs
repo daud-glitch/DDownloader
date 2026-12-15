@@ -4,10 +4,10 @@
 use super::*;
 
 /// Started with the session (#226), the window waits hidden until the notification area is
-/// known: DDM's own tray icon created and a tray there to show it. A desktop's tray can come
-/// after DDM (GNOME's AppIndicator extension at sign-in answered 11.5 s after DDM's icon, on
-/// the lab's VM), and DDM's icon after its own first look: this long they are waited for,
-/// counted from DDM's icon (from the start while it has none), the window still hidden,
+/// known: DDownloader's own tray icon created and a tray there to show it. A desktop's tray can come
+/// after DDownloader (GNOME's AppIndicator extension at sign-in answered 11.5 s after DDownloader's icon, on
+/// the lab's VM), and DDownloader's icon after its own first look: this long they are waited for,
+/// counted from DDownloader's icon (from the start while it has none), the window still hidden,
 /// before it shows minimized.
 pub(super) const TRAY_GRACE: Duration = Duration::from_secs(30);
 
@@ -22,7 +22,7 @@ pub(super) const TRAY_TOGGLE_GRACE: Duration = Duration::from_millis(500);
 pub(super) enum AtLogin {
     /// Not known yet: hidden, looked at again in a second.
     Wait,
-    /// DDM's icon is in a notification area: the window stays hidden there.
+    /// DDownloader's icon is in a notification area: the window stays hidden there.
     Tray,
     /// No notification area within [`TRAY_GRACE`]: shown, minimized.
     Minimize,
@@ -240,20 +240,20 @@ impl App {
             }) || !self.tray_kept.paused_queues.is_empty();
             t.set_pause(!running.is_empty(), paused);
             t.set_downloads(&running);
-            // View → DDM tray icon's style, and while downloads run a bar along the icon's foot.
+            // View → DDownloader tray icon's style, and while downloads run a bar along the icon's foot.
             let activity = (!running.is_empty()).then(|| self.overall_progress());
             t.set_look(self.settings.tray_style, activity);
         }
         self.settle_at_login(ctx);
         // Hidden in the notification area, and the shell, running and answering, has said for
-        // some seconds that it has no icon of DDM's (lost, and not added back): the window comes
+        // some seconds that it has no icon of DDownloader's (lost, and not added back): the window comes
         // back to the taskbar, minimized. Never on no answer, or while Explorer isn't running
         // (it gives the icon back as it starts again).
         #[cfg(windows)]
         if self.hidden && self.at_login.is_none() && self.tray.as_ref().is_some_and(|t| t.rescue())
         {
             tracing::info!(
-                "hidden, and the shell has no tray icon of DDM's: back in the taskbar, minimized"
+                "hidden, and the shell has no tray icon of DDownloader's: back in the taskbar, minimized"
             );
             self.hidden = false;
             self.trim_when_hidden = None;
@@ -434,7 +434,7 @@ impl App {
     }
 
     /// Whether a window can be hidden in the notification area and brought back from it: the
-    /// tray shows DDM's icon (off-screen test copies, which have none, as if they had one unless
+    /// tray shows DDownloader's icon (off-screen test copies, which have none, as if they had one unless
     /// View → Tray icon is off).
     pub(super) fn tray_available(&self) -> bool {
         (self.tray.is_some() || (crate::offscreen() && self.settings.tray_icon))
@@ -473,9 +473,9 @@ pub(super) fn tray_toggle_hide(
     focused == Some(false) && since_focused.is_some_and(|d| d < TRAY_TOGGLE_GRACE)
 }
 
-/// `since` the start, and since DDM's tray `icon` was created (None: not yet): whether a tray
+/// `since` the start, and since DDownloader's tray `icon` was created (None: not yet): whether a tray
 /// `host` shows it (Windows, macOS: always one; Linux: a StatusNotifierWatcher, #59). The
-/// grace counts from the icon, so a slow start of DDM's own doesn't eat the desktop's time.
+/// grace counts from the icon, so a slow start of DDownloader's own doesn't eat the desktop's time.
 pub(super) fn at_login(since: Duration, icon: Option<Duration>, host: bool) -> AtLogin {
     if icon.is_some() && host {
         AtLogin::Tray

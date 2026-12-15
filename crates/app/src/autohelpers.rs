@@ -1,13 +1,13 @@
-//! The video helpers come with DDM, never asked for (the owner's decision, 2026-11-27): yt-dlp,
-//! and ffmpeg where DDM installs it (Windows), as `mdm_tools::needed` names them.
+//! The video helpers come with DDownloader, never asked for (the owner's decision, 2026-11-27): yt-dlp,
+//! and ffmpeg where DDownloader installs it (Windows), as `mdm_tools::needed` names them.
 //!
 //! - **The Windows setup** gets them as it installs: it runs the installed program with
 //!   `--install-helpers` ([`setup_main`]), which downloads and checks them with the same code as
 //!   everywhere else (`mdm_tools::needed::install`: yt-dlp's checksum list signed by its
 //!   developers' key, ffmpeg's published checksums) and reports how far it is on its standard
 //!   output, line by line, for the setup's progress bar ([`Line`]). Offline, or a download that
-//!   fails or stalls: the setup finishes anyway, and DDM gets them itself.
-//! - **DDM** gets whatever is still missing whenever it runs ([`tick`]): a portable copy's or a
+//!   fails or stalls: the setup finishes anyway, and DDownloader gets them itself.
+//! - **DDownloader** gets whatever is still missing whenever it runs ([`tick`]): a portable copy's or a
 //!   Linux or macOS package's first start, a setup that was offline, a helper deleted. Quietly,
 //!   in the background: at once (once the network is there), again after a failure with a
 //!   growing wait, and at once when the network comes back (the adapter watch, `netwatch`). A
@@ -18,7 +18,7 @@
 //!   wanted: by default (2.0's users who update get it too). The setup records its "Install DDownloader
 //!   Player" choice (`--install-helpers --player` ticked, [`PLAYER`]; `--install-helpers` alone
 //!   not), and gets it after the video helpers when ticked; Options → Archives changes it later.
-//!   Whatever was missing at the setup (offline, or a silent install that skips the step), DDM
+//!   Whatever was missing at the setup (offline, or a silent install that skips the step), DDownloader
 //!   gets by itself in the background once online, as it does the helpers. Not wanted, it is
 //!   installed in one click when something first plays (the player's own window).
 //!
@@ -43,7 +43,7 @@ const WAIT_AT_MOST: Duration = Duration::from_secs(10 * 60);
 /// How often the background looks at the network while it waits.
 const LOOK_EVERY: Duration = Duration::from_secs(1);
 
-/// What DDM gets by itself: a video helper, or the DDownloader Player (`mdm_tools::mpv`) when the
+/// What DDownloader gets by itself: a video helper, or the DDownloader Player (`mdm_tools::mpv`) when the
 /// person chose it in the setup (`--install-helpers --player`) and it is still missing.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Part {
@@ -62,7 +62,7 @@ impl Part {
 }
 
 /// The parts missing from `dir`, in the order they are got: the video helpers first (what a
-/// video needs), then the player when it is wanted and DDM installs it here. Reads the disk.
+/// video needs), then the player when it is wanted and DDownloader installs it here. Reads the disk.
 fn missing_parts(dir: &Path) -> Vec<Part> {
     let mut list: Vec<Part> = mdm_tools::needed::missing(dir)
         .into_iter()
@@ -75,7 +75,7 @@ fn missing_parts(dir: &Path) -> Vec<Part> {
 }
 
 /// Whether the DDownloader Player was chosen (the setup's choice, or installed once) and isn't there,
-/// where DDM installs it (Windows, macOS). Reads the disk.
+/// where DDownloader installs it (Windows, macOS). Reads the disk.
 fn player_missing(dir: &Path) -> bool {
     mdm_tools::mpv::installs()
         && mdm_tools::mpv::wanted(dir)
@@ -299,7 +299,7 @@ pub fn failed(h: Helper) -> Option<String> {
         .map(|(_, why)| why.clone())
 }
 
-/// Whether DDM gets yt-dlp by itself when it is missing: whenever it has a data folder to put
+/// Whether DDownloader gets yt-dlp by itself when it is missing: whenever it has a data folder to put
 /// it in. A video asked for meanwhile waits for it ([`video_waits`]).
 pub fn gets_ytdlp() -> bool {
     mdm_tools::tools_dir().is_some()
@@ -310,7 +310,7 @@ pub fn gets_ytdlp() -> bool {
 pub fn note(ctx: &egui::Context) -> Option<String> {
     let (_, fraction) = downloading()?;
     ctx.request_repaint_after(Duration::from_millis(500));
-    // i18n: Download video, while DDM gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
+    // i18n: Download video, while DDownloader gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
     let msg = crate::i18n::t("Getting ready...");
     Some(match fraction {
         Some(f) => format!("{msg} {}", crate::i18n::percent(f64::from(f), 0)),
@@ -320,7 +320,7 @@ pub fn note(ctx: &egui::Context) -> Option<String> {
 
 /// A video's log line when it waits for yt-dlp (app.rs `start_video`): in general words.
 pub fn video_waits() -> String {
-    // i18n: a video download's log entry: DDM is still getting what it needs for videos (it was offline); the video starts by itself once that is done
+    // i18n: a video download's log entry: DDownloader is still getting what it needs for videos (it was offline); the video starts by itself once that is done
     crate::i18n::t("Waiting until everything is ready: the video then starts by itself").to_owned()
 }
 
@@ -329,10 +329,10 @@ pub fn video_waits() -> String {
 /// The command line switch the setup runs the installed program with.
 pub const SWITCH: &str = "--install-helpers";
 /// With [`SWITCH`]: the setup's "DDownloader Player" choice is ticked. The player is got too (after
-/// the video helpers), and remembered as wanted: offline, DDM gets it by itself once online.
+/// the video helpers), and remembered as wanted: offline, DDownloader gets it by itself once online.
 pub const PLAYER: &str = "--player";
 
-/// Given up when no byte comes for this long (the setup leaves the rest to DDM, which resumes).
+/// Given up when no byte comes for this long (the setup leaves the rest to DDownloader, which resumes).
 const STALL: Duration = Duration::from_secs(90);
 /// And when the whole step takes longer than this, on a very slow connection.
 const AT_MOST: Duration = Duration::from_secs(20 * 60);
@@ -404,10 +404,10 @@ fn overall(list: &[Part], at: usize, fraction: f64) -> u32 {
 
 /// `ddownloader --install-helpers [--player]`: the setup's step
 /// (tools/installer/mdm.iss). Gets the helpers missing from the data folder's tools folder, as
-/// DDM would, through the proxy, DNS and network adapter its settings name (an update keeps
+/// DDownloader would, through the proxy, DNS and network adapter its settings name (an update keeps
 /// them), and says how far it is ([`Line`]); with `--player` (the setup's "DDownloader Player"
 /// choice), the player too, after them ("get mpv 3 3"...), remembered as wanted first. Exit code
-/// 0 once nothing is missing, 1 when something still is (offline, a failure, too slow): DDM gets
+/// 0 once nothing is missing, 1 when something still is (offline, a failure, too slow): DDownloader gets
 /// it itself when it runs. Nothing else of the app runs.
 pub fn setup_main() -> std::process::ExitCode {
     let Some(data) = mdm_ipc::data_dir() else {
@@ -432,7 +432,7 @@ pub fn setup_main() -> std::process::ExitCode {
     };
     let tools = data.join("tools");
     // The setup's "Install DDownloader Player": kept (Options changes it later). Wanted, what isn't
-    // got now DDM gets by itself once online (`tick`).
+    // got now DDownloader gets by itself once online (`tick`).
     if let Err(e) = mdm_tools::mpv::set_wanted(
         &tools,
         mdm_tools::mpv::ENABLED && player_asked(std::env::args()),
@@ -506,8 +506,8 @@ async fn get_for_setup(dir: &Path, net: &mdm_engine::Options) -> bool {
                 say(Line::Ready(h.name(), &got.version));
             }
             Err(why) => {
-                // The rest waits for DDM too: the network is the likely reason. What came of
-                // this one is kept, and DDM's own download resumes it.
+                // The rest waits for DDownloader too: the network is the likely reason. What came of
+                // this one is kept, and DDownloader's own download resumes it.
                 tracing::warn!("setup: {} could not be downloaded: {why}", h.name());
                 say(Line::Failed(h.name(), &why));
                 return false;
@@ -585,7 +585,7 @@ mod tests {
         );
     }
 
-    /// The player is missing where DDM installs it while it is wanted (by default); not once the
+    /// The player is missing where DDownloader installs it while it is wanted (by default); not once the
     /// setup or Options said no.
     #[test]
     fn the_player_is_got_while_wanted() {

@@ -12,7 +12,7 @@ use crate::subscriptions::{self as subs, State};
 
 mod items;
 
-/// The first checks wait this long after DDM starts (its start stays quick).
+/// The first checks wait this long after DDownloader starts (its start stays quick).
 const FIRST_ROUND: Duration = Duration::from_secs(8);
 /// A check still running after this long is given up (each step has its own time limit; this
 /// only keeps a lost one from holding its subscription).
@@ -40,7 +40,7 @@ pub(super) struct SubsHub {
     trash_failed: HashSet<(u64, String)>,
     last_round: Option<Instant>,
     started: Instant,
-    /// The downloads have been looked at once since DDM started (one missing then was lost
+    /// The downloads have been looked at once since DDownloader started (one missing then was lost
     /// with a crash, not taken off by hand).
     reconciled: bool,
     /// New items for the next notification (subscription, title), and when the last came.
@@ -87,7 +87,7 @@ impl SubsHub {
         }
     }
 
-    /// DDM closing: what is waiting written now.
+    /// DDownloader closing: what is waiting written now.
     pub(super) fn flush(&mut self) {
         if self.dirty && !self.frozen {
             self.save();
@@ -186,7 +186,7 @@ impl App {
     }
 
     /// The checks that are due started, a few at a time and two per site; none while the
-    /// network adapter chosen is down, nor in DDM's first seconds.
+    /// network adapter chosen is down, nor in DDownloader's first seconds.
     fn subs_start_due(&mut self, now: i64, ctx: &egui::Context) {
         let lost: Vec<u64> = self
             .subs
@@ -240,7 +240,7 @@ impl App {
         }
     }
 
-    /// Check subscription `id` in the background, with DDM's own connection settings.
+    /// Check subscription `id` in the background, with DDownloader's own connection settings.
     fn subs_check(&mut self, id: u64, ytdlp: Option<PathBuf>, ctx: &egui::Context) {
         let Some(sub) = self.subs.store.get(id) else {
             return;

@@ -97,7 +97,7 @@ pub(super) async fn run_fresh(
             let seen = shared.seen.get_or_init(Default::default).clone();
             let as_given = opts.clone();
             // The download's own User-Agent, which the browser-like connection carries (#668),
-            // even when DDM's connection had to give it up (#372).
+            // even when DDownloader's connection had to give it up (#372).
             let given_agent = opts.user_agent.clone();
             let ask = FirstAsk {
                 as_get: &as_get,
@@ -181,7 +181,7 @@ pub(super) async fn run_fresh(
                     }
                 }
             }
-            // #668: the site refused DDM's connection as a program's (its bot check, or a 412):
+            // #668: the site refused DDownloader's connection as a program's (its bot check, or a 412):
             // asked once more, the way a browser connects, at the same address with the same
             // headers. Its refusal stays the one told if that fails too.
             match first {
@@ -338,7 +338,7 @@ pub(super) async fn run_fresh(
                 generation: 0,
             }),
             sources,
-            // Asked again through DDM's own connection, which the site's bot check refuses: a
+            // Asked again through DDownloader's own connection, which the site's bot check refuses: a
             // browser-like download keeps the address it has (#668).
             origin: (req.url != final_url && browser.is_none())
                 .then(|| (req.url.clone(), req.headers.clone())),

@@ -1,8 +1,8 @@
-//! Servers that hold only parts of the file (another computer's DDM still downloading it,
+//! Servers that hold only parts of the file (another computer's DDownloader still downloading it,
 //! `sources::Have`): a connection on one takes work only inside what it holds
 //! (`Planner::assign_within`), another server when it holds nothing left to fetch, or waits a
 //! moment for it to get more. And the other way: this download's own file, offered to the other
-//! DDMs while its connections run (`crate::sharing`), the parts its main server sent.
+//! DDownloader apps while its connections run (`crate::sharing`), the parts its main server sent.
 
 use super::*;
 use crate::planner::Assignment;
@@ -31,7 +31,7 @@ pub(super) fn take_work(
     after: Option<u64>,
     floor: u64,
 ) -> Work {
-    // A connection opened for a DDM next door that would be one too many on the internet's
+    // A connection opened for a DDownloader next door that would be one too many on the internet's
     // servers ends here (the download's own connections go on).
     if !picked.src.peer && ctx.sources.internet_active() > ctx.opts.connections() {
         return Work::Done;
@@ -67,7 +67,7 @@ pub(super) fn take_work(
         return Work::Go(picked, a);
     }
     if !partial {
-        // What is left comes from the other DDMs: wait for it, unless they go.
+        // What is left comes from the other DDownloader apps: wait for it, unless they go.
         let complete = ctx.shared.with_planner(|p| p.is_complete());
         return if avoided && !complete {
             Work::Wait
@@ -76,7 +76,7 @@ pub(super) fn take_work(
         };
     }
     // That server holds nothing left to fetch now: another one, unless that would take the
-    // internet more connections than the download may open (a DDM next door has its own).
+    // internet more connections than the download may open (a DDownloader next door has its own).
     let index = picked.src.index;
     drop(picked);
     if ctx.sources.internet_active() < ctx.opts.connections()
@@ -88,13 +88,13 @@ pub(super) fn take_work(
     if ctx.shared.with_planner(|p| p.is_complete()) || !ctx.sources.awaits_parts() {
         Work::Done
     } else {
-        // Shown as that DDM's while it waits for its next parts.
+        // Shown as that DDownloader's while it waits for its next parts.
         ctx.sources.note_waiting(id, index);
         Work::Wait
     }
 }
 
-/// This download as another computer's DDM reads it (`crate::sharing`).
+/// This download as another computer's DDownloader reads it (`crate::sharing`).
 impl crate::sharing::Running for Ctx {
     fn facts(&self) -> crate::sharing::Facts {
         let target = self.target();
@@ -153,7 +153,7 @@ impl crate::sharing::Running for Ctx {
     }
 }
 
-/// `ctx`'s file offered to the other DDMs while it runs (the guard takes it back).
+/// `ctx`'s file offered to the other DDownloader apps while it runs (the guard takes it back).
 pub(super) fn offer(ctx: &Arc<Ctx>, dest: &Path) -> crate::sharing::Offered {
     let running: std::sync::Weak<dyn crate::sharing::Running> = Arc::downgrade(ctx) as _;
     crate::sharing::offer(dest, running)

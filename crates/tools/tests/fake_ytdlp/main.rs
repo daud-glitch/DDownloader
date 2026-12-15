@@ -12,7 +12,7 @@
 //! #769: with `page.json` beside it, the fake's page is that one (its formats' addresses on a lab
 //! server, `{EXPIRES}` replaced by a time a little ahead each look-up); asked for its choice
 //! (`-O "MDMJ %()j"`) it answers as yt-dlp does after choosing; and asked to download a choice
-//! whose streams are already there (DDM's engine downloaded them), it merges them as yt-dlp
+//! whose streams are already there (DDownloader's engine downloaded them), it merges them as yt-dlp
 //! does ("has already been downloaded"), downloading only what isn't there.
 
 use std::path::{Path, PathBuf};

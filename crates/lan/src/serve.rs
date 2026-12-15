@@ -1,5 +1,5 @@
 //! LAN Boost's routes on the remote control's listener (`/lan/…`): pairing (`pair::answer`), and
-//! for paired DDMs only, their token checked on every request: `find` (is this file here?),
+//! for paired DDownloader apps only, their token checked on every request: `find` (is this file here?),
 //! `have/{id}` (which parts of it, while it downloads) and `file/{id}` (its bytes, by ranges).
 //! An unpaired device gets 401 and nothing else; a file is named by an id of its own
 //! (`Me::file_id`), never its path, and only the files in the download list are there. Every
@@ -64,7 +64,7 @@ pub(crate) struct Pong {
     pub(crate) time: i64,
 }
 
-/// A paired DDM checks this one is here (an announcement said so: `Inner::check`), and what its
+/// A paired DDownloader checks this one is here (an announcement said so: `Inner::check`), and what its
 /// clock says.
 async fn ping(s: S, _: Paired) -> Response {
     Json(Pong { time: s.now_secs() }).into_response()
@@ -74,7 +74,7 @@ fn refuse(status: StatusCode, code: &str) -> Response {
     (status, Json(serde_json::json!({ "error": code }))).into_response()
 }
 
-/// A request from a paired DDM: its id. From the local network only, its token right.
+/// A request from a paired DDownloader: its id. From the local network only, its token right.
 pub(crate) struct Paired;
 
 impl FromRequestParts<Arc<Inner>> for Paired {
@@ -187,7 +187,7 @@ async fn find(s: S, _: Paired, Json(ask): Json<Ask>) -> Response {
             coming: ranges::format(&coming),
             sha256: e.sha256.clone().filter(|_| e.complete),
         };
-        // Another DDM downloads it too: this one's own downloads ask it at once (`later`).
+        // Another DDownloader downloads it too: this one's own downloads ask it at once (`later`).
         if running.is_some() {
             s.asked.notify_waiters();
         }
@@ -214,7 +214,7 @@ async fn have(s: S, _: Paired, Path(id): Path<String>) -> Response {
     .into_response()
 }
 
-/// File `id`'s bytes: the range asked for, when this DDM holds all of it.
+/// File `id`'s bytes: the range asked for, when this DDownloader holds all of it.
 async fn file(s: S, _: Paired, Path(id): Path<String>, headers: HeaderMap) -> Response {
     let Some((e, running)) = entry_of(&s, &id) else {
         return refuse(StatusCode::NOT_FOUND, "no-file");

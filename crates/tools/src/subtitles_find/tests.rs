@@ -89,7 +89,7 @@ fn the_hash_of_opensubtitles_published_sample() {
     );
 }
 
-/// Gestdown's live API answers as DDM reads it: asked for an open film's name as a series
+/// Gestdown's live API answers as DDownloader reads it: asked for an open film's name as a series
 /// (Sintel, Blender's), it answers without an error (no such show: nothing found).
 ///   cargo test -p mdm-tools gestdown_answers -- --ignored
 #[test]
@@ -522,7 +522,7 @@ fn saved_beside_the_video_never_over_the_persons_own() {
     let second = save(&video, &sub("en", "two"), &|_| false).unwrap();
     assert_eq!(second, dir.path().join("Sintel.2010.1080p.en.2.srt"));
     assert_eq!(std::fs::read_to_string(&first).unwrap(), "one");
-    // One DDM wrote itself is replaced.
+    // One DDownloader wrote itself is replaced.
     let again = save(&video, &sub("en", "three"), &|p: &Path| p == first).unwrap();
     assert_eq!(again, first);
     assert_eq!(std::fs::read_to_string(&first).unwrap(), "three");

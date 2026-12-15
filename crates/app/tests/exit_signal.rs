@@ -3,7 +3,7 @@
 //! told by its exit event (win32.rs `listen_for_exit`), so it is reached when the ipc.json the
 //! asking process reads isn't the one the copy wrote: Windows keeps a packaged (MSIX) app's
 //! AppData apart, and a setup started from one (an AI app's terminal on the owner's PC) read a
-//! days-old ipc.json, reached nothing, and the setup gave up on a DDM still running. One copy's
+//! days-old ipc.json, reached nothing, and the setup gave up on a DDownloader still running. One copy's
 //! `/exit` never closes another (each data folder its own event), and with nothing running it
 //! starts nothing. The real app, off the screens (MDM_OFFSCREEN), with data folders of its own.
 //! Windows only, and it opens windows (OpenGL or Direct3D), so it runs on request:
@@ -41,12 +41,12 @@ fn log(data: &Path) -> String {
 /// The app's environment: off the screens, its own data folder.
 fn env<'a>(cmd: &'a mut Command, data: &Path) -> &'a mut Command {
     cmd.env("MDM_DATA_DIR", data)
-        .env_remove("DDM_DATA_DIR")
+        .env_remove("DDownloader_DATA_DIR")
         .env("MDM_OFFSCREEN", "1")
 }
 
 /// A data folder whose first start asks nothing and checks nothing; its proxy answers nothing,
-/// so the video helpers DDM would get by itself aren't downloaded by a test.
+/// so the video helpers DDownloader would get by itself aren't downloaded by a test.
 fn data(dir: &Path, name: &str) -> PathBuf {
     let data = dir.join(name);
     std::fs::create_dir_all(&data).unwrap();
@@ -101,7 +101,7 @@ fn run(data: &Path, args: &[&str]) -> Duration {
     started.elapsed()
 }
 
-/// DDM's processes whose command line names `data` (the crash monitor's `--data`).
+/// DDownloader's processes whose command line names `data` (the crash monitor's `--data`).
 fn monitors_of(data: &Path) -> usize {
     let out = Command::new("powershell")
         .args([

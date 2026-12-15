@@ -15,7 +15,7 @@
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	Are you sure you want to delete {n} download from DDM list of downloads?|Are you sure you want to delete these {n} downloads from DDM list of downloads?	আপনি কি নিশ্চিত যে আপনি DDM ডাউনলোড তালিকা থেকে {n} ডাউনলোড মুছে ফেলতে চান?|আপনি কি নিশ্চিত যে আপনি DDM ডাউনলোড তালিকা থেকে এই {n} ডাউনলোডগুলি মুছে ফেলতে চান?
+@plural	Are you sure you want to delete {n} download from DDownloader list of downloads?|Are you sure you want to delete these {n} downloads from DDownloader list of downloads?	আপনি কি নিশ্চিত যে আপনি DDownloader ডাউনলোড তালিকা থেকে {n} ডাউনলোড মুছে ফেলতে চান?|আপনি কি নিশ্চিত যে আপনি DDownloader ডাউনলোড তালিকা থেকে এই {n} ডাউনলোডগুলি মুছে ফেলতে চান?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -106,7 +106,7 @@
 #, machine
 @plural	{n} download complete|{n} downloads complete	{n}টি ডাউনলোড সম্পন্ন হয়েছে|{n}টি ডাউনলোড সম্পন্ন হয়েছে
 #. count in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDM resumes after restarting; {n} how many
+#. Check for updates, under the notes: the downloads running now, which Update now pauses and DDownloader resumes after restarting; {n} how many
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download will pause and resume after the restart.|{n} downloads will pause and resume after the restart.	{n}টি ডাউনলোড বিরতি দেওয়া হবে এবং পুনরায় চালুর পর আবার শুরু হবে।|{n}টি ডাউনলোড বিরতি দেওয়া হবে এবং পুনরায় চালুর পর আবার শুরু হবে।
@@ -247,7 +247,7 @@
 	"{what}" isn't an IP address.	"{what}" একটি IP ঠিকানা নয়।
 #. message or event log entry in the main window
 #. View → Toolbar: the buttons' icons as glossy, shaded, colourful pictures
-#. View → Tray icon: DDM's icon in the notification area in full colour, the default (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area in full colour, the default (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&3D style	&3D স্টাইল
@@ -267,7 +267,7 @@
 #, machine
 	&Delete	&মুছুন
 #. message or event log entry in the main window
-#. View → Tray icon: DDM's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
+#. View → Tray icon: DDownloader's icon in the notification area flat, in one colour that suits the taskbar (a style's name)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Flat style	&ফ্ল্যাট স্টাইল
@@ -286,7 +286,7 @@
 #, machine
 	&New queue	&নতুন কিউ
 #. message or event log entry in the main window
-#. View → DDM tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
+#. View → DDownloader tray icon (and the tray's menu): a check item; a small, quiet notification when a download completes
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Notify when downloads complete	ডাউনলোড সম্পন্ন হলে &বিজ্ঞপ্তি দিন
@@ -359,13 +359,13 @@
 #, machine
 	<< Hide details	<< বিবরণ লুকান
 #. text in the Options window
-#. Options → General → Customize DDM menu items: when the browsers' menus change
+#. Options → General → Customize DDownloader menu items: when the browsers' menus change
 #, machine
 	A browser changes its menu when you next switch to it.	পরের বার কোনো ব্রাউজারে গেলে সেটির মেনু বদলে যায়।
 #. text in network.rs
-#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDM holds its downloads to {speed}
+#. "Why is it slow?": the line's delay rose by {ms} milliseconds (another app's traffic), so DDownloader holds its downloads to {speed}
 #, machine
-	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDM leaves it room and downloads at {speed}. It takes everything back when the line is free.	একটি কল, স্ট্রিম বা গেম আপনার সংযোগ ব্যবহার করছে: এর বিলম্ব {ms} ms বেড়েছে, তাই DDM জায়গা ছেড়ে দিয়ে {speed} গতিতে ডাউনলোড করছে। লাইন ফাঁকা হলে সবটাই ফিরিয়ে নেবে।
+	A call, a stream or a game is using your connection: its delay rose by {ms} ms, so DDownloader leaves it room and downloads at {speed}. It takes everything back when the line is free.	একটি কল, স্ট্রিম বা গেম আপনার সংযোগ ব্যবহার করছে: এর বিলম্ব {ms} ms বেড়েছে, তাই DDownloader জায়গা ছেড়ে দিয়ে {speed} গতিতে ডাউনলোড করছে। লাইন ফাঁকা হলে সবটাই ফিরিয়ে নেবে।
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. a subscription's settings: the day after "Only after" can't be read
 #, machine
@@ -373,7 +373,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives DDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	একটি ডিব্রিড পরিষেবা আপনার নিজস্ব অর্থপ্রদত্ত অ্যাকাউন্ট ব্যবহার করে একটি ফাইল হোস্টের লিঙ্ক ডাউনলোড করে এবং DDM-কে একটি সরাসরি লিঙ্ক দেয়। শুধুমাত্র আপনার নিজস্ব অ্যাকাউন্ট ব্যবহার করুন: একটি অ্যাকাউন্ট বা এর লিঙ্কগুলি শেয়ার করলে পরিষেবার শর্তাবলী লঙ্ঘন হয় এবং এটি স্থগিত হতে পারে। ব্রাউজার দ্বারা ইতিমধ্যে শুরু করা ডাউনলোডগুলি যেমন আছে তেমনই থাকবে।
+	A debrid service downloads a file host's link with your own paid account and gives DDownloader a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	একটি ডিব্রিড পরিষেবা আপনার নিজস্ব অর্থপ্রদত্ত অ্যাকাউন্ট ব্যবহার করে একটি ফাইল হোস্টের লিঙ্ক ডাউনলোড করে এবং DDownloader-কে একটি সরাসরি লিঙ্ক দেয়। শুধুমাত্র আপনার নিজস্ব অ্যাকাউন্ট ব্যবহার করুন: একটি অ্যাকাউন্ট বা এর লিঙ্কগুলি শেয়ার করলে পরিষেবার শর্তাবলী লঙ্ঘন হয় এবং এটি স্থগিত হতে পারে। ব্রাউজার দ্বারা ইতিমধ্যে শুরু করা ডাউনলোডগুলি যেমন আছে তেমনই থাকবে।
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -447,7 +447,7 @@
 #, machine
 	A single-file torrent keeps its name	একক-ফাইল টরেন্ট নিজের নাম অপরিবর্তিত রাখে
 #. text in the Add torrent window
-#. Add trackers: DDM never contacts a tracker on this computer or the local network
+#. Add trackers: DDownloader never contacts a tracker on this computer or the local network
 #, machine
 	A tracker on this computer or the local network is never contacted: {line}	এই কম্পিউটার বা স্থানীয় নেটওয়ার্কে থাকা কোনো ট্র্যাকারের সাথে কখনো যোগাযোগ করা হয় না: {line}
 #. text in a dialog box
@@ -529,7 +529,7 @@
 #, machine
 	Add browser	ব্রাউজার যোগ করুন
 #. text in the Options window
-#. Options → General: button that adds a browser (its program) to the browsers DDM takes downloads from
+#. Options → General: button that adds a browser (its program) to the browsers DDownloader takes downloads from
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Add browser...	ব্রাউজার যোগ করুন...
@@ -592,7 +592,7 @@
 #, machine
 	Add to queue:	কিউতে যোগ করুন:
 #. button in the Options window
-#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDM's extension to the browsers installed
+#. button in Test browser integration when no browser's extension has connected: opens the window that adds DDownloader's extension to the browsers installed
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Add to your browser...	আপনার ব্রাউজারে যোগ করুন...
@@ -630,9 +630,9 @@
 #, machine
 	Added.	যোগ করা হয়েছে।
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link or .torrent file was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link or .torrent file was added; DDownloader reads the torrent's files first
 #, machine
-	Added. DDM is reading the torrent: it joins the list in a moment.	যোগ করা হয়েছে। DDM টরেন্টটি পড়ছে: এটি কিছুক্ষণের মধ্যে তালিকায় যোগ হবে।
+	Added. DDownloader is reading the torrent: it joins the list in a moment.	যোগ করা হয়েছে। DDownloader টরেন্টটি পড়ছে: এটি কিছুক্ষণের মধ্যে তালিকায় যোগ হবে।
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. Subscriptions window, State column: a new item being added to the list
 #, machine
@@ -775,7 +775,7 @@
 #, machine
 	Already reported as issue #{number}: {title}	ইতিমধ্যে সমস্যা #{number}: {title} হিসাবে রিপোর্ট করা হয়েছে
 #. checkbox in crashui.rs
-#. crash report window: checkbox; the .dmp file holds what DDM had in memory
+#. crash report window: checkbox; the .dmp file holds what DDownloader had in memory
 #, machine
 	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords	ক্র্যাশ ডেটা (.dmp) সংযুক্ত করুন: এতে ঠিকানা, কুকি এবং পাসওয়ার্ড থাকতে পারে
 #. text in a dialog box
@@ -838,7 +838,7 @@
 #, machine
 	Anguilla	অ্যাঙ্গুইলা
 #. text in network.rs
-#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDM leaves it room
+#. "Why is it slow?" headline: a call, a stream or a game uses the connection, and DDownloader leaves it room
 #, machine
 	Another app needs the line	অন্য একটি অ্যাপের লাইন দরকার
 #. text in the Options window
@@ -921,7 +921,7 @@
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Are you sure you want to delete "{name}" from DDM list of downloads?	আপনি কি নিশ্চিত যে আপনি DDM ডাউনলোড তালিকা থেকে "{name}" মুছে ফেলতে চান?
+	Are you sure you want to delete "{name}" from DDownloader list of downloads?	আপনি কি নিশ্চিত যে আপনি DDownloader ডাউনলোড তালিকা থেকে "{name}" মুছে ফেলতে চান?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -946,7 +946,7 @@
 #, machine
 	As the browser sends them: name=value; name2=value2	ব্রাউজার যেভাবে পাঠায়: name=value; name2=value2
 #. option (radio button) in the Options window
-#. Options → Regional: dates and times written the way of DDM's language (the system's region's own way when that is in the same language)
+#. Options → Regional: dates and times written the way of DDownloader's language (the system's region's own way when that is in the same language)
 #, machine
 	As the language and the system's region write them	ভাষা ও সিস্টেমের অঞ্চল যেভাবে লেখে
 #. text in the theme picker (View → Theme → Choose a theme...)
@@ -965,7 +965,7 @@
 #, machine
 	Ask for the quality next time	পরের বার মান জিজ্ঞাসা করুন
 #. text in the Options window
-#. Options → Downloads: checkbox; after Batch download (and lists of links), DDM asks which queue they go to
+#. Options → Downloads: checkbox; after Batch download (and lists of links), DDownloader asks which queue they go to
 #, machine
 	Ask for the queue after a batch download	ব্যাচ ডাউনলোডের পরে সারি জিজ্ঞাসা করুন
 #. checkbox in the Options window
@@ -976,7 +976,7 @@
 #, machine
 	Ask it with:	এটি দিয়ে জিজ্ঞাসা করুন:
 #. text in the Options window
-#. Options → Downloads: what DDM does when an address already in the list is added again: ask each time
+#. Options → Downloads: what DDownloader does when an address already in the list is added again: ask each time
 #, machine
 	Ask what to do	কী করতে হবে জিজ্ঞাসা করুন
 #. message or event log entry in the main window
@@ -1012,7 +1012,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	At {time}	{time}-এ
-#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Site grabber window (Tasks → Run site grabber); text in the Link grabber window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Site grabber: a file type to collect
 #. Link grabber: a filter button: links to sound files (music)
 #. the DDownloader Player's right-click menu: the submenu of the video's sound tracks
@@ -1050,7 +1050,7 @@
 #, machine
 	Austria	অস্ট্রিয়া
 #. checkbox in the Options window; text in the Options window
-#. checkbox: the User-Agent is the default browser's, which DDM finds itself
+#. checkbox: the User-Agent is the default browser's, which DDownloader finds itself
 #, machine
 	Automatic	স্বয়ংক্রিয়
 #. text in remote.rs
@@ -1188,7 +1188,7 @@
 #, machine
 	Browser integration isn't set up on this computer, so no browser can reach DDownloader yet.	এই কম্পিউটারে ব্রাউজার ইন্টিগ্রেশন সেট আপ করা হয়নি, তাই কোনো ব্রাউজার এখনও DDownloader-এ পৌঁছাতে পারবে না।
 #. window title in the Options window
-#. window title: the commands DDM adds to the browsers' right-click menu
+#. window title: the commands DDownloader adds to the browsers' right-click menu
 #, machine
 	Browser menu items	ব্রাউজারের মেনু আইটেম
 #. page title in the Options window
@@ -1199,12 +1199,12 @@
 #. a country's name (where a download's server is)
 #, machine
 	Brunei	ব্রুনাই
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Buffering...	বাফার হচ্ছে...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while it waits for data in the middle of a video: {percent} of the wait done
 #, machine
 	Buffering... {percent}	বাফার হচ্ছে... {percent}
@@ -1267,9 +1267,9 @@
 #, machine
 	Can't be cancelled now.	এখন বাতিল করা যাবে না।
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the update's progress once Cancel is greyed out: DDM closes and starts again by itself
+#. Check for updates, under the update's progress once Cancel is greyed out: DDownloader closes and starts again by itself
 #, machine
-	Can't be cancelled now. DDM restarts when done.	এখন বাতিল করা যাবে না। শেষ হলে DDM আবার চালু হবে।
+	Can't be cancelled now. DDownloader restarts when done.	এখন বাতিল করা যাবে না। শেষ হলে DDownloader আবার চালু হবে।
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1352,7 +1352,7 @@
 #. link after "Windows' power options don't allow wake timers": opens Power Options' advanced settings, where it can be changed
 #, machine
 	Change	পরিবর্তন করুন
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the video's chapters
 #, machine
 	Chapters	অধ্যায়
@@ -1386,7 +1386,7 @@
 #, machine
 	Check for updates	আপডেটের জন্য পরীক্ষা করুন
 #. checkbox in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. check box in the update window: look for a new version every time DDM starts
+#. check box in the update window: look for a new version every time DDownloader starts
 #, machine
 	Check for updates at every start	প্রতিবার চালু করার সময় আপডেটের জন্য পরীক্ষা করুন
 #. button in the Subscriptions window (Tasks → Subscriptions...)
@@ -1398,9 +1398,9 @@
 #, machine
 	Check on VirusTotal	VirusTotal-এ যাচাই করুন
 #. text in the Options window
-#. tooltip of the close-setting: checked keeps DDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+#. tooltip of the close-setting: checked keeps DDownloader running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps DDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDM	টিক দেওয়া থাকলে, উইন্ডো বন্ধ করলেও DDM চালু থাকবে: নোটিফিকেশন এরিয়া উপলভ্য থাকলে সেখানে লুকানো থাকবে, অন্যথায় টাস্কবারে মিনিমাইজ হবে এবং ডাউনলোড চলতে থাকবে; টিক দেওয়া না থাকলে, উইন্ডো বন্ধ করলে DDM বন্ধ হয়ে যাবে।
+	Checked, closing the window keeps DDownloader running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits DDownloader	টিক দেওয়া থাকলে, উইন্ডো বন্ধ করলেও DDownloader চালু থাকবে: নোটিফিকেশন এরিয়া উপলভ্য থাকলে সেখানে লুকানো থাকবে, অন্যথায় টাস্কবারে মিনিমাইজ হবে এবং ডাউনলোড চলতে থাকবে; টিক দেওয়া না থাকলে, উইন্ডো বন্ধ করলে DDownloader বন্ধ হয়ে যাবে।
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -1438,7 +1438,7 @@
 #, machine
 	Checking {percent}	{percent} যাচাই করা হচ্ছে
 #. text in the Checksum window; text in a dialog box; text in safety.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the Link grabber window
-#. Download File Info, where the file's size will show: DDM is asking the server for the file's name and size (short: the column is about 90 pixels wide)
+#. Download File Info, where the file's size will show: DDownloader is asking the server for the file's name and size (short: the column is about 90 pixels wide)
 #. File Properties → Safety, while the finished file is being looked at
 #. Subscriptions window, Last check column: being checked now
 #. the trailing ... means it is still going on: keep it
@@ -1487,7 +1487,7 @@
 #, machine
 	Choose how far to follow links and which files to collect.	লিঙ্ক কত দূর পর্যন্ত অনুসরণ করা হবে এবং কোন ফাইলগুলো সংগ্রহ করা হবে তা বেছে নিন।
 #. text in remote.rs
-#. remote control page (on a phone): the video's quality is chosen in DDM's Download video window on the computer
+#. remote control page (on a phone): the video's quality is chosen in DDownloader's Download video window on the computer
 #, machine
 	Choose on the computer	কম্পিউটারে বেছে নিন
 #. text in the Options window
@@ -1542,7 +1542,7 @@
 #, machine
 	Client	ক্লায়েন্ট
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader's computer clock is {n} minutes off this one's, too far for it to be found on the network (short)
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Clock off by {n} min	ঘড়ি {n} মিনিট ভুল
@@ -1591,7 +1591,7 @@
 #, machine
 	Code:	কোড:
 #. button in the Options window
-#. Options → Remote → Pair with DDM: button: the other computer shows another code (stops this pairing)
+#. Options → Remote → Pair with DDownloader: button: the other computer shows another code (stops this pairing)
 #, machine
 	Codes differ	কোড মেলেনি
 #. checkbox in the Site grabber window (Tasks → Run site grabber)
@@ -1660,7 +1660,7 @@
 #, machine
 	Congo	কঙ্গো
 #. text in the Options window
-#. Options → Remote → Pair with DDM: connecting to the computer picked; {device} = its name
+#. Options → Remote → Pair with DDownloader: connecting to the computer picked; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connecting to {device}...	{device}-এর সঙ্গে সংযোগ করা হচ্ছে...
@@ -1806,7 +1806,7 @@
 #, machine
 	Couldn't move it: {error}	সরানো যায়নি: {error}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: the server's answer wasn't what DDM expects
+#. Check for updates: why it couldn't check: the server's answer wasn't what DDownloader expects
 #, machine
 	Couldn't read the update server's answer.	আপডেট সার্ভারের উত্তর পড়া যায়নি।
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
@@ -1899,18 +1899,18 @@
 #, machine
 	DDownloader can't open its window: this system lacks {libraries}.	DDownloader তার উইন্ডো খুলতে পারছে না: এই সিস্টেমে {libraries} নেই।
 #. text in crashui.rs
-#. crash report window heading: DDM crashed and is gone
+#. crash report window heading: DDownloader crashed and is gone
 #, machine
 	DDownloader closed unexpectedly	DDownloader অপ্রত্যাশিতভাবে বন্ধ হয়ে গেছে
 #. text in crashui.rs
 #, machine
 	DDownloader crash report	DDownloader ক্র্যাশ রিপোর্ট
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. under the player of a torrent's video in the web browser (the last fallback when the DDownloader Player can't be installed)
 #, machine
 	DDownloader downloads this file in order while you watch or listen.	আপনি দেখা বা শোনার সময় DDownloader এই ফাইলটি ক্রমানুসারে ডাউনলোড করে।
 #. text in crashui.rs
-#. crash report window heading: an internal error, DDM still running
+#. crash report window heading: an internal error, DDownloader still running
 #, machine
 	DDownloader hit an internal error	DDownloader একটি অভ্যন্তরীণ ত্রুটির সম্মুখীন হয়েছে
 #. text in wake.rs
@@ -1919,7 +1919,7 @@
 #, machine
 	DDownloader is running the queue "{queue}"	DDownloader "{queue}" কিউ চালাচ্ছে
 #. text in crashui.rs
-#. crash report window heading: DDM's window doesn't answer (frozen)
+#. crash report window heading: DDownloader's window doesn't answer (frozen)
 #, machine
 	DDownloader stopped responding	DDownloader সাড়া দেওয়া বন্ধ করে দিয়েছে
 #. text in crashui.rs
@@ -1931,7 +1931,7 @@
 #, machine
 	DDownloader {version} is available	DDownloader {version} পাওয়া যাচ্ছে
 #. text in helpers.rs
-#. Video helpers: {version} = the version of DDM's own copy
+#. Video helpers: {version} = the version of DDownloader's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	DDownloader's own copy, version {version}	DDownloader-এর নিজস্ব কপি, সংস্করণ {version}
@@ -1939,11 +1939,11 @@
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
 	DDownloader's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	DDownloader-এর X11 উইন্ডোর জন্য {libraries} প্রয়োজন, যা এই সিস্টেমে নেই: এটি Wayland-এ খুলবে, যেখানে এর মেনুগুলি তাদের শিরোনাম থেকে দূরে খুলতে পারে।
-#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Archives: group box title: DDM's own video and sound player
+#. message or event log entry in the main window; group box title in the Options window; window title in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Archives: group box title: DDownloader's own video and sound player
 #, machine
 	DDownloader Player	DDownloader প্লেয়ার
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it couldn't be installed, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -1972,99 +1972,99 @@
 	Day, month, year	দিন, মাস, বছর
 #. text in gallerydlg.rs
 #, machine
-	DDM can download this gallery's files.	DDM এই গ্যালারির ফাইলগুলি ডাউনলোড করতে পারে।
+	DDownloader can download this gallery's files.	DDownloader এই গ্যালারির ফাইলগুলি ডাউনলোড করতে পারে।
 #. text in the Options window
 #. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
 #, machine
-	DDM can't be reached on the network now: Options → Remote says why.	DDM এখন নেটওয়ার্কে পৌঁছানো যাচ্ছে না: বিকল্প → রিমোট কারণটি বলছে।
+	DDownloader can't be reached on the network now: Options → Remote says why.	DDownloader এখন নেটওয়ার্কে পৌঁছানো যাচ্ছে না: বিকল্প → রিমোট কারণটি বলছে।
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {folder} is DDM's folder, like "C:\\Program Files\\DDownloader"
+#. Update now failed (headline); {folder} is DDownloader's folder, like "C:\\Program Files\\DDownloader"
 #, machine
-	DDM can't change its folder ({folder}).	DDM তার ফোল্ডার ({folder}) পরিবর্তন করতে পারছে না।
+	DDownloader can't change its folder ({folder}).	DDownloader তার ফোল্ডার ({folder}) পরিবর্তন করতে পারছে না।
 #. text in gallerydlg.rs
 #, machine
-	DDM can't read this address as a gallery. Add it as a file instead (Add URL).	DDM এই ঠিকানাটিকে গ্যালারি হিসেবে পড়তে পারছে না। এর বদলে এটিকে ফাইল হিসেবে যোগ করুন (URL যোগ করুন)।
+	DDownloader can't read this address as a gallery. Add it as a file instead (Add URL).	DDownloader এই ঠিকানাটিকে গ্যালারি হিসেবে পড়তে পারছে না। এর বদলে এটিকে ফাইল হিসেবে যোগ করুন (URL যোগ করুন)।
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
-	DDM can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	{browser} খোলা থাকা অবস্থায় DDM {browser}-এর কুকিজ পড়তে পারে না। {browser} বন্ধ করে পৃষ্ঠাটি আবার খুঁজুন, অথবা বিকল্পগুলি → সাইটের লগইন তথ্যে Firefox বেছে নিন।
+	DDownloader can't read {browser}'s cookies while {browser} is open. Close {browser} and look the page up again, or choose Firefox in Options → Sites Logins.	{browser} খোলা থাকা অবস্থায় DDownloader {browser}-এর কুকিজ পড়তে পারে না। {browser} বন্ধ করে পৃষ্ঠাটি আবার খুঁজুন, অথবা বিকল্পগুলি → সাইটের লগইন তথ্যে Firefox বেছে নিন।
 #. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one DDM downloads (not http, https, ftp or magnet)
+#. remote control page (on a phone): the address typed isn't one DDownloader downloads (not http, https, ftp or magnet)
 #, machine
-	DDM cannot download this address.	DDM এই ঠিকানাটি ডাউনলোড করতে পারে না।
+	DDownloader cannot download this address.	DDownloader এই ঠিকানাটি ডাউনলোড করতে পারে না।
 #. text in remote.rs
 #. remote control page (on a phone): adding a download failed
 #, machine
-	DDM could not add it.	DDM এটি যোগ করতে পারেনি।
+	DDownloader could not add it.	DDownloader এটি যোগ করতে পারেনি।
 #. text in remote.rs
 #. remote control page (on a phone): an action failed
 #, machine
-	DDM could not do it.	DDM এটি করতে পারেনি।
+	DDownloader could not do it.	DDownloader এটি করতে পারেনি।
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates: headline when the check got no answer (the reason under it)
 #, machine
-	DDM couldn't check for updates	DDM আপডেট যাচাই করতে পারেনি
+	DDownloader couldn't check for updates	DDownloader আপডেট যাচাই করতে পারেনি
 #. text in the Download video window
 #. the Download video window (Linux, macOS): the key to the browser's cookies is in the system's keyring (GNOME Keyring, KWallet, the macOS keychain), which didn't give it; {browser} = its name
 #, machine
-	DDM couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDM সিস্টেমের কীরিং থেকে {browser}-এর কুকিজের চাবি পায়নি। কীরিং আনলক করে পৃষ্ঠাটি আবার খুঁজুন।
+	DDownloader couldn't get the key to {browser}'s cookies from the system's keyring. Unlock the keyring and look the page up again.	DDownloader সিস্টেমের কীরিং থেকে {browser}-এর কুকিজের চাবি পায়নি। কীরিং আনলক করে পৃষ্ঠাটি আবার খুঁজুন।
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options; {browser} = its name, {error} = yt-dlp's words
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	DDM couldn't read {browser}'s cookies: {error}	DDM {browser}-এর কুকিজ পড়তে পারেনি: {error}
+	DDownloader couldn't read {browser}'s cookies: {error}	DDownloader {browser}-এর কুকিজ পড়তে পারেনি: {error}
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached while pairing
+#. remote control page (on a phone): DDownloader can't be reached while pairing
 #, machine
-	DDM does not answer. Check that it is running and on the same network.	DDM উত্তর দিচ্ছে না। এটি চলছে এবং একই নেটওয়ার্কে আছে কিনা তা পরীক্ষা করুন।
+	DDownloader does not answer. Check that it is running and on the same network.	DDownloader উত্তর দিচ্ছে না। এটি চলছে এবং একই নেটওয়ার্কে আছে কিনা তা পরীক্ষা করুন।
 #. text in remote.rs
-#. remote control page (on a phone): DDM can't be reached now; the page keeps trying by itself
+#. remote control page (on a phone): DDownloader can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
 #, machine
-	DDM does not answer. Trying again...	DDM উত্তর দিচ্ছে না। আবার চেষ্টা করা হচ্ছে...
+	DDownloader does not answer. Trying again...	DDownloader উত্তর দিচ্ছে না। আবার চেষ্টা করা হচ্ছে...
 #. text in the Download video window
 #. the Download video window: the browser chosen in Options has no cookies on this computer (not installed, or another profile); {browser} = its name
 #, machine
-	DDM found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDM এই কম্পিউটারে {browser}-এর কোনো কুকিজ খুঁজে পায়নি। বিকল্পগুলি → সাইটের লগইন তথ্যে ব্রাউজার ও তার প্রোফাইল পরীক্ষা করুন।
+	DDownloader found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	DDownloader এই কম্পিউটারে {browser}-এর কোনো কুকিজ খুঁজে পায়নি। বিকল্পগুলি → সাইটের লগইন তথ্যে ব্রাউজার ও তার প্রোফাইল পরীক্ষা করুন।
 #. text in remote.rs
-#. remote control page (on a phone): what was shared holds no address DDM downloads
+#. remote control page (on a phone): what was shared holds no address DDownloader downloads
 #, machine
-	DDM found no link in what was shared.	শেয়ার করা বিষয়বস্তুতে DDM কোনো লিঙ্ক পায়নি।
+	DDownloader found no link in what was shared.	শেয়ার করা বিষয়বস্তুতে DDownloader কোনো লিঙ্ক পায়নি।
 #. text in remote.rs
-#. remote control page (on a phone): DDM is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): DDownloader is installed on the phone as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	DDM is in this phone's share menu: in any app, tap Share, then DDownloader.	DDM এই ফোনের শেয়ার মেনুতে আছে: যেকোনো অ্যাপে শেয়ার চাপুন, তারপর DDownloader।
+	DDownloader is in this phone's share menu: in any app, tap Share, then DDownloader.	DDownloader এই ফোনের শেয়ার মেনুতে আছে: যেকোনো অ্যাপে শেয়ার চাপুন, তারপর DDownloader।
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link shared was added; DDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link shared was added; DDownloader reads the torrent's files first
 #, machine
-	DDM is reading the torrent: it joins the list in a moment.	DDM টরেন্টটি পড়ছে: কিছুক্ষণের মধ্যে এটি তালিকায় যুক্ত হবে।
+	DDownloader is reading the torrent: it joins the list in a moment.	DDownloader টরেন্টটি পড়ছে: কিছুক্ষণের মধ্যে এটি তালিকায় যুক্ত হবে।
 #. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in DDM; "Pair a device" is DDM's button
+#. remote control page (on a phone): no pairing code is shown in DDownloader; "Pair a device" is DDownloader's button
 #, machine
-	DDM shows no code now. Click Pair a device there first.	DDM এখন কোনো কোড দেখাচ্ছে না। প্রথমে সেখানে একটি ডিভাইস জোড়া করুন-এ ক্লিক করুন।
+	DDownloader shows no code now. Click Pair a device there first.	DDownloader এখন কোনো কোড দেখাচ্ছে না। প্রথমে সেখানে একটি ডিভাইস জোড়া করুন-এ ক্লিক করুন।
 #. text in extension.rs
 #. a check of Test browser integration: Options → General → Take downloads from web browsers is ticked
 #, machine
-	DDM takes downloads from web browsers	DDM ওয়েব ব্রাউজার থেকে ডাউনলোড নেয়
+	DDownloader takes downloads from web browsers	DDownloader ওয়েব ব্রাউজার থেকে ডাউনলোড নেয়
 #. message or event log entry in the main window
 #. the kind of file View → Theme → Export this theme writes
 #, machine
-	DDM themes	DDM থিম
+	DDownloader themes	DDownloader থিম
 #. text in a dialog box
 #, machine
-	DDM watches the line's delay while it downloads	ডাউনলোডের সময় DDM লাইনের বিলম্ব লক্ষ রাখে
+	DDownloader watches the line's delay while it downloads	ডাউনলোডের সময় DDownloader লাইনের বিলম্ব লক্ষ রাখে
 #. text in remote.rs
 #. remote control page (on a phone): after "Ask for the quality next time"
 #, machine
-	DDM will ask for the quality of the next video.	DDM পরের ভিডিওর মান জিজ্ঞাসা করবে।
+	DDownloader will ask for the quality of the next video.	DDownloader পরের ভিডিওর মান জিজ্ঞাসা করবে।
 #. text in the Options window
-#. Options → General: label before Edit...: which of DDM's commands the browsers' right-click menu shows
+#. Options → General: label before Edit...: which of DDownloader's commands the browsers' right-click menu shows
 #, machine
-	DDM's commands in the browsers' right-click menu	ব্রাউজারের ডান-ক্লিক মেনুতে DDM-এর কমান্ড
+	DDownloader's commands in the browsers' right-click menu	ব্রাউজারের ডান-ক্লিক মেনুতে DDownloader-এর কমান্ড
 #. text in the Options window
-#. Options → General: label before Edit...: DDM's download button over videos and sound players in web pages
+#. Options → General: label before Edit...: DDownloader's download button over videos and sound players in web pages
 #, machine
-	DDM's download button over videos in browsers	ব্রাউজারে ভিডিওর উপরে DDM-এর ডাউনলোড বোতাম
+	DDownloader's download button over videos in browsers	ব্রাউজারে ভিডিওর উপরে DDownloader-এর ডাউনলোড বোতাম
 #. page title in the Options window
 #, machine
 	Debrid service accounts	ডিব্রিড পরিষেবা অ্যাকাউন্ট
@@ -2261,17 +2261,17 @@
 #, machine
 	Download all	সব ডাউনলোড করুন
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all images with DDM	DDM দিয়ে সমস্ত ছবি ডাউনলোড করুন
+	Download all images with DDownloader	DDownloader দিয়ে সমস্ত ছবি ডাউনলোড করুন
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all links with DDM	DDM দিয়ে সমস্ত লিঙ্ক ডাউনলোড করুন
+	Download all links with DDownloader	DDownloader দিয়ে সমস্ত লিঙ্ক ডাউনলোড করুন
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a page (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a page (as the browser extension names it)
 #, machine
-	Download all videos and audio with DDM	DDM দিয়ে সমস্ত ভিডিও ও অডিও ডাউনলোড করুন
+	Download all videos and audio with DDownloader	DDownloader দিয়ে সমস্ত ভিডিও ও অডিও ডাউনলোড করুন
 #. button in network.rs; text in network.rs
 #. button: start a download that waits for the network (metered, cheap hours, a cap) now
 #, machine
@@ -2328,9 +2328,9 @@
 #, machine
 	Download selected	নির্বাচিতগুলো ডাউনলোড করুন
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on selected text (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on selected text (as the browser extension names it)
 #, machine
-	Download selected links with DDM	DDM দিয়ে নির্বাচিত লিঙ্কগুলি ডাউনলোড করুন
+	Download selected links with DDownloader	DDownloader দিয়ে নির্বাচিত লিঙ্কগুলি ডাউনলোড করুন
 #. text in a download's progress window
 #. tab title: how the download is going
 #, machine
@@ -2351,9 +2351,9 @@
 #, machine
 	Download video from a page	একটি পৃষ্ঠা থেকে ভিডিও ডাউনলোড করুন
 #. text in the Options window
-#. Options → General → Customize DDM menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
+#. Options → General → Customize DDownloader menu items: the browser's right-click command on a link, picture, video or sound (as the browser extension names it)
 #, machine
-	Download with DDM	DDM দিয়ে ডাউনলোড করুন
+	Download with DDownloader	DDownloader দিয়ে ডাউনলোড করুন
 #. text in a download's progress window
 #. button of a download the site's bot check (Cloudflare) refused: open its address in the web browser, which downloads the file itself (and keeps it); the same words as the right-click item
 #, machine
@@ -2389,10 +2389,10 @@
 #, machine
 	Downloading and verifying the gallery helper...	গ্যালারি সহায়ক ডাউনলোড ও যাচাই করা হচ্ছে...
 #. text in helpers.rs
-#. Video helpers: DDM's own yt-dlp is being downloaded
+#. Video helpers: DDownloader's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading DDM's own copy...	DDM-এর নিজস্ব কপি ডাউনলোড হচ্ছে...
+	Downloading DDownloader's own copy...	DDownloader-এর নিজস্ব কপি ডাউনলোড হচ্ছে...
 #. text in gallerydlg.rs
 #. in Download a gallery, before gallery-dl is installed
 #, machine
@@ -2418,9 +2418,9 @@
 #, machine
 	Downloads	ডাউনলোডগুলি
 #. page title in the Options window
-#. Options → File types: the page's title: which downloads DDM takes from the browsers
+#. Options → File types: the page's title: which downloads DDownloader takes from the browsers
 #, machine
-	Downloads DDM takes	DDM যে ডাউনলোড নেয়
+	Downloads DDownloader takes	DDownloader যে ডাউনলোড নেয়
 #. text in the tray icon's menu
 #. tray menu: a submenu of the downloads now running; choosing one shows its progress window
 #, machine
@@ -2523,11 +2523,11 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDM removes leftover part files by itself (see the Downloads menu).	খালি: প্রতিটি ডাউনলোড তার ফাইলের পাশে একটি আংশিক ফাইলে লেখে, যা শেষ হলে ফাইল হয়ে যায়। এখানে একটি ফোল্ডার থাকলে আংশিক ফাইলগুলি তাতে থাকে।\nDDM অবশিষ্ট আংশিক ফাইল নিজেই সরিয়ে দেয় (ডাউনলোডগুলি মেনু দেখুন)।
+	Empty: each download writes into a part file next to its file, which\nbecomes the file when done. A folder here holds the part files instead.\nDDownloader removes leftover part files by itself (see the Downloads menu).	খালি: প্রতিটি ডাউনলোড তার ফাইলের পাশে একটি আংশিক ফাইলে লেখে, যা শেষ হলে ফাইল হয়ে যায়। এখানে একটি ফোল্ডার থাকলে আংশিক ফাইলগুলি তাতে থাকে।\nDDownloader অবশিষ্ট আংশিক ফাইল নিজেই সরিয়ে দেয় (ডাউনলোডগুলি মেনু দেখুন)।
 #. text in crashui.rs
-#. crash report window button: end the frozen DDM and start it again
+#. crash report window button: end the frozen DDownloader and start it again
 #, machine
-	End and restart DDM	DDM বন্ধ করুন এবং পুনরায় চালু করুন
+	End and restart DDownloader	DDownloader বন্ধ করুন এবং পুনরায় চালু করুন
 #. text in a download's progress window
 #. checkbox (progress window's When done tab, the Scheduler): end the dial-up connection once the download or the queue is done
 #, machine
@@ -2863,7 +2863,7 @@
 #. window title: subtitles looked for on subtitle sites for a video (the list's right-click, D in the DDownloader Player)
 #, machine
 	Find subtitles	সাবটাইটেল খুঁজুন
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: finds subtitles for the video on subtitle sites and shows them (the D key)
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -2880,7 +2880,7 @@
 #, machine
 	Finding subtitles...	সাবটাইটেল খোঁজা হচ্ছে...
 #. text in a download's progress window
-#. progress window, a gallery's line: DDM is finding the files the gallery holds, which it then downloads
+#. progress window, a gallery's line: DDownloader is finding the files the gallery holds, which it then downloads
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Finding the gallery's files...	গ্যালারির ফাইল খোঁজা হচ্ছে...
@@ -2907,9 +2907,9 @@
 #, machine
 	First file:	প্রথম ফাইল:
 #. text in remote.rs
-#. remote control page (on an Android phone): before the steps installing DDM's certificate
+#. remote control page (on an Android phone): before the steps installing DDownloader's certificate
 #, machine
-	First, let this phone trust your DDM (once):	প্রথমে এই ফোনকে আপনার DDM-কে বিশ্বাস করতে দিন (একবারই):
+	First, let this phone trust your DDownloader (once):	প্রথমে এই ফোনকে আপনার DDownloader-কে বিশ্বাস করতে দিন (একবারই):
 #. text in the Download video window
 #. a note in Download video while FLAC is chosen: FLAC keeps the site's (already lossy) sound exactly, it can't make it better, the file is only bigger
 #, machine
@@ -2934,7 +2934,7 @@
 #, machine
 	For example:  {address}	উদাহরণস্বরূপ: {address}
 #. text in the Add torrent window
-#. Torrent settings, under the switch that makes DDM open magnet links and .torrent files (macOS, Linux)
+#. Torrent settings, under the switch that makes DDownloader open magnet links and .torrent files (macOS, Linux)
 #, machine
 	For your account only. Another app set as the default stays first.	শুধুমাত্র আপনার অ্যাকাউন্টের জন্য। অন্য একটি অ্যাপ ডিফল্ট হিসাবে সেট করা থাকলে সেটিই প্রথমে থাকবে।
 #. text in the Add torrent window
@@ -2945,7 +2945,7 @@
 #, machine
 	Forget every statistic counted so far? This can't be undone.	এ পর্যন্ত গণনা করা সব পরিসংখ্যান মুছে ফেলবেন? এটি পূর্বাবস্থায় ফেরানো যাবে না।
 #. text in remote.rs
-#. remote control page (on a phone): menu command: unpair this phone or computer from DDM
+#. remote control page (on a phone): menu command: unpair this phone or computer from DDownloader
 #, machine
 	Forget this device	এই ডিভাইসটি ভুলে যান
 #. text in remote.rs
@@ -3037,7 +3037,7 @@
 #, machine
 	from the command line	কমান্ড লাইন থেকে
 #. text in a download's progress window
-#. a connection's state when it receives from another computer's DDM on the home network (LAN Boost): {device} = that computer's name
+#. a connection's state when it receives from another computer's DDownloader on the home network (LAN Boost): {device} = that computer's name
 #, machine
 	From {device}	{device} থেকে
 #. text in a download's progress window
@@ -3053,7 +3053,7 @@
 #. text in the Batch download window
 #, machine
 	From:	থেকে:
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the video fills the screen (ticked while it does)
 #, machine
 	Full screen	পূর্ণ পর্দা
@@ -3103,14 +3103,14 @@
 #, machine
 	Get a key	কী নিন
 #. text in remote.rs
-#. remote control page (on a phone): button: download DDM's own certificate (to install it on the phone)
+#. remote control page (on a phone): button: download DDownloader's own certificate (to install it on the phone)
 #, machine
-	Get DDM's certificate	DDM-এর সার্টিফিকেট নিন
+	Get DDownloader's certificate	DDownloader-এর সার্টিফিকেট নিন
 #. button in the Options window
 #, machine
 	Get System	সিস্টেম পান
 #. text in after.rs; text in autohelpers.rs; text in the Download video window
-#. Download video, while DDM gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
+#. Download video, while DDownloader gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Getting ready...	প্রস্তুত করা হচ্ছে...
@@ -3132,7 +3132,7 @@
 #, machine
 	Gibraltar	জিব্রাল্টার
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates: why it couldn't check: GitHub (where DDM's releases are) refuses too many checks from one network for a while
+#. Check for updates: why it couldn't check: GitHub (where DDownloader's releases are) refuses too many checks from one network for a while
 #, machine
 	The update server is limiting checks right now. Try again in an hour.	GitHub এখন যাচাই সীমিত করছে। এক ঘণ্টা পরে আবার চেষ্টা করুন।
 #. checkbox in the Options window
@@ -3230,11 +3230,11 @@
 #, machine
 	Help	সাহায্য
 #. window title in helpers.rs
-#. window title: where DDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
+#. window title: where DDownloader takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
 #, machine
 	Helpers	হেল্পার
 #. button in gallerydlg.rs; button in the Download video window
-#. button in Download video: where DDM takes yt-dlp and ffmpeg from
+#. button in Download video: where DDownloader takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Helpers...	সহায়ক...
@@ -3272,7 +3272,7 @@
 #, machine
 	Hindi	হিন্দি
 #. text in the Options window
-#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDM download a clicked link whatever its type, as the browser's right-click command "Download with DDM" does
+#. Options → General → Keys...: over the list of keys (Ctrl+Alt by default) that have DDownloader download a clicked link whatever its type, as the browser's right-click command "Download with DDownloader" does
 #, machine
 	Hold these keys while clicking a link to have DDownloader download it, whatever its type:	কোনো লিঙ্কে ক্লিক করার সময় এই কীগুলো চেপে ধরে রাখুন, যাতে ধরন যা-ই হোক DDownloader সেটি ডাউনলোড করে:
 #. text in the Options window
@@ -3367,11 +3367,11 @@
 #, machine
 	In its details, turn on Show in Share Sheet, and name it DDownloader.	এর বিবরণে Show in Share Sheet চালু করুন এবং এর নাম দিন DDownloader।
 #. text in remote.rs
-#. remote control page (on an iPhone): making a Shortcut that sends links to DDM; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
+#. remote control page (on an iPhone): making a Shortcut that sends links to DDownloader; "Shortcuts", "Open URLs" and "Shortcut Input" as iOS names them
 #, machine
 	In Shortcuts, make a shortcut with the action Open URLs, set to this address followed by Shortcut Input:	Shortcuts-এ Open URLs অ্যাকশন দিয়ে একটি শর্টকাট বানান, এই ঠিকানার পরে Shortcut Input দিয়ে:
 #. text in remote.rs
-#. remote control page (on an Android phone that trusts DDM): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
+#. remote control page (on an Android phone that trusts DDownloader): installing the page as an app from the browser's menu; "Install app", "Add to Home screen", "Share" and "DDownloader" as the phone shows them
 #, machine
 	In the browser's menu, tap Install app (or Add to Home screen). Then, in any app, tap Share, then DDownloader.	ব্রাউজারের মেনুতে Install app (বা Add to Home screen) চাপুন। তারপর যেকোনো অ্যাপে Share চাপুন, তারপর DDownloader।
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -3385,7 +3385,7 @@
 #, machine
 	In the list	তালিকায়
 #. text in the Options window
-#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDM never unlocks it
+#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; DDownloader never unlocks it
 #, machine
 	in the locked keyring	লক করা কী-রিং-এ
 #. text in standard windows
@@ -3412,7 +3412,7 @@
 #, machine
 	Info hash	তথ্য হ্যাশ
 #. text in remote.rs
-#. remote control page (on a phone): button: install DDM's page as an app on the phone
+#. remote control page (on a phone): button: install DDownloader's page as an app on the phone
 #, machine
 	Install	ইনস্টল করুন
 #. text in extracting archives (a download's log, the Archive password window)
@@ -3420,21 +3420,21 @@
 #, machine
 	Install 7-Zip (free), then right-click the download and choose Extract.	7-Zip (বিনামূল্যে) ইনস্টল করুন, তারপর ডাউনলোডে ডান-ক্লিক করে এক্সট্র্যাক্ট নির্বাচন করুন।
 #. checkbox in the Options window
-#. Options → Archives → DDownloader Player: checkbox; DDM installs its player by itself and keeps it up to date
+#. Options → Archives → DDownloader Player: checkbox; DDownloader installs its player by itself and keeps it up to date
 #, machine
 	Install and keep up to date	ইনস্টল করুন এবং হালনাগাদ রাখুন
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window when it isn't installed yet (Windows, macOS): one click downloads it, then plays
 #, machine
 	Install DDownloader Player to play this.	এটি চালাতে DDownloader Player ইনস্টল করুন।
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on Linux, when it isn't installed yet: it uses the system's media player package, installed through the system (which asks for the password)
 #, machine
 	Install DDownloader Player to play this. Your system asks for your password.	এটি চালাতে DDownloader Player ইনস্টল করুন। আপনার সিস্টেম পাসওয়ার্ড চাইবে।
 #. text in remote.rs
-#. remote control page (on a phone): the phone offers to install DDM's page as an app; "Share" and "DDownloader" as the phone shows them
+#. remote control page (on a phone): the phone offers to install DDownloader's page as an app; "Share" and "DDownloader" as the phone shows them
 #, machine
-	Install DDM on this phone. Then, in any app, tap Share, then DDownloader.	এই ফোনে DDM ইনস্টল করুন। তারপর যেকোনো অ্যাপে Share চাপুন, তারপর DDownloader।
+	Install DDownloader on this phone. Then, in any app, tap Share, then DDownloader.	এই ফোনে DDownloader ইনস্টল করুন। তারপর যেকোনো অ্যাপে Share চাপুন, তারপর DDownloader।
 #. link (opens a web page) in extension.rs
 #. link in the browser extension's window: the tutorial that adds it without the browser's store
 #, machine
@@ -3443,23 +3443,23 @@
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
 	Install it from Download page.	ডাউনলোড পেজ থেকে এটি ইনস্টল করুন।
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window on a Mac whose macOS is older than the player's build: "brew install mpv" is a command (Homebrew's), not translated
 #, machine
 	Install it with Homebrew (brew install mpv), then press Play again.	Homebrew দিয়ে এটি ইনস্টল করুন (brew install mpv), তারপর আবার চালান চাপুন।
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. the DDownloader Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. the DDownloader Player window on Linux when DDownloader can't install the system's package itself: "mpv" is the package's name, not translated
 #, machine
 	Install the "mpv" package, then press Play again.	"mpv" প্যাকেজ ইনস্টল করুন, তারপর আবার চালান চাপুন।
 #. button in gallerydlg.rs
-#. button in Download a gallery: download and install the free helper program DDM lists a gallery's files with
+#. button in Download a gallery: download and install the free helper program DDownloader lists a gallery's files with
 #, machine
 	Install the gallery helper	গ্যালারি সহায়ক ইনস্টল করুন
 #. text in unix.rs
-#. Linux, after a missing library's name, on a distribution DDM doesn't know
+#. Linux, after a missing library's name, on a distribution DDownloader doesn't know
 #, machine
 	Install what's missing from your distribution's packages.	আপনার ডিস্ট্রিবিউশনের প্যাকেজ থেকে যা অনুপস্থিত আছে তা ইনস্টল করুন।
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player window while it is installed; a percentage may follow
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -3535,11 +3535,11 @@
 #. text in network.rs
 #. "Why is it slow?" when nothing slows it; {speed} its speed
 #, machine
-	It gets {speed}. Your line, the server and DDM all have room.	এটি {speed} পাচ্ছে। আপনার লাইন, সার্ভার ও DDM সবারই জায়গা আছে।
+	It gets {speed}. Your line, the server and DDownloader all have room.	এটি {speed} পাচ্ছে। আপনার লাইন, সার্ভার ও DDownloader সবারই জায়গা আছে।
 #. text in remote.rs
-#. remote control page (on a phone): a link shared while DDM can't be reached (the phone away from home)
+#. remote control page (on a phone): a link shared while DDownloader can't be reached (the phone away from home)
 #, machine
-	It goes to DDM as soon as this phone is on the same network as the computer.	এই ফোন কম্পিউটারের একই নেটওয়ার্কে এলেই এটি DDM-এ চলে যাবে।
+	It goes to DDownloader as soon as this phone is on the same network as the computer.	এই ফোন কম্পিউটারের একই নেটওয়ার্কে এলেই এটি DDownloader-এ চলে যাবে।
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -3555,7 +3555,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive DDM extracts	এটি DDM এক্সট্র্যাক্ট করে এমন আর্কাইভ নয়
+	it is not an archive DDownloader extracts	এটি DDownloader এক্সট্র্যাক্ট করে এমন আর্কাইভ নয়
 #. text in network.rs
 #. "Why is it slow?" headline
 #, machine
@@ -3676,7 +3676,7 @@
 #, machine
 	Keep it	রেখে দিন
 #. text in the Options window
-#. checkbox: closing keeps DDM running, in the notification area when available or else the taskbar, instead of quitting
+#. checkbox: closing keeps DDownloader running, in the notification area when available or else the taskbar, instead of quitting
 #, machine
 	Keep running when closing the window	উইন্ডো বন্ধ করার সময় চালু রাখুন
 #. checkbox in the Add torrent window
@@ -3706,7 +3706,7 @@
 #. event log entry: a torrent watched without saving was kept (Keep it): it becomes a normal download in the usual folder
 #, machine
 	Kept	রাখা হয়েছে
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown on the DDownloader Player's picture once a torrent watched without saving is kept (K, or Keep it in its progress window): it stays in the download list and finishes there
 #, machine
 	Kept in your downloads	আপনার ডাউনলোডে রাখা হয়েছে
@@ -3718,13 +3718,13 @@
 #, machine
 	Keyboard shortcuts	কিবোর্ড শর্টকাট
 #. window title in the Options window
-#. window title: the keys that force or prevent downloading with DDM
+#. window title: the keys that force or prevent downloading with DDownloader
 #, machine
 	Keys	কী
 #. text in the Options window
-#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDM download it
+#. Options → General: label before Keys...: the keys held while clicking a link to leave it to the browser, or to have DDownloader download it
 #, machine
-	Keys that leave a link to the browser, or give it to DDM	যে কী লিঙ্ককে ব্রাউজারের কাছে রাখে বা DDM-কে দেয়
+	Keys that leave a link to the browser, or give it to DDownloader	যে কী লিঙ্ককে ব্রাউজারের কাছে রাখে বা DDownloader-কে দেয়
 #. button in the Options window
 #. the trailing ... means it opens a window: keep it
 #, machine
@@ -3754,13 +3754,13 @@
 #, machine
 	L&ine style	&লাইন স্টাইল
 #. text in the Options window
-#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDM as they are
+#. Options → Remote → Status: only LAN Boost is on (not the remote control); keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost is on: only your paired DDMs can reach DDM.	LAN Boost চালু আছে: শুধু আপনার জোড়া লাগানো DDM-গুলো DDM-এ পৌঁছাতে পারে।
+	LAN Boost is on: only your paired DDownloader apps can reach DDownloader.	LAN Boost চালু আছে: শুধু আপনার জোড়া লাগানো DDownloader-গুলো DDownloader-এ পৌঁছাতে পারে।
 #. text in the Options window
-#. Options → Remote check box (off by default): LAN Boost, other computers' DDMs on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDM as they are
+#. Options → Remote check box (off by default): LAN Boost, other computers' DDownloader apps on the home network give this one the files they have or are downloading, and the other way; keep "LAN Boost" and DDownloader as they are
 #, machine
-	LAN Boost: share downloads with your other DDMs	LAN Boost: আপনার অন্য DDM-গুলোর সঙ্গে ডাউনলোড শেয়ার করুন
+	LAN Boost: share downloads with your other DDownloader apps	LAN Boost: আপনার অন্য DDownloader-গুলোর সঙ্গে ডাউনলোড শেয়ার করুন
 #. text in langpick.rs; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. window title (the interface language)
 #. Find subtitles window: label before the drop-down of the subtitles' language
@@ -3779,7 +3779,7 @@
 #, machine
 	Larger than (KB):	এর চেয়ে বড় (KB):
 #. message or event log entry in the main window
-#. RSS: a feed bigger than DDM reads (5 MB)
+#. RSS: a feed bigger than DDownloader reads (5 MB)
 #, machine
 	larger than a feed can be	একটি ফিডের আকারের চেয়ে বড়
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -3790,7 +3790,7 @@
 #, machine
 	Last file:	শেষ ফাইল:
 #. text in the Options window
-#. column title: when the device last reached DDM
+#. column title: when the device last reached DDownloader
 #, machine
 	Last seen	শেষ দেখা
 #. text in a download's Properties window
@@ -3819,7 +3819,7 @@
 #, machine
 	Leave out addresses like:	এই ধরনের ঠিকানা বাদ দিন:
 #. text in a dialog box
-#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDM yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
+#. Speed Limiter settings (and Downloads → Speed Limiter): checkbox; DDownloader yields speed while another app (a call, a stream, a game) needs the line, and takes it all back when the line is free
 #, machine
 	Leave room for other apps	অন্য অ্যাপের জন্য জায়গা ছেড়ে দিন
 #. text in the Options window
@@ -3849,15 +3849,15 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control DDM	স্থানীয় নেটওয়ার্কে থাকা ফোন এবং কম্পিউটারগুলিকে DDM নিয়ন্ত্রণ করতে দিন
+	Let phones and computers on the local network control DDownloader	স্থানীয় নেটওয়ার্কে থাকা ফোন এবং কম্পিউটারগুলিকে DDownloader নিয়ন্ত্রণ করতে দিন
 #. checkbox in the Options window
 #. Options → Advanced / Socks: a SOCKS proxy looks the servers' names up itself (DNS through the proxy: SOCKS 4a, SOCKS 5 with remote names)
 #, machine
 	Let the proxy look up the servers' names (DNS through the proxy)	প্রক্সিকে সার্ভারের নাম খুঁজতে দিন (প্রক্সির মাধ্যমে DNS)
 #. text in remote.rs
-#. remote control page (on an iPhone): before the button getting DDM's certificate
+#. remote control page (on an iPhone): before the button getting DDownloader's certificate
 #, machine
-	Let this iPhone trust your DDM (once):	এই iPhone-কে আপনার DDM-কে বিশ্বাস করতে দিন (একবারই):
+	Let this iPhone trust your DDownloader (once):	এই iPhone-কে আপনার DDownloader-কে বিশ্বাস করতে দিন (একবারই):
 #. option (radio button) in the Batch download window
 #. the * in the address runs through letters
 #, machine
@@ -3943,7 +3943,7 @@
 #, machine
 	List the rest	বাকিগুলো তালিকাভুক্ত করুন
 #. text in the Options window
-#. Options → Remote: label before the choice of the address DDM listens on
+#. Options → Remote: label before the choice of the address DDownloader listens on
 #, machine
 	Listen on:	এতে শুনুন:
 #. text in playlistdlg.rs
@@ -4023,10 +4023,10 @@
 #, machine
 	Look up the new address first	আগে নতুন ঠিকানাটি খুঁজে দেখুন
 #. text in the Options window
-#. Options → Remote → Pair with DDM: no other DDM found yet
+#. Options → Remote → Pair with DDownloader: no other DDownloader found yet
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Looking for DDMs on this network...	এই নেটওয়ার্কে DDM খোঁজা হচ্ছে...
+	Looking for DDownloader apps on this network...	এই নেটওয়ার্কে DDownloader খোঁজা হচ্ছে...
 #. text in the Add torrent window
 #. while a magnet link's file list is fetched, before any peer is found
 #. the trailing ... means it is still going on: keep it
@@ -4212,7 +4212,7 @@
 #, machine
 	Minimize	ছোট করুন
 #. text in the Options window
-#. checkbox: the Minimize button hides DDM's windows to the notification area (system tray) instead of the taskbar
+#. checkbox: the Minimize button hides DDownloader's windows to the notification area (system tray) instead of the taskbar
 #, machine
 	Minimize to the notification area	বিজ্ঞপ্তি এলাকায় ছোট করুন
 #. text in the Options window
@@ -4503,11 +4503,11 @@
 #, machine
 	No addresses yet	এখনও কোনো ঠিকানা নেই
 #. text in extension.rs
-#. a check of Test browser integration (Linux, macOS): DDM found no browser it can connect to (one installed as a Flatpak isn't found)
+#. a check of Test browser integration (Linux, macOS): DDownloader found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser DDM can connect to was found	এমন কোনো ব্রাউজার পাওয়া যায়নি যার সাথে DDM কানেক্ট করতে পারে
+	No browser DDownloader can connect to was found	এমন কোনো ব্রাউজার পাওয়া যায়নি যার সাথে DDownloader কানেক্ট করতে পারে
 #. text in extension.rs
-#. a check of Test browser integration: no browser's extension has reached DDM
+#. a check of Test browser integration: no browser's extension has reached DDownloader
 #, machine
 	No browser's extension has connected yet	কোনো ব্রাউজারের এক্সটেনশন এখনও সংযুক্ত হয়নি
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -4518,7 +4518,7 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	No connection. Next try {time}.	সংযোগ নেই। পরবর্তী চেষ্টা {time}।
-#. text in torrent downloads; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in torrent downloads; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. an error: the app has no folder for its own data
 #, machine
 	no data folder	ডেটা ফোল্ডার নেই
@@ -4630,9 +4630,9 @@
 #, machine
 	No subtitles found	কোনো সাবটাইটেল পাওয়া যায়নি
 #. text in the Options window
-#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in DDM's settings, which only you can read.	কোনো সিস্টেম কী-রিং সাড়া দেয়নি, তাই সাইন-ইন এবং পাসওয়ার্ড DDM-এর সেটিংসে রাখা হয়েছে, যা শুধু আপনি পড়তে পারবেন।
+	No system keyring answered, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	কোনো সিস্টেম কী-রিং সাড়া দেয়নি, তাই সাইন-ইন এবং পাসওয়ার্ড DDownloader-এর সেটিংসে রাখা হয়েছে, যা শুধু আপনি পড়তে পারবেন।
 #. message or event log entry in the main window
 #. event log entry: Add trackers changed nothing, the torrent had them all
 #, machine
@@ -4715,7 +4715,7 @@
 #, machine
 	Not a regular expression: {error}	একটি নিয়মিত এক্সপ্রেশন নয়: {error}
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: what the site sent isn't a subtitle file DDM keeps (SRT, ASS, VTT)
+#. Find subtitles: what the site sent isn't a subtitle file DDownloader keeps (SRT, ASS, VTT)
 #, machine
 	Not a subtitle file	সাবটাইটেল ফাইল নয়
 #. text in the Add torrent window
@@ -4767,7 +4767,7 @@
 #. value in a column's filter list in the download list
 #, machine
 	Not in a queue	সারিতে নেই
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't be installed on Linux: the system's package manager failed, or the password wasn't given
 #, machine
 	not installed	ইনস্টল করা হয়নি
@@ -4785,17 +4785,17 @@
 	Not on media shorter than (seconds):	এর চেয়ে ছোট মিডিয়াতে নয় (সেকেন্ড):
 #. text in the Options window; text in the Scheduler window
 #, machine
-	Not on this system yet: DDM can't tell a metered connection here	এই সিস্টেমে এখনও নেই: DDM এখানে মিটারযুক্ত সংযোগ চিনতে পারে না
+	Not on this system yet: DDownloader can't tell a metered connection here	এই সিস্টেমে এখনও নেই: DDownloader এখানে মিটারযুক্ত সংযোগ চিনতে পারে না
 #. text in a dialog box
 #. tooltip of the greyed "Only while I'm using the computer" (Speed Limiter settings) on Linux and macOS
 #, machine
-	Not on this system yet: DDM can't tell here whether you are using the computer, so the limit applies all the time	এই সিস্টেমে এখনো নেই: আপনি কম্পিউটার ব্যবহার করছেন কিনা DDM এখানে বুঝতে পারে না, তাই সীমা সবসময় প্রযোজ্য থাকে
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+	Not on this system yet: DDownloader can't tell here whether you are using the computer, so the limit applies all the time	এই সিস্টেমে এখনো নেই: আপনি কম্পিউটার ব্যবহার করছেন কিনা DDownloader এখানে বুঝতে পারে না, তাই সীমা সবসময় প্রযোজ্য থাকে
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. shown briefly on the DDownloader Player's picture for a torrent watched without saving it (Add torrent → Watch now): K is the key that keeps it as a normal download
 #, machine
 	Not saved. Press K to keep it.	সংরক্ষিত হয়নি। রাখতে K চাপুন।
 #. message or event log entry in the main window
-#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDM's window and tab
+#. a download's log: Send to phone failed: no phone is paired; "Options" and "Remote" are DDownloader's window and tab
 #, machine
 	Not sent: pair a phone first (Options, Remote)	পাঠানো হয়নি: আগে একটি ফোন জোড়া লাগান (বিকল্প, রিমোট)
 #. text in debrid.rs
@@ -4842,7 +4842,7 @@
 #, machine
 	Nothing to watch yet	এখনও দেখার মতো কিছু নেই
 #. text in safety.rs
-#. File Properties → Safety: nothing is wrong with the file as far as DDM can tell, and it wasn't looked up on VirusTotal (the button beside does that)
+#. File Properties → Safety: nothing is wrong with the file as far as DDownloader can tell, and it wasn't looked up on VirusTotal (the button beside does that)
 #, machine
 	Nothing unusual found	অস্বাভাবিক কিছু পাওয়া যায়নি
 #. text in the Scheduler window
@@ -4853,18 +4853,18 @@
 #, machine
 	Notify	জানান
 #. text in the tray icon's menu
-#. tray menu (and View → DDM tray icon): a check item; a small, quiet notification when a download completes
+#. tray menu (and View → DDownloader tray icon): a check item; a small, quiet notification when a download completes
 #, machine
 	Notify when downloads complete	ডাউনলোড সম্পন্ন হলে বিজ্ঞপ্তি দিন
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	November	নভেম্বর
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDM's total speed meanwhile, {ms} the line's delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": another app needs the line now; {speed} DDownloader's total speed meanwhile, {ms} the line's delay above its quickest
 #, machine
 	Now: another app needs the line (+{ms} ms), downloads at {speed}	এখন: অন্য একটি অ্যাপের লাইন দরকার (+{ms} ms), {speed} গতিতে ডাউনলোড হচ্ছে
 #. text in a dialog box
-#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDM takes everything; {ms} its delay above its quickest
+#. Speed Limiter settings, under "Leave room for other apps": the line is free, DDownloader takes everything; {ms} its delay above its quickest
 #, machine
 	Now: the line is free (+{ms} ms), downloads take it all	এখন: লাইন ফাঁকা (+{ms} ms), ডাউনলোড সবটাই নিচ্ছে
 #. text in the Site grabber window (Tasks → Run site grabber)
@@ -4890,7 +4890,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach DDM.	বন্ধ: নেটওয়ার্কে কিছুই DDM-এ পৌঁছাতে পারে না।
+	Off: nothing on the network can reach DDownloader.	বন্ধ: নেটওয়ার্কে কিছুই DDownloader-এ পৌঁছাতে পারে না।
 #. text in the Options window
 #, machine
 	Offer to download links copied to the clipboard	ক্লিপবোর্ডে কপি করা লিঙ্কগুলি ডাউনলোড করার অফার করুন
@@ -4917,7 +4917,7 @@
 #. text in remote.rs
 #. remote control page (opened on a computer): what sends links there
 #, machine
-	On a computer, DDM's browser extension sends links and videos to DDM.	কম্পিউটারে DDM-এর ব্রাউজার এক্সটেনশন DDM-এ লিঙ্ক ও ভিডিও পাঠায়।
+	On a computer, DDownloader's browser extension sends links and videos to DDownloader.	কম্পিউটারে DDownloader-এর ব্রাউজার এক্সটেনশন DDownloader-এ লিঙ্ক ও ভিডিও পাঠায়।
 #. text in the Options window
 #. Options → Connection: checkbox before a number box (megabytes): on a metered connection (counted or charged data), bigger files wait for another connection
 #, machine
@@ -4935,7 +4935,7 @@
 #, machine
 	On macOS, only an administrator can schedule a wake	macOS-এ, শুধুমাত্র একজন প্রশাসক ওয়েক শিডিউল করতে পারেন
 #. text in remote.rs
-#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDM's dialog, tab and button
+#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are DDownloader's dialog, tab and button
 #, machine
 	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.	কম্পিউটারে, বিকল্প খুলুন, তারপর রিমোট, এবং একটি ডিভাইস জোড়া করুন-এ ক্লিক করুন। এটি যে কোডটি দেখায় তা লিখুন।
 #. text in the Options window
@@ -4965,7 +4965,7 @@
 #, machine
 	OneDrive for work or school	কাজ বা স্কুলের জন্য OneDrive
 #. text in the Options window
-#. Options → Remote → Paired devices, Last seen column: a paired DDM is on the network now
+#. Options → Remote → Paired devices, Last seen column: a paired DDownloader is on the network now
 #, machine
 	Online	অনলাইন
 #. text in a download's Properties window
@@ -5006,13 +5006,13 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about DDM's own certificate: its fingerprint is the one above.	শুধুমাত্র জোড়া করা ডিভাইসগুলি কিছু দেখতে বা পরিবর্তন করতে পারে। প্রথমবার, ফোনের ব্রাউজার DDM-এর নিজস্ব শংসাপত্র সম্পর্কে সতর্ক করবে: এর ফিঙ্গারপ্রিন্ট উপরেরটি।
+	Only paired devices see or change anything. The first time, the phone's browser warns about DDownloader's own certificate: its fingerprint is the one above.	শুধুমাত্র জোড়া করা ডিভাইসগুলি কিছু দেখতে বা পরিবর্তন করতে পারে। প্রথমবার, ফোনের ব্রাউজার DDownloader-এর নিজস্ব শংসাপত্র সম্পর্কে সতর্ক করবে: এর ফিঙ্গারপ্রিন্ট উপরেরটি।
 #. option (radio button) in the Scheduler window
 #. Scheduler → Data plan: what waits for the cheap hours: only the downloads chosen with right-click → Wait for cheap hours
 #, machine
 	Only the files I choose	শুধু আমার বেছে নেওয়া ফাইল
 #. text in playlistdlg.rs
-#. in Download video, a list longer than DDM lists: only its first {n} videos are shown
+#. in Download video, a list longer than DDownloader lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Only the first {n} videos are listed.	শুধুমাত্র প্রথম {n}টি ভিডিও তালিকাভুক্ত করা হয়েছে।
@@ -5031,7 +5031,7 @@
 	Open anyway	তবুও খুলুন
 #. text in the tray icon's menu
 #, machine
-	Open DDM	DDM খুলুন
+	Open DDownloader	DDownloader খুলুন
 #. button in crashui.rs; button in a dialog box; text in the File missing window (a finished download whose file was deleted or moved); button in torrentfiles.rs
 #. crash report window button: show the report's file in its folder
 #. button in File missing: open the folder the file was saved in
@@ -5046,9 +5046,9 @@
 #, machine
 	Open Metalink file	Metalink ফাইল খুলুন
 #. text in the Options window
-#. Options → Remote → Pair with DDM: what to do on the other computer; "Pair with DDM" is this window's own title there
+#. Options → Remote → Pair with DDownloader: what to do on the other computer; "Pair with DDownloader" is this window's own title there
 #, machine
-	Open Pair with DDM on the other computer too.	অন্য কম্পিউটারেও Pair with DDM খুলুন।
+	Open Pair with DDownloader on the other computer too.	অন্য কম্পিউটারেও Pair with DDownloader খুলুন।
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 #, machine
@@ -5103,7 +5103,7 @@
 #, machine
 	Open {file}?	{file} খুলবেন?
 #. message or event log entry in the main window
-#. a download's log: its file was opened though DDM warned about it
+#. a download's log: its file was opened though DDownloader warned about it
 #, machine
 	Opened anyway after a safety warning	নিরাপত্তা সতর্কবার্তার পরও খোলা হয়েছে
 #. message or event log entry in the main window
@@ -5185,8 +5185,8 @@
 #, machine
 	Pages waiting: {n}	অপেক্ষমাণ পৃষ্ঠা: {n}
 #. text in the Options window; text in remote.rs
-#. Options → Remote → Pair with DDM: button: the codes match, pair the two computers
-#. remote control page (on a phone): button: pair this phone with DDM
+#. Options → Remote → Pair with DDownloader: button: the codes match, pair the two computers
+#. remote control page (on a phone): button: pair this phone with DDownloader
 #, machine
 	Pair	জোড়া করুন
 #. window title in the Options window
@@ -5201,20 +5201,20 @@
 #. text in remote.rs
 #. remote control page (on a phone): a link shared before this phone was paired
 #, machine
-	Pair this phone with DDM first: the link goes once it is paired.	আগে এই ফোনকে DDM-এর সঙ্গে জোড়া লাগান: জোড়া লাগার পর লিঙ্কটি চলে যাবে।
+	Pair this phone with DDownloader first: the link goes once it is paired.	আগে এই ফোনকে DDownloader-এর সঙ্গে জোড়া লাগান: জোড়া লাগার পর লিঙ্কটি চলে যাবে।
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
 	Pair with DDownloader	DDownloader এর সাথে যুক্ত করুন
 #. window title in the Options window
-#. window title: Options → Remote → Pair with DDM... (LAN Boost: pairs this DDM with another computer's DDM on the home network; keep DDM as it is)
+#. window title: Options → Remote → Pair with DDownloader... (LAN Boost: pairs this DDownloader with another computer's DDownloader on the home network; keep DDownloader as it is)
 #, machine
-	Pair with DDM	DDM-এর সঙ্গে জোড়া লাগান
+	Pair with DDownloader	DDownloader-এর সঙ্গে জোড়া লাগান
 #. button in the Options window
-#. Options → Remote button: pairs this DDM with another computer's DDM on the home network (LAN Boost); keep DDM as it is
+#. Options → Remote button: pairs this DDownloader with another computer's DDownloader on the home network (LAN Boost); keep DDownloader as it is
 #. the trailing ... means it opens a window: keep it
 #, machine
-	Pair with DDM...	DDM-এর সঙ্গে জোড়া লাগান...
+	Pair with DDownloader...	DDownloader-এর সঙ্গে জোড়া লাগান...
 #. text in the Options window
 #. column title: when the device was paired
 #, machine
@@ -5250,7 +5250,7 @@
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDM removes\nleftovers by itself. Empty it to write next to each file again.	আংশিক ফাইল ডাউনলোড সম্পূর্ণ না হওয়া পর্যন্ত এখানে থাকে। ডাউনলোডের ফোল্ডারের চেয়ে ভিন্ন\nড্রাইভে হলে ফাইলটি তখন কপি করা হয়। DDM অবশিষ্টগুলি নিজেই সরিয়ে দেয়।\nপ্রতিটি ফাইলের পাশে আবার লিখতে এটি খালি রাখুন।
+	Part files stay here until their downloads complete. On another drive\nthan a download's folder, its file is then copied over. DDownloader removes\nleftovers by itself. Empty it to write next to each file again.	আংশিক ফাইল ডাউনলোড সম্পূর্ণ না হওয়া পর্যন্ত এখানে থাকে। ডাউনলোডের ফোল্ডারের চেয়ে ভিন্ন\nড্রাইভে হলে ফাইলটি তখন কপি করা হয়। DDownloader অবশিষ্টগুলি নিজেই সরিয়ে দেয়।\nপ্রতিটি ফাইলের পাশে আবার লিখতে এটি খালি রাখুন।
 #. text in the Batch download window; text in a dialog box; text in the Options window; label in the Options window; text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. OpenSubtitles window: label of the box for the person's OpenSubtitles password
 #, machine
@@ -5290,7 +5290,7 @@
 #. Link grabber: where links came from: the clipboard (pasted with Ctrl+V)
 #, machine
 	Pasted	পেস্ট করা হয়েছে
-#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in a download's progress window; text in remote.rs; text in the Subscriptions window (Tasks → Subscriptions...); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. verb: pause the download
 #. remote control page (on a phone): button: pause a download
 #. Subscriptions window: button that pauses the selected subscription (no checks, no downloads)
@@ -5366,13 +5366,13 @@
 #. a way of asking a DNS, in its name in messages: "Cloudflare (plain DNS)"
 #, machine
 	plain DNS	সাধারণ DNS
-#. text in library.rs; button in the Options window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in library.rs; button in the Options window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. Library: an album page's button that plays it from its first track
 #. verb: plays the sound
 #. the DDownloader Player's right-click menu: plays the paused video
 #, machine
 	Play	প্লে করুন
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. button of the DDownloader Player window when it couldn't be installed: play the torrent's video in the web browser instead (MP4 and WebM only)
 #, machine
 	Play in browser	ব্রাউজারে চালান
@@ -5384,7 +5384,7 @@
 #. Library: a show page's button that plays its next episode; {episode} is "S01E03"
 #, machine
 	Play {episode}	{episode} চালান
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. the DDownloader Player's right-click menu: the submenu of the files it plays (a series' episodes, an album's tracks)
 #, machine
 	Playlist	প্লেলিস্ট
@@ -5635,11 +5635,11 @@
 #, machine
 	Remember the last folder chosen for {category}	{category}-এর জন্য বেছে নেওয়া শেষ ফোল্ডার মনে রাখুন
 #. text in the Options window
-#. tab title: control DDM from a phone or another computer on the local network
+#. tab title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote	রিমোট
 #. text in the Options window
-#. Options page title: control DDM from a phone or another computer on the local network
+#. Options page title: control DDownloader from a phone or another computer on the local network
 #, machine
 	Remote control	রিমোট কন্ট্রোল
 #. button in the Options window; text in remote.rs; button in rssdlg.rs; button in the Subscriptions window (Tasks → Subscriptions...)
@@ -5699,9 +5699,9 @@
 #, machine
 	Reset...	রিসেট করুন...
 #. text in crashui.rs
-#. crash report window button: start DDM again
+#. crash report window button: start DDownloader again
 #, machine
-	Restart DDM	DDM পুনরায় চালু করুন
+	Restart DDownloader	DDownloader পুনরায় চালু করুন
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	বিল্ট-ইন বিভাগগুলি পুনরুদ্ধার করুন
@@ -5844,7 +5844,7 @@
 #, machine
 	Saudi Arabia	সৌদি আরব
 #. text in remote.rs
-#. remote control page (on a phone): button: save a file DDM sent to the phone
+#. remote control page (on a phone): button: save a file DDownloader sent to the phone
 #, machine
 	Save	সংরক্ষণ করুন
 #. text in the Link grabber window
@@ -5973,7 +5973,7 @@
 #, machine
 	Send to	পাঠান
 #. text in the Options window
-#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDM then downloads the files from it (no connections to peers)
+#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; DDownloader then downloads the files from it (no connections to peers)
 #, machine
 	Send torrents and magnet links to the first account instead of to peers	পিয়ারদের কাছে না পাঠিয়ে প্রথম অ্যাকাউন্টের পরিষেবাতে টরেন্ট এবং ম্যাগনেট লিঙ্ক পাঠান
 #. text in after.rs
@@ -5984,7 +5984,7 @@
 #. remote control page (on a phone): a link shared from another app is being sent
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Sending to DDM...	DDM-এ পাঠানো হচ্ছে...
+	Sending to DDownloader...	DDownloader-এ পাঠানো হচ্ছে...
 #. text in after.rs
 #. a download's status in the list: its file is being copied into a cloud service's folder (OneDrive…) or another folder; {percent} how far, a number
 #, machine
@@ -5999,15 +5999,15 @@
 #, machine
 	Sent	প্রেরিত
 #. text in remote.rs
-#. remote control page (on a phone): a link shared from another app reached DDM
+#. remote control page (on a phone): a link shared from another app reached DDownloader
 #, machine
-	Sent to DDM	DDM-এ পাঠানো হয়েছে
+	Sent to DDownloader	DDownloader-এ পাঠানো হয়েছে
 #. message or event log entry in the main window
-#. a download's log: its file is offered to the paired phone, whose DDM page saves it
+#. a download's log: its file is offered to the paired phone, whose DDownloader page saves it
 #, machine
-	Sent to the paired phone: its DDM page saves it	জোড়া লাগানো ফোনে পাঠানো হয়েছে: এর DDM পেজ এটি সংরক্ষণ করে
+	Sent to the paired phone: its DDownloader page saves it	জোড়া লাগানো ফোনে পাঠানো হয়েছে: এর DDownloader পেজ এটি সংরক্ষণ করে
 #. text in remote.rs
-#. remote control page (on a phone): heading of the files DDM sent to this phone (right-click → Send to phone on the computer)
+#. remote control page (on a phone): heading of the files DDownloader sent to this phone (right-click → Send to phone on the computer)
 #, machine
 	Sent to this phone	এই ফোনে পাঠানো
 #. message or event log entry in the main window
@@ -6048,8 +6048,8 @@
 #, machine
 	Set a socks5:// proxy in Options → Proxy / Socks first	প্রথমে অপশন → প্রক্সি / সক্স-এ একটি socks5:// প্রক্সি সেট করুন
 #. button in extension.rs; button in the Options window
-#. button in the browser extension's window: register DDM's helper with the browsers
-#. button in Test browser integration: register DDM's helper with the browsers
+#. button in the browser extension's window: register DDownloader's helper with the browsers
+#. button in Test browser integration: register DDownloader's helper with the browsers
 #, machine
 	Set it up	সেট আপ করুন
 #. message or event log entry in the main window
@@ -6080,7 +6080,7 @@
 #, machine
 	SHA-256:	SHA-256:
 #. text in remote.rs
-#. remote control page (on a phone): menu command: how to send links to DDM from the phone's other apps (its share menu)
+#. remote control page (on a phone): menu command: how to send links to DDownloader from the phone's other apps (its share menu)
 #, machine
 	Share from other apps	অন্য অ্যাপ থেকে শেয়ার করুন
 #. text in a download's progress window
@@ -6163,7 +6163,7 @@
 #, machine
 	Show the grabber's downloads	গ্র্যাবারের ডাউনলোড দেখান
 #. text in the Options window
-#. Options → General → Customize DDM menu items: over the commands to tick
+#. Options → General → Customize DDownloader menu items: over the commands to tick
 #, machine
 	Show these commands in the browsers' right-click menu:	ব্রাউজারের রাইট-ক্লিক মেনুতে এই কমান্ডগুলো দেখান:
 #. text in a download's progress window
@@ -6423,7 +6423,7 @@
 #, machine
 	Start at	এই সময়ে শুরু করুন
 #. text in the Options window
-#. Options → General: checkbox; DDM starts when the computer starts (the user signs in)
+#. Options → General: checkbox; DDownloader starts when the computer starts (the user signs in)
 #, machine
 	Start DDownloader with the computer	কম্পিউটারের সঙ্গে DDownloader শুরু করুন
 #. button in a dialog box; button in the Download video window
@@ -6464,23 +6464,23 @@
 #, machine
 	Started	শুরু হয়েছে
 #. text in the Options window
-#. the same tooltip where no notification area (system tray) shows DDM's icon (some Linux desktops): its window starts minimized instead
+#. the same tooltip where no notification area (system tray) shows DDownloader's icon (some Linux desktops): its window starts minimized instead
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	কম্পিউটার চালু হওয়ার সাথে সাথে এটি ছোট হয়ে শুরু হয়: এখানে কোনো বিজ্ঞপ্তি এলাকায় এর আইকন দেখা যায় না
 #. text in the Options window
-#. tooltip of "Start DDownloader with the computer": started with the computer, DDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Start DDownloader with the computer": started with the computer, DDownloader's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	কম্পিউটার চালু হওয়ার সাথে সাথে এটি বিজ্ঞপ্তি এলাকায় অপেক্ষা করে
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces from the peers
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Starting...	শুরু হচ্ছে...
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start
 #, machine
 	Starting... {percent}	শুরু হচ্ছে... {percent}
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. on the DDownloader Player's picture while a torrent's video waits for its first pieces: {percent} of what it needs to start, {wait} about how long until it starts ("12 s"); keep it short
 #, machine
 	Starting... {percent} · {wait}	শুরু হচ্ছে... {percent} · {wait}
@@ -6597,7 +6597,7 @@
 #. window title (Tasks → Subscriptions…): channels, playlists and podcasts whose new items download by themselves
 #, machine
 	Subscriptions	সাবস্ক্রিপশনসমূহ
-#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player); checkbox in the Subscriptions window (Tasks → Subscriptions...); text in the Add torrent window; text in the Download video window; text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. a subscription's settings: the subtitles chosen in Download video saved with each video
 #. a torrent's file: subtitles whose language its name doesn't say
 #. label before the list of a video's subtitle languages
@@ -6618,7 +6618,7 @@
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused (too many requests).	{language} ভাষার সাবটাইটেল ডাউনলোড করা যায়নি: {site} প্রত্যাখ্যান করেছে (অনেক বেশি অনুরোধ)।
 #. text in the download list (sizes, speeds, status)
-#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDM
+#. after a video download: {language} = a language's name, {site} = a web site's name (youtube.com); the site refuses its machine-translated subtitles to programs like DDownloader
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	Subtitles in {language} couldn't be downloaded: {site} refused its automatic translation.	{language} ভাষার সাবটাইটেল ডাউনলোড করা যায়নি: {site} তার স্বয়ংক্রিয় অনুবাদ দিতে অস্বীকার করেছে।
@@ -6638,9 +6638,9 @@
 #, machine
 	Sunday	রবিবার
 #. link (opens a web page) in the Options window; link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDM as it is
+#. Options: link at the bottom to DDownloader's donation page (GitHub Sponsors); keep the short name DDownloader as it is
 #, machine
-	Support DDM	DDM-কে সমর্থন করুন
+	Support DDownloader	DDownloader-কে সমর্থন করুন
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6719,15 +6719,15 @@
 #, machine
 	Take all the speed	সব গতি নিন
 #. text in the Options window
-#. Options → General: group box over the list of web browsers whose downloads DDM takes
+#. Options → General: group box over the list of web browsers whose downloads DDownloader takes
 #, machine
 	Take downloads from these browsers:	এই ব্রাউজারগুলো থেকে ডাউনলোড নিন:
 #. text in the Options window
-#. Options → General: checkbox; downloads started in web browsers are handed to DDM (off: the browsers keep them all)
+#. Options → General: checkbox; downloads started in web browsers are handed to DDownloader (off: the browsers keep them all)
 #, machine
 	Take downloads from web browsers	ওয়েব ব্রাউজার থেকে ডাউনলোড নিন
 #. text in the Options window
-#. Options → File types: over the list of file extensions DDM takes from the browsers
+#. Options → File types: over the list of file extensions DDownloader takes from the browsers
 #, machine
 	Take these file types from the browsers:	ব্রাউজার থেকে এই ফাইলের ধরন নিন:
 #. text in countries.rs
@@ -6818,17 +6818,17 @@
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	সেরা গুণমান, MP3, Opus এবং FLAC-এর জন্য ffmpeg প্রয়োজন: আপনার সিস্টেমের প্যাকেজ ম্যানেজার (বা Homebrew) দিয়ে এটি ইনস্টল করুন।
 #. text in the settings
-#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
+#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and DDownloader can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 #, machine
 	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks	ব্রাউজারের প্রক্সি (একটি VPN বা প্রক্সি এক্সটেনশন) এমন একটি লগইন চাইছে যা শুধুমাত্র সেই এক্সটেনশনের কাছে আছে: VPN-এর নিজস্ব অ্যাপ ব্যবহার করুন, অথবা Options → Proxy / SOCKS-এ এর নেটওয়ার্ক অ্যাডাপ্টারটি বেছে নিন
 #. text in extension.rs
-#. a check of Test browser integration: the browsers find DDM's helper program
+#. a check of Test browser integration: the browsers find DDownloader's helper program
 #, machine
 	The browsers can find DDownloader	ব্রাউজারগুলি DDownloader খুঁজে পেতে পারে
 #. text in remote.rs
 #. remote control page (on a phone): what the certificate is, said plainly
 #, machine
-	The certificate was made by DDM on your computer. It vouches only for addresses on your home network.	সার্টিফিকেটটি আপনার কম্পিউটারে DDM বানিয়েছে। এটি শুধু আপনার হোম নেটওয়ার্কের ঠিকানার পক্ষে নিশ্চয়তা দেয়।
+	The certificate was made by DDownloader on your computer. It vouches only for addresses on your home network.	সার্টিফিকেটটি আপনার কম্পিউটারে DDownloader বানিয়েছে। এটি শুধু আপনার হোম নেটওয়ার্কের ঠিকানার পক্ষে নিশ্চয়তা দেয়।
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -6842,7 +6842,7 @@
 #, machine
 	the code expired: sign in again	কোড মেয়াদোত্তীর্ণ হয়েছে: আবার সাইন ইন করুন
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair wasn't clicked on both computers in time
+#. Options → Remote → Pair with DDownloader: Pair wasn't clicked on both computers in time
 #, machine
 	The code ran out.	কোডের মেয়াদ শেষ হয়েছে।
 #. text in the Options window
@@ -6904,7 +6904,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while DDM runs.	ডাউনলোড তালিকা সংরক্ষণ করা যায়নি: {error}। DDM চলাকালীন পরিবর্তনগুলি রাখা হয়।
+	The download list could not be saved: {error}. Changes are kept while DDownloader runs.	ডাউনলোড তালিকা সংরক্ষণ করা যায়নি: {error}। DDownloader চলাকালীন পরিবর্তনগুলি রাখা হয়।
 #. text in a dialog box
 #, machine
 	The download queue is done.	ডাউনলোড কিউ সম্পূর্ণ হয়েছে।
@@ -7022,7 +7022,7 @@
 #, machine
 	the Metalink lists no files	Metalink-এ কোনো ফাইল তালিকাভুক্ত নেই
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: it lists more files than DDM takes (10,000)
+#. why a Metalink can't be used: it lists more files than DDownloader takes (10,000)
 #, machine
 	the Metalink lists too many files	Metalink-এ অনেক বেশি ফাইল তালিকাভুক্ত
 #. text in the Add Metalink window (a Metalink's files to download)
@@ -7083,7 +7083,7 @@
 #. a magnet link's lookup ran out of time: the peers that answered had no file list
 #, machine
 	The peers that answered may not have the file list yet. Look up again later, when more people share this torrent.	যে পিয়াররা সাড়া দিয়েছে তাদের কাছে এখনো ফাইল তালিকা নাও থাকতে পারে। পরে আবার খুঁজুন, যখন আরও মানুষ এই টরেন্ট শেয়ার করবে।
-#. text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
+#. text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
 #. why the DDownloader Player couldn't play, with the reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
@@ -7127,7 +7127,7 @@
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	The selected download is not complete. Are you sure you want to delete\nit from DDM list of downloads?	নির্বাচিত ডাউনলোডটি সম্পূর্ণ হয়নি। আপনি কি নিশ্চিত যে আপনি এটি DDM-এর ডাউনলোড তালিকা থেকে মুছে ফেলতে চান?
+	The selected download is not complete. Are you sure you want to delete\nit from DDownloader list of downloads?	নির্বাচিত ডাউনলোডটি সম্পূর্ণ হয়নি। আপনি কি নিশ্চিত যে আপনি এটি DDownloader-এর ডাউনলোড তালিকা থেকে মুছে ফেলতে চান?
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the server answered the start page with an error; {status} is its number (404)
 #, machine
@@ -7160,7 +7160,7 @@
 #, machine
 	The server sends it over one connection	সার্ভার এটি একটি সংযোগে পাঠায়
 #. text in network.rs
-#. "Why is it slow?" headline: the server gives this download no more, whatever DDM does
+#. "Why is it slow?" headline: the server gives this download no more, whatever DDownloader does
 #, machine
 	The server sends no faster	সার্ভার এর চেয়ে দ্রুত পাঠায় না
 #. text in errors.rs
@@ -7172,14 +7172,14 @@
 #. text in the Options window
 #. Options → Add an account: under "Sign in in the browser", before it is pressed: what happens then
 #, machine
-	The service's page opens in your browser, and a code shows here: type it there and allow DDM.	সেবার পৃষ্ঠা আপনার ব্রাউজারে খোলে এবং এখানে একটি কোড দেখায়: সেটি সেখানে লিখুন এবং DDM-কে অনুমতি দিন।
+	The service's page opens in your browser, and a code shows here: type it there and allow DDownloader.	সেবার পৃষ্ঠা আপনার ব্রাউজারে খোলে এবং এখানে একটি কোড দেখায়: সেটি সেখানে লিখুন এবং DDownloader-কে অনুমতি দিন।
 #. text in the Download video window
-#. the Download video window and the browser's quality menu: the site changed and DDM's video tools (yt-dlp) can't read the video yet, even after updating themselves
+#. the Download video window and the browser's quality menu: the site changed and DDownloader's video tools (yt-dlp) can't read the video yet, even after updating themselves
 #, machine
-	The site changed and DDM can't read this video yet. Try again later.	সাইট বদলেছে এবং DDM এখনও এই ভিডিও পড়তে পারছে না। পরে আবার চেষ্টা করুন।
+	The site changed and DDownloader can't read this video yet. Try again later.	সাইট বদলেছে এবং DDownloader এখনও এই ভিডিও পড়তে পারছে না। পরে আবার চেষ্টা করুন।
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #, machine
-	The site changed: DDM can't read it.	সাইট বদলেছে: DDM এটি পড়তে পারছে না।
+	The site changed: DDownloader can't read it.	সাইট বদলেছে: DDownloader এটি পড়তে পারছে না।
 #. text in the Subscriptions window (Tasks → Subscriptions...)
 #. {time} = a time of day (keep the braces as they are)
 #, machine
@@ -7195,15 +7195,15 @@
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though the browser's extension passed the page's cookies
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with your browser's cookies for this page. Try again later, or from another browser.	সাইটের বট পরীক্ষা (Cloudflare) এই পৃষ্ঠার জন্য আপনার ব্রাউজারের কুকিজ থাকা সত্ত্বেও DDM-কে প্রত্যাখ্যান করেছে। পরে আবার চেষ্টা করুন, বা অন্য ব্রাউজার থেকে করুন।
+	The site's bot check (Cloudflare) refused DDownloader, even with your browser's cookies for this page. Try again later, or from another browser.	সাইটের বট পরীক্ষা (Cloudflare) এই পৃষ্ঠার জন্য আপনার ব্রাউজারের কুকিজ থাকা সত্ত্বেও DDownloader-কে প্রত্যাখ্যান করেছে। পরে আবার চেষ্টা করুন, বা অন্য ব্রাউজার থেকে করুন।
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though it had the cookies of the browser chosen in Options; {browser} = its name
 #, machine
-	The site's bot check (Cloudflare) refused DDM, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	সাইটের বট পরীক্ষা (Cloudflare) {browser}-এর কুকিজ থাকা সত্ত্বেও DDM-কে প্রত্যাখ্যান করেছে। {browser}-এ ভিডিওর উপরে থাকা ভিডিও ডাউনলোড করুন বোতামটি ব্যবহার করুন, বা পরে পৃষ্ঠাটি আবার চেষ্টা করুন।
+	The site's bot check (Cloudflare) refused DDownloader, even with {browser}'s cookies. Use the Download video button over the video in {browser}, or try the page again later.	সাইটের বট পরীক্ষা (Cloudflare) {browser}-এর কুকিজ থাকা সত্ত্বেও DDownloader-কে প্রত্যাখ্যান করেছে। {browser}-এ ভিডিওর উপরে থাকা ভিডিও ডাউনলোড করুন বোতামটি ব্যবহার করুন, বা পরে পৃষ্ঠাটি আবার চেষ্টা করুন।
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away and no browser cookies were used
 #, machine
-	The site's bot check (Cloudflare) refused DDM. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	সাইটের বট পরীক্ষা (Cloudflare) DDM-কে প্রত্যাখ্যান করেছে। পৃষ্ঠাটি আপনার ব্রাউজারে খুললে, বিকল্পগুলি → সাইটের লগইন তথ্য → ভিডিও সাইটের জন্য কুকিজে সেই ব্রাউজারটি বেছে নিন এবং পৃষ্ঠাটি আবার খুঁজুন, বা ভিডিওর উপরে থাকা ভিডিও ডাউনলোড করুন বোতামটি ব্যবহার করুন।
+	The site's bot check (Cloudflare) refused DDownloader. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	সাইটের বট পরীক্ষা (Cloudflare) DDownloader-কে প্রত্যাখ্যান করেছে। পৃষ্ঠাটি আপনার ব্রাউজারে খুললে, বিকল্পগুলি → সাইটের লগইন তথ্য → ভিডিও সাইটের জন্য কুকিজে সেই ব্রাউজারটি বেছে নিন এবং পৃষ্ঠাটি আবার খুঁজুন, বা ভিডিওর উপরে থাকা ভিডিও ডাউনলোড করুন বোতামটি ব্যবহার করুন।
 #. text in the Site grabber window (Tasks → Run site grabber)
 #. Site grabber: the start page is one robots.txt keeps robots from
 #, machine
@@ -7225,9 +7225,9 @@
 #, machine
 	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).	প্রতীকগুলি আনা যায়নি: প্রতিবেদনের কিছু লাইন নামের পরিবর্তে ঠিকানা দেখাচ্ছে (ডেভেলপাররা এখনও সেগুলি পড়তে পারবেন)।
 #. text in the Options window
-#. Options → Accounts (Linux): the system keyring is locked (DDM never unlocks it: that would ask for its password), so the sign-ins stay in DDM's settings folder, which only the user's account may read
+#. Options → Accounts (Linux): the system keyring is locked (DDownloader never unlocks it: that would ask for its password), so the sign-ins stay in DDownloader's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and DDM doesn't unlock it, so sign-ins and passwords are kept in DDM's settings, which only you can read.	সিস্টেম কী-রিং লক করা আছে এবং DDM এটি আনলক করে না, তাই সাইন-ইন এবং পাসওয়ার্ডগুলি DDM-এর সেটিংসে রাখা হয়েছে, যা শুধুমাত্র আপনি পড়তে পারবেন।
+	The system keyring is locked and DDownloader doesn't unlock it, so sign-ins and passwords are kept in DDownloader's settings, which only you can read.	সিস্টেম কী-রিং লক করা আছে এবং DDownloader এটি আনলক করে না, তাই সাইন-ইন এবং পাসওয়ার্ডগুলি DDownloader-এর সেটিংসে রাখা হয়েছে, যা শুধুমাত্র আপনি পড়তে পারবেন।
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -7271,7 +7271,7 @@
 #, machine
 	The update couldn't be installed. Nothing changed.	আপডেট ইনস্টল করা যায়নি। কিছুই বদলায়নি।
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline): the downloaded file isn't the one DDM's publisher signed
+#. Update now failed (headline): the downloaded file isn't the one DDownloader's publisher signed
 #, machine
 	The update failed its safety check and wasn't installed.	আপডেট নিরাপত্তা যাচাইয়ে ব্যর্থ হয়েছে এবং ইনস্টল হয়নি।
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -7298,7 +7298,7 @@
 #, machine
 	The update to {to} didn't finish. You still have {version}.	{to}-এ আপডেট শেষ হয়নি। আপনার কাছে এখনও {version} আছে।
 #. message or event log entry in the main window
-#. the kind of file View → Theme → Add a theme file lists: DDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
+#. the kind of file View → Theme → Add a theme file lists: DDownloader's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
 #, machine
 	Themes and colour schemes	থিম এবং রঙের স্কিম
 #. text in the Options window
@@ -7369,7 +7369,7 @@
 #, machine
 	This date has passed: the queue will not start	এই তারিখটি চলে গেছে: সারি শুরু হবে না
 #. text in remote.rs
-#. remote control page (on a phone): label of the box naming this phone (shown in DDM's list of paired devices)
+#. remote control page (on a phone): label of the box naming this phone (shown in DDownloader's list of paired devices)
 #, machine
 	This device's name	এই ডিভাইসের নাম
 #. text in the speed graphs (a download's progress window, the main window's status bar)
@@ -7396,7 +7396,7 @@
 #. text in after.rs
 #. why a file couldn't be converted: it isn't a video or sound file ffmpeg reads (damaged, or another kind)
 #, machine
-	This file isn't a video or sound file DDM can read	এই ফাইলটি DDM পড়তে পারে এমন ভিডিও বা শব্দ ফাইল নয়
+	This file isn't a video or sound file DDownloader can read	এই ফাইলটি DDownloader পড়তে পারে এমন ভিডিও বা শব্দ ফাইল নয়
 #. text in a dialog box
 #, machine
 	This folder does not exist:	এই ফোল্ডারটি বিদ্যমান নেই:
@@ -7468,7 +7468,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed (headline): the new version's release lacks this copy's file
 #, machine
-	This release has no file for your copy of DDM.	এই রিলিজে আপনার DDM কপির জন্য কোনো ফাইল নেই।
+	This release has no file for your copy of DDownloader.	এই রিলিজে আপনার DDownloader কপির জন্য কোনো ফাইল নেই।
 #. text in errors.rs
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
@@ -7549,7 +7549,7 @@
 #. message or event log entry in the main window
 #. event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
 #, machine
-	Through {service}: the service downloads the torrent, then DDM its files	{service}-এর মাধ্যমে: পরিষেবাটি টরেন্টটি ডাউনলোড করে, তারপর DDM এর ফাইলগুলো ডাউনলোড করে
+	Through {service}: the service downloads the torrent, then DDownloader its files	{service}-এর মাধ্যমে: পরিষেবাটি টরেন্টটি ডাউনলোড করে, তারপর DDownloader এর ফাইলগুলো ডাউনলোড করে
 #. text in the dates and times (the Scheduler window, the download list, Statistics)
 #, machine
 	Thursday	বৃহস্পতিবার
@@ -7643,7 +7643,7 @@
 #, machine
 	too many redirects	অনেক বেশি পুনঃনির্দেশ
 #. text in the Options window
-#. Options → Remote → Pair with DDM: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
+#. Options → Remote → Pair with DDownloader: after several failed tries pairing is locked for a while; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Too many tries. Pairing is locked for {time}.	অনেকবার চেষ্টা করা হয়েছে। জোড়া লাগানো {time} পর্যন্ত বন্ধ।
@@ -7716,8 +7716,8 @@
 #. a country's name (where a download's server is)
 #, machine
 	Trinidad and Tobago	ত্রিনিদাদ ও টোবাগো
-#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDM's own video and sound player window, its messages over the picture)
-#. Options → Remote → Pair with DDM: button: start pairing again
+#. button in the Options window; button in the Download video window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in the DDownloader Player (DDownloader's own video and sound player window, its messages over the picture)
+#. Options → Remote → Pair with DDownloader: button: start pairing again
 #. button in Download video: try at once to get what it needs for videos (it was offline)
 #. button: try the update again after it failed
 #. button of the DDownloader Player window: install it again after a failure
@@ -7794,7 +7794,7 @@
 #, machine
 	Turn on "Show features for web developers".	“Show features for web developers” চালু করুন।
 #. tooltip (why a control is greyed) in the Options window
-#. why Options → Remote → Pair with DDM... is greyed; keep "LAN Boost" as it is
+#. why Options → Remote → Pair with DDownloader... is greyed; keep "LAN Boost" as it is
 #, machine
 	Turn on LAN Boost first.	আগে LAN Boost চালু করুন।
 #. text in extension.rs
@@ -7857,7 +7857,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow DDM; waiting for you (the code expires in {time}).	{page} এ এই কোডটি টাইপ করুন এবং DDM কে অনুমতি দিন; আপনার জন্য অপেক্ষা করা হচ্ছে (কোড {time} এ মেয়াদোত্তীর্ণ হবে)।
+	Type this code at {page} and allow DDownloader; waiting for you (the code expires in {time}).	{page} এ এই কোডটি টাইপ করুন এবং DDownloader কে অনুমতি দিন; আপনার জন্য অপেক্ষা করা হচ্ছে (কোড {time} এ মেয়াদোত্তীর্ণ হবে)।
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -7961,9 +7961,9 @@
 #, machine
 	Use another program...	অন্য প্রোগ্রাম ব্যবহার করুন...
 #. button in helpers.rs
-#. Video helpers: button: go back to the copy DDM downloads and checks itself
+#. Video helpers: button: go back to the copy DDownloader downloads and checks itself
 #, machine
-	Use DDM's own copy	DDM-এর নিজস্ব কপি ব্যবহার করুন
+	Use DDownloader's own copy	DDownloader-এর নিজস্ব কপি ব্যবহার করুন
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Update now failed: what to do (under the headline); "Download page" is the name of the button beside it
 #, machine
@@ -8192,7 +8192,7 @@
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): waiting in a queue for its turn
 #. a download's status (state it is in, not a command): waiting in a queue
-#. Subscriptions window, Last check column: waiting for the video tools DDM is getting
+#. Subscriptions window, Last check column: waiting for the video tools DDownloader is getting
 #, machine
 	Waiting	অপেক্ষমাণ
 #. text in network.rs
@@ -8201,16 +8201,16 @@
 #, machine
 	Waiting for cheap hours, from {time}.	সস্তার সময়ের জন্য অপেক্ষা করছে, {time} থেকে।
 #. text in remote.rs
-#. remote control page (on a phone): a link shared waits on the phone until DDM can be reached
+#. remote control page (on a phone): a link shared waits on the phone until DDownloader can be reached
 #, machine
-	Waiting for DDM	DDM-এর জন্য অপেক্ষা করছে
+	Waiting for DDownloader	DDownloader-এর জন্য অপেক্ষা করছে
 #. text in the Options window
 #. Options → Remote → Pair a device: how long the code stays valid; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Waiting for the device. The code works for {time}.	ডিভাইসের জন্য অপেক্ষা করা হচ্ছে। কোডটি {time} এর জন্য কাজ করবে।
 #. text in the Subscriptions window (Tasks → Subscriptions...)
-#. Subscriptions window: a check waits for the video tools DDM is getting
+#. Subscriptions window: a check waits for the video tools DDownloader is getting
 #, machine
 	Waiting for the video tools	ভিডিও টুলের জন্য অপেক্ষা করছে
 #. text in the Subscriptions window (Tasks → Subscriptions...)
@@ -8222,7 +8222,7 @@
 #, machine
 	Waiting for your password...	আপনার পাসওয়ার্ডের জন্য অপেক্ষা করা হচ্ছে...
 #. text in the Options window
-#. Options → Remote → Pair with DDM: Pair was clicked here; waiting for the other computer's click; {device} = its name
+#. Options → Remote → Pair with DDownloader: Pair was clicked here; waiting for the other computer's click; {device} = its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Waiting for {device}...	{device}-এর জন্য অপেক্ষা করা হচ্ছে...
@@ -8235,7 +8235,7 @@
 #, machine
 	Waiting to send	পাঠানোর অপেক্ষায়
 #. text in autohelpers.rs
-#. a video download's log entry: DDM is still getting what it needs for videos (it was offline); the video starts by itself once that is done
+#. a video download's log entry: DDownloader is still getting what it needs for videos (it was offline); the video starts by itself once that is done
 #, machine
 	Waiting until everything is ready: the video then starts by itself	সবকিছু প্রস্তুত হওয়ার জন্য অপেক্ষা করা হচ্ছে: তারপর ভিডিও নিজে থেকে শুরু হবে
 #. text in network.rs
@@ -8386,9 +8386,9 @@
 #, machine
 	Windows allows wake timers only while plugged in	Windows ওয়েক টাইমার শুধুমাত্র প্লাগ ইন করা অবস্থায় অনুমোদন করে
 #. text in the Options window
-#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDM's settings, encrypted so that only this Windows account can read them
+#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in DDownloader's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDM's settings, encrypted for your Windows account.	Windows ক্রেডেনশিয়াল ম্যানেজার উত্তর দেয়নি, তাই সাইন-ইন এবং পাসওয়ার্ডগুলি DDM-এর সেটিংসে রাখা হয়েছে, যা আপনার Windows অ্যাকাউন্টের জন্য এনক্রিপ্ট করা হয়েছে।
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in DDownloader's settings, encrypted for your Windows account.	Windows ক্রেডেনশিয়াল ম্যানেজার উত্তর দেয়নি, তাই সাইন-ইন এবং পাসওয়ার্ডগুলি DDownloader-এর সেটিংসে রাখা হয়েছে, যা আপনার Windows অ্যাকাউন্টের জন্য এনক্রিপ্ট করা হয়েছে।
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
@@ -8420,7 +8420,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
-	Wrong code. Show a new code in DDM and try again.	ভুল কোড। DDM-এ একটি নতুন কোড দেখান এবং আবার চেষ্টা করুন।
+	Wrong code. Show a new code in DDownloader and try again.	ভুল কোড। DDownloader-এ একটি নতুন কোড দেখান এবং আবার চেষ্টা করুন।
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
@@ -8451,7 +8451,7 @@
 #, machine
 	You have the latest version of DDownloader ({version}).	আপনার কাছে DDownloader ({version}) এর সর্বশেষ সংস্করণ রয়েছে।
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the new version's line, when DDM was installed by the Linux system's package manager (pacman, ...), which DDM can't update itself
+#. Check for updates, under the new version's line, when DDownloader was installed by the Linux system's package manager (pacman, ...), which DDownloader can't update itself
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	You have version {version}, from your system's package manager: update it there.	আপনার সিস্টেমে প্যাকেজ ম্যানেজার থেকে {version} সংস্করণটি আছে: সেখান থেকে এটি আপডেট করুন।
@@ -8470,7 +8470,7 @@
 	Your connection is full	আপনার সংযোগ পূর্ণ
 #. text in the Options window
 #, machine
-	Your default browser isn't one DDM knows: a current Chrome's User-Agent	আপনার ডিফল্ট ব্রাউজার DDM চেনে না: একটি বর্তমান Chrome-এর User-Agent
+	Your default browser isn't one DDownloader knows: a current Chrome's User-Agent	আপনার ডিফল্ট ব্রাউজার DDownloader চেনে না: একটি বর্তমান Chrome-এর User-Agent
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -8492,10 +8492,10 @@
 #, machine
 	Your line has room, but this server gives it {speed} however many connections ask.	আপনার লাইনে জায়গা আছে, কিন্তু যত সংযোগই চাক, এই সার্ভার একে {speed} দেয়।
 #. text in helpers.rs
-#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDM can use
+#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDownloader can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: DDM needs {oldest} or newer	আপনার নিজস্ব প্রোগ্রাম ({version}) অনেক পুরোনো: DDM-এর {oldest} বা নতুন সংস্করণ প্রয়োজন
+	Your own program ({version}) is too old: DDownloader needs {oldest} or newer	আপনার নিজস্ব প্রোগ্রাম ({version}) অনেক পুরোনো: DDownloader-এর {oldest} বা নতুন সংস্করণ প্রয়োজন
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -8552,7 +8552,7 @@
 #. text in the Download video window
 #. the Download video window: Chrome 127 and later (and Edge, Brave) on Windows encrypt their cookies so only they can read them; {browser} = its name
 #, machine
-	{browser} keeps its cookies locked to itself on Windows, so DDM can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} Windows-এ তার কুকিজ নিজের জন্য তালাবদ্ধ রাখে, তাই DDM সেগুলি পড়তে পারে না। বিকল্পগুলি → সাইটের লগইন তথ্যে Firefox বেছে নিন, বা {browser}-এ ভিডিওর উপরে থাকা ভিডিও ডাউনলোড করুন বোতামটি ব্যবহার করুন।
+	{browser} keeps its cookies locked to itself on Windows, so DDownloader can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} Windows-এ তার কুকিজ নিজের জন্য তালাবদ্ধ রাখে, তাই DDownloader সেগুলি পড়তে পারে না। বিকল্পগুলি → সাইটের লগইন তথ্যে Firefox বেছে নিন, বা {browser}-এ ভিডিওর উপরে থাকা ভিডিও ডাউনলোড করুন বোতামটি ব্যবহার করুন।
 #. text in extension.rs
 #. a check of Test browser integration: {browser} is a browser's name
 #, machine
@@ -8569,7 +8569,7 @@
 #. text in extension.rs
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	{browser}: the extension {version} loaded from DDM's folder connected	{browser}: DDM-এর ফোল্ডার থেকে লোড করা এক্সটেনশন {version} সংযুক্ত হয়েছে
+	{browser}: the extension {version} loaded from DDownloader's folder connected	{browser}: DDownloader-এর ফোল্ডার থেকে লোড করা এক্সটেনশন {version} সংযুক্ত হয়েছে
 #. text in whereis.rs
 #. the tooltip of where a download's server is: {cdn} is a content delivery network's name (Cloudflare…)
 #, machine
@@ -8589,19 +8589,19 @@
 #, machine
 	{count}, {speed}	{count}, {speed}
 #. text in the Options window
-#. Options → Remote → Pair with DDM: done; {device} = the other computer's name
+#. Options → Remote → Pair with DDownloader: done; {device} = the other computer's name
 #, machine
 	{device} is paired.	{device} জোড়া লাগানো হয়েছে।
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control DDM now.	{device} যুক্ত করা হয়েছে। এটি এখন DDM নিয়ন্ত্রণ করতে পারে।
+	{device} is paired. It can control DDownloader now.	{device} যুক্ত করা হয়েছে। এটি এখন DDownloader নিয়ন্ত্রণ করতে পারে।
 #. text in the Options window
-#. Options → Remote → Pair with DDM: the other computer clicked Pair already; {device} = its name
+#. Options → Remote → Pair with DDownloader: the other computer clicked Pair already; {device} = its name
 #, machine
 	{device} is ready.	{device} প্রস্তুত।
 #. text in the Options window
-#. Options → Remote → Pair with DDM: compare the code shown with the other computer's; {device} = its name
+#. Options → Remote → Pair with DDownloader: compare the code shown with the other computer's; {device} = its name
 #, machine
 	{device} shows this code too:	{device}-ও এই কোডটি দেখাচ্ছে:
 #. text in remote.rs
@@ -8638,11 +8638,11 @@
 #, machine
 	{file} could not be read to check it	যাচাই করার জন্য {file} পড়া যায়নি
 #. text in the Add Metalink window (a Metalink's files to download)
-#. why a Metalink can't be used: one of its files has no address DDM downloads from; {file} = that file's name
+#. why a Metalink can't be used: one of its files has no address DDownloader downloads from; {file} = that file's name
 #, machine
 	{file} in the Metalink has no HTTP, HTTPS or FTP address	Metalink-এ থাকা {file}-এর কোনো HTTP, HTTPS বা FTP ঠিকানা নেই
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Update now failed (headline); {file} is one of DDM's files
+#. Update now failed (headline); {file} is one of DDownloader's files
 #, machine
 	{file} is in use by another program. Nothing changed.	{file} অন্য একটি প্রোগ্রাম ব্যবহার করছে। কিছুই বদলায়নি।
 #. text in a dialog box
@@ -8651,7 +8651,7 @@
 #. text in the File missing window (a finished download whose file was deleted or moved)
 #. File missing window: {file} = the downloaded file's name; it finished, but another program deleted or moved it since. Redownload, Locate..., Open folder and Cancel are its buttons
 #, machine
-	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDM where it is now.	{file} আর সংরক্ষিত জায়গায় নেই: শেষ হওয়ার পরে এটি মুছে ফেলা বা সরানো হয়েছে। এটি আবার ডাউনলোড করুন, বা এখন কোথায় আছে তা DDM-কে দেখান।
+	{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDownloader where it is now.	{file} আর সংরক্ষিত জায়গায় নেই: শেষ হওয়ার পরে এটি মুছে ফেলা বা সরানো হয়েছে। এটি আবার ডাউনলোড করুন, বা এখন কোথায় আছে তা DDownloader-কে দেখান।
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -8739,7 +8739,7 @@
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	{name} is a 7z or RAR archive. DDM extracts those with 7-Zip, which isn't installed.	{name} একটি 7z বা RAR আর্কাইভ। DDM এগুলো 7-Zip দিয়ে এক্সট্র্যাক্ট করে, কিন্তু 7-Zip ইনস্টল করা নেই।
+	{name} is a 7z or RAR archive. DDownloader extracts those with 7-Zip, which isn't installed.	{name} একটি 7z বা RAR আর্কাইভ। DDownloader এগুলো 7-Zip দিয়ে এক্সট্র্যাক্ট করে, কিন্তু 7-Zip ইনস্টল করা নেই।
 #. text in extracting archives (a download's log, the Archive password window)
 #. in Archive password: {name} is the archive's file name
 #. {name} = a file name (keep the braces as they are)
@@ -8751,10 +8751,10 @@
 #, machine
 	{name} isn't offered as {how}.	{name} {how} হিসেবে উপলভ্য নয়।
 #. text in errors.rs
-#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDM can use
+#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one DDownloader can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: DDM needs {oldest} or newer	{name} {version} অনেক পুরোনো: DDM-এর {oldest} বা নতুন সংস্করণ প্রয়োজন
+	{name} {version} is too old: DDownloader needs {oldest} or newer	{name} {version} অনেক পুরোনো: DDownloader-এর {oldest} বা নতুন সংস্করণ প্রয়োজন
 #. text in the Options window
 #. a number of connections the app learned by itself for a server
 #. {n} = a number (keep the braces as they are)
@@ -8777,7 +8777,7 @@
 #, machine
 	{n} of {total} links ticked	{total}টি লিঙ্কের মধ্যে {n}টি নির্বাচিত
 #. text in the download list (sizes, speeds, status)
-#. a torrent's status while the user's debrid service downloads it, before DDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
+#. a torrent's status while the user's debrid service downloads it, before DDownloader gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
 #, machine
 	{percent} at {service}	{service}-এ {percent}
 #. text in the Statistics window (Downloads → Statistics)
@@ -8788,9 +8788,9 @@
 #, machine
 	{problem} ({cause})	{problem} ({cause})
 #. text in errors.rs
-#. a debrid service's error: too many requests; DDM waits and retries
+#. a debrid service's error: too many requests; DDownloader waits and retries
 #, machine
-	{service} asks to slow down; DDM will try again in a minute	{service} ধীরগতিতে কাজ করতে বলছে; DDM এক মিনিট পর আবার চেষ্টা করবে
+	{service} asks to slow down; DDownloader will try again in a minute	{service} ধীরগতিতে কাজ করতে বলছে; DDownloader এক মিনিট পর আবার চেষ্টা করবে
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 #, machine
@@ -8800,7 +8800,7 @@
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} এই টরেন্টটি পেতে পারছে না: কেউ এটি শেয়ার করছে না, অথবা এর লিঙ্ক পড়া যাচ্ছে না
 #. text in errors.rs
 #, machine
-	{service} can't reach this file host right now; DDM will try again later	{service} এই ফাইল হোস্টের সাথে এই মুহূর্তে যোগাযোগ করতে পারছে না; DDM পরে আবার চেষ্টা করবে
+	{service} can't reach this file host right now; DDownloader will try again later	{service} এই ফাইল হোস্টের সাথে এই মুহূর্তে যোগাযোগ করতে পারছে না; DDownloader পরে আবার চেষ্টা করবে
 #. text in errors.rs
 #. a debrid service's error: it isn't answering
 #, machine
@@ -8839,7 +8839,7 @@
 	{service}: this needs a premium account	{service}: এর জন্য একটি প্রিমিয়াম অ্যাকাউন্ট প্রয়োজন
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; DDM will try again	{service}: আপনার অ্যাকাউন্টের মাধ্যমে একবারে অনেক ডাউনলোড হচ্ছে; DDM আবার চেষ্টা করবে
+	{service}: too many downloads at once through your account; DDownloader will try again	{service}: আপনার অ্যাকাউন্টের মাধ্যমে একবারে অনেক ডাউনলোড হচ্ছে; DDownloader আবার চেষ্টা করবে
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -8854,7 +8854,7 @@
 #, machine
 	{site} didn't answer	{site} সাড়া দেয়নি
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
-#. Find subtitles: a subtitle site ({site}) asked DDM to wait (too many requests)
+#. Find subtitles: a subtitle site ({site}) asked DDownloader to wait (too many requests)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	{site} is busy	{site} ব্যস্ত
@@ -8910,7 +8910,7 @@
 #, machine
 	{title}: already in the list	{title}: ইতিমধ্যেই তালিকায় আছে
 #. message or event log entry in the main window
-#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDM never writes into them unasked)
+#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (DDownloader never writes into them unasked)
 #, machine
 	{title}: not added: files of its names are already in {folder}	{title}: যোগ করা হয়নি: এর নামের ফাইলগুলি ইতিমধ্যেই {folder}-এ আছে
 #. message or event log entry in the main window
@@ -9033,7 +9033,7 @@ extension	Audio only {type}	শুধু অডিও {type}
 #, machine
 extension	Audio only, original {type}	শুধু অডিও, আসল {type}
 #. text in the browser extension
-#. the name this browser gets in the other DDM's list of paired devices
+#. the name this browser gets in the other DDownloader's list of paired devices
 #, machine
 extension	Browser extension	ব্রাউজার এক্সটেনশন
 #. text in the browser extension
@@ -9066,7 +9066,7 @@ extension	Close	বন্ধ করুন
 #, machine
 extension	Could not look it up	খোঁজা যায়নি
 #. text in the browser extension
-#. pairing failed: the other DDM didn't answer
+#. pairing failed: the other DDownloader didn't answer
 #, machine
 extension	Couldn't reach it. Open its address in this browser, continue past the security warning, then try again.	পৌঁছানো যায়নি। এর ঠিকানা এই ব্রাউজারে খুলুন, নিরাপত্তা সতর্কবার্তা পেরিয়ে এগিয়ে যান, তারপর আবার চেষ্টা করুন।
 #. text in the browser extension
@@ -9112,7 +9112,7 @@ extension	DDownloader runs on Windows, Mac and Linux computers. Install it on on
 #. text in the browser extension
 #. in the menu of the download button over a video: the app is still getting the tools it reads videos with (it gets them by itself); short, no tool names
 #, machine
-extension	DDM is getting ready for videos. Try again in a moment.	DDM ভিডিওর জন্য প্রস্তুত হচ্ছে। একটু পরে আবার চেষ্টা করুন।
+extension	DDownloader is getting ready for videos. Try again in a moment.	DDownloader ভিডিওর জন্য প্রস্তুত হচ্ছে। একটু পরে আবার চেষ্টা করুন।
 #. text in the browser extension
 #. item in the right-click menu of the extension's toolbar button: leave this site's downloads to the browser from now on
 #, machine
@@ -9120,7 +9120,7 @@ extension	Don't take downloads from this site	এই সাইট থেকে �
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the pictures of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all images with DDM	DDM দিয়ে সমস্ত ছবি ডাউনলোড করুন
+extension	Download all images with DDownloader	DDownloader দিয়ে সমস্ত ছবি ডাউনলোড করুন
 #. text in the browser extension
 #. a button in the extension's toolbar panel: sends every link in the current tab to DDownloader's link grabber
 #, machine
@@ -9128,11 +9128,11 @@ extension	Download all links from this page	এই পৃষ্ঠার সব 
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the links of the whole page; keep the name DDownloader as it is
 #, machine
-extension	Download all links with DDM	DDM দিয়ে সমস্ত লিঙ্ক ডাউনলোড করুন
+extension	Download all links with DDownloader	DDownloader দিয়ে সমস্ত লিঙ্ক ডাউনলোড করুন
 #. text in the browser extension
 #. command in the browser's right-click menu on a page: download the video and sound files of the whole page (they open in the app's list to tick); keep the name DDownloader as it is
 #, machine
-extension	Download all videos and audio with DDM	DDM দিয়ে সমস্ত ভিডিও ও অডিও ডাউনলোড করুন
+extension	Download all videos and audio with DDownloader	DDownloader দিয়ে সমস্ত ভিডিও ও অডিও ডাউনলোড করুন
 #. text in the browser extension
 #. the label of the download button shown on a music site's, a podcast's or a radio's player bar (a sound playing with no video to point at); keep it short, like 'Download video'
 #, machine
@@ -9144,7 +9144,7 @@ extension	Download DDownloader	DDownloader ডাউনলোড করুন
 #. text in the browser extension
 #. command in the browser's right-click menu on selected text: download the links in the selection; keep the name DDownloader as it is
 #, machine
-extension	Download selected links with DDM	DDM দিয়ে নির্বাচিত লিঙ্কগুলি ডাউনলোড করুন
+extension	Download selected links with DDownloader	DDownloader দিয়ে নির্বাচিত লিঙ্কগুলি ডাউনলোড করুন
 #. text in the browser extension
 #. label of a switch on the extension's options page, under More: the app downloads through the same proxy as this browser (one a VPN or proxy extension set)
 #, machine
@@ -9160,7 +9160,7 @@ extension	Download video from this page	এই পৃষ্ঠার ভিড�
 #. text in the browser extension
 #. command in the browser's right-click menu on a link, picture, video or sound; keep the name DDownloader as it is
 #, machine
-extension	Download with DDM	DDM দিয়ে ডাউনলোড করুন
+extension	Download with DDownloader	DDownloader দিয়ে ডাউনলোড করুন
 #. text in the browser extension
 #. the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the browser doesn't run the extension in private (incognito) windows
 #, machine
@@ -9174,7 +9174,7 @@ extension	Downloads go to another DDownloader	ডাউনলোড অন্য
 #, machine
 extension	Downloads go to the DDownloader at {address}.	ডাউনলোডগুলি {address}-এ থাকা DDownloader-এ যায়।
 #. text in the browser extension
-#. the toolbar button's status while downloads go to another DDM
+#. the toolbar button's status while downloads go to another DDownloader
 #, machine
 extension	Downloads go to {address}	ডাউনলোডগুলি {address}-এ যায়
 #. text in the browser extension
@@ -9324,9 +9324,9 @@ extension	Open DDownloader's Options	DDownloader-এর সেটিংস খ�
 #. text in the browser extension
 #. last command of the menu of qualities under the download button over a video: opens the app's Download video window for this video instead; keep the name DDownloader as it is
 #, machine
-extension	Open in DDM…	DDM-এ খুলুন…
+extension	Open in DDownloader…	DDownloader-এ খুলুন…
 #. text in the browser extension
-#. button: open the other DDM's address in a tab (to accept its certificate once)
+#. button: open the other DDownloader's address in a tab (to accept its certificate once)
 #, machine
 extension	Open it	এটি খুলুন
 #. text in the browser extension
@@ -9358,11 +9358,11 @@ extension	Open the video's own page and try there	ভিডিওটির ন�
 #, machine
 extension	Original {type}	মূল {type}
 #. text in the browser extension
-#. button: pair this browser with the other DDM using the code
+#. button: pair this browser with the other DDownloader using the code
 #, machine
 extension	Pair	পেয়ার করুন
 #. text in the browser extension
-#. placeholder of the box for the 8-digit code the other DDM shows
+#. placeholder of the box for the 8-digit code the other DDownloader shows
 #, machine
 extension	Pairing code	পেয়ারিং কোড
 #. text in the browser extension
@@ -9418,23 +9418,23 @@ extension	Sends the files, links and videos you download in your browser to the 
 #. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name DDownloader as it is
 #, machine
-extension	Sent to DDM	DDM-এ পাঠানো হয়েছে
+extension	Sent to DDownloader	DDownloader-এ পাঠানো হয়েছে
 #. text in the browser extension
 #. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser started the app's small helper, but it stopped at once (usually security software); keep the name DDownloader as it is
 #, machine
 extension	Something is blocking DDownloader	কিছু একটি DDownloader-কে আটকে দিচ্ছে
 #. text in the browser extension
-#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDM as it is
+#. read out by screen readers in the menu of qualities under the download button over a video, after the user picked a quality while the app is still looking the video up: the download starts by itself once the app has finished; keep the short name DDownloader as it is
 #, machine
-extension	Starting as soon as DDM is ready…	DDM প্রস্তুত হওয়ামাত্র শুরু হচ্ছে…
+extension	Starting as soon as DDownloader is ready…	DDownloader প্রস্তুত হওয়ামাত্র শুরু হচ্ছে…
 #. text in the browser extension
 #. a button in the extension's toolbar panel: opens the extension's status page
 #, machine
 extension	Status and help	অবস্থা ও সহায়তা
 #. text in the browser extension
-#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDM as it is (the short name of DDownloader)
+#. link at the bottom of the extension's status and options pages, beside Help: opens the maintainer's page for donations (GitHub Sponsors) in a new tab; keep DDownloader as it is (the short name of DDownloader)
 #, machine
-extension	Support DDM	DDM-কে সমর্থন করুন
+extension	Support DDownloader	DDownloader-কে সমর্থন করুন
 #. text in the browser extension
 #. in the menu of qualities under the download button over a video: the user picked a quality from the list the page gave, and the app's own look-up of the video doesn't offer it, so nothing was downloaded; the app's list is shown under it
 #, machine
@@ -9464,7 +9464,7 @@ extension	The last download couldn't go to DDownloader	শেষ ডাউনল
 #, machine
 extension	The site sent too much sign-in data. Sign out of the site and back in, then try again.	সাইটটি অনেক বেশি সাইন-ইন ডেটা পাঠিয়েছে। সাইট থেকে সাইন আউট করে আবার সাইন ইন করুন, তারপর আবার চেষ্টা করুন।
 #. text in the browser extension
-#. pairing failed: the other DDM shows no pairing code; Pair a device is its button
+#. pairing failed: the other DDownloader shows no pairing code; Pair a device is its button
 #, machine
 extension	There's no code to enter yet: click Pair a device there first.	এখনো দেওয়ার মতো কোনো কোড নেই: আগে সেখানে ডিভাইস পেয়ার করুন-এ ক্লিক করুন।
 #. text in the browser extension
@@ -9544,7 +9544,7 @@ extension	Wait a moment, then try again.	এক মুহূর্ত অপে�
 #, machine
 extension	When it's off, downloads stay in the browser. The extension's button has the same switch.	বন্ধ থাকলে ডাউনলোডগুলি ব্রাউজারেই থাকে। এক্সটেনশনের বোতামেও একই সুইচ আছে।
 #. text in the browser extension
-#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDM…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
+#. a command of the menu of qualities under the download button over a YouTube video played from a playlist, above Open in DDownloader…: opens the app's Download video window for the whole playlist (its videos chosen there, saved into one folder); short
 #, machine
 extension	Whole playlist…	পুরো প্লেলিস্ট…
 #. text in the browser extension
@@ -9671,7 +9671,7 @@ key	Up / Down	Up / Down
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About DDM	DDM স&ম্পর্কে
+menu	&About DDownloader	DDownloader স&ম্পর্কে
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9745,7 +9745,7 @@ menu	&Exit	প্র&স্থান
 #, machine
 menu	&Import	&ইম্পোর্ট করুন
 #. menu command in the main window
-#. View menu: submenu choosing how large DDM draws its windows and text (100 % to 200 %), as a browser's zoom
+#. View menu: submenu choosing how large DDownloader draws its windows and text (100 % to 200 %), as a browser's zoom
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	&Interface size	ইন্টারফেসের &আকার
@@ -9917,9 +9917,9 @@ menu	Adwaita	Adwaita
 #, machine
 menu	Aero	Aero
 #. menu command in the main window
-#. View → Draw with: a greyed note under the choices; the choice takes effect when DDM is started again
+#. View → Draw with: a greyed note under the choices; the choice takes effect when DDownloader is started again
 #, machine
-menu	Applies the next time DDM starts	পরবর্তীবার DDM চালু হলে প্রযোজ্য হবে
+menu	Applies the next time DDownloader starts	পরবর্তীবার DDownloader চালু হলে প্রযোজ্য হবে
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 #, machine
@@ -10012,7 +10012,7 @@ menu	Check for &updates...	আপডেটগুলির জন্য পরী
 #, machine
 menu	Choose c&olumns...	কলাম &বেছে নিন...
 #. menu command in the main window
-#. View → Theme: DDM's own look, the default (the classic download manager's layout, Windows 11's controls)
+#. View → Theme: DDownloader's own look, the default (the classic download manager's layout, Windows 11's controls)
 #, machine
 menu	Classic	ক্লাসিক
 #. menu command in the main window
@@ -10045,12 +10045,12 @@ menu	Cu&t	কা&টুন
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	DDM &Home Page	DDM &হোম পেজ
+menu	DDownloader &Home Page	DDownloader &হোম পেজ
 #. menu command in the main window
 #. View menu: submenu with the notification-area (tray) icon's settings
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	DDM &tray icon	DDM &ট্রে আইকন
+menu	DDownloader &tray icon	DDownloader &ট্রে আইকন
 #. menu command in the main window; menu command in the Site grabber window (Tasks → Run site grabber)
 #. verb: deletes the category
 #. verb: deletes the queue
@@ -10085,7 +10085,7 @@ menu	Download in order	ক্রমানুসারে ডাউনলোড �
 #, machine
 menu	Download with the browser	ব্রাউজার দিয়ে ডাউনলোড করুন
 #. menu command in the main window
-#. View menu: submenu choosing what draws DDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
+#. View menu: submenu choosing what draws DDownloader's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
 #, machine
 menu	Draw with	আঁকার মাধ্যম
 #. menu command in the main window
@@ -10181,15 +10181,15 @@ menu	Hide drop target	ড্রপ টার্গেট লুকান
 #, machine
 menu	High contrast	উচ্চ বৈসাদৃশ্য
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDM's log
+#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in DDownloader's log
 #, machine
 menu	It couldn't start: the log says why	এটি শুরু হতে পারেনি: লগে কারণটি উল্লেখ আছে
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDM started again with OpenGL
+#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so DDownloader started again with OpenGL
 #, machine
 menu	Its first frame didn't show within 10 seconds	এর প্রথম ফ্রেম 10 সেকেন্ডের মধ্যে দেখা যায়নি
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: DDM crashed or was closed while starting with it
+#. View → Draw with: a greyed note under "… didn't start here"; why: DDownloader crashed or was closed while starting with it
 #, machine
 menu	Its last start ended before its first frame	এর সর্বশেষ চালু হওয়ার সময় প্রথম ফ্রেম দেখানোর আগেই শেষ হয়েছে
 #. menu command in the main window
@@ -10197,7 +10197,7 @@ menu	Its last start ended before its first frame	এর সর্বশেষ �
 #, machine
 menu	Keep it	রেখে দিন
 #. menu command in the main window
-#. Downloads → Speed Limiter, a check item: DDM yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
+#. Downloads → Speed Limiter, a check item: DDownloader yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
 #, machine
 menu	Leave room for other apps	অন্য অ্যাপের জন্য জায়গা ছেড়ে দিন
 #. menu command in the main window
@@ -10290,7 +10290,7 @@ menu	OpenGL	OpenGL
 #, machine
 menu	Other folder...	অন্য ফোল্ডার...
 #. menu command in the main window
-#. Send to: the phones paired with DDM (Options → Remote), whose page offers the file to save
+#. Send to: the phones paired with DDownloader (Options → Remote), whose page offers the file to save
 #, machine
 menu	Phone	ফোন
 #. menu command in the main window
@@ -10400,13 +10400,13 @@ menu	Send to	পাঠান
 menu	Show &drop target	ড্রপ টার্গেট দেখান(&d)
 #. menu command in the main window
 #, machine
-menu	Show DDM	DDM দেখান
+menu	Show DDownloader	DDownloader দেখান
 #. menu command in the main window
 #. right-click menu of a download: opens its progress window (or brings it back from the notification area)
 #, machine
 menu	Show progress	অগ্রগতি দেখান
 #. menu command in the main window
-#. View → Tray icon: a check item; every running download's progress as one bar on DDM's taskbar button (Windows)
+#. View → Tray icon: a check item; every running download's progress as one bar on DDownloader's taskbar button (Windows)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Show progress on the &taskbar button	&টাস্কবার বোতামে অগ্রগতি দেখান
@@ -10444,10 +10444,10 @@ menu	Stop converting and sending	রূপান্তর ও পাঠানো
 #, machine
 menu	Stop Download	ডাউনলোড থামান
 #. menu command in the main window
-#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDM as it is
+#. Help menu: opens DDownloader's donation page (GitHub Sponsors) in the browser; keep the short name DDownloader as it is
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Su&pport DDM	DDM-কে &সমর্থন করুন
+menu	Su&pport DDownloader	DDownloader-কে &সমর্থন করুন
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10462,7 +10462,7 @@ menu	The &theme's own icons	থিমের &নিজস্ব আইকন
 #, machine
 menu	The graphics card was lost twice in 10 minutes	10 মিনিটের মধ্যে গ্রাফিক্স কার্ড দুবার কাজ করা বন্ধ করে দিয়েছে
 #. menu command in the main window
-#. View menu: submenu choosing DDM's look (colours, sizes, icons): Classic, Native…
+#. View menu: submenu choosing DDownloader's look (colours, sizes, icons): Classic, Native…
 #, machine
 menu	Theme	থিম
 #. menu command in the main window
@@ -10606,6 +10606,6 @@ update step	Download	ডাউনলোড
 #, machine
 update step	Install	ইনস্টল
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. a step of an update, shown in a row with the others: DDM closes and the new version starts
+#. a step of an update, shown in a row with the others: DDownloader closes and the new version starts
 #, machine
 update step	Restart	পুনরায় চালু

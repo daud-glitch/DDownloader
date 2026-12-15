@@ -248,7 +248,7 @@ pub(super) struct Shared {
     /// sent none ([`run_resume`]) can't be continued.
     pub(super) partial_seen: std::sync::atomic::AtomicBool,
     /// The connection caps this download learns when its options share no table
-    /// (`Options::host_limits` None: the command line, DDM's own fetches): a server's refusals
+    /// (`Options::host_limits` None: the command line, DDownloader's own fetches): a server's refusals
     /// still retire the connections it won't take, instead of each retrying them.
     pub(super) own_limits: crate::hosts::HostLimits,
     /// Nanoseconds the connections spent waiting for their writes to the disk, all together
@@ -320,7 +320,7 @@ impl Shared {
     }
 }
 
-/// Download `url` to `path` and wait for it: DDM's own downloads that aren't in the list (its
+/// Download `url` to `path` and wait for it: DDownloader's own downloads that aren't in the list (its
 /// helpers, its updates, a crash report's symbols) use the engine like every download. An
 /// earlier attempt cut off at `path` resumes; `progress(done, total)` while it runs. Dropped
 /// before it ends (Update now cancelled, its window closed), the download stops with its resume

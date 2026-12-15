@@ -1,5 +1,5 @@
-//! Helpers... (Download video from a page or a gallery → Helpers...): where DDM takes yt-dlp,
-//! ffmpeg and gallery-dl from, its own copy or a program of the person's (#51). DDM's own copies
+//! Helpers... (Download video from a page or a gallery → Helpers...): where DDownloader takes yt-dlp,
+//! ffmpeg and gallery-dl from, its own copy or a program of the person's (#51). DDownloader's own copies
 //! come by themselves, never asked for (autohelpers.rs).
 
 use std::sync::Arc;
@@ -10,12 +10,12 @@ use egui::{Pos2, Ui};
 use crate::dialogs::{Outcome, window};
 use crate::winui::{self, ButtonKind, r};
 
-// ---- Video helpers: DDM's own copies or the person's (#51) ------------------------------------
+// ---- Video helpers: DDownloader's own copies or the person's (#51) ------------------------------------
 
 use mdm_tools::chosen::Helper;
 
 /// Helpers (Download video from a page or a gallery → Helpers...): for yt-dlp, ffmpeg and
-/// gallery-dl (#58), where DDM takes it from (its own copy, or a program of the person's), and the
+/// gallery-dl (#58), where DDownloader takes it from (its own copy, or a program of the person's), and the
 /// way to choose another: one copy of each for every program that uses them (#51).
 pub struct Programs {
     dir: Option<std::path::PathBuf>,
@@ -23,7 +23,7 @@ pub struct Programs {
     found: [Option<mdm_tools::Installed>; 3],
     /// A chosen program being checked (`--version`), and what it answered.
     checking: Option<(Helper, Answer)>,
-    /// DDM's own yt-dlp or gallery-dl being downloaded in place of the system's (#452, #571),
+    /// DDownloader's own yt-dlp or gallery-dl being downloaded in place of the system's (#452, #571),
     /// and how that went.
     installing: Option<(Helper, Answer)>,
     error: Option<String>,
@@ -58,7 +58,7 @@ impl Programs {
         ];
     }
 
-    /// DDM's own yt-dlp or gallery-dl in place of the system's (#452, #571): downloaded and
+    /// DDownloader's own yt-dlp or gallery-dl in place of the system's (#452, #571): downloaded and
     /// checked as usual, from then on the one used (`mdm_tools::installed`,
     /// `mdm_tools::gallery::installed`). It goes on if the window is closed.
     fn install_own(
@@ -123,7 +123,7 @@ impl Programs {
         window(
             ctx,
             "video-helpers",
-            // i18n: window title: where DDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
+            // i18n: window title: where DDownloader takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
             "Helpers",
             [500.0, 292.0],
             false,
@@ -156,8 +156,8 @@ impl Programs {
                 .filter(|c| h == Helper::GalleryDl && mdm_tools::gallery::too_old(&c.version));
             let checking = self.checking.as_ref().is_some_and(|(c, _)| *c == h);
             let downloading = self.installing.as_ref().is_some_and(|(i, _)| *i == h);
-            // The system's yt-dlp or gallery-dl may be old: DDM's own copy can replace it (#452,
-            // #571), where DDM has one for this system (gallery-dl: none on macOS).
+            // The system's yt-dlp or gallery-dl may be old: DDownloader's own copy can replace it (#452,
+            // #571), where DDownloader has one for this system (gallery-dl: none on macOS).
             let replaceable = match h {
                 Helper::YtDlp => true,
                 Helper::GalleryDl => mdm_tools::gallery::asset().is_some(),
@@ -166,17 +166,17 @@ impl Programs {
             let system = replaceable && found.is_some_and(mdm_tools::Installed::is_system);
             let status = match (too_old, found) {
                 _ if downloading => {
-                    // i18n: Video helpers: DDM's own yt-dlp is being downloaded
-                    crate::i18n::t("Downloading DDM's own copy...").to_owned()
+                    // i18n: Video helpers: DDownloader's own yt-dlp is being downloaded
+                    crate::i18n::t("Downloading DDownloader's own copy...").to_owned()
                 }
                 _ if checking => {
                     // i18n: Video helpers: a program just chosen is being checked
                     crate::i18n::t("Checking the program...").to_owned()
                 }
                 (Some(old), _) => crate::i18n::fmt(
-                    // i18n: Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDM can use
+                    // i18n: Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest DDownloader can use
                     crate::i18n::t(
-                        "Your own program ({version}) is too old: DDM needs {oldest} or newer",
+                        "Your own program ({version}) is too old: DDownloader needs {oldest} or newer",
                     ),
                     &[
                         ("version", &old.version),
@@ -197,7 +197,7 @@ impl Programs {
                     &[("path", &crate::i18n::ltr(&i.exe.display().to_string()))],
                 ),
                 (None, Some(i)) => crate::i18n::fmt(
-                    // i18n: Video helpers: {version} = the version of DDM's own copy
+                    // i18n: Video helpers: {version} = the version of DDownloader's own copy
                     crate::i18n::t("DDownloader's own copy, version {version}"),
                     &[("version", &i.version)],
                 ),
@@ -220,7 +220,7 @@ impl Programs {
                 &p,
                 &[
                     ("Use another program...", 14.0, 180.0),
-                    ("Use DDM's own copy", 202.0, 180.0),
+                    ("Use DDownloader's own copy", 202.0, 180.0),
                 ],
                 8.0,
                 486.0,
@@ -253,8 +253,8 @@ impl Programs {
             if winui::button(
                 ui,
                 r(o, own_at.0, y - o.y + 46.0, own_at.1, 21.0),
-                // i18n: Video helpers: button: go back to the copy DDM downloads and checks itself
-                "Use DDM's own copy",
+                // i18n: Video helpers: button: go back to the copy DDownloader downloads and checks itself
+                "Use DDownloader's own copy",
                 if (mine || system) && !busy {
                     ButtonKind::Normal
                 } else {

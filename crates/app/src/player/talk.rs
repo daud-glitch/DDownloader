@@ -1,9 +1,9 @@
 //! The conversation with a running player over its JSON IPC: the file it moves to, the wait
-//! for first pieces and stalls said with how far they are, its subtitles, K, and DDM's orders.
+//! for first pieces and stalls said with how far they are, its subtitles, K, and DDownloader's orders.
 
 use super::*;
 
-/// What DDM heard from a player.
+/// What DDownloader heard from a player.
 #[derive(Default)]
 pub(super) struct Heard {
     /// The entry playing (an index into the plan's entries).
@@ -18,7 +18,7 @@ pub(super) struct Heard {
     pub(super) measured: Measured,
 }
 
-/// The ids of what DDM observes.
+/// The ids of what DDownloader observes.
 const PLAYLIST_POS: u64 = 1;
 const VOLUME: u64 = 2;
 const DURATION: u64 = 3;
@@ -229,7 +229,7 @@ impl Talk<'_> {
 
     /// Hear the player until it closes: the file it moves to (its torrent's pieces first, the wait
     /// for its first pieces shown with how far it is), where it is, its stalls (a longer wait after
-    /// each), the volume, K; and tell it DDM's orders.
+    /// each), the volume, K; and tell it DDownloader's orders.
     pub(super) async fn converse(
         &mut self,
         conn: Box<dyn ipc::Conn>,
@@ -417,7 +417,7 @@ impl Talk<'_> {
                 }
                 ipc::Msg::Property(POSITION, Value::Number(n)) => {
                     self.heard.pos = n.as_f64();
-                    // It plays: its video is loaded (its own events may have come before DDM
+                    // It plays: its video is loaded (its own events may have come before DDownloader
                     // was listening).
                     if self.heard.measured.first_frame.is_none() && self.heard.pos > Some(0.0) {
                         self.heard.measured.first_frame = Some(self.started.elapsed());

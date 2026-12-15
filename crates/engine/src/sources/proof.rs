@@ -12,7 +12,7 @@
 //!   other server sent (`spot_windows`); any difference leaves that server out and its parts
 //!   come again from the main server.
 //!
-//! A source that only serves bytes (another computer's DDM, a list nobody vouches for) says it
+//! A source that only serves bytes (another computer's DDownloader, a list nobody vouches for) says it
 //! needs a hash (`Candidate::needs_hash`): it is used only by hash.
 
 use rand::Rng;

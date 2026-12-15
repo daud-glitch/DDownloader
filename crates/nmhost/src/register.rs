@@ -265,7 +265,7 @@ pub(super) fn register(all_users: bool) -> Result<(), String> {
     // A browser that reads the package's manifest for everyone, naming this program, needs none
     // in the home folder: one written there before is taken away, so uninstalling the package
     // leaves nothing behind (#266). The browser reads a user's manifest first, so one naming
-    // another program (an earlier DDM, an AppImage's copy) would win over the package's: the DDM
+    // another program (an earlier DDownloader, an AppImage's copy) would win over the package's: the DDownloader
     // registered last is the one the browsers start, as when each wrote its own.
     let mut covered = 0;
     if !all_users {

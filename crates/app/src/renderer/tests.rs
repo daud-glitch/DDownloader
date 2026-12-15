@@ -166,8 +166,8 @@ fn adapters_in_the_systems_order() {
     assert_eq!(choose(&[(VirtualGpu, true)], Adapters::Any, true), Some(0));
 }
 
-/// The first frame's clock counts the API's time only: DDM's own work (making the app, its
-/// passes) is left out, so a slow start of DDM's isn't taken for Direct3D failing (#280: 10.7
+/// The first frame's clock counts the API's time only: DDownloader's own work (making the app, its
+/// passes) is left out, so a slow start of DDownloader's isn't taken for Direct3D failing (#280: 10.7
 /// s from OpenGL's context to the first frame on the reporter's computer, at the 10 s limit).
 #[test]
 fn the_first_frame_clock_leaves_out_mdms_own_work() {
@@ -181,7 +181,7 @@ fn the_first_frame_clock_leaves_out_mdms_own_work() {
     c.pause(t0 + s(2));
     assert_eq!(c.counted(t0 + s(14)), s(2));
     c.resume(t0 + s(14));
-    // Its first pass, 3 s of DDM's, then 1 s of painting and presenting.
+    // Its first pass, 3 s of DDownloader's, then 1 s of painting and presenting.
     c.pause(t0 + s(14));
     c.resume(t0 + s(17));
     assert_eq!(c.counted(t0 + s(18)), s(3));

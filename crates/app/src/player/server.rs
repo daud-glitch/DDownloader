@@ -1,8 +1,8 @@
-//! DDM's loopback server for a torrent still downloading: any file of it (its videos, sounds and
+//! DDownloader's loopback server for a torrent still downloading: any file of it (its videos, sounds and
 //! subtitles), with HTTP ranges, read from librqbit as its pieces arrive (`Torrents::stream`:
 //! seeking moves the pieces it asks for first). Only on 127.0.0.1, at a free port, behind a random
 //! token: anything else is "not found". One server per player; it stops with the player, or with
-//! DDM.
+//! DDownloader.
 
 use std::collections::HashMap;
 use std::io::SeekFrom;
@@ -721,7 +721,7 @@ mod tests {
             .unwrap();
         let page = Page {
             title: "<Movie>".into(),
-            line: "DDM & you".into(),
+            line: "DDownloader & you".into(),
             index: 0,
             name: "Movie one.mp4".into(),
         };
@@ -741,6 +741,6 @@ mod tests {
         let body = String::from_utf8(body).unwrap();
         assert!(body.contains("<video controls autoplay"), "{body}");
         assert!(body.contains("/0/Movie%20one.mp4'"), "{body}");
-        assert!(body.contains("&lt;Movie&gt;") && body.contains("DDM &amp; you"));
+        assert!(body.contains("&lt;Movie&gt;") && body.contains("DDownloader &amp; you"));
     }
 }

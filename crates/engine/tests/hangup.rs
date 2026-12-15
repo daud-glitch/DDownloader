@@ -1,6 +1,6 @@
 //! A server that hangs up on a browser's User-Agent without answering (as Hetzner's speed
 //! servers do to one on a connection that isn't a browser's): the download asks once more by
-//! DDM's own name, and goes on with it.
+//! DDownloader's own name, and goes on with it.
 
 use std::sync::{Arc, Mutex};
 
@@ -77,7 +77,7 @@ async fn a_server_that_hangs_up_on_a_browser_is_asked_by_ddms_own_name() {
     )
     .wait()
     .await
-    .expect("asked by DDM's own name, the server answers");
+    .expect("asked by DDownloader's own name, the server answers");
     assert_eq!(std::fs::read(&out.path).unwrap(), BODY);
     let agents = agents.lock().unwrap().clone();
     assert!(agents[0].starts_with("Mozilla/5.0 (Windows"), "{agents:?}");
@@ -85,7 +85,7 @@ async fn a_server_that_hangs_up_on_a_browser_is_asked_by_ddms_own_name() {
         agents[1..]
             .iter()
             .all(|a| a == mdm_engine::agent::OWN_USER_AGENT),
-        "after the hang-up, only DDM's own name: {agents:?}"
+        "after the hang-up, only DDownloader's own name: {agents:?}"
     );
     // Hung up on once, then asked again at once, not after the retries a broken network gets.
     assert_eq!(agents.len(), 2, "{agents:?}");

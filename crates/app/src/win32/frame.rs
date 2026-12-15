@@ -1,5 +1,5 @@
 //! The dialogs' frames: IDM's dialog frame, the thin frame of a window without a caption, the frame
-//! DDM draws itself with its caption buttons (their hit tests, the maximize button's state), and
+//! DDownloader draws itself with its caption buttons (their hit tests, the maximize button's state), and
 //! the main window minimized into the tray.
 
 use super::*;
@@ -568,7 +568,7 @@ pub(super) unsafe extern "system" fn main_minimize_proc(
 }
 
 /// Keep the main window's minimize command in step with "Minimize to the notification area"
-/// (`enabled`: the option is on and a tray shows DDM's icon). Call every frame (cheap once the
+/// (`enabled`: the option is on and a tray shows DDownloader's icon). Call every frame (cheap once the
 /// window is found). True once after the command came: hide the window now.
 pub fn main_minimize_to_tray(ctx: &egui::Context, enabled: bool) -> bool {
     MAIN_MINIMIZE.with(|m| {

@@ -70,7 +70,7 @@ fn rules_say_everything_the_extension_needs() {
     assert!(r.ok && r.capture == Some(true) && r.opened == Some(true));
     assert_eq!(r.version, Some(env!("CARGO_PKG_VERSION")));
     // The store's page once its listing is public, and only then: the copy loaded from
-    // DDM's folder offers it (an answer without it shows nothing).
+    // DDownloader's folder offers it (an answer without it shows nothing).
     assert_eq!(r.store, mdm_ipc::extension::store_page());
     assert_eq!(
         r.store.is_some(),
@@ -399,7 +399,7 @@ fn a_download_handed_back_is_declined() {
             HANDED_BACK_REASON,
             false
         ),
-        "browser integration: Mozilla Firefox keeps a.zip from x.test: handed back by DDM \
+        "browser integration: Mozilla Firefox keeps a.zip from x.test: handed back by DDownloader \
              after the site's bot check (Download with the browser)"
     );
 }
@@ -447,7 +447,7 @@ fn the_browsers_proxy_goes_with_the_download() {
 
 /// An extension up to 0.6.5 asking for the app's downloads (its Downloads and links window,
 /// gone): refused as a message the host doesn't know, with nothing asked of the app or
-/// handed to it, and no `why` that would say the browser can't reach DDM.
+/// handed to it, and no `why` that would say the browser can't reach DDownloader.
 #[test]
 fn the_old_windows_questions_are_refused() {
     let rules = mdm_ipc::capture::CaptureRules::default();

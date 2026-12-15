@@ -3,12 +3,12 @@
 //! (Codeberg), its `SHA256SUMS` checked against its author's OpenPGP key (pinned in
 //! `keys/gallery-dl.asc`), the program against that list, kept in `tools/gallery-dl/<version>/`
 //! with the previous version, never older; or the person's own copy (`chosen`). It runs in the
-//! same job as yt-dlp does (`proc::spawn`), so Stop and DDM's end take it and all it started.
+//! same job as yt-dlp does (`proc::spawn`), so Stop and DDownloader's end take it and all it started.
 //!
-//! A download is a folder, its files named by gallery-dl. Their bytes come down through DDM's
+//! A download is a folder, its files named by gallery-dl. Their bytes come down through DDownloader's
 //! engine (#769), as a video's streams do ([`crate::streams`]): gallery-dl lists the files
 //! without downloading them (`--no-download`, each one's address, the name it gives it in the
-//! gallery's folder and the HTTP headers it wants, printed by `--print`, [`LISTED`]), and DDM's
+//! gallery's folder and the HTTP headers it wants, printed by `--print`, [`LISTED`]), and DDownloader's
 //! engine downloads each into that very place, several at once, over the connections Options →
 //! Connection gives a file, under the gallery's speed limit (one for all its files, a change
 //! applying at once) and the one for all downloads, paused and resumed like a file. A file
@@ -18,7 +18,7 @@
 //! What the engine can't download stays gallery-dl's (as a live stream stays yt-dlp's): a video
 //! it hands to yt-dlp (`ytdl:`), a text it writes (`text:`), a file whose type it learns only
 //! from the server, and a file the engine was refused (a site that wants gallery-dl's own
-//! session). gallery-dl then runs as before DDM's engine did the bytes, over the whole gallery:
+//! session). gallery-dl then runs as before DDownloader's engine did the bytes, over the whole gallery:
 //! it skips every file already there and downloads those (one path a line, `# path` for one
 //! already there). A gallery-dl that can't list the files so (one older than `--print`) downloads
 //! them all itself, as before.
@@ -67,7 +67,7 @@ use self::fetch::*;
 use self::run::*;
 use self::shared::*;
 
-/// DDM as sites see it: gallery-dl's own name is refused by some (Wikimedia's servers answer
+/// DDownloader as sites see it: gallery-dl's own name is refused by some (Wikimedia's servers answer
 /// 429 to unnamed tools); this one says who asks and where to read about it.
 pub const USER_AGENT: &str = concat!(
     "DDownloader/",

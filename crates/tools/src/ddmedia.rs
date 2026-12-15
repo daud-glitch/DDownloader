@@ -1,4 +1,4 @@
-//! Dependency-free DDMedia container inspection. No decoding or transcoding.
+//! Dependency-free DDownloaderedia container inspection. No decoding or transcoding.
 use std::io::{self, Read};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

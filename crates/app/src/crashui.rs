@@ -1,6 +1,6 @@
 //! The crash monitor's process (`--crash-monitor`, started by crash.rs) and its report window.
 //!
-//! The monitor waits without a window. When DDM crashes, panics or freezes, mdm-crash writes the
+//! The monitor waits without a window. When DDownloader crashes, panics or freezes, mdm-crash writes the
 //! dump and this window opens: what happened, a box for what the user was doing, the whole report
 //! to read, and Report the problem (copies the report and opens the website's guide, which says
 //! how to send it; nothing is sent by itself). Behind it, the report is made readable: the
@@ -30,7 +30,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
         std::process::id(),
         m.parent
     );
-    // It runs DDM's program: `/exit` and the Windows setup wait for it too (win32.rs).
+    // It runs DDownloader's program: `/exit` and the Windows setup wait for it too (win32.rs).
     #[cfg(windows)]
     if let Some(name) = mdm_ipc::exit_signal_name() {
         crate::win32::hold_exit_signal(&name);
@@ -74,7 +74,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
                 if !clean && notes.session.is_some() {
                     // Kept for a later look, without a window (a shutdown can look the same).
                     let made = report::make(None, Kind::Exit, notes, &m.data, &[]);
-                    tracing::warn!("DDM ended unexpectedly: {}", made.path.display());
+                    tracing::warn!("DDownloader ended unexpectedly: {}", made.path.display());
                 }
                 return Ok(());
             }
@@ -88,7 +88,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
     };
     tracing::warn!("crash monitor: {} report", kind.word());
 
-    // The window speaks DDM's language and follows its theme. The language first: the title
+    // The window speaks DDownloader's language and follows its theme. The language first: the title
     // below is translated before the window exists, and Windows' caption is found by it
     // (`win32::caption_dark` in `update`).
     let settings = crate::store::load().settings;
@@ -300,7 +300,7 @@ fn set(shared: &Mutex<Shared>, ctx: &egui::Context, f: impl FnOnce(&mut Shared))
 
 impl eframe::App for ReportWindow {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
-        // The caption in the window's light or dark, as every DDM window's (Windows would draw
+        // The caption in the window's light or dark, as every DDownloader window's (Windows would draw
         // it in its own app mode).
         if !self.caption_set {
             // As the app logs its windows (crash.rs), for the log and the tests.
@@ -329,7 +329,7 @@ impl eframe::App for ReportWindow {
                 self.recovered = true;
             }
         }
-        // DDM's state is checked now and then (a frozen one may recover or be ended).
+        // DDownloader's state is checked now and then (a frozen one may recover or be ended).
         ui.ctx().request_repaint_after(Duration::from_secs(1));
         egui::CentralPanel::no_frame()
             .frame(egui::Frame::new().fill(winui::BG()))
@@ -346,15 +346,15 @@ impl eframe::App for ReportWindow {
 impl ReportWindow {
     fn heading(&self, alive: bool) -> &'static str {
         match self.job.kind {
-            // i18n: crash report window heading: the window of DDM stopped answering, then answered again
+            // i18n: crash report window heading: the window of DDownloader stopped answering, then answered again
             Kind::Freeze if self.recovered => {
                 crate::i18n::t("DDownloader stopped responding for a while")
             }
-            // i18n: crash report window heading: DDM's window doesn't answer (frozen)
+            // i18n: crash report window heading: DDownloader's window doesn't answer (frozen)
             Kind::Freeze => crate::i18n::t("DDownloader stopped responding"),
-            // i18n: crash report window heading: an internal error, DDM still running
+            // i18n: crash report window heading: an internal error, DDownloader still running
             Kind::Panic if alive => crate::i18n::t("DDownloader hit an internal error"),
-            // i18n: crash report window heading: DDM crashed and is gone
+            // i18n: crash report window heading: DDownloader crashed and is gone
             _ => crate::i18n::t("DDownloader closed unexpectedly"),
         }
     }
@@ -490,14 +490,14 @@ impl ReportWindow {
         let y = 500.0;
         // i18n: crash report window button: copy the report and open the help page that says how to send it
         let send_label = "Report the problem";
-        // A frozen DDM can be ended; a gone one started again.
+        // A frozen DDownloader can be ended; a gone one started again.
         let frozen = self.job.kind == Kind::Freeze && alive && !self.recovered;
         let restart_label = if frozen {
-            // i18n: crash report window button: end the frozen DDM and start it again
-            "End and restart DDM"
+            // i18n: crash report window button: end the frozen DDownloader and start it again
+            "End and restart DDownloader"
         } else {
-            // i18n: crash report window button: start DDM again
-            "Restart DDM"
+            // i18n: crash report window button: start DDownloader again
+            "Restart DDownloader"
         };
         let [send_at, copy_at, folder_at, restart_at, close_at] = winui::button_row(
             &p,

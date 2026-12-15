@@ -1,6 +1,6 @@
 //! A feed asked by HTTP, as lightly as it can be: its ETag and Last-Modified sent back (a feed
 //! that didn't change answers 304, nothing more), at most so many bytes read, each redirect
-//! followed by DDM with a client for that hop's server (the proxy and network adapter apply to
+//! followed by DDownloader with a client for that hop's server (the proxy and network adapter apply to
 //! it), and a feed that moved for good (301, 308) noted so the subscription follows it.
 
 use std::time::Duration;

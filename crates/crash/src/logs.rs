@@ -1,7 +1,7 @@
-//! The log DDM keeps in release builds too: `<data>/logs/ddm.log`, rolled over at a size into
+//! The log DDownloader keeps in release builds too: `<data>/logs/ddm.log`, rolled over at a size into
 //! `ddm.1.log` … `ddm.3.log` (the crash monitor keeps `monitor.log` the same way). Each line is
 //! handed to the log's own thread, which writes it at once; a report takes the last lines of
-//! DDM's ([`flush`] first, so it has them all).
+//! DDownloader's ([`flush`] first, so it has them all).
 //!
 //! The window's thread never writes the file itself (#513): while Windows held every write on
 //! C: for a shadow copy, a line logged there (or one waiting behind another thread's held write)
@@ -172,7 +172,7 @@ impl Write for Rolling {
 static LOG: std::sync::OnceLock<Rolling> = std::sync::OnceLock::new();
 
 /// Wait, up to `within`, until every line logged so far is in the file: before a report reads
-/// the log's end, and as DDM ends (lines still on their way would be lost with the process).
+/// the log's end, and as DDownloader ends (lines still on their way would be lost with the process).
 /// True when they are, or when there is no log.
 pub fn flush(within: Duration) -> bool {
     LOG.get().is_none_or(|log| log.flush_within(within))
@@ -185,10 +185,10 @@ impl<'a> tracing_subscriber::fmt::MakeWriter<'a> for Rolling {
     }
 }
 
-/// Start logging into `<data>/logs`: DDM's own crates at `info`, everything else (egui, winit,
-/// the network stack) at `warn`; `DDM_LOG` (or `MDM_LOG`, its name in DDownloader up to 0.6.5)
-/// overrides it with an `EnvFilter` (e.g. `DDM_LOG=debug`). Returns false when the folder can't
-/// be written (DDM runs on without a log). librqbit's DHT and tracker clients only at `error`:
+/// Start logging into `<data>/logs`: DDownloader's own crates at `info`, everything else (egui, winit,
+/// the network stack) at `warn`; `DDownloader_LOG` (or `MDM_LOG`, its name in DDownloader up to 0.6.5)
+/// overrides it with an `EnvFilter` (e.g. `DDownloader_LOG=debug`). Returns false when the folder can't
+/// be written (DDownloader runs on without a log). librqbit's DHT and tracker clients only at `error`:
 /// their warnings are each public router or tracker that didn't answer (Windows' "connection
 /// forcibly closed" for a tracker that is gone), also while the rest work; mdm_torrent logs
 /// whether the DHT works and how each magnet's lookup went.
@@ -198,7 +198,7 @@ pub fn init(data: &Path, name: &'static str) -> bool {
         return false;
     };
     let _ = LOG.set(writer.clone());
-    let filter = std::env::var("DDM_LOG")
+    let filter = std::env::var("DDownloader_LOG")
         .or_else(|_| std::env::var("MDM_LOG"))
         .ok()
         .and_then(|f| EnvFilter::try_new(f).ok())

@@ -1,5 +1,5 @@
 //! Web seeds (BEP 19) end to end: torrents whose `url-list` is the lab server download with no
-//! peer at all, from the web seed alone, which DDM serves to librqbit as a peer of its own
+//! peer at all, from the web seed alone, which DDownloader serves to librqbit as a peer of its own
 //! (`mdm_torrent::webseed`); librqbit checks every piece. A web seed's damaged copy never
 //! finishes the torrent.
 

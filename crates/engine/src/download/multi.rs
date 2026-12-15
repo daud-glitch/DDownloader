@@ -30,10 +30,10 @@ pub(super) struct Searching {
 }
 
 /// Whether the download may take parts from other servers: asked for, a file big enough with a
-/// known size, an ordinary GET over HTTP(S) by DDM's own connection, its link the site's own
+/// known size, an ordinary GET over HTTP(S) by DDownloader's own connection, its link the site's own
 /// (not a service's, not one that slows long answers down).
 pub(super) fn eligible(ctx: &Ctx) -> bool {
-    // Plugged-in finders (another DDM on the home network) whatever `multi_source` says.
+    // Plugged-in finders (another DDownloader on the home network) whatever `multi_source` says.
     (ctx.opts.multi_source || !ctx.opts.finders.is_empty())
         && ctx.size >= MULTI_MIN
         && ctx.ftp.is_none()
@@ -133,7 +133,7 @@ pub(super) fn search(
             }
             discover::Early::Proven(p) => {
                 let c = &p.cand;
-                // Named again later (a DDM's own word, `Finder::later`): already in.
+                // Named again later (a DDownloader's own word, `Finder::later`): already in.
                 if sources
                     .all()
                     .iter()
@@ -183,7 +183,7 @@ pub(super) fn search(
         for note in &report.notes {
             shared.event(note.clone());
         }
-        // Candidates named while it downloads (`Finder::later`: a DDM that starts the same file
+        // Candidates named while it downloads (`Finder::later`: a DDownloader that starts the same file
         // after this one), each proven as the search's were.
         let facts = FileFacts {
             hash: ask.facts.hash.clone().or_else(|| report.hash.clone()),
@@ -420,7 +420,7 @@ pub(super) async fn settle(
 }
 
 /// Without a hash, after the spot checks: when every other server whose bytes are in the file
-/// says what its own copy's hash is (another DDM's SHA-256 of its finished file), and they say
+/// says what its own copy's hash is (another DDownloader's SHA-256 of its finished file), and they say
 /// the same, the file is checked against it: a mismatch means one of them sent bytes its own copy
 /// doesn't have, and everything they sent comes again from the main server, whose file stands.
 async fn vouched_check(

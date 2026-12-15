@@ -48,7 +48,7 @@ pub use self::worker::{Job, Update, progress, queued};
 
 pub(crate) use self::vt::{JOIN as VT_JOIN, key_ok as vt_key_ok, page as vt_page};
 
-/// What DDM learned about a finished download's file (saved with the list, `Item::safety`).
+/// What DDownloader learned about a finished download's file (saved with the list, `Item::safety`).
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Facts {
     /// Its SHA-256, lowercase hex.
@@ -57,7 +57,7 @@ pub struct Facts {
     /// The file the hash is of (a hash under way: the file it began on).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stamp: Option<Stamp>,
-    /// A hash cut short (DDM closed): where it was.
+    /// A hash cut short (DDownloader closed): where it was.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub partial: Option<Midstate>,
     /// What its bytes say it is.
@@ -155,7 +155,7 @@ pub fn vt_status() -> VtStatus {
     vt::status()
 }
 
-/// Downloads whose hash File Properties asks for (finished before DDM hashed every file).
+/// Downloads whose hash File Properties asks for (finished before DDownloader hashed every file).
 static WANTED: std::sync::Mutex<Vec<u64>> = std::sync::Mutex::new(Vec::new());
 
 /// File Properties of a finished download without a hash: hash it now.

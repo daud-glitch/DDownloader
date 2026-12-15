@@ -318,7 +318,7 @@ fn a_manifest_for_everyone_covers_its_browsers() {
 }
 
 /// #685: Helium alone, on Linux, reads the package's manifest for everyone in Chromium's
-/// folder (or Chrome's): no file of DDM's left in its own folder in the home.
+/// folder (or Chrome's): no file of DDownloader's left in its own folder in the home.
 #[cfg(unix)]
 #[test]
 fn a_manifest_for_everyone_covers_helium() {

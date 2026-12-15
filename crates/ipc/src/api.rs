@@ -148,19 +148,19 @@ pub struct VideoLookupAnswer {
     /// by its address, as the Download video window names it ([`crate::Command::video_title`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    /// `ready`: the qualities to choose from, labelled in DDM's language; `video_pick` takes a
+    /// `ready`: the qualities to choose from, labelled in DDownloader's language; `video_pick` takes a
     /// place in this list.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub choices: Vec<VideoChoice>,
     /// `failed`: [`lookup::NO_YTDLP`], [`lookup::NO_CHOICES`] or [`lookup::ERROR`].
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
-    /// `failed` with [`lookup::ERROR`]: why, in DDM's words and language.
+    /// `failed` with [`lookup::ERROR`]: why, in DDownloader's words and language.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
     /// `pending` and `ready`: whether the qualities that need merging are offered (ffmpeg is
-    /// there), so the menu can show the list it reads from the page itself as DDM will offer it,
-    /// before DDM's comes. Absent from an app older than the field.
+    /// there), so the menu can show the list it reads from the page itself as DDownloader will offer it,
+    /// before DDownloader's comes. Absent from an app older than the field.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub merge: Option<bool>,
 }
@@ -169,7 +169,7 @@ pub struct VideoLookupAnswer {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default)]
 pub struct VideoChoice {
-    /// What the menu shows ("720p mp4"), in DDM's language.
+    /// What the menu shows ("720p mp4"), in DDownloader's language.
     pub label: String,
     /// The file's type (`mp4`, `mp3`).
     pub ext: String,
@@ -198,7 +198,7 @@ pub mod lookup {
     pub const READY: &str = "ready";
     /// Not found: `reason`, with `message` for an error.
     pub const FAILED: &str = "failed";
-    /// The page is a list of videos (a playlist, a channel): chosen in DDM's window.
+    /// The page is a list of videos (a playlist, a channel): chosen in DDownloader's window.
     pub const LIST: &str = "list";
     /// Two look-ups are running already.
     pub const BUSY: &str = "busy";
@@ -206,18 +206,18 @@ pub mod lookup {
     pub const OFF: &str = "off";
     /// No such token (never given, or forgotten after 10 minutes).
     pub const GONE: &str = "gone";
-    /// The Download video window does it instead (DDM not running, an older DDM, a Google Drive
-    /// file, DDM without a window, a choice that doesn't fit its look-up, or DDM just started and
+    /// The Download video window does it instead (DDownloader not running, an older DDownloader, a Google Drive
+    /// file, DDownloader without a window, a choice that doesn't fit its look-up, or DDownloader just started and
     /// still looking for its helpers, off its window's thread).
     pub const USE_WINDOW: &str = "use-window";
     /// The choice is downloading.
     pub const STARTED: &str = "started";
     /// The choice was added to the queue (Options: "only add to the queue").
     pub const QUEUED: &str = "queued";
-    /// DDM took the choice, and it isn't a new download yet: it is in the list already in that
+    /// DDownloader took the choice, and it isn't a new download yet: it is in the list already in that
     /// quality (Options' "If a duplicate download link is added": that one was opened or
-    /// resumed, DDM asks what to do in its own window, or that one is finished and DDM looks
-    /// for its file first, off its window's thread, to decide). From the browser's host: DDM
+    /// resumed, DDownloader asks what to do in its own window, or that one is finished and DDownloader looks
+    /// for its file first, off its window's thread, to decide). From the browser's host: DDownloader
     /// didn't say in time what became of it (`timeout`); the command is in its queue and will
     /// run. Either way the Download video window mustn't do it a second time; the extension
     /// takes it for `started`.

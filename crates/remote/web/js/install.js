@@ -1,11 +1,11 @@
 // The page as an app on the phone, and "Share from other apps". Android's share sheet lists an
-// installed web app (Chrome installs it only from a page it trusts: DDM's certificate, once
+// installed web app (Chrome installs it only from a page it trusts: DDownloader's certificate, once
 // installed on the phone, makes it so). An iPhone has no such list for web apps: a shortcut that
 // opens /share#<link> stands in, or the page's Paste.
 'use strict';
 
 let installPrompt = null;
-// The page's worker registered: the phone trusts DDM's certificate (a browser refuses a worker
+// The page's worker registered: the phone trusts DDownloader's certificate (a browser refuses a worker
 // from a page whose certificate it warned about).
 let trusted = false;
 

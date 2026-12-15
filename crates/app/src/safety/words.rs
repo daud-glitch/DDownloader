@@ -158,7 +158,7 @@ pub fn summary(item: &crate::model::Item, asking: bool) -> (Tone, String) {
         ),
         None => (
             Tone::Plain,
-            // i18n: File Properties → Safety: nothing is wrong with the file as far as DDM can tell, and it wasn't looked up on VirusTotal (the button beside does that)
+            // i18n: File Properties → Safety: nothing is wrong with the file as far as DDownloader can tell, and it wasn't looked up on VirusTotal (the button beside does that)
             crate::i18n::t("Nothing unusual found").to_owned(),
         ),
     }

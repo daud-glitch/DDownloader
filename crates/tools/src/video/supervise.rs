@@ -527,7 +527,7 @@ pub(super) fn attempt(
         return failed(format!("Cannot write the video information: {e}"), rerouted);
     }
     let _cleanup = Remove(file.clone());
-    // DDM's engine downloads the streams (#769); yt-dlp then finds them in place.
+    // DDownloader's engine downloads the streams (#769); yt-dlp then finds them in place.
     let mut by_engine = false;
     if let Some(e) = engine {
         match e.fetch(exe, url, browser, &file, progress, dead, reroute) {
@@ -797,7 +797,7 @@ pub(super) fn note(progress: &Mutex<Progress>, text: String) {
         .push((std::time::SystemTime::now(), text));
 }
 
-/// yt-dlp's speed when it downloads by itself (#708; DDM's engine downloads every other video,
+/// yt-dlp's speed when it downloads by itself (#708; DDownloader's engine downloads every other video,
 /// #769): at most `rate` bytes/s.
 pub fn limit_args(rate: Option<u64>) -> Vec<String> {
     rate.map(|r| vec!["--limit-rate".into(), r.to_string()])

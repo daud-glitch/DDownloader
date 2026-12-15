@@ -347,7 +347,7 @@ mod finished_file_gone_tests {
 mod gallery_tests {
     use super::*;
 
-    /// #769: a gallery's row follows DDM's engine: the bytes of its files and their connections
+    /// #769: a gallery's row follows DDownloader's engine: the bytes of its files and their connections
     /// as they come down, its files done of those listed; a new speed limit applies at once to
     /// all its files together (the gallery is no helper to start again for it); and once done,
     /// its files are kept for its folder's rename and their mark.

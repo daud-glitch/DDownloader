@@ -1,9 +1,9 @@
-//! How DDM downloads its own files (its helpers, its updates, a crash report's symbols): the
+//! How DDownloader downloads its own files (its helpers, its updates, a crash report's symbols): the
 //! settings' proxy, DNS and network adapter, shared with the whole process; yt-dlp's cookies.
 
 use super::*;
 
-/// The proxy DDM's own downloads go through (its helpers, its updates, a crash report's
+/// The proxy DDownloader's own downloads go through (its helpers, its updates, a crash report's
 /// symbols): Options → Proxy / Socks, kept in step by the app ([`share_proxy`]); Windows' own
 /// settings in a process without them (the crash monitor).
 static OWN_PROXY: std::sync::RwLock<Option<mdm_engine::Proxy>> = std::sync::RwLock::new(None);
@@ -54,12 +54,12 @@ pub fn share_video_cookies(s: &Settings) {
     mdm_tools::proc::set_browser_cookies(s.video_cookies());
 }
 
-/// The network adapter DDM's connections go through now (#35).
+/// The network adapter DDownloader's connections go through now (#35).
 pub fn own_route() -> mdm_engine::Route {
     OWN_ROUTE.read().unwrap().clone()
 }
 
-/// How DDM downloads its own files: its engine, as itself, through the user's proxy, DNS and
+/// How DDownloader downloads its own files: its engine, as itself, through the user's proxy, DNS and
 /// network adapter.
 pub fn own_net() -> mdm_engine::Options {
     let proxy = OWN_PROXY

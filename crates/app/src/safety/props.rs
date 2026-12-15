@@ -30,7 +30,7 @@ pub fn rows(ui: &mut Ui, o: Pos2, top: f32, col: f32, item: &Item) {
         .as_ref()
         .and_then(|f| f.sha256.clone())
         .filter(|_| !folder);
-    // A finished file without a hash (finished before DDM hashed them, or its hash was cut
+    // A finished file without a hash (finished before DDownloader hashed them, or its hash was cut
     // short and the file changed): hashed now, asked once while the window is open.
     let asked = egui::Id::unique(("safety-want", item.id));
     if sha.is_none()

@@ -274,7 +274,7 @@ pub fn resolve(code: &str, f: &Formats) -> Style {
     };
     let Some(lang) = names.filter(|_| !f.custom) else {
         // The user's way; English (IDM's text on the system's clock and date order); a language
-        // DDM has no conventions for.
+        // DDownloader has no conventions for.
         return own(chosen(f), f.week_start);
     };
     if let Some([short, long, time]) = system_patterns(code) {

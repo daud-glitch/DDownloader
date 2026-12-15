@@ -1,4 +1,4 @@
-//! The parts of a file a DDM holds, as it tells them: `0-1048575,2097152-3145727` (each range's
+//! The parts of a file a DDownloader holds, as it tells them: `0-1048575,2097152-3145727` (each range's
 //! first and last byte, as HTTP writes them), in order; and the one range a request asks for.
 
 /// The most ranges told at once: a download's written parts, merged, are few (one per

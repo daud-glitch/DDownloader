@@ -48,10 +48,10 @@ async function askCopy(id) {
   }
 }
 
-// Whether a copy's answer means this one stands aside: when it reaches DDM and takes downloads
-// (its `why` none, or only "update DDM"; it asked DDM again just before answering, so a reason
-// from before doesn't count), or when the user turned it off. A store copy that can't reach DDM
-// (DDM refusing its ID, not found, its helper failing, never reached) takes nothing, so this one
+// Whether a copy's answer means this one stands aside: when it reaches DDownloader and takes downloads
+// (its `why` none, or only "update DDownloader"; it asked DDownloader again just before answering, so a reason
+// from before doesn't count), or when the user turned it off. A store copy that can't reach DDownloader
+// (DDownloader refusing its ID, not found, its helper failing, never reached) takes nothing, so this one
 // goes on. A store copy turned off keeps this one off too: in one browser, OFF means OFF, never
 // a silent takeover by the other copy.
 function standsAsideFor(there) {
@@ -92,9 +92,9 @@ async function copyState(maxAge = COPY_MS) {
   return copyCheck;
 }
 
-// What this copy answers another copy of ours: whether it reaches DDM and takes downloads. With no
-// rules yet, or a reason from before (a download DDM didn't start in time, the helper failing
-// once), it asks DDM again first, briefly: a stale reason would have the other copy take what this
+// What this copy answers another copy of ours: whether it reaches DDownloader and takes downloads. With no
+// rules yet, or a reason from before (a download DDownloader didn't start in time, the helper failing
+// once), it asks DDownloader again first, briefly: a stale reason would have the other copy take what this
 // one takes too.
 async function copyAnswer() {
   let s = await readStatus();

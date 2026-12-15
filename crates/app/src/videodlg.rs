@@ -72,7 +72,7 @@ pub struct VideoDialog {
     from_browser: String,
     /// Save to.
     folder: String,
-    /// The Video and Music categories' folders DDM puts in Save to (#611): Music's while a
+    /// The Video and Music categories' folders DDownloader puts in Save to (#611): Music's while a
     /// sound-only choice is chosen, as long as Save to holds one of them (a folder typed or
     /// picked stays). No Music folder: the Music category was deleted, all goes as video.
     video_dir: String,
@@ -134,7 +134,7 @@ pub(crate) type Tools = (
     Option<mdm_tools::Installed>,
 );
 
-/// yt-dlp and ffmpeg as last found in DDM's tools folder ([`tools`]): read beside the window
+/// yt-dlp and ffmpeg as last found in DDownloader's tools folder ([`tools`]): read beside the window
 /// (#743: `current.json`, the program itself, or one of the person's chosen in Helpers..., may be
 /// on a drive slow to answer), for the browser's quality menu, a video's start and Download
 /// video. Read again there once [`FOUND_FOR`] old, or after a change ([`tools_changed`]), the
@@ -143,10 +143,10 @@ static FOUND: std::sync::LazyLock<crate::launch::Asked<(), Tools>> =
     std::sync::LazyLock::new(Default::default);
 
 /// How long [`FOUND`]'s answer stands before it is read again (a helper deleted, or updated by
-/// another DDM's window).
+/// another DDownloader's window).
 const FOUND_FOR: std::time::Duration = std::time::Duration::from_secs(5);
 
-/// The helpers as last found: None until a first look has answered (a moment after DDM starts,
+/// The helpers as last found: None until a first look has answered (a moment after DDownloader starts,
 /// `App::new` asks); an old answer has a look started beside the window, `repaint` repainted
 /// when it changes. Never waits.
 pub fn found_tools(repaint: Option<&egui::Context>) -> Option<Tools> {
@@ -162,7 +162,7 @@ pub fn tools_changed(repaint: Option<&egui::Context>) {
     let _ = found_tools(repaint);
 }
 
-/// The helpers in DDM's tools folder (or the person's own, Helpers...). Reads the disk: for a
+/// The helpers in DDownloader's tools folder (or the person's own, Helpers...). Reads the disk: for a
 /// thread other than the window's ([`found_tools`], #743).
 fn tools() -> Tools {
     let dir = mdm_tools::tools_dir();

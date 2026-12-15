@@ -186,7 +186,7 @@ impl App {
                             !self.settings.speed_limit_on,
                         ),
                         Sep,
-                        // i18n: Downloads → Speed Limiter, a check item: DDM yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
+                        // i18n: Downloads → Speed Limiter, a check item: DDownloader yields speed while another app (a call, a stream) needs the line, and takes it back when the line is free
                         I(
                             "Leave room for other apps",
                             Cmd::Net(NetCmd::LeaveRoom),
@@ -224,7 +224,7 @@ impl App {
                     true,
                     self.settings.dark_mode_support,
                 ),
-                // DDM's (#60): dark whatever the system says (a desktop that reports nothing).
+                // DDownloader's (#60): dark whatever the system says (a desktop that reports nothing).
                 I(
                     // i18n: View menu: a check item; dark mode on, whatever the system's setting
                     "Always dark",
@@ -258,18 +258,18 @@ impl App {
                 I("&Video downloads", Cmd::HelpPage("video.md"), true, false),
                 I("&Keyboard shortcuts", Cmd::Shortcuts, true, false),
                 Sep,
-                I("DDM &Home Page", Cmd::HelpPage(""), true, false),
+                I("DDownloader &Home Page", Cmd::HelpPage(""), true, false),
                 I("&Report a problem", Cmd::ReportProblem, true, false),
                 Sep,
                 I("Check for &updates...", Cmd::CheckUpdates, true, false),
                 Sep,
-                I("&About DDM", Cmd::About, true, false),
+                I("&About DDownloader", Cmd::About, true, false),
                 I("Tell a &friend", Cmd::TellFriend, true, false),
-                // i18n: Help menu: opens DDownloader's website in the browser; keep the short name DDM as it is
-                I("Su&pport DDM", Cmd::Sponsor, true, false),
+                // i18n: Help menu: opens DDownloader's website in the browser; keep the short name DDownloader as it is
+                I("Su&pport DDownloader", Cmd::Sponsor, true, false),
             ],
         };
-        // View → Theme (DDM's, #45), after Always dark; then Draw with (#89, #206), where wgpu is
+        // View → Theme (DDownloader's, #45), after Always dark; then Draw with (#89, #206), where wgpu is
         // built (Windows, Linux, macOS: renderer.rs).
         if let Some(at) = menu
             .iter()

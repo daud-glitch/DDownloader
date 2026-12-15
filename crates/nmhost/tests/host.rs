@@ -1,5 +1,5 @@
 //! The native host as the browser runs it: the real program, its standard streams framed as
-//! native messages, its own data folder (DDM_DATA_DIR, which wins over its former name,
+//! native messages, its own data folder (DDownloader_DATA_DIR, which wins over its former name,
 //! MDM_DATA_DIR, given another scratch folder) with a fake DDownloader
 //! listening where `ipc.json` says, answering as the test wants.
 
@@ -55,7 +55,7 @@ fn run(
 ) -> (Vec<serde_json::Value>, bool) {
     let mut child = Command::new(HOST)
         .arg(caller)
-        .env("DDM_DATA_DIR", dir)
+        .env("DDownloader_DATA_DIR", dir)
         // Never the real one, whatever reads it (an app the host starts reads the same).
         .env("MDM_DATA_DIR", dir.join("not-this-one"))
         .stdin(Stdio::piped())
@@ -172,7 +172,7 @@ fn rules_hand_off_and_the_status_per_browser() {
     assert_eq!(sent["private"], true);
     let seen = std::fs::read_to_string(dir.join("extension-seen")).unwrap();
     // The browser, its extension's version and which copy it is (the caller: the one loaded
-    // from DDM's folder), with the day it was seen.
+    // from DDownloader's folder), with the day it was seen.
     assert!(seen.contains("Brave Browser\t0.2.5\tunpacked\t"), "{seen}");
     // The store's page only once its listing is public.
     assert_eq!(
@@ -292,7 +292,7 @@ fn options_and_a_refusing_app_start_nothing() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// #208: every download left to the browser is in DDM's log with why, whether the host refused
+/// #208: every download left to the browser is in DDownloader's log with why, whether the host refused
 /// it or the extension left it alone by the same rules (and only told the host); none reaches
 /// the app. A private window's is logged without its site or name. The log under its former
 /// name (`mdm.log`, DDownloader up to 0.6.5) goes on as `ddm.log`, its lines kept.
@@ -361,7 +361,7 @@ fn what_is_left_to_the_browser_is_logged() {
 
 /// #376: the app hands a download back to the browser (the user chose Download with the browser
 /// for it): the extension hears it declined, by its own code, as a download left to the browser
-/// (no connection problem), and DDM's log says why. The app was told the browser and that the
+/// (no connection problem), and DDownloader's log says why. The app was told the browser and that the
 /// browser's own download waits.
 #[test]
 fn a_download_handed_back_stays_with_the_browser() {
@@ -385,7 +385,7 @@ fn a_download_handed_back_stays_with_the_browser() {
     let log = std::fs::read_to_string(dir.join("logs").join("ddm.log")).unwrap();
     assert!(
         log.contains(
-            "Google Chrome keeps a.zip from x.test: handed back by DDM after the site's bot check"
+            "Google Chrome keeps a.zip from x.test: handed back by DDownloader after the site's bot check"
         ),
         "{log}"
     );

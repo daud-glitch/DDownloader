@@ -228,7 +228,7 @@ pub struct Entry {
     /// A file's type (`mp3`), from its address or the feed.
     #[serde(default)]
     pub ext: Option<String>,
-    /// When DDM first listed it.
+    /// When DDownloader first listed it.
     #[serde(default)]
     pub found: i64,
     #[serde(default)]
@@ -243,7 +243,7 @@ pub struct Entry {
     pub queued_at: Option<i64>,
     #[serde(default)]
     pub confirmed: bool,
-    /// The file DDM saved for it ("keep the last N" deletes only these).
+    /// The file DDownloader saved for it ("keep the last N" deletes only these).
     #[serde(default)]
     pub file: Option<PathBuf>,
     #[serde(default)]
@@ -297,9 +297,9 @@ pub enum Problem {
     Refused,
     /// The address is gone.
     Gone,
-    /// The site answered something DDM can't read: it changed.
+    /// The site answered something DDownloader can't read: it changed.
     Changed,
-    /// The video tools aren't there yet (DDM gets them by itself).
+    /// The video tools aren't there yet (DDownloader gets them by itself).
     NoTools,
     Failed,
 }
@@ -378,7 +378,7 @@ impl Sub {
         self.entries.iter_mut().find(|e| e.key == key)
     }
 
-    /// The entries whose files go to keep the last `opts.keep` ("only files DDM downloaded
+    /// The entries whose files go to keep the last `opts.keep` ("only files DDownloader downloaded
     /// for it": a done entry with its file noted), oldest first among the newest kept.
     pub fn to_delete(&self) -> Vec<String> {
         let keep = self.opts.keep as usize;

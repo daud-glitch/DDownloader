@@ -1,4 +1,4 @@
-//! The files that get a word before they open (risk.rs's warnings), by path: every way DDM opens
+//! The files that get a word before they open (risk.rs's warnings), by path: every way DDownloader opens
 //! a downloaded file (the list's Open, Download complete's, File Properties', a torrent's file
 //! list) goes through `dialogs::open_file`, which asks [`hold`] first. A held file is handed to
 //! the main window, which shows the warning (warn.rs); "Open anyway" opens it and isn't asked

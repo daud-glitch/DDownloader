@@ -1,4 +1,4 @@
-//! A finished download whose file was deleted or moved outside DDM (#5). Open and Open folder
+//! A finished download whose file was deleted or moved outside DDownloader (#5). Open and Open folder
 //! look for the file on a thread of their own (#743); when it is gone they never hand the path
 //! to the system (Windows only says it can't find it), they [`report`] it. The app then marks the
 //! row "File missing" and asks what to do ([`Missing`]): Redownload, Locate... (where it is now),
@@ -67,7 +67,7 @@ impl Missing {
         let text = crate::i18n::fmt(
             // i18n: File missing window: {file} = the downloaded file's name; it finished, but another program deleted or moved it since. Redownload, Locate..., Open folder and Cancel are its buttons
             crate::i18n::t(
-                "{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDM where it is now.",
+                "{file} is no longer where it was saved: it was deleted or moved since it finished. Download it again, or show DDownloader where it is now.",
             ),
             &[("file", &crate::i18n::isolate(&self.name))],
         );

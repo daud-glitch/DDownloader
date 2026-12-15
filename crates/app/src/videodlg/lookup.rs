@@ -145,7 +145,7 @@ pub(super) fn direct_size(
         .size
 }
 
-/// One update of DDM's yt-dlp at a time: the session's ([`refresh_ytdlp`]) and a failed look-up's
+/// One update of DDownloader's yt-dlp at a time: the session's ([`refresh_ytdlp`]) and a failed look-up's
 /// ([`ytdlp_after_failure`]), each waiting for the other's and taking what it installed.
 pub(super) static UPDATING: tokio::sync::Mutex<Option<std::time::Instant>> =
     tokio::sync::Mutex::const_new(None);

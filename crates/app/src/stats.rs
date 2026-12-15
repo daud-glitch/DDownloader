@@ -177,7 +177,7 @@ impl Stats {
     }
 
     /// Days older than [`KEEP_DAYS`] before `today` folded into their months, and the sites past
-    /// the busiest [`KEEP_SITES`] into [`OTHER_SITES`]: the file stays small however long DDM
+    /// the busiest [`KEEP_SITES`] into [`OTHER_SITES`]: the file stays small however long DDownloader
     /// runs.
     pub fn compact(&mut self, today: NaiveDate) {
         let first_kept = day_key(today - chrono::Duration::days(KEEP_DAYS - 1));
@@ -482,7 +482,7 @@ impl Recorder {
             .queue(p, json);
     }
 
-    /// Written before DDM closes: what changed since the last write, and what the writer has in
+    /// Written before DDownloader closes: what changed since the last write, and what the writer has in
     /// hand.
     pub fn flush(&mut self) {
         if self.dirty {

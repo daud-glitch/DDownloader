@@ -72,7 +72,7 @@ pub enum Opens {
     Hidden,
 }
 
-/// How a progress window opens for start view `view`: hidden only where a tray shows DDM's icon
+/// How a progress window opens for start view `view`: hidden only where a tray shows DDownloader's icon
 /// to bring it back from (`tray`), minimized otherwise, never out of reach.
 pub fn opens(view: ProgressView, tray: bool) -> Opens {
     match view {
@@ -156,11 +156,11 @@ pub struct Progress {
     pub hidden: bool,
     /// Opens minimized (its start view, [`Opens::Minimized`]): minimized once it is shown.
     start_minimized: bool,
-    /// A tray shows DDM's icon, so the window can be hidden there (set by the app each frame).
+    /// A tray shows DDownloader's icon, so the window can be hidden there (set by the app each frame).
     pub tray: bool,
     /// Options → General → "Minimize to the notification area": Minimize hides it there too.
     pub minimize_to_tray: bool,
-    /// DDM's main window is shown (set by the app each frame): the glide's frames draw it too.
+    /// DDownloader's main window is shown (set by the app each frame): the glide's frames draw it too.
     pub main_shown: bool,
     /// This download's speed second by second, for its speed graph (set by the app each frame;
     /// none before it has run in this session).

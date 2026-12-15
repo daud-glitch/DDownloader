@@ -63,8 +63,8 @@ impl About {
                 let (home, guide, give) = (
                     place("Home page"),
                     place("User guide"),
-                    // i18n: About: link to DDownloader's website (the download and support page); keep the short name DDM as it is
-                    place("Support DDM"),
+                    // i18n: About: link to DDownloader's website (the download and support page); keep the short name DDownloader as it is
+                    place("Support DDownloader"),
                 );
                 if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
                     open_page("");
@@ -72,7 +72,7 @@ impl About {
                 if winui::link(ui, &p, guide.0, guide.1, "User guide", "guide") {
                     open_page("README.md");
                 }
-                if winui::link(ui, &p, give.0, give.1, "Support DDM", "sponsor") {
+                if winui::link(ui, &p, give.0, give.1, "Support DDownloader", "sponsor") {
                     sponsor();
                 }
                 // Its own row under them: the copyright notice (the GPL's "Appropriate Legal

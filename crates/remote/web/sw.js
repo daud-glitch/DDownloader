@@ -1,7 +1,7 @@
 // DDownloader's remote page as an installed app: its files kept on the phone, so
 // the app (and a link shared to it) opens while the computer can't be reached; the page then
-// keeps the link and sends it once DDM answers (js/share.js). Nothing else is kept: the list,
-// the API and the files DDM sends always come from DDM.
+// keeps the link and sends it once DDownloader answers (js/share.js). Nothing else is kept: the list,
+// the API and the files DDownloader sends always come from DDownloader.
 'use strict';
 
 const CACHE = 'ddm-page-v1';
@@ -22,7 +22,7 @@ self.addEventListener('fetch', (ev) => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/get/') || url.pathname === '/ca.crt') return;
-  // DDM's own copy first (always the current one); the kept one when DDM can't be reached. A
+  // DDownloader's own copy first (always the current one); the kept one when DDownloader can't be reached. A
   // shared link's page (/share?...) is the page itself.
   const key = url.pathname === '/share' ? './' : req;
   ev.respondWith(fetch(req).then((res) => {

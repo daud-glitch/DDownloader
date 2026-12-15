@@ -7,7 +7,7 @@ use serde_json::json;
 use super::*;
 
 /// A series of two 40-second episodes, each with its subtitle file (its language in its name),
-/// and a cover: streamed as a playlist from DDM's server. The first plays with its English
+/// and a cover: streamed as a playlist from DDownloader's server. The first plays with its English
 /// subtitles and its title; the player moves to the next (its German subtitles, the app told
 /// which file plays); played to its end, the player closes. Where the first was left is
 /// remembered, and played again it starts there.
@@ -178,7 +178,7 @@ async fn a_torrent_streams_as_a_playlist_switched_and_remembered() {
         resumed.as_f64().unwrap() >= left - 1.0,
         "{resumed} < {left}"
     );
-    // DDM closes: the player quits.
+    // DDownloader closes: the player quits.
     let _ = orders.send(Order::Quit);
     tokio::time::timeout(Duration::from_secs(20), task)
         .await

@@ -44,7 +44,7 @@ pub(super) enum Beside {
     /// File Properties → another folder, or Move to folder for a selection: each download's
     /// free name there (`naming::destination`, `place_in`), to move it to.
     Moves(Vec<(u64, PathBuf)>),
-    /// A gallery's start: gallery-dl as found in DDM's tools folder (None: not installed).
+    /// A gallery's start: gallery-dl as found in DDownloader's tools folder (None: not installed).
     GalleryTool {
         id: u64,
         show: bool,

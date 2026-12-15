@@ -12,7 +12,7 @@ use std::process::{Command, Stdio};
 #[cfg(target_os = "linux")]
 const WAKEALARM: &str = "/sys/class/rtc/rtc0/wakealarm";
 
-/// Whether DDM may wake this computer.
+/// Whether DDownloader may wake this computer.
 pub fn wake_support() -> crate::wake::Support {
     #[cfg(target_os = "linux")]
     {
@@ -28,7 +28,7 @@ pub fn wake_support() -> crate::wake::Support {
             Support::NeedsAdmin
         }
     }
-    // macOS: `pmset schedule wake` and IOPMSchedulePowerEvent need an administrator, and DDM
+    // macOS: `pmset schedule wake` and IOPMSchedulePowerEvent need an administrator, and DDownloader
     // never asks for one by itself.
     #[cfg(target_os = "macos")]
     {
@@ -50,11 +50,11 @@ fn rtc_offset() -> i64 {
     }
 }
 
-/// Wake the computer at `at` (seconds since 1970, UTC), or cancel DDM's wake (None).
+/// Wake the computer at `at` (seconds since 1970, UTC), or cancel DDownloader's wake (None).
 #[cfg(target_os = "linux")]
 pub fn wake_at(at: Option<i64>) -> Result<(), String> {
-    // The alarm DDM set (in the chip's time), to tell it from another program's: kept in the
-    // data folder, so an alarm left by an DDM that was killed (or signed out of) is still ours.
+    // The alarm DDownloader set (in the chip's time), to tell it from another program's: kept in the
+    // data folder, so an alarm left by an DDownloader that was killed (or signed out of) is still ours.
     let file = mdm_ipc::data_dir().map(|d| d.join("wake-alarm"));
     let mut ours = file
         .as_ref()
@@ -164,7 +164,7 @@ pub fn keep_awake(reason: Option<&str>) -> bool {
     }
 }
 
-/// macOS: `caffeinate -i` (no idle sleep) for as long as DDM runs, ended when not needed.
+/// macOS: `caffeinate -i` (no idle sleep) for as long as DDownloader runs, ended when not needed.
 #[cfg(target_os = "macos")]
 pub fn keep_awake(reason: Option<&str>) -> bool {
     use std::sync::Mutex;

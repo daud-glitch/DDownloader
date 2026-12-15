@@ -1,4 +1,4 @@
-//! Is there a newer DDM? Check the official signed release feed through DDM's own
+//! Is there a newer DDownloader? Check the official signed release feed through DDownloader's own
 //! connection settings, with clear errors ([`CheckError`]).
 
 use std::sync::{Arc, Mutex};
@@ -49,7 +49,7 @@ pub enum CheckError {
     Offline(String),
     /// No answer in time ([`CHECK_TIMEOUT`]).
     TimedOut,
-    /// The feed turned DDM away for now (403, 429).
+    /// The feed turned DDownloader away for now (403, 429).
     Limited,
     /// The proxy asked for a login, or refused (407).
     Proxy,
@@ -108,7 +108,7 @@ impl CheckError {
                 &[("status", &crate::i18n::ltr(&status.to_string()))],
             ),
             CheckError::BadAnswer(_) => t(
-                // i18n: Check for updates: why it couldn't check: the server's answer wasn't what DDM expects
+                // i18n: Check for updates: why it couldn't check: the server's answer wasn't what DDownloader expects
                 "Couldn't read the update server's answer.",
             )
             .to_owned(),
@@ -153,7 +153,7 @@ async fn latest() -> Result<Found, CheckError> {
         .unwrap_or(Err(CheckError::TimedOut))
 }
 
-/// A client for `url` with DDM's connection: Options' proxy, DNS and network adapter, as
+/// A client for `url` with DDownloader's connection: Options' proxy, DNS and network adapter, as
 /// downloads have them (#36, #35; the check went around the proxy before).
 fn client_for(net: &mdm_engine::Options, url: &str) -> Result<reqwest::Client, CheckError> {
     let at = url::Url::parse(url).map_err(|e| CheckError::BadAnswer(e.to_string()))?;

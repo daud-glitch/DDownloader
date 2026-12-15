@@ -2,7 +2,7 @@
 //! read each one's headers (`walk`: MirrorBrain and mirrorbits put the mirrors and the file's
 //! hash on the redirect, which the download's own client follows without showing), and small
 //! texts (lists, hash files, Metalinks) with a size cap, the lists kept for a while for every
-//! download of this DDM (`list`).
+//! download of this DDownloader (`list`).
 
 use std::collections::HashMap;
 use std::sync::Mutex;

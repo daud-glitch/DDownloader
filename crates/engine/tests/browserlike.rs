@@ -1,4 +1,4 @@
-//! #668: a site whose bot check refuses DDM's own connection (`Error::BotCheck`) is asked once
+//! #668: a site whose bot check refuses DDownloader's own connection (`Error::BotCheck`) is asked once
 //! more the way a browser connects, and the download goes on through that connection only. The
 //! lab server's `browser_only` fault stands in for the bot check: it refuses, with Cloudflare's
 //! `cf-mitigated: challenge`, every request without the headers browsers send (`Sec-Fetch-Mode`).
@@ -70,7 +70,7 @@ async fn a_bot_check_is_passed_the_way_a_browser_connects() {
         .expect("the browser-like connection gets through");
     same_content(&out.path, 668, 3 << 20);
     let log = settled_log(&s).await;
-    // DDM's own request first, refused; then the browser-like connection's, one at a time.
+    // DDownloader's own request first, refused; then the browser-like connection's, one at a time.
     assert_eq!(log[0].outcome, "fault:browser_only", "{log:?}");
     assert!(log[0].sec_fetch_mode.is_none());
     let through: Vec<_> = log[1..].iter().collect();
@@ -279,7 +279,7 @@ async fn stop_ends_it() {
 }
 
 /// Over HTTPS the lab's bot check looks at the TLS handshake itself, as real ones do: a plain
-/// client that sends a browser's headers is still refused; DDM's own request is refused, and the
+/// client that sends a browser's headers is still refused; DDownloader's own request is refused, and the
 /// browser-like connection, whose handshake is Chrome's, gets the file.
 #[tokio::test]
 async fn over_https_the_handshake_itself_is_what_gets_through() {
@@ -425,7 +425,7 @@ async fn a_second_refusal_stays_the_bot_check() {
     assert_eq!(log.len(), 2, "{log:?}");
 }
 
-/// FileHippo's way (#630): 412 Precondition Failed, empty, to whatever isn't a browser. DDM's
+/// FileHippo's way (#630): 412 Precondition Failed, empty, to whatever isn't a browser. DDownloader's
 /// first request carries no precondition, so that 412 can only refuse the program: it is asked
 /// once more the way a browser connects too, and the file comes.
 #[tokio::test]

@@ -36,7 +36,7 @@ pub const TITLES: [&str; COLS] = [
 ];
 /// View → Arrange files' orders that have no column of their own: by the folder a download is
 /// saved in, by its Referer, by the web page it belongs to. Sort slots after the columns' (a
-/// layout saved with one reads as unsorted in a DDM from before them).
+/// layout saved with one reads as unsorted in a DDownloader from before them).
 pub const BY_SAVE_PATH: usize = 100;
 pub const BY_REFERER: usize = 101;
 pub const BY_PAGE: usize = 102;

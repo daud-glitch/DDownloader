@@ -15,7 +15,7 @@ fn printed_within(cmd: &mut Command, secs: u64) -> Option<String> {
 /// The default browser (#668): the desktop's choice for web links (`xdg-settings`, else
 /// `mimeapps.list`), the program its `.desktop` file runs, and that program's version (Firefox's
 /// `application.ini` beside it, else its `--version`, on this thread, bounded in time). None when
-/// it isn't a browser DDM knows (DDM then speaks as Chrome).
+/// it isn't a browser DDownloader knows (DDownloader then speaks as Chrome).
 #[cfg(target_os = "linux")]
 pub fn default_browser() -> Option<mdm_engine::agent::Found> {
     use crate::defaultbrowser::{exec_program, mimeapps_https, version_in};
@@ -68,7 +68,7 @@ pub fn default_browser() -> Option<mdm_engine::agent::Found> {
     let browser = Browser::named(&desktop).or_else(|| base.as_deref().and_then(Browser::named))?;
     let firefox = matches!(browser, Browser::Firefox | Browser::FirefoxFork);
     // A Flatpak's launcher would start its sandbox, and its files are inside it: its version
-    // stays unknown (DDM's estimate of today's).
+    // stays unknown (DDownloader's estimate of today's).
     let program = program.filter(|_| base.as_deref() != Some("flatpak"));
     let install = program
         .as_deref()
@@ -126,8 +126,8 @@ fn firefox_install(program: &str, plain: bool) -> Option<PathBuf> {
 }
 
 /// The default browser (#668): the app macOS opens https links with (LaunchServices' handlers;
-/// none set is Safari), and its version (its Info.plist's). None when it isn't a browser DDM
-/// knows (DDM then speaks as Chrome).
+/// none set is Safari), and its version (its Info.plist's). None when it isn't a browser DDownloader
+/// knows (DDownloader then speaks as Chrome).
 #[cfg(target_os = "macos")]
 pub fn default_browser() -> Option<mdm_engine::agent::Found> {
     use mdm_engine::agent::{Browser, Found};
@@ -207,10 +207,10 @@ pub fn browsers() -> Vec<(String, PathBuf)> {
             .unwrap_or_default()
     };
     // A Flatpak browser (`app.zen_browser.zen` …) isn't listed: its sandbox can't start the
-    // native host, so the extension couldn't reach DDM (docs/browser-help.md). Nor is a Chromium
+    // native host, so the extension couldn't reach DDownloader (docs/browser-help.md). Nor is a Chromium
     // browser that runs as a Snap (Ubuntu's Chromium): it starts the host inside its sandbox,
-    // which can't read DDM's data folder (~/.local/share is hidden from Snaps) and so started a
-    // second, sandboxed DDM. The Snap Firefox is listed: it starts the host through the desktop
+    // which can't read DDownloader's data folder (~/.local/share is hidden from Snaps) and so started a
+    // second, sandboxed DDownloader. The Snap Firefox is listed: it starts the host through the desktop
     // portal, outside its sandbox.
     mdm_ipc::browsers::BROWSERS
         .iter()

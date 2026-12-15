@@ -5,7 +5,7 @@
 // ---- the button's qualities: the app looks the video up, the page lists what it found --------
 // The click asks the app to look the video up (yt-dlp, in the background), video.js asks how it
 // is going until it is done, and the quality picked is downloaded without the app's window. Only
-// with an app that says it can (`videoLookup`, noteLookup) and never for another DDM: else
+// with an app that says it can (`videoLookup`, noteLookup) and never for another DDownloader: else
 // ({fallback: true}) the click opens the app's Download video window, as it always did. None of
 // these messages has `video` or a top-level `url`: an older host refuses them and does nothing.
 // What a lookup comes to travels in `lookup`, never in `why`: the toolbar button's status (and
@@ -228,7 +228,7 @@ async function videoLookup(m, page, sender) {
   // Never asked ahead from a private window: only a click sends its page to the app there.
   if (prefetch && tab.incognito) return { skipped: true };
   if (!(await readStatus()).videoLookup) {
-    // An DDM updated since its rules were last asked may look up now: they are asked again,
+    // An DDownloader updated since its rules were last asked may look up now: they are asked again,
     // for the next click.
     const r = await storedRules();
     if (!r || Date.now() - r.at > 60000) refreshRules();

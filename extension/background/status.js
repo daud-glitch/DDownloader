@@ -22,7 +22,7 @@ async function noteStatus(why, app) {
   if (was !== (!why || why === "update-app")) await syncOpenedRule();
 }
 
-// Whether this computer's DDM looks videos up for the button over videos (its qualities listed in
+// Whether this computer's DDownloader looks videos up for the button over videos (its qualities listed in
 // the page, video.js), kept with the status beside the app's version: from every answer to
 // `rules`, and dropped when a lookup's answer says otherwise (an older host or app).
 async function noteLookup(on) {
@@ -35,8 +35,8 @@ async function noteLookup(on) {
 // What the toolbar button shows and what a click on it does, from what is known now:
 // - `duplicate`: this copy stands aside for the Chrome Web Store's (`copyState`): grey, an amber
 //   "!", a click opens the status page (which offers to remove this copy);
-// - `problem`: DDM can't be reached (`why`): grey, a red "!", a click opens the status page;
-// - `off-in-app`: DDM's Options take nothing from this browser (integration off, the browser
+// - `problem`: DDownloader can't be reached (`why`): grey, a red "!", a click opens the status page;
+// - `off-in-app`: DDownloader's Options take nothing from this browser (integration off, the browser
 //   unticked): grey, "OFF", a click opens the status page (the switch here can't change that);
 // - `off`: turned off here: grey, "OFF", a click turns it on;
 // - `on`: in colour and no badge, so it looks as any button does; a click turns it off.
@@ -112,7 +112,7 @@ async function setPaused(paused) {
   await showStatus();
 }
 
-// A click on the toolbar button: turns taking downloads off or on while DDM is reached; else the
+// A click on the toolbar button: turns taking downloads off or on while DDownloader is reached; else the
 // status page says what is wrong (or that this copy should go).
 async function toolbarClick() {
   let look = await toolbarLook();

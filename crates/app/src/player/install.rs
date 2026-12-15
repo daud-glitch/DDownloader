@@ -1,5 +1,5 @@
 //! The window that gets the DDownloader Player when it is missing as the person plays: one click
-//! installs it, with its progress, then it plays. Windows and macOS: DDM downloads it (checked,
+//! installs it, with its progress, then it plays. Windows and macOS: DDownloader downloads it (checked,
 //! `mdm_tools::mpv`); Linux: the system's package, installed through the package manager, the
 //! desktop asking for the password (or said how, without one). A failure offers to try again;
 //! the web browser only as a last fallback, for an MP4 or WebM file streamed from a torrent (a
@@ -36,7 +36,7 @@ struct Getter {
 
 static GETTER: LazyLock<Mutex<Option<Getter>>> = LazyLock::new(Default::default);
 
-/// Servers kept for the browser fallback's pages (until DDM closes, as the browser may reload).
+/// Servers kept for the browser fallback's pages (until DDownloader closes, as the browser may reload).
 static BROWSER: LazyLock<Mutex<Vec<super::server::Server>>> = LazyLock::new(Default::default);
 
 /// Open the window for `plan` (the player is missing). One at a time: a later Play takes the
@@ -84,7 +84,7 @@ fn by_package() -> bool {
     !mdm_tools::mpv::installs()
 }
 
-/// Start installing it: downloaded with DDM's engine (Windows, macOS), or the system's package
+/// Start installing it: downloaded with DDownloader's engine (Windows, macOS), or the system's package
 /// (Linux). The background's own install, if one is under way, is waited for (one at a time).
 fn begin(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> State {
     let progress = Arc::new(mdm_tools::update::Progress::default());
@@ -134,7 +134,7 @@ fn begin(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> State {
     State::Getting { progress, slot }
 }
 
-/// The entry `plan` starts at, when the web browser can play it from DDM's stream (an MP4 or
+/// The entry `plan` starts at, when the web browser can play it from DDownloader's stream (an MP4 or
 /// WebM file of a torrent).
 fn browser_can(plan: &Plan) -> bool {
     plan.torrent.is_some()
@@ -144,7 +144,7 @@ fn browser_can(plan: &Plan) -> bool {
         })
 }
 
-/// Play `plan`'s first file in the web browser (the last fallback): a page on DDM's server.
+/// Play `plan`'s first file in the web browser (the last fallback): a page on DDownloader's server.
 fn in_browser(rt: &tokio::runtime::Handle, plan: &Plan) -> Result<(), String> {
     let (Some(t), Some(e)) = (&plan.torrent, plan.entries.get(plan.start)) else {
         return Err(String::new());
@@ -252,7 +252,7 @@ pub fn show(ctx: &egui::Context, rt: &tokio::runtime::Handle) -> Option<(Plan, F
         )
         .to_owned(),
         State::Manual => crate::i18n::t(
-            // i18n: the DDownloader Player window on Linux when DDM can't install the system's package itself: "mpv" is the package's name, not translated
+            // i18n: the DDownloader Player window on Linux when DDownloader can't install the system's package itself: "mpv" is the package's name, not translated
             "Install the \"mpv\" package, then press Play again.",
         )
         .to_owned(),
@@ -350,8 +350,8 @@ pub fn show(ctx: &egui::Context, rt: &tokio::runtime::Handle) -> Option<(Plan, F
         (_, Some("Install" | "Try again")) => {
             g.state = begin(rt, ctx);
         }
-        // The browser plays from DDM's server as long as DDM runs (a torrent watched without
-        // saving goes at DDM's next start: nothing tells when a browser's tab closes).
+        // The browser plays from DDownloader's server as long as DDownloader runs (a torrent watched without
+        // saving goes at DDownloader's next start: nothing tells when a browser's tab closes).
         (_, Some("Play in browser")) => {
             if let Err(e) = in_browser(rt, &g.plan) {
                 tracing::warn!("player: the browser couldn't play it: {e}");

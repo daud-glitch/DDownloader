@@ -172,7 +172,7 @@ impl App {
 
     /// Download video's Download Now / Later, through the same check as any other download:
     /// the same page in the same quality is a duplicate, another quality is not. A question
-    /// opens its own window (DDM's stays where it is). What became of it.
+    /// opens its own window (DDownloader's stays where it is). What became of it.
     pub(super) fn add_video_checked(&mut self, mut add: crate::videodlg::VideoAdd) -> DupStep {
         // The Subtitles choice is offered again for the next video (#68), whatever comes of
         // this one.

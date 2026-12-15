@@ -1,4 +1,4 @@
-//! `gallery-get`: an image gallery's files, listed by gallery-dl, downloaded by DDM's engine
+//! `gallery-get`: an image gallery's files, listed by gallery-dl, downloaded by DDownloader's engine
 //! (#769).
 
 use super::*;
@@ -14,7 +14,7 @@ pub(super) struct GalleryGet {
     /// At most this many files (the first the site lists).
     #[arg(long)]
     pub(super) limit: Option<u64>,
-    /// Connections (1 to 128), as `get`'s: DDM's engine downloads the files gallery-dl
+    /// Connections (1 to 128), as `get`'s: DDownloader's engine downloads the files gallery-dl
     /// lists (#769), this many at once (fewer files sharing them as the last ones come).
     #[arg(short, long, default_value_t = Options::default().max_connections,
           value_parser = clap::value_parser!(u32).range(1..=MAX_CONNECTIONS_UNLOCKED as i64))]
@@ -40,24 +40,24 @@ impl GalleryGet {
             route
         });
         let dir = mdm_tools::tools_dir().ok_or_else(|| anyhow::anyhow!("no data folder"))?;
-        // A gallery-dl of the person's too old for DDM is passed over (#236), said plainly.
+        // A gallery-dl of the person's too old for DDownloader is passed over (#236), said plainly.
         let old = mdm_tools::gallery::chosen_too_old(&dir).map(|old| {
             format!(
-                "your gallery-dl {} ({}) is too old: DDM needs {} or newer",
+                "your gallery-dl {} ({}) is too old: DDownloader needs {} or newer",
                 old.version,
                 old.exe.display(),
                 mdm_tools::gallery::OLDEST
             )
         });
         let tool = mdm_tools::gallery::installed(&dir).ok_or_else(|| match &old {
-            Some(why) => anyhow::anyhow!("{why}; run install-gallery-dl for DDM's own copy"),
+            Some(why) => anyhow::anyhow!("{why}; run install-gallery-dl for DDownloader's own copy"),
             None => anyhow::anyhow!("gallery-dl is not installed: run install-gallery-dl"),
         })?;
         if let Some(why) = &old {
             if tool.is_system() {
                 eprintln!("{why}: using the system's, {}", tool.exe.display());
             } else {
-                eprintln!("{why}: using DDM's own copy, {}", tool.version);
+                eprintln!("{why}: using DDownloader's own copy, {}", tool.version);
             }
         }
         if !mdm_tools::gallery::handles(&tool, &url)? {
@@ -66,7 +66,7 @@ impl GalleryGet {
         let name = mdm_tools::gallery::name_of(&url::Url::parse(&url)?);
         let folder = output.join(name);
         let ask = mdm_tools::gallery::Ask { limit, rate: None };
-        // DDM's engine downloads the files gallery-dl lists (#769), as `get` downloads one.
+        // DDownloader's engine downloads the files gallery-dl lists (#769), as `get` downloads one.
         let job = mdm_tools::gallery::GalleryJob::start(
             &tool,
             &url,

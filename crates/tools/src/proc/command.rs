@@ -12,7 +12,7 @@ pub(super) const FFMPEG_PROTOCOLS: &str = "file,crypto,data,http,https,tls,tcp,h
 /// ones (no configuration file of the person's, never a question on the console), then `--` and
 /// the address. Its output is read as UTF-8, as yt-dlp's is (#79). With an adapter chosen it goes
 /// through the relay (#35, [`through_adapter`]). Only options `tool`'s version accepts
-/// (`gallery::Accepts`, #236: a distribution's may be older than DDM's own copy).
+/// (`gallery::Accepts`, #236: a distribution's may be older than DDownloader's own copy).
 pub fn gallery_dl(
     tool: &crate::Installed,
     ours: &[String],
@@ -23,7 +23,7 @@ pub fn gallery_dl(
     cmd.env("PYTHONIOENCODING", "utf-8");
     // Each line as it is printed: `--print`'s lines (the files' list, #769) are written without
     // a flush, so through a pipe they would come in blocks of several kilobytes, a small
-    // gallery's only at its end, holding DDM's downloads back.
+    // gallery's only at its end, holding DDownloader's downloads back.
     cmd.env("PYTHONUNBUFFERED", "1");
     for a in ours {
         cmd.arg(safe(a)?);

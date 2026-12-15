@@ -183,7 +183,7 @@ fn from_state(state: &minidump_processor::ProcessState) -> Analysis {
 }
 
 /// The reason of a dump asked for: crash-handler's simulated exception (Windows' user code
-/// 0x0cca11ed, macOS' simulated exception) or the signal DDM simulates on Linux (SIGUSR2).
+/// 0x0cca11ed, macOS' simulated exception) or the signal DDownloader simulates on Linux (SIGUSR2).
 fn is_requested(reason: &str) -> bool {
     let r = reason.to_ascii_lowercase();
     r.contains("0x0cca11ed")

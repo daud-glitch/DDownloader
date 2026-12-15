@@ -1,9 +1,9 @@
-//! DDM's engine for a video's streams, the download under way shared with the video job, and what
+//! DDownloader's engine for a video's streams, the download under way shared with the video job, and what
 //! its progress shows.
 
 use super::*;
 
-/// DDM's engine for a video's streams: the app's runtime, and the options a file from the page
+/// DDownloader's engine for a video's streams: the app's runtime, and the options a file from the page
 /// would get (connections, proxy, network adapter, DNS, the limit for all downloads, the hosts'
 /// learned limits, this download's own speed limit).
 #[derive(Clone)]

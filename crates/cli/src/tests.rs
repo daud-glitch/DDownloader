@@ -20,14 +20,14 @@ fn only_downloads_wait_for_the_default_browser() {
     assert!(!downloads(&args(&["status"])));
     assert!(!downloads(&args(&["--help"])));
     assert!(!downloads(&args(&[])));
-    // A gallery's files go as gallery-dl asks (DDM's User-Agent, #769): no wait.
+    // A gallery's files go as gallery-dl asks (DDownloader's User-Agent, #769): no wait.
     assert!(!downloads(&args(&[
         "gallery-get",
         "https://commons.example/c"
     ])));
 }
 
-/// #769: `gallery-get` takes how many files DDM's engine downloads at once (`-c`, as `get`'s
+/// #769: `gallery-get` takes how many files DDownloader's engine downloads at once (`-c`, as `get`'s
 /// connections: 8 unless said, 1 to 128).
 #[test]
 fn a_gallery_takes_its_connections() {

@@ -1,5 +1,5 @@
 //! The person's own OpenSubtitles account: its API key (a free account's, from its "API
-//! consumers" page: DDM, being open source, can't keep one of its own secret) and, optionally,
+//! consumers" page: DDownloader, being open source, can't keep one of its own secret) and, optionally,
 //! the username and password for more downloads a day. Saved to the keychain beside the window;
 //! the key and password are never shown back.
 

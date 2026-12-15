@@ -1,10 +1,10 @@
-//! The notification area: whether a tray host is there to show DDM's icon (Linux), and the
+//! The notification area: whether a tray host is there to show DDownloader's icon (Linux), and the
 //! small notifications shown when downloads complete.
 
 #[cfg(target_os = "macos")]
 use std::process::{Command, Stdio};
 
-/// Linux: a tray host is there to show DDM's icon (a StatusNotifierWatcher on the session bus:
+/// Linux: a tray host is there to show DDownloader's icon (a StatusNotifierWatcher on the session bus:
 /// KDE, waybar's tray, GNOME's AppIndicator extension), #59. Without one (MangoWC, plain
 /// window managers), closing the window would hide it where nothing can bring it back.
 ///
@@ -36,7 +36,7 @@ pub fn tray_host() -> bool {
 
 /// A small notification (`title`, `body`), quiet, as the tray's Notify when downloads complete
 /// shows it. Linux: the desktop's notification service (org.freedesktop.Notifications over
-/// D-Bus) at low urgency, without a sound, under DDM's icon; macOS: the system's, through
+/// D-Bus) at low urgency, without a sound, under DDownloader's icon; macOS: the system's, through
 /// AppleScript's `display notification` (a program not signed for UserNotifications can't post
 /// its own). Asked beside the window: either may wait for its service.
 pub fn notify(title: &str, body: &str) {
@@ -76,7 +76,7 @@ pub fn notify(title: &str, body: &str) {
     }
 }
 
-/// The desktop's notification service: `Notify` with DDM's name and icon, low urgency, no sound,
+/// The desktop's notification service: `Notify` with DDownloader's name and icon, low urgency, no sound,
 /// the service's own time on screen.
 #[cfg(target_os = "linux")]
 fn desktop_notify(title: &str, body: &str) -> Result<(), String> {

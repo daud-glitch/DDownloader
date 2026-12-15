@@ -1,11 +1,11 @@
-//! The helpers DDM needs for videos and gets by itself, never asked (the owner's decision,
+//! The helpers DDownloader needs for videos and gets by itself, never asked (the owner's decision,
 //! 2026-11-27: they come with the installation, as a modern app's parts do): yt-dlp everywhere,
-//! and ffmpeg where DDM has a build of it to install (Windows; elsewhere the system's is used).
+//! and ffmpeg where DDownloader has a build of it to install (Windows; elsewhere the system's is used).
 //! The Windows setup gets them as it installs (the app's `--install-helpers`); whatever is still
-//! missing when DDM starts, it downloads in the background (the app's `autohelpers`).
+//! missing when DDownloader starts, it downloads in the background (the app's `autohelpers`).
 //!
-//! What counts as there is what the rest of DDM uses: the person's own program (Helpers...,
-//! [`crate::chosen`]), else DDM's own copy, else, on Linux and macOS, the system's. Nothing is
+//! What counts as there is what the rest of DDownloader uses: the person's own program (Helpers...,
+//! [`crate::chosen`]), else DDownloader's own copy, else, on Linux and macOS, the system's. Nothing is
 //! downloaded over any of them.
 
 use std::path::Path;
@@ -13,13 +13,13 @@ use std::path::Path;
 use crate::chosen::Helper;
 use crate::{Error, Installed};
 
-/// Whether DDM installs ffmpeg itself on this system: its builds are Windows ones. Elsewhere the
+/// Whether DDownloader installs ffmpeg itself on this system: its builds are Windows ones. Elsewhere the
 /// system's package manager has it, and the video window says so.
 pub fn installs_ffmpeg() -> bool {
     cfg!(windows)
 }
 
-/// The helpers DDM needs and doesn't find in `dir` (its tools folder), in the order they are
+/// The helpers DDownloader needs and doesn't find in `dir` (its tools folder), in the order they are
 /// got: yt-dlp first (the one every video needs), then ffmpeg.
 pub fn missing(dir: &Path) -> Vec<Helper> {
     let mut list = Vec::new();
@@ -34,7 +34,7 @@ pub fn missing(dir: &Path) -> Vec<Helper> {
 
 /// Install `h` into `dir`: its newest release, checked as each helper's own install checks it
 /// (yt-dlp's and gallery-dl's checksum lists signed by their developers' keys, ffmpeg's against
-/// the checksums its release publishes and GitHub's own digest), downloaded with DDM's engine
+/// the checksums its release publishes and GitHub's own digest), downloaded with DDownloader's engine
 /// (`net`) and counted into `progress`.
 pub async fn install(
     h: Helper,
@@ -54,7 +54,7 @@ mod tests {
     use super::*;
 
     /// An empty tools folder misses yt-dlp (unless the system has one, on Linux and macOS) and,
-    /// on Windows only, ffmpeg; DDM's own copies and the person's own programs count as there.
+    /// on Windows only, ffmpeg; DDownloader's own copies and the person's own programs count as there.
     #[test]
     fn what_is_missing_follows_what_the_rest_of_ddm_uses() {
         let dir = tempfile::tempdir().unwrap();
@@ -73,7 +73,7 @@ mod tests {
                 empty.contains(&Helper::YtDlp),
                 crate::installed(dir.path()).is_none()
             );
-            // DDM's own yt-dlp (a program in its version's folder, named current).
+            // DDownloader's own yt-dlp (a program in its version's folder, named current).
             crate::put(
                 dir.path(),
                 "yt-dlp",

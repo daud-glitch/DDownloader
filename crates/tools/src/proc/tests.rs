@@ -418,7 +418,7 @@ fn a_helpers_path_leaves_out_the_folders_it_cant_open() {
     );
 }
 
-/// #659: DDM opened from Finder has no Homebrew on its PATH, yet finds yt-dlp there; the
+/// #659: DDownloader opened from Finder has no Homebrew on its PATH, yet finds yt-dlp there; the
 /// helper gets the package folders after its own, once each, so yt-dlp finds Deno and
 /// ffmpeg where Homebrew put them.
 #[cfg(unix)]
@@ -445,7 +445,7 @@ fn a_helper_gets_the_package_folders_after_its_path() {
 /// #508 as it happened: Windows refuses a junction to a process held to Redirection Guard
 /// ("[WinError 448] ... untrusted mount point"). A stand-in for yt-dlp (PowerShell turning
 /// the guard on for itself, then opening each PATH folder) fails on a PATH through a
-/// junction made here, and passes once started as DDM starts helpers: given the junction's
+/// junction made here, and passes once started as DDownloader starts helpers: given the junction's
 /// real folder, in the same place.
 #[cfg(windows)]
 #[test]

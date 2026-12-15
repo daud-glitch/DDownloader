@@ -1,4 +1,4 @@
-//! yt-dlp's folder build on Windows and macOS: unpacked once by DDM, so nothing is unpacked at
+//! yt-dlp's folder build on Windows and macOS: unpacked once by DDownloader, so nothing is unpacked at
 //! each start.
 //!
 //! yt-dlp's one-file programs (`yt-dlp.exe`, `yt-dlp_macos`) are a Python and its libraries in
@@ -9,9 +9,9 @@
 //! On macOS it was worse (#330, #339): an app still marked as downloaded by the browser passes
 //! that mark to what it and its children create, so the Python just unpacked carries it, and
 //! macOS refuses to load the library ("Python.framework is damaged", PYI-…): every look-up
-//! failed. DDM has no hand in that temporary folder.
+//! failed. DDownloader has no hand in that temporary folder.
 //!
-//! The folder build (`yt-dlp_win.zip`, `yt-dlp_macos.zip`) unpacks nothing when it runs: DDM
+//! The folder build (`yt-dlp_win.zip`, `yt-dlp_macos.zip`) unpacks nothing when it runs: DDownloader
 //! unpacks it once, after checking the archive against yt-dlp's signed checksum list, into its
 //! own tools folder. On macOS the mark is taken off those files and no others: never the app,
 //! never a download (they are marked on purpose: `mark_downloaded`), never a program the person
@@ -19,7 +19,7 @@
 //! uses its single-program build and doesn't compile the install (`#[cfg]` below); the
 //! unpacking is portable and tested everywhere.
 //!
-//! An install of the one-file build (earlier versions of DDM) is replaced: on macOS at once (it
+//! An install of the one-file build (earlier versions of DDownloader) is replaced: on macOS at once (it
 //! can't run there), on Windows by the next update, which takes the folder build even of the
 //! same version (`lib.rs`, `install_latest`); until then the one-file program keeps working.
 
@@ -39,8 +39,8 @@ fn bad(e: impl std::fmt::Display) -> Error {
     Error::BadRelease(e.to_string())
 }
 
-/// Whether `exe` is the one-file build, which earlier versions of DDM installed: nothing beside
-/// it. DDM gets the folder build in its place.
+/// Whether `exe` is the one-file build, which earlier versions of DDownloader installed: nothing beside
+/// it. DDownloader gets the folder build in its place.
 pub(crate) fn one_file_build(exe: &Path) -> bool {
     !exe.with_file_name(INTERNAL).is_dir()
 }
@@ -279,7 +279,7 @@ mod tests {
     #[test]
     fn the_same_version_replaces_the_one_file_build() {
         let dir = tempfile::tempdir().unwrap();
-        // Earlier versions of DDM: a single program, nothing beside it.
+        // Earlier versions of DDownloader: a single program, nothing beside it.
         let old = crate::put(
             dir.path(),
             "yt-dlp",

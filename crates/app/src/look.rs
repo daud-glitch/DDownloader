@@ -31,7 +31,7 @@ impl Density {
     }
 }
 
-/// A settings file's density; one this DDM doesn't know (a later one's) reads as the default.
+/// A settings file's density; one this DDownloader doesn't know (a later one's) reads as the default.
 impl<'de> Deserialize<'de> for Density {
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         let saved = <serde_json::Value as Deserialize>::deserialize(d)?;

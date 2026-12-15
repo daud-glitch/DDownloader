@@ -26,7 +26,7 @@ loadTexts().then(() => {
   if (sharedNow && !token) {
     // Paired first; the link waits on the phone meanwhile.
     keepWaiting(waiting().concat([sharedNow]));
-    showShared('waiting', sharedNow, T('Pair this phone with DDM first: the link goes once it is paired.'));
+    showShared('waiting', sharedNow, T('Pair this phone with DDownloader first: the link goes once it is paired.'));
   }
   if (token) {
     showMain();

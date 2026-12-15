@@ -1,4 +1,4 @@
-//! Work for a connection whose server holds only parts of the file (another DDM still
+//! Work for a connection whose server holds only parts of the file (another DDownloader still
 //! downloading it): [`Planner::assign_within`]. Its assignment lies inside what the server holds,
 //! so it never asks for a byte the server hasn't got; the segments stay contiguous. And for the
 //! other connections while such a server is used ([`Planner::assign_avoiding`]): they leave it
@@ -32,7 +32,7 @@ impl Planner {
     }
 
     /// [`assign_paced`](Self::assign_paced) for worker `w` on a server that holds the whole
-    /// file, while servers that hold only parts of it (other DDMs downloading it) have `theirs`
+    /// file, while servers that hold only parts of it (other DDownloader apps downloading it) have `theirs`
     /// and are fetching `coming`: work outside both first (an unassigned part, else another
     /// connection's); else the far half of the largest part still to fetch that they don't
     /// have: their connections bring the near half, from where they are, and two computers on

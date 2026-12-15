@@ -111,7 +111,7 @@ pub struct TorrentDialog {
     /// Asking whether to use files of the torrent's names already in the folder (#40).
     asking_files: crate::dialogs::FilesGate<()>,
     /// A .torrent on the web (#39, Add URL or the browser): the request it is fetched with
-    /// (the browser's cookies). One typed in the box goes as DDM's own downloads do.
+    /// (the browser's cookies). One typed in the box goes as DDownloader's own downloads do.
     remote: Option<crate::torrents::Remote>,
     /// The clipboard's magnet link, read off the window's thread (#661).
     clip: crate::clipboard::Prefill,

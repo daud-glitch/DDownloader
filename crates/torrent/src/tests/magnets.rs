@@ -14,7 +14,7 @@ fn magnets_are_recognised() {
 
 /// #92: a magnet's file list comes through the DHT after nodes that are gone answered with
 /// an ICMP "port unreachable". On Windows that error makes the DHT socket's next receive
-/// fail, and librqbit's DHT (9.0.1, in DDM 0.2.4) stopped for the rest of the session on it:
+/// fail, and librqbit's DHT (9.0.1, in DDownloader 0.2.4) stopped for the rest of the session on it:
 /// a magnet the trackers didn't serve then never resolved. The lookup counts what it got.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn a_magnet_resolves_through_the_dht_after_unreachable_nodes() {
@@ -163,7 +163,7 @@ async fn a_magnets_files_are_chosen_from_its_file_list() {
 /// A magnet whose only peer takes the connection and never answers (as one that answers
 /// any torrent's handshake and has no file list): the lookup ends at its time with
 /// MetadataTimeout, and what it found stays counted for the window to show (#92), also
-/// when nobody watches it (DDM's log then says how it went).
+/// when nobody watches it (DDownloader's log then says how it went).
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_lookup_that_runs_out_of_time_says_what_it_found() {
     let tmp = tempfile::tempdir().unwrap();

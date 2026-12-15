@@ -46,7 +46,7 @@ fn the_tip_lists_each_running_download() {
     );
     assert_eq!(
         tip,
-        "DDM: 2 downloading, 1.8 MB/sec\n45% movie.mkv, 1.3 MB/sec\nstream, 500 KB/sec"
+        "DDownloader: 2 downloading, 1.8 MB/sec\n45% movie.mkv, 1.3 MB/sec\nstream, 500 KB/sec"
     );
     let many: Vec<TipRow> = (0..9)
         .map(|k| {

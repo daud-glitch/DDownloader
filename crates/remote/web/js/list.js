@@ -34,7 +34,7 @@ async function refresh() {
   } catch (e) {
     if (e.code === 'not-paired') return;
     failures++;
-    $('offline').textContent = T('DDM does not answer. Trying again...');
+    $('offline').textContent = T('DDownloader does not answer. Trying again...');
     $('offline').hidden = false;
   }
   schedule();
@@ -138,7 +138,7 @@ async function toggle(id) {
   if (!x) return;
   try {
     await act(x.status === 'Downloading' ? 'pause' : 'start', [x.id]);
-  } catch (e) { toast(T('DDM could not do it.'), true); }
+  } catch (e) { toast(T('DDownloader could not do it.'), true); }
   refresh();
 }
 
@@ -159,13 +159,13 @@ $('confirm').addEventListener('close', async () => {
   try {
     if (x.status === 'Downloading') await act('pause', [x.id]);
     const j = await act($('confirm-file').checked ? 'delete' : 'remove', [x.id]);
-    if (j.skipped && j.skipped.length) toast(T('DDM could not do it.'), true);
-  } catch (e) { toast(T('DDM could not do it.'), true); }
+    if (j.skipped && j.skipped.length) toast(T('DDownloader could not do it.'), true);
+  } catch (e) { toast(T('DDownloader could not do it.'), true); }
   refresh();
 });
 
 async function queueAction(name, start) {
-  try { await api('queue', { json: { name, start } }); } catch (e) { toast(T('DDM could not do it.'), true); }
+  try { await api('queue', { json: { name, start } }); } catch (e) { toast(T('DDownloader could not do it.'), true); }
   refresh();
 }
 

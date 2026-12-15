@@ -178,7 +178,7 @@ impl App {
                 }
                 continue;
             };
-            // Added before DDM ended without noting it (a crash): that download, not another.
+            // Added before DDownloader ended without noting it (a crash): that download, not another.
             let existing = self
                 .items
                 .iter()
@@ -324,7 +324,7 @@ impl App {
     }
 
     /// Files beyond a subscription's last N moved to the Recycle Bin, beside the window: only
-    /// files DDM downloaded for it, by the place the list knows them at.
+    /// files DDownloader downloaded for it, by the place the list knows them at.
     fn subs_keep_last(&mut self) {
         let mut jobs = Vec::new();
         for sub in &self.subs.store.subs {

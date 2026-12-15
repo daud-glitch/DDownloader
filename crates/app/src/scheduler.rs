@@ -477,7 +477,7 @@ impl Scheduler {
             if cut {
                 winui::full_on_hover(ui, rect, "sched-header", &name);
             }
-            // Sized to their labels, 8 px either side, as every tab row of DDM's (the progress
+            // Sized to their labels, 8 px either side, as every tab row of DDownloader's (the progress
             // window's, RSS's): IDM's pixels left "Files in the queue" touching its left edge.
             let english = [
                 // i18n: noun: tab title; when the queue starts and stops

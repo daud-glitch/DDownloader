@@ -11,7 +11,7 @@ impl VideoDialog {
         rt: &tokio::runtime::Handle,
     ) -> Outcome<()> {
         let p = ui.painter().clone();
-        // Not known yet (read beside the window a moment after DDM starts, #743): nothing to
+        // Not known yet (read beside the window a moment after DDownloader starts, #743): nothing to
         // look up with, and nothing offered, until the answer comes.
         let known = self.tools.is_some();
         let (_, ytdlp, ffmpeg) = self.tools.clone().unwrap_or_default();
@@ -96,18 +96,18 @@ impl VideoDialog {
         let missing = match (&ytdlp, &ffmpeg) {
             _ if !known => None,
             (None, _) => Some(Tool::YtDlp),
-            // DDM gets ffmpeg on Windows only (its builds are Windows ones); elsewhere the
+            // DDownloader gets ffmpeg on Windows only (its builds are Windows ones); elsewhere the
             // system's package manager has it, and the note below says so.
             (Some(_), None) if mdm_tools::needed::installs_ffmpeg() => Some(Tool::Ffmpeg),
             _ => None,
         };
-        // How far the one missing is, while DDM downloads it.
+        // How far the one missing is, while DDownloader downloads it.
         let coming = missing.and_then(|t| {
             crate::autohelpers::downloading()
                 .filter(|(h, _)| *h == t.helper())
                 .map(|(_, f)| f)
         });
-        // It failed last time and DDM waits to try again: Try again tries at once.
+        // It failed last time and DDownloader waits to try again: Try again tries at once.
         let waiting = missing
             .filter(|t| coming.is_none() && crate::autohelpers::failed(t.helper()).is_some());
         // macOS and Linux: the person installs ffmpeg with the system's packages.
@@ -119,7 +119,7 @@ impl VideoDialog {
                 )
             });
         let getting_ready = |fraction: Option<f32>| {
-            // i18n: Download video, while DDM gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
+            // i18n: Download video, while DDownloader gets what it needs for videos by itself (in the background, after an offline start); a percentage may follow
             let msg = crate::i18n::t("Getting ready...");
             match fraction {
                 Some(f) => format!("{msg} {}", crate::i18n::percent(f64::from(f), 0)),
@@ -470,11 +470,11 @@ impl VideoDialog {
             &[("Helpers...", 90.0)],
             now_at.0 - 8.0 - 11.0,
         )[0];
-        // Where yt-dlp and ffmpeg come from: DDM's own copies or the person's (#51).
+        // Where yt-dlp and ffmpeg come from: DDownloader's own copies or the person's (#51).
         if winui::button(
             ui,
             r(o, helpers_at.0, 358.0, helpers_at.1, 21.0),
-            // i18n: button in Download video: where DDM takes yt-dlp and ffmpeg from
+            // i18n: button in Download video: where DDownloader takes yt-dlp and ffmpeg from
             "Helpers...",
             ButtonKind::Normal,
             false,

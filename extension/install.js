@@ -1,9 +1,9 @@
 // The status page (install.html): what the toolbar button opens while it can't hand downloads to
-// DDownloader, what opens by itself once when the extension is installed where DDM
-// isn't, and the toolbar button's right-click menu → Help. In plain words: DDM is installed (and
+// DDownloader, what opens by itself once when the extension is installed where DDownloader
+// isn't, and the toolbar button's right-click menu → Help. In plain words: DDownloader is installed (and
 // the on/off switch), or what is wrong and the one thing to do, for each of the background's
-// reasons (`why`, the help page's sections: docs/browser-help.md), with DDM's download for this
-// computer's system when DDM is missing. It asks again every two seconds (every five once DDM
+// reasons (`why`, the help page's sections: docs/browser-help.md), with DDownloader's download for this
+// computer's system when DDownloader is missing. It asks again every two seconds (every five once DDownloader
 // answers, never while hidden), so it turns into "DDownloader is installed" by itself.
 // Below, what else is worth knowing: an update, the browser's site access, private windows,
 // Firefox's temporary add-on, the Chrome Web Store's copy, the last download the browser kept.
@@ -13,7 +13,7 @@ localize();
 $("help").href = HELP;
 $("support").href = SUPPORT;
 
-// Where DDM is downloaded: the website's download page, at this system's files (it always has
+// Where DDownloader is downloaded: the website's download page, at this system's files (it always has
 // the latest release's, and picks the file as its own buttons do); GitHub's latest release beside
 // it. Links only: the extension itself fetches nothing.
 const DOWNLOADS = "https://www.ddownloader.tech/download";
@@ -22,7 +22,7 @@ const FAST = 2000;
 const SLOW = 5000;
 
 // This computer's system, as the website's download page reads it:
-// "windows", "macos", "linux", or "other" (a phone, a tablet, a Chromebook: DDM runs on none).
+// "windows", "macos", "linux", or "other" (a phone, a tablet, a Chromebook: DDownloader runs on none).
 function systemOf(nav) {
   const uad = nav.userAgentData;
   const platform = String((uad && uad.platform) || nav.platform || "").toLowerCase();
@@ -44,8 +44,8 @@ const DOWNLOAD = { windows: `${DOWNLOADS}#windows`, macos: `${DOWNLOADS}#macos`,
 
 const PROBLEMS = ["not-installed", "not-running", "host-failed", "forbidden", "too-large"];
 // What the page shows for the background's answer `s`: "duplicate" (this copy stands aside for
-// the Chrome Web Store's), one of PROBLEMS (DDM not reached), "off-in-app" (DDM's Options take
-// nothing from this browser), "remote" (downloads go to another DDM), or "installed".
+// the Chrome Web Store's), one of PROBLEMS (DDownloader not reached), "off-in-app" (DDownloader's Options take
+// nothing from this browser), "remote" (downloads go to another DDownloader), or "installed".
 function stateOf(s) {
   if (s.duplicate) return "duplicate";
   if (!s.connected) return PROBLEMS.includes(s.why) ? s.why : "host-failed";
@@ -54,7 +54,7 @@ function stateOf(s) {
   return "installed";
 }
 
-// The three steps to get DDM (on a system DDM doesn't run on, the one that says so).
+// The three steps to get DDownloader (on a system DDownloader doesn't run on, the one that says so).
 const STEPS = SYSTEM === "other" ? ["page_step_other"] : [`page_step_${SYSTEM}`, "page_step_wait", "page_step_restart"];
 // The extension page's section for each state. The site page (ddownloader-site/pages/
 // extension.php) has only these ids, so each state maps to one of them or to the page top;
@@ -89,7 +89,7 @@ function link(label, href) {
   return a;
 }
 
-// What else is worth knowing while DDM is there: [{kind, text, buttons, link}].
+// What else is worth knowing while DDownloader is there: [{kind, text, buttons, link}].
 function notesOf(s, state) {
   const out = [];
   if (!["installed", "remote", "off-in-app"].includes(state)) return out;
@@ -127,9 +127,9 @@ function notesOf(s, state) {
       buttons: chromium && EXTENSIONS_PAGE ? [["page_extensions", () => openExtensionsPage()]] : [],
     });
   }
-  // The last download DDM's Options (or the browser's site access) left to the browser, and why
+  // The last download DDownloader's Options (or the browser's site access) left to the browser, and why
   // (#208): the answer to "why did this one stay in the browser?". A reason this version can't
-  // name says no more. Turned off in DDM's Options, the headline says it already.
+  // name says no more. Turned off in DDownloader's Options, the headline says it already.
   const d = s.declined;
   const why = d && d.why ? t(`declined_${key(d.why)}`) : "";
   if (state !== "off-in-app" && why && why !== `declined_${key(d.why)}`) {
@@ -208,7 +208,7 @@ function render(s) {
   // The switch: the same as a click on the toolbar button.
   $("toggle-row").hidden = !working;
   $("toggle").checked = !s.paused;
-  // DDM to download: missing, broken, or too old for this extension.
+  // DDownloader to download: missing, broken, or too old for this extension.
   $("get").hidden = !["not-installed", "host-failed", "forbidden"].includes(state);
   $("download").href = DOWNLOAD[SYSTEM];
   $("download-files").textContent = t(`page_files_${SYSTEM}`);

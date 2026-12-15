@@ -1,8 +1,8 @@
-//! DDM's engine downloading what yt-dlp chose (#769), from a lab server.
+//! DDownloader's engine downloading what yt-dlp chose (#769), from a lab server.
 
 use super::*;
 
-/// #769: DDM's engine downloads what yt-dlp chose, from a lab server: each stream over several
+/// #769: DDownloader's engine downloads what yt-dlp chose, from a lab server: each stream over several
 /// connections, within yt-dlp's `http_chunk_size`, into the files yt-dlp then merges; a stopped
 /// one goes on from where it stopped; an address that expires is asked of yt-dlp again; a new
 /// speed limit applies at once; and a stream in pieces stays yt-dlp's to download, said so.

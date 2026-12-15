@@ -268,7 +268,7 @@ pub(super) fn all_offered(subs: &[SubChoice]) -> bool {
     subs.iter().filter(|s| !s.automatic).count() >= 2
 }
 
-/// The Subtitles list (English where it is DDM's words; combo_light shows them translated):
+/// The Subtitles list (English where it is DDownloader's words; combo_light shows them translated):
 /// None, All the uploader's, then each language, the automatic ones marked.
 pub(super) fn sub_items(subs: &[SubChoice], looked_up: bool) -> Vec<String> {
     let mut out = vec![if looked_up && subs.is_empty() {

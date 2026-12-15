@@ -1,7 +1,7 @@
 //! Debrid services (#44): the user's own account at a service such as Real-Debrid turns a file
-//! host's link into a direct link, which DDM's engine then downloads as any file (every
+//! host's link into a direct link, which DDownloader's engine then downloads as any file (every
 //! connection, resume). Only the services' official, documented APIs, with the user's own
-//! account; DDM ships no host lists or link sources, and never shows or copies the direct links
+//! account; DDownloader ships no host lists or link sources, and never shows or copies the direct links
 //! (the services forbid sharing them).
 //!
 //! The engine knows nothing of accounts: the app asks [`Debrid::unlocker_for`] for each download
@@ -34,7 +34,7 @@ use serde::{Deserialize, Serialize};
 use tokio_util::sync::CancellationToken;
 use url::Url;
 
-/// The services DDM knows.
+/// The services DDownloader knows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum ServiceKind {
     #[default]
@@ -75,13 +75,13 @@ impl ServiceKind {
     }
 
     /// Whether it signs in by code in the browser (Real-Debrid's device flow, AllDebrid's PIN,
-    /// TorBox's device code). Premiumize's needs a client registered by DDM's maintainer: its API
+    /// TorBox's device code). Premiumize's needs a client registered by DDownloader's maintainer: its API
     /// key is pasted.
     pub fn signs_in_by_code(self) -> bool {
         !matches!(self, ServiceKind::Premiumize)
     }
 
-    /// The requests a minute DDM allows itself (each service's published limit, halved or more:
+    /// The requests a minute DDownloader allows itself (each service's published limit, halved or more:
     /// Real-Debrid 250 a minute, AllDebrid 600; Premiumize publishes none). TorBox: 300 a minute
     /// for each endpoint, per API key, and 60 new web downloads (or uncached torrents) an hour
     /// (https://support.torbox.app/en/articles/13726368-api-rate-limits); a refused request
@@ -203,7 +203,7 @@ pub(crate) fn plain_id(id: &str) -> Result<&str, Fault> {
         Ok(id)
     } else {
         Err(Fault::Service(ServiceFault::Other(
-            "the service gave an id DDM can't use".into(),
+            "the service gave an id DDownloader can't use".into(),
         )))
     }
 }
@@ -335,7 +335,7 @@ impl Debrid {
         Some(Arc::new(AccountUnlocker { session }))
     }
 
-    /// A download of `url` through an account ended (done, or taken off DDM's list): on TorBox,
+    /// A download of `url` through an account ended (done, or taken off DDownloader's list): on TorBox,
     /// its web downloads leave the account's list, as a torrent does once downloaded. The other
     /// services keep no list of unlocked links.
     pub async fn release(&self, url: &Url) -> Result<(), Fault> {
@@ -481,7 +481,7 @@ impl mdm_engine::Unlocker for AccountUnlocker {
 }
 
 /// Sign-in by code: Real-Debrid's device flow, AllDebrid's PIN, TorBox's device code. The code to
-/// show and the page to type it at, then a poll until the user allowed DDM there.
+/// show and the page to type it at, then a poll until the user allowed DDownloader there.
 pub mod signin;
 
 #[cfg(test)]

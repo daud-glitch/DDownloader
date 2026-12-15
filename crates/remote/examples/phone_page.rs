@@ -1,12 +1,12 @@
 //! The remote control's page served on this computer only (127.0.0.1) with a stand-in app, for
 //! the headless browser check of the phone's side and its screenshots
-//! (`tools/remote/phone-check.mjs`). Not part of DDM.
+//! (`tools/remote/phone-check.mjs`). Not part of DDownloader.
 //!
 //!   cargo run -p mdm-remote --example phone_page
 //!
 //! It prints `URL <address with a pairing code>`, then `SEEN <command>` for each command the page
 //! sends, and offers a sample file once a device paired (`OFFERED <id>`). The page's texts come
-//! from the app's catalogs (`i18n/<lang>.tsv`), as DDM's own page has them.
+//! from the app's catalogs (`i18n/<lang>.tsv`), as DDownloader's own page has them.
 
 use std::collections::BTreeMap;
 use std::io::Write;

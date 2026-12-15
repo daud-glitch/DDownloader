@@ -59,11 +59,11 @@ pub(super) struct Source {
     /// Its quickest answer, ms (u64::MAX unknown).
     pub(super) setup_ms: std::sync::atomic::AtomicU64,
     pub(super) strikes: std::sync::atomic::AtomicU32,
-    /// What it holds when only parts of the file (another DDM still downloading it).
+    /// What it holds when only parts of the file (another DDownloader still downloading it).
     pub(super) have: Option<Arc<dyn crate::sources::Have>>,
     /// The hash its own copy has, as it says (`Candidate::vouched`).
     pub(super) vouched: Option<crate::verify::Hash>,
-    /// Another computer's DDM, `place` its computer's name.
+    /// Another computer's DDownloader, `place` its computer's name.
     pub(super) peer: bool,
 }
 
@@ -366,7 +366,7 @@ impl Sources {
     }
 
     /// The connections the sources in allow together, at most `wanted`; and on top, those of
-    /// other computers' DDMs on the home network (they take nothing from the internet's).
+    /// other computers' DDownloader apps on the home network (they take nothing from the internet's).
     pub(super) fn workers(&self, wanted: u32) -> u32 {
         let list = self.list.read().unwrap();
         let slots: Vec<Slot> = list.iter().filter(|s| !s.peer).map(|s| s.slot()).collect();
@@ -378,7 +378,7 @@ impl Sources {
         schedule::workers(wanted, &slots).saturating_add(lan)
     }
 
-    /// The connections on servers that aren't another computer's DDM now.
+    /// The connections on servers that aren't another computer's DDownloader now.
     pub(super) fn internet_active(&self) -> u32 {
         self.list
             .read()
@@ -407,7 +407,7 @@ impl Sources {
     }
 
     /// Whether source `i` is too slow to keep (`schedule::too_slow`), beside the others that
-    /// hold the whole file (a DDM next door that holds parts of it doesn't make a server slow).
+    /// hold the whole file (a DDownloader next door that holds parts of it doesn't make a server slow).
     pub(super) fn too_slow(&self, i: usize) -> bool {
         schedule::too_slow(&self.slots_but_partial(i), i)
     }
@@ -428,7 +428,7 @@ impl Sources {
             .collect()
     }
 
-    /// Connection `id` waits for source `i` (another DDM) to get more of the file: the progress
+    /// Connection `id` waits for source `i` (another DDownloader) to get more of the file: the progress
     /// window shows it as that source's until it picks again.
     pub(super) fn note_waiting(&self, id: WorkerId, i: usize) {
         self.by_worker.lock().unwrap().insert(id, i);
@@ -885,7 +885,7 @@ mod tests {
         );
     }
 
-    /// A connection waiting for another DDM's next parts is shown as that DDM's.
+    /// A connection waiting for another DDownloader's next parts is shown as that DDownloader's.
     #[tokio::test]
     async fn a_connection_waiting_for_a_peer_is_shown_as_its() {
         let s = Sources::new("main.test".into());

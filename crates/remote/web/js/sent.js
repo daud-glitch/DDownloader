@@ -1,4 +1,4 @@
-// Files DDM sent to this phone (right-click → Send to phone on the computer): saved by the
+// Files DDownloader sent to this phone (right-click → Send to phone on the computer): saved by the
 // phone's own download (which picks up where it was when the network drops), or dismissed.
 'use strict';
 

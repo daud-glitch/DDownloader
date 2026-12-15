@@ -16,8 +16,8 @@ pub(super) const QUEUE_GATES: [&str; 2] = ["file-info", "duplicate"];
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Kind {
     Plain,
-    /// Something DDM tells (`message`): it may come up by itself (a failure in a queue, a save
-    /// that failed), so it takes the keyboard only when DDM was in front as it came
+    /// Something DDownloader tells (`message`): it may come up by itself (a failure in a queue, a save
+    /// that failed), so it takes the keyboard only when DDownloader was in front as it came
     /// (`asked_in_ddm`); otherwise it shows above the other windows without taking it.
     Told,
     /// Above the app's windows, taking the focus when it opens (`question`).
@@ -244,7 +244,7 @@ pub(super) fn window_was_gone(ctx: &egui::Context, key: egui::Id) -> bool {
 
 /// A window that must be on the screen and isn't (hidden, not minimized): shown again after a
 /// moment, however it got that way, directly: winit believes it is still visible and ignores
-/// `Visible(true)`. The other platforms have nothing to ask: DDM's windows have no owner there,
+/// `Visible(true)`. The other platforms have nothing to ask: DDownloader's windows have no owner there,
 /// and the window manager doesn't say whether it shows a window.
 #[cfg(windows)]
 pub(super) fn keep_on_screen(ctx: &egui::Context, key: egui::Id, title: &str) {
@@ -361,7 +361,7 @@ pub(super) fn dialog_window<T>(
     let vid = ViewportId::from_hash_of(id);
     // A new window: nothing kept about the last one applies to it (#440). Whether the main
     // window owns it is decided now, as it is asked for: by the program in front then (the
-    // browser for its download, DDM for its own menu), not by its own window once shown.
+    // browser for its download, DDownloader for its own menu), not by its own window once shown.
     if window_was_gone(ctx, key.with("window-pass")) {
         forget_window(ctx, vid, key);
         // When it was asked for: `keep_theme` logs how long it took to show (#3).
@@ -487,10 +487,10 @@ pub(super) fn dialog_window<T>(
     // A question takes the focus once it is shown (not while hidden for its theme), and so does
     // Download File Info outside Windows (#484): asked for from the browser, it opened behind
     // it. Windows lifts it in keep_theme instead. On Windows a question is made to take it only
-    // when it was asked with DDM in front (`asked_in_ddm`): one that comes up by itself while
+    // when it was asked with DDownloader in front (`asked_in_ddm`): one that comes up by itself while
     // the person types elsewhere (a queue's turn-off countdown, a copied link's duplicate)
     // shows above every window without taking their keys; Windows still gives it the focus
-    // itself when DDM may have it (the browser passed it on with its download).
+    // itself when DDownloader may have it (the browser passed it on with its download).
     let focused = key.with("focus-sent");
     let takes_focus =
         (modal && asked_in_ddm(ctx, key)) || (cfg!(not(windows)) && id == "file-info");
@@ -511,9 +511,9 @@ pub(super) fn dialog_window<T>(
     out
 }
 
-/// Whether dialog `key` was asked for with DDM in front (Windows: one of its windows had the
+/// Whether dialog `key` was asked for with DDownloader in front (Windows: one of its windows had the
 /// foreground and the main window was on the screen as it was asked for,
-/// `win32::dialog_owned_by_main`): the person is working in DDM, and the dialog may take the
+/// `win32::dialog_owned_by_main`): the person is working in DDownloader, and the dialog may take the
 /// keyboard. Elsewhere the window manager decides on the focus: always true.
 pub(super) fn asked_in_ddm(ctx: &egui::Context, key: egui::Id) -> bool {
     #[cfg(windows)]
@@ -667,7 +667,7 @@ pub fn message(ctx: &egui::Context, id: &str, title: &str, text: &str) -> Outcom
     // Tahoma −11 averages about 5.5 px a character; the box is kept between 260 and 480 px.
     let width = (text.chars().count() as f32 * 5.6 + 40.0).clamp(260.0, 480.0);
     let extra = grow_extra(ctx, id);
-    // It may come up by itself: the keyboard stays where the person types unless DDM was in
+    // It may come up by itself: the keyboard stays where the person types unless DDownloader was in
     // front (Kind::Told).
     dialog_window(
         ctx,

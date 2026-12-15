@@ -1,6 +1,6 @@
 // The toolbar button's panel (popup.html): drawn at once from the page itself, then filled in by
 // the background's answer (`popup`): how things stand, the on/off switch, the tab's video and
-// links for DDM, and the status and options pages. pages.js has what the extension's pages share.
+// links for DDownloader, and the status and options pages. pages.js has what the extension's pages share.
 
 localize();
 

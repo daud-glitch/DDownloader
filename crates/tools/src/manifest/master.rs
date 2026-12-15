@@ -5,7 +5,7 @@ use super::*;
 
 impl Master {
     /// The master playlist `text`, from `url` (the address it came from, after any redirect).
-    /// None: not a master playlist, or one DDM doesn't read exactly as yt-dlp would.
+    /// None: not a master playlist, or one DDownloader doesn't read exactly as yt-dlp would.
     pub fn parse(text: &str, url: &Url) -> Option<Master> {
         let lines = lines(text)?;
         if !text.starts_with("#EXTM3U")

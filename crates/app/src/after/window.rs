@@ -123,7 +123,7 @@ impl RulesWindow {
             }
             // Send to.
             let mut choices = vec![(nothing.to_owned(), Choice::Nothing)];
-            // i18n: Send to: the phones paired with DDM (Options → Remote), whose page offers the file
+            // i18n: Send to: the phones paired with DDownloader (Options → Remote), whose page offers the file
             choices.push((
                 crate::i18n::t("Phone").to_owned(),
                 Choice::Dest(Dest::Phone),

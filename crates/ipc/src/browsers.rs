@@ -31,7 +31,7 @@ pub enum Family {
     Gecko,
 }
 
-/// A browser DDM knows by name.
+/// A browser DDownloader knows by name.
 #[derive(Debug)]
 pub struct Browser {
     /// Its name in the app (the offer window, Options).
@@ -160,7 +160,7 @@ const fn gecko(
     }
 }
 
-/// Every browser DDM names, Chromium's first.
+/// Every browser DDownloader names, Chromium's first.
 pub const BROWSERS: &[Browser] = &[
     // Each channel keeps its own folder (Chromium's chrome_paths_linux.cc and chrome_paths_mac.mm).
     chromium(

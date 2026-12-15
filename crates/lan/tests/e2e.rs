@@ -226,7 +226,7 @@ async fn an_unpaired_computer_gets_nothing() {
             c.post(format!("{base}/lan/find"))
                 .header(
                     "authorization",
-                    format!("DDM-Peer {} {}", "ab".repeat(16), "00".repeat(32)),
+                    format!("DDownloader-Peer {} {}", "ab".repeat(16), "00".repeat(32)),
                 )
                 .json(&find),
             "find with a made-up token",
@@ -250,7 +250,7 @@ async fn an_unpaired_computer_gets_nothing() {
     assert_eq!(r.status(), 404);
 }
 
-/// A pairing is kept: the same DDM after a restart (its data folder read again) still knows the
+/// A pairing is kept: the same DDownloader after a restart (its data folder read again) still knows the
 /// other, under the same id of its own.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn a_pairing_is_kept_across_a_restart() {
@@ -285,7 +285,7 @@ fn base_of(m: &Machine) -> String {
     format!("https://127.0.0.1:{}", addrs[0].port())
 }
 
-/// A certificate authority as DDM makes one.
+/// A certificate authority as DDownloader makes one.
 fn a_ca(name: &str) -> Vec<u8> {
     let mut p = rcgen::CertificateParams::new(Vec::<String>::new()).unwrap();
     p.distinguished_name
@@ -428,7 +428,7 @@ async fn a_clock_far_off_is_said_and_the_computer_still_found() {
 }
 
 /// Finding: anyone could replace or cancel a pairing under way, flood it, or send it large
-/// bodies. Now: a session under way is never replaced (not even by a hello naming its own DDM's
+/// bodies. Now: a session under way is never replaced (not even by a hello naming its own DDownloader's
 /// id), a cancel needs the pair's key once codes are shown, an address says hello once every
 /// few seconds, bodies are small, and the routes answer the local network only.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
@@ -509,8 +509,8 @@ async fn a_pairing_under_way_is_guarded() {
     }
 }
 
-/// Finding: a played-back announcement could point a paired DDM at another address. An address
-/// an announcement claims is believed only once that DDM answered there.
+/// Finding: a played-back announcement could point a paired DDownloader at another address. An address
+/// an announcement claims is believed only once that DDownloader answered there.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn an_announced_address_is_believed_only_once_checked() {
     let (a, b) = paired("LIVING-ROOM-PC", "WORK-PC").await;
@@ -523,7 +523,7 @@ async fn an_announced_address_is_believed_only_once_checked() {
     a.lan.hint(&b.lan.id(), nobody);
     tokio::time::sleep(Duration::from_secs(1)).await;
     assert_eq!(a.lan.address_of(&b.lan.id()), Some(real), "not believed");
-    // Another DDM's listener (A's own, which doesn't know B's token): not believed either.
+    // Another DDownloader's listener (A's own, which doesn't know B's token): not believed either.
     let a_itself: std::net::SocketAddr =
         base_of(&a).trim_start_matches("https://").parse().unwrap();
     a.lan.hint(&b.lan.id(), a_itself);
@@ -531,7 +531,7 @@ async fn an_announced_address_is_believed_only_once_checked() {
     assert_eq!(a.lan.address_of(&b.lan.id()), Some(real));
 }
 
-/// Bytes from another computer's DDM don't count against the speed limit (it leaves room on the
+/// Bytes from another computer's DDownloader don't count against the speed limit (it leaves room on the
 /// internet line, which they never cross): a download limited to 256 KB/s takes a 16 MiB file
 /// from the other computer in seconds.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]

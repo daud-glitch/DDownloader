@@ -30,7 +30,7 @@ pub fn export(t: &Theme, name: &str) -> String {
     );
     let _ = writeln!(
         out,
-        "# Put it in DDM's themes folder, or add it with View → Theme → Add a theme file."
+        "# Put it in DDownloader's themes folder, or add it with View → Theme → Add a theme file."
     );
     let _ = writeln!(out, "name = {}", quote(name));
     let _ = writeln!(out, "inherits = \"classic\"");

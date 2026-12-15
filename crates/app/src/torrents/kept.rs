@@ -1,4 +1,4 @@
-//! The .torrent files DDM keeps (its data folder), their magnet links and list rows, and
+//! The .torrent files DDownloader keeps (its data folder), their magnet links and list rows, and
 //! .torrent files fetched from the web.
 
 use super::*;
@@ -54,7 +54,7 @@ pub struct Remote {
     pub parts: crate::app::RequestParts,
 }
 
-/// Fetch a .torrent from the web with DDM's own downloader, as `remote` says; at most
+/// Fetch a .torrent from the web with DDownloader's own downloader, as `remote` says; at most
 /// `mdm_torrent::MAX_TORRENT_FILE` (a bigger file isn't a torrent, and is stopped there).
 pub async fn fetch_torrent(remote: Remote) -> Result<Vec<u8>, String> {
     let not = || crate::errors::torrent(&mdm_torrent::TorrentError::NotATorrent);
@@ -63,7 +63,7 @@ pub async fn fetch_torrent(remote: Remote) -> Result<Vec<u8>, String> {
         .ok_or_else(not)
 }
 
-/// Fetch a small file from the web (a .torrent, an RSS feed) with DDM's own downloader, as
+/// Fetch a small file from the web (a .torrent, an RSS feed) with DDownloader's own downloader, as
 /// `remote` says, into memory: None when it is bigger than `max` bytes (stopped there). Its
 /// temporary file, resume state and part file are removed.
 pub async fn fetch_small(remote: Remote, max: u64) -> Result<Option<Vec<u8>>, String> {

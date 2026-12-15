@@ -138,7 +138,7 @@
         a.usable = Boolean(a.token) && (s.state === "pending" || s.state === "ready");
         // Called off while it was asked (another page, another video): its lookup too.
         if (ctx.aheadJob !== a && !a.taken && a.token) send({ type: "video-cancel", token: a.token });
-        // DDM busy (it asks ahead only while it looks nothing else up: the last video's lookup,
+        // DDownloader busy (it asks ahead only while it looks nothing else up: the last video's lookup,
         // called off a moment ago as YouTube moved to the next, may still be ending): asked again
         // shortly, a few times, while it is still this video on this page.
         if (ctx.aheadJob === a && s.state === "busy" && tries < AHEAD_TRIES) {

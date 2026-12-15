@@ -6,7 +6,7 @@
 // site's checks: its own file needs no extractor. The menu lists such files at once beside the
 // app's qualities (video.js `video-files`), and the one picked goes to the app as a download of
 // its own (`video-file`: the browser's cookies for its server, the page as its Referer, the
-// browser's User-Agent), Download File Info and DDM's engine as for a link, yt-dlp never asked.
+// browser's User-Agent), Download File Info and DDownloader's engine as for a link, yt-dlp never asked.
 // TikTok's player fetches a whole MP4 and plays it from a blob: (its address is in no element;
 // yt-dlp reading the page meets TikTok's bot check). Which file a player plays is known for sure
 // only from its own address; a file it was fed is checked by its header: an MP4's length (and its
@@ -198,7 +198,7 @@ async function headsOf(tabId, frameId, candidates) {
 
 // video.js, as the menu opens (or the player starts playing in view): the files the clicked
 // player plays, {token, files: [{n, ext, size, height, audio, own}]} (`own`: its own address,
-// which the app looks up as well); {files: []} when none is sure, or downloads go to another DDM.
+// which the app looks up as well); {files: []} when none is sure, or downloads go to another DDownloader.
 // A file read as encrypted (#drm) is never offered.
 async function videoFiles(m, page, sender) {
   const tab = sender.tab || {};
@@ -307,8 +307,8 @@ async function pageMessage(m, sender) {
     await freshRules(PAGE_RULES_MS);
     return { ok: true };
   }
-  // page.js: a link clicked with Options' keys for it (Keys...): DDM takes it whatever its type,
-  // as Download with DDM in the right-click menu does. The page did nothing with the click.
+  // page.js: a link clicked with Options' keys for it (Keys...): DDownloader takes it whatever its type,
+  // as Download with DDownloader in the right-click menu does. The page did nothing with the click.
   if (m.type === "force" && typeof m.url === "string" && /^(https?|ftps?|ftpes):/i.test(m.url) && m.url.length <= URL_MAX) {
     const name = typeof m.name === "string" ? m.name.split(/[\\/]/).pop().slice(0, 255) : "";
     const reply = await handOff({
@@ -399,11 +399,11 @@ async function selfInfo() {
   return { installType, incognito, allSites, temporary: FIREFOX && (installType === "development" || Boolean(temporary)) };
 }
 
-// Everything the status page (install.html) and the options page show: whether DDM is reached and
+// Everything the status page (install.html) and the options page show: whether DDownloader is reached and
 // why not (`why`, the help page's sections), the app's and this extension's versions, the switch,
-// DDM's own Options (`captureOff`), another DDM chosen (`remote`), this copy standing aside
+// DDownloader's own Options (`captureOff`), another DDownloader chosen (`remote`), this copy standing aside
 // (`duplicate`), what the browser allows (`selfInfo`), the store's page to offer (`store`),
-// whether DDM came with a newer extension than this one (`behind`), and the last download left to
+// whether DDownloader came with a newer extension than this one (`behind`), and the last download left to
 // the browser and why (`declined`, #208).
 async function fullStatus() {
   const r = await storedRules();
@@ -437,7 +437,7 @@ async function fullStatus() {
 // The status page (install.html) and the options page.
 async function ownPageMessage(m) {
   // The status page asks again every few seconds while it is open: the host is asked each time
-  // (it answers without starting DDM), so the page turns green by itself once DDM is installed.
+  // (it answers without starting DDownloader), so the page turns green by itself once DDownloader is installed.
   if (m.type === "status" || m.type === "probe") {
     if (m.type === "probe") {
       await copyState(0);
@@ -457,7 +457,7 @@ async function ownPageMessage(m) {
   }
   if (m.type === "remote-pair" && typeof m.url === "string" && typeof m.code === "string") return remotePair(m.url, m.code);
   if (m.type === "remote-off") return remoteOff();
-  // Turned off in DDM's Options: the status page's one button opens them there.
+  // Turned off in DDownloader's Options: the status page's one button opens them there.
   if (m.type === "open-options") return { ok: Boolean((await native({ openOptions: true, page: "general" })).ok) };
   if (/^popup(-\w+)?$/.test(m.type)) return popupMessage(m);
   return { ok: false };

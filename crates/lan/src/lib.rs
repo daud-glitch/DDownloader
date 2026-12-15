@@ -1,17 +1,17 @@
-//! LAN Boost: a DDM that has a file, or is downloading it, gives it to the other DDMs on the home
-//! network it is paired with, at the local network's speed and checked piece by piece; two DDMs
+//! LAN Boost: a DDownloader that has a file, or is downloading it, gives it to the other DDownloader apps on the home
+//! network it is paired with, at the local network's speed and checked piece by piece; two DDownloader apps
 //! downloading the same file share the work. Off until the user turns it on.
 //!
-//! * Paired DDMs only ([`pair`]): a code shown on both computers, paired on both. An unpaired
-//!   device gets nothing, not even the list of files; a paired one only the files in this DDM's
+//! * Paired DDownloader apps only ([`pair`]): a code shown on both computers, paired on both. An unpaired
+//!   device gets nothing, not even the list of files; a paired one only the files in this DDownloader's
 //!   own download list ([`catalog`]), never a path.
 //! * On the remote control's listener ([`mdm_remote::Remote::set_guest`]): its HTTPS, its port
-//!   and its certificate authority, which each paired DDM keeps as the only one it trusts for
+//!   and its certificate authority, which each paired DDownloader keeps as the only one it trusts for
 //!   this one; one listener, so one firewall question.
 //! * Every request carries a token of its pair's ([`keys`]); none is in an address or a log.
-//! * Found by quiet announcements on the local network ([`discovery`]) that only paired DDMs can
+//! * Found by quiet announcements on the local network ([`discovery`]) that only paired DDownloader apps can
 //!   read.
-//! * Used through the engine's multi-source downloads ([`finder`]): another DDM is one more
+//! * Used through the engine's multi-source downloads ([`finder`]): another DDownloader is one more
 //!   server, proven the same file, its bytes checked as every other server's, and dropped when
 //!   it lies; one still downloading says which parts it holds ([`ranges`]), and new ones as
 //!   they come.
@@ -36,7 +36,7 @@ pub use catalog::Entry;
 pub use pair::limit::{AFTER_BAD, HELLO_EVERY};
 pub use pair::{Found, View as PairView};
 
-/// How DDMs find each other.
+/// How DDownloader apps find each other.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Discovery {
     /// Announcements broadcast on the local network (UDP [`discovery::packet::PORT`]).
@@ -46,20 +46,20 @@ pub enum Discovery {
         bind: SocketAddr,
         to: Vec<SocketAddr>,
     },
-    /// None: paired DDMs at the addresses they were last reached at.
+    /// None: paired DDownloader apps at the addresses they were last reached at.
     Off,
 }
 
-/// Whether LAN Boost is on, and how this DDM calls itself.
+/// Whether LAN Boost is on, and how this DDownloader calls itself.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Config {
     pub on: bool,
-    /// The computer's name, as the other DDMs show it.
+    /// The computer's name, as the other DDownloader apps show it.
     pub name: String,
     pub discovery: Discovery,
 }
 
-/// A paired DDM, as Options lists it.
+/// A paired DDownloader, as Options lists it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PeerView {
     pub id: String,
@@ -74,10 +74,10 @@ pub struct PeerView {
     pub clock_off: Option<u64>,
 }
 
-/// How long a DDM heard from counts as there.
+/// How long a DDownloader heard from counts as there.
 const ONLINE_FOR: Duration = Duration::from_secs(600);
 
-/// A paired DDM whose announcement came at a time too far from this clock's is asked its time
+/// A paired DDownloader whose announcement came at a time too far from this clock's is asked its time
 /// at most this often.
 const CLOCK_ASK_EVERY: Duration = Duration::from_secs(60);
 
@@ -95,24 +95,24 @@ pub(crate) struct Inner {
     pub(crate) catalog: RwLock<Vec<Entry>>,
     pub(crate) pairing: Mutex<pair::State>,
     run: Mutex<Run>,
-    /// Where each paired DDM was heard from last, and when (this run).
+    /// Where each paired DDownloader was heard from last, and when (this run).
     online: Mutex<HashMap<String, (SocketAddr, Instant)>>,
-    /// A client for each paired DDM, trusting its authority only.
+    /// A client for each paired DDownloader, trusting its authority only.
     clients: Mutex<HashMap<String, reqwest::Client>>,
-    /// A paired DDM asked for a file this one is downloading: its downloads look for the
-    /// paired DDMs again at once (`Finder::later`).
+    /// A paired DDownloader asked for a file this one is downloading: its downloads look for the
+    /// paired DDownloader apps again at once (`Finder::later`).
     pub(crate) asked: tokio::sync::Notify,
     /// How often each network may start a pairing here.
     pub(crate) hellos: Mutex<pair::limit::Limit>,
-    /// The paired DDMs being asked whether they are where an announcement says.
+    /// The paired DDownloader apps being asked whether they are where an announcement says.
     checking: Mutex<std::collections::HashSet<String>>,
-    /// Each paired DDM's clock, as its last answer said.
+    /// Each paired DDownloader's clock, as its last answer said.
     clocks: Mutex<HashMap<String, Clock>>,
     /// Seconds added to this computer's clock (tests: a computer whose clock is off).
     clock_shift: AtomicI64,
 }
 
-/// A paired DDM's clock.
+/// A paired DDownloader's clock.
 #[derive(Default)]
 struct Clock {
     /// Seconds ahead of this one's (behind: negative), and whether that's too far.
@@ -168,7 +168,7 @@ impl Lan {
     pub fn apply(&self, config: Config) {
         let config = Config {
             name: match mdm_remote::devices::clean_name(&config.name) {
-                n if n.is_empty() => "DDM".to_owned(),
+                n if n.is_empty() => "DDownloader".to_owned(),
                 n => n,
             },
             ..config
@@ -201,14 +201,14 @@ impl Lan {
         *self.inner.catalog.write().unwrap() = entries;
     }
 
-    /// What a download's search asks for files from paired DDMs (`Options::finders`): None
+    /// What a download's search asks for files from paired DDownloader apps (`Options::finders`): None
     /// while LAN Boost is off or nothing is paired.
     pub fn finder(&self) -> Option<Arc<dyn mdm_engine::sources::Finder>> {
         (self.is_on() && !self.inner.peers.lock().unwrap().list().is_empty())
             .then(|| Arc::new(finder::LanFinder::new(&self.inner)) as _)
     }
 
-    /// The paired DDMs.
+    /// The paired DDownloader apps.
     pub fn peers(&self) -> Vec<PeerView> {
         let online = self.inner.online.lock().unwrap();
         let clocks = self.inner.clocks.lock().unwrap();
@@ -234,14 +234,14 @@ impl Lan {
             .collect()
     }
 
-    /// Unpair DDM `id`: refused from its next request on.
+    /// Unpair DDownloader `id`: refused from its next request on.
     pub fn remove(&self, id: &str) {
         self.inner.peers.lock().unwrap().remove(id);
         self.inner.online.lock().unwrap().remove(id);
         self.inner.clients.lock().unwrap().remove(id);
     }
 
-    /// Pair…: this DDM shows itself to the others whose Pair window is open, and lists them.
+    /// Pair…: this DDownloader shows itself to the others whose Pair window is open, and lists them.
     pub fn open_pairing(&self) {
         self.inner.pairing.lock().unwrap().open();
         self.inner.say(discovery::Say::Pair);
@@ -292,17 +292,17 @@ impl Lan {
         self.inner.pairing.lock().unwrap().view()
     }
 
-    /// Paired DDM `id` is at `addr` (as discovery would say: checked before it is believed).
+    /// Paired DDownloader `id` is at `addr` (as discovery would say: checked before it is believed).
     pub fn hint(&self, id: &str, addr: SocketAddr) {
         self.inner.announced(id, addr);
     }
 
-    /// Where paired DDM `id` is believed to be now (tests).
+    /// Where paired DDownloader `id` is believed to be now (tests).
     pub fn address_of(&self, id: &str) -> Option<SocketAddr> {
         self.inner.addr_of(id)
     }
 
-    /// Announce this DDM to its paired DDMs now.
+    /// Announce this DDownloader to its paired DDownloader apps now.
     pub fn announce(&self) {
         self.inner.say(discovery::Say::Hello);
     }
@@ -318,7 +318,7 @@ impl Lan {
             .and_then(|d| d.local)
     }
 
-    /// This DDM's id among DDMs.
+    /// This DDownloader's id among DDownloader apps.
     pub fn id(&self) -> String {
         self.inner.me.id.clone()
     }
@@ -340,7 +340,7 @@ impl Inner {
             .is_some_and(|c| c.on)
     }
 
-    /// The computer's name as this DDM gives it.
+    /// The computer's name as this DDownloader gives it.
     pub(crate) fn name(&self) -> String {
         self.run
             .lock()
@@ -378,7 +378,7 @@ impl Inner {
         (self.now_secs().max(0) / 60) as u64
     }
 
-    /// An announcement says paired DDM `id` is at `addr` (anyone on the network could have
+    /// An announcement says paired DDownloader `id` is at `addr` (anyone on the network could have
     /// played it back). Its usual address: it is there. Another one: believed only once an
     /// authenticated request to it was answered (`check`).
     pub(crate) fn announced(self: &Arc<Self>, id: &str, addr: SocketAddr) {
@@ -389,7 +389,7 @@ impl Inner {
         self.check(id, addr);
     }
 
-    /// An announcement tagged by paired DDM `id` came at a time too far from this clock's: its
+    /// An announcement tagged by paired DDownloader `id` came at a time too far from this clock's: its
     /// clock is off, or it was played back. Asked (`check`, at most once a minute): its answer
     /// says its time, and only that shows as its clock being off.
     pub(crate) fn off_time(self: &Arc<Self>, id: &str, addr: SocketAddr) {
@@ -404,14 +404,14 @@ impl Inner {
         self.check(id, addr);
     }
 
-    /// A fresh announcement of paired DDM `id` was taken: its clock is near enough.
+    /// A fresh announcement of paired DDownloader `id` was taken: its clock is near enough.
     pub(crate) fn on_time(&self, id: &str) {
         if let Some(c) = self.clocks.lock().unwrap().get_mut(id) {
             c.far = false;
         }
     }
 
-    /// Asks paired DDM `id` whether it is at `addr` (`/lan/ping`, with the pair's token, through
+    /// Asks paired DDownloader `id` whether it is at `addr` (`/lan/ping`, with the pair's token, through
     /// a connection that trusts its authority alone): there if it answers, its clock noted.
     fn check(self: &Arc<Self>, id: &str, addr: SocketAddr) {
         let Some(peer) = self.peers.lock().unwrap().get(id).cloned() else {
@@ -446,7 +446,7 @@ impl Inner {
         });
     }
 
-    /// Paired DDM `id`'s clock is `off` seconds ahead of this one's (as it answered); said in
+    /// Paired DDownloader `id`'s clock is `off` seconds ahead of this one's (as it answered); said in
     /// the log once when it becomes too far for its announcements to be taken.
     fn clock_is(&self, id: &str, off: i64) {
         let far = off.unsigned_abs() > discovery::packet::FRESH * 60;
@@ -454,7 +454,7 @@ impl Inner {
         let c = clocks.entry(id.to_owned()).or_default();
         if far && !c.far {
             tracing::warn!(
-                "LAN Boost: a paired DDM's clock is {} min off this one's; its announcements \
+                "LAN Boost: a paired DDownloader's clock is {} min off this one's; its announcements \
                  aren't taken until one is set right",
                 (off.unsigned_abs() + 30) / 60
             );
@@ -463,7 +463,7 @@ impl Inner {
         c.far = far;
     }
 
-    /// Paired DDM `id` was heard from at `addr`, authenticated (its token on a request, or an
+    /// Paired DDownloader `id` was heard from at `addr`, authenticated (its token on a request, or an
     /// answer through a connection that trusts its authority alone).
     pub(crate) fn heard(&self, id: &str, addr: SocketAddr) {
         if self.peers.lock().unwrap().get(id).is_none() {
@@ -476,7 +476,7 @@ impl Inner {
         self.peers.lock().unwrap().heard(id, Some(addr));
     }
 
-    /// Whether paired DDM `id` was heard from lately (an announcement, a request).
+    /// Whether paired DDownloader `id` was heard from lately (an announcement, a request).
     pub(crate) fn is_online(&self, id: &str) -> bool {
         self.online
             .lock()
@@ -485,7 +485,7 @@ impl Inner {
             .is_some_and(|(_, t)| t.elapsed() < ONLINE_FOR)
     }
 
-    /// Where paired DDM `id` is: where it was heard from in this run, else last reached.
+    /// Where paired DDownloader `id` is: where it was heard from in this run, else last reached.
     pub(crate) fn addr_of(&self, id: &str) -> Option<SocketAddr> {
         if let Some((a, _)) = self.online.lock().unwrap().get(id) {
             return Some(*a);
@@ -493,7 +493,7 @@ impl Inner {
         self.peers.lock().unwrap().get(id).and_then(|p| p.addr)
     }
 
-    /// A pairing ended: the DDM is kept.
+    /// A pairing ended: the DDownloader is kept.
     pub(crate) fn paired(&self, peer: peers::Peer) {
         let (id, addr) = (peer.id.clone(), peer.addr);
         self.peers.lock().unwrap().add(peer);
@@ -501,10 +501,10 @@ impl Inner {
         if let Some(a) = addr {
             self.heard(&id, a);
         }
-        tracing::info!("LAN Boost: paired with another DDM");
+        tracing::info!("LAN Boost: paired with another DDownloader");
     }
 
-    /// The client for paired DDM `peer`: its certificate authority the only one trusted, no
+    /// The client for paired DDownloader `peer`: its certificate authority the only one trusted, no
     /// proxy (one can't reach the local network), short timeouts.
     pub(crate) fn client(&self, peer: &peers::Peer) -> Option<reqwest::Client> {
         let mut clients = self.clients.lock().unwrap();

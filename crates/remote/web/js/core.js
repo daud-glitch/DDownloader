@@ -1,5 +1,5 @@
 // DDownloader's remote control page (#141): what every part of it uses. Served by
-// DDM itself; no other site is reached. Every text shown goes through T() (the app's
+// DDownloader itself; no other site is reached. Every text shown goes through T() (the app's
 // translations, /api/texts): the English texts in these scripts are the catalog's keys
 // (crates/app/src/remote.rs lists them for the catalog). The scripts run in index.html's order,
 // in one scope.
@@ -69,7 +69,7 @@ class ApiError extends Error {
   constructor(code, body) { super(code); this.code = code; this.body = body; }
 }
 
-// DDM couldn't be reached at all (another network, the computer asleep): not an answer.
+// DDownloader couldn't be reached at all (another network, the computer asleep): not an answer.
 function unreachable(e) { return !(e instanceof ApiError); }
 
 async function api(path, opts) {

@@ -50,7 +50,7 @@ fn both_firefox_addons_allowed() {
     }
 }
 
-/// #3: what the browser hands over is timed in DDM's log, never a question, a setting or a
+/// #3: what the browser hands over is timed in DDownloader's log, never a question, a setting or a
 /// notice; the line names no address or file.
 #[test]
 fn only_hand_overs_are_timed() {
@@ -68,7 +68,7 @@ fn only_hand_overs_are_timed() {
     assert!(!hands_over(&msg(r#"{"videoPoll":{"token":"t"}}"#)));
     assert_eq!(
         handed_line(3, 1, 9),
-        "start time: browser integration: handed to DDM in 9 ms (1 ms reading Options; the message came 3 ms after the host started)"
+        "start time: browser integration: handed to DDownloader in 9 ms (1 ms reading Options; the message came 3 ms after the host started)"
     );
 }
 
@@ -98,7 +98,7 @@ fn web_and_ftp_links_are_downloadable() {
     assert!(!downloadable("file:///C:/a") && !downloadable("javascript:alert(1)"));
 }
 
-/// Download with DDM on a magnet link: one line, a magnet's own form; never by itself.
+/// Download with DDownloader on a magnet link: one line, a magnet's own form; never by itself.
 #[test]
 fn magnet_links_go_when_asked_for() {
     assert!(is_magnet(

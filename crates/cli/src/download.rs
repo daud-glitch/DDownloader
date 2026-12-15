@@ -162,7 +162,7 @@ pub(super) async fn through_account(
     Ok(opts)
 }
 
-/// A download's options: the app's defaults (the default browser's User-Agent, #668, and DDM's
+/// A download's options: the app's defaults (the default browser's User-Agent, #668, and DDownloader's
 /// former one once if a site refuses it, #372).
 pub(super) fn opts(connections: u32) -> Options {
     Options {

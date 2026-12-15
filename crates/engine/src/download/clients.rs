@@ -197,7 +197,7 @@ pub(super) fn post_for(opts: &Options, as_get: bool, headers: &mut HeaderMap) ->
 
 /// A request for `url` with `headers`: a POST with `post` as its body, else a GET. The client
 /// sends the download's User-Agent (`Options::user_agent`); a site that wants a browser's gets
-/// it instead when `site_agent` (`Options::site_agent`: the agent is DDM's automatic one).
+/// it instead when `site_agent` (`Options::site_agent`: the agent is DDownloader's automatic one).
 pub(super) fn build(
     client: &Client,
     url: Url,
@@ -220,7 +220,7 @@ pub(super) fn build(
 
 /// The User-Agent a request to `url` carries instead of the download's own: a site's browser
 /// agent (`sites::user_agent`: Google Drive's hosts), only when `site_agent` (the download's is
-/// DDM's automatic one, `Options::site_agent`). A browser's agent handed over with the download,
+/// DDownloader's automatic one, `Options::site_agent`). A browser's agent handed over with the download,
 /// or one the user set, always wins.
 pub(super) fn request_agent(site_agent: bool, url: &Url) -> Option<&'static str> {
     site_agent.then(|| sites::user_agent(url)).flatten()
@@ -395,7 +395,7 @@ pub(super) fn client_with(
             }
             b
         }
-        // The script's first route DDM can use: a proxy, or straight to the server.
+        // The script's first route DDownloader can use: a proxy, or straight to the server.
         (Proxy::Pac { script }, _) => {
             let first = crate::pac::routes(script, url).ok().and_then(|routes| {
                 routes.into_iter().find_map(|r| match r {

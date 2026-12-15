@@ -232,7 +232,7 @@ pub(super) async fn segmented(
         took: Duration::ZERO,
     };
     save_state(&ctx, &mut saved, &path, &mut synced, true).await?;
-    // Offered to the other DDMs on the home network while its connections run (LAN Boost).
+    // Offered to the other DDownloader apps on the home network while its connections run (LAN Boost).
     let _offered = offer(&ctx, &saved.dest);
     let interval = ctx.opts.save_interval;
     let result = {

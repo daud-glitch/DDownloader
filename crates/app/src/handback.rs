@@ -1,7 +1,7 @@
-//! "Download with the browser" (#376): a download the site's bot check refused, even when DDM
+//! "Download with the browser" (#376): a download the site's bot check refused, even when DDownloader
 //! asked the way a browser connects (#668), opens in the browser it came from (else the
 //! system's), where the user can answer the check. The browser's download that follows is left
-//! to the browser: its extension offers it to DDM as usual (extension/background.js `offer`,
+//! to the browser: its extension offers it to DDownloader as usual (extension/background.js `offer`,
 //! the native host, the command channel), and the channel answers it `handed-back`
 //! (`mdm_ipc::HANDED_BACK`) on its own thread, before the window sees it ([`gate`]). Each
 //! address handed back is answered so once, within [`KEPT`], by the address asked for or where
@@ -101,7 +101,7 @@ impl HandBack {
 
     /// Whether `cmd` is the browser's download of an address handed back (its own address or
     /// where its redirects ended), which then waits no more: it stays with the browser. Only a
-    /// download the browser goes on with when DDM leaves it (`browser_waits`) is.
+    /// download the browser goes on with when DDownloader leaves it (`browser_waits`) is.
     pub fn take(&self, cmd: &mdm_ipc::Command) -> bool {
         self.take_at(cmd, Instant::now())
     }
@@ -133,7 +133,7 @@ impl HandBack {
     }
 }
 
-/// An address as the browser's download and DDM's row are matched by: a web address, without
+/// An address as the browser's download and DDownloader's row are matched by: a web address, without
 /// its `#fragment` and without the query parameters Cloudflare's challenge adds while it is
 /// answered (`__cf_chl_tk`, `__cf_chl_rt_tk` …, which its page drops again after).
 fn key(address: &str) -> Option<String> {
@@ -179,7 +179,7 @@ pub struct Ask {
     pub browser: Option<String>,
     /// Where the browser's own download of it had been redirected to, if known.
     pub also: Vec<String>,
-    /// Its resume state, which says where DDM's own redirects ended on an earlier run.
+    /// Its resume state, which says where DDownloader's own redirects ended on an earlier run.
     pub state: PathBuf,
 }
 
@@ -209,7 +209,7 @@ pub fn open(ask: Ask) {
     crate::launch::spawn("handback", move || {
         let mut addresses = vec![ask.url.clone()];
         addresses.extend(ask.also.iter().cloned());
-        // Where DDM's own redirects ended, when an earlier run got that far.
+        // Where DDownloader's own redirects ended, when an earlier run got that far.
         if let Ok(state) = mdm_engine::state::ResumeState::load(&ask.state)
             && state.url.as_str() == ask.url
         {
@@ -302,7 +302,7 @@ mod tests {
         );
         // Another address: not this one.
         assert!(!list.take_at(&download("https://x.test/get?id=2", None), now));
-        // Its address once: the browser keeps it; asked again, DDM takes it.
+        // Its address once: the browser keeps it; asked again, DDownloader takes it.
         assert!(list.take_at(&download("https://x.test/get?id=1", None), now));
         assert!(!list.take_at(&download("https://x.test/get?id=1", None), now));
         // Where the redirects ended, as the browser's download names it (its first address
@@ -342,7 +342,7 @@ mod tests {
     }
 
     /// A link asked for from the browser's right-click menu has no download of the browser's
-    /// behind it (left, nothing would happen): DDM takes it, and the address still waits.
+    /// behind it (left, nothing would happen): DDownloader takes it, and the address still waits.
     #[test]
     fn only_a_download_the_browser_goes_on_with_is_handed_back() {
         let list = HandBack::default();
