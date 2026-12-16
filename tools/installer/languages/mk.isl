@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Macedonian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Macedonian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Деинсталирање на %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Постави ја интеграцијата со &прелистувачот (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Отвори .&torrent датотеки и магнетни врски со DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Отвори .&torrent датотеки и магнетни врски со DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Инсталирај го DDownloader &Player за гледање видеа додека се преземаат
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Стартувај го DDM кога ќе се стартува &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Стартувај го DDownloader кога ќе се стартува &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Неколку опции
 ;en ChoicesDesc={#AppName} can set these up for you.

@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Maltese: tools/installer/languages.py
+; DDownloader Download Manager's installer in Maltese: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Qed tiddiżinstalla %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Issettja l-integrazzjoni tal-&brawżer (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Iftaħ fajls .&torrent u links manjetiċi b'DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Iftaħ fajls .&torrent u links manjetiċi b'DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Installa DDownloader &Player biex tara vidjos waqt li jkunu qed jitniżżlu
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Ibda DDM meta tibda l-&Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Ibda DDownloader meta tibda l-&Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Ftit għażliet
 ;en ChoicesDesc={#AppName} can set these up for you.

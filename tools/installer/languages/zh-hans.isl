@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Chinese (Simplified): tools/installer/languages.py
+; DDownloader Download Manager's installer in Chinese (Simplified): tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=正在卸载 %1。
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=设置浏览器集成(&B) (Chrome、Edge、Brave、Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=使用 DDM 打开 .torrent 文件和磁力链接(&T)
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=使用 DDownloader 打开 .torrent 文件和磁力链接(&T)
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=安装 DDownloader Player，边下载边看视频(&P)
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Windows 启动时运行 DDM(&W)
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Windows 启动时运行 DDownloader(&W)
 ;en ChoicesTitle=A few choices
 ChoicesTitle=几个选项
 ;en ChoicesDesc={#AppName} can set these up for you.

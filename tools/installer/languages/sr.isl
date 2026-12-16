@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Serbian (Cyrillic): tools/installer/languages.py
+; DDownloader Download Manager's installer in Serbian (Cyrillic): tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Деинсталирање %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Подеси интеграцију &прегледача (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Отвори .&torrent датотеке и магнетне везе помоћу програма DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Отвори .&torrent датотеке и магнетне везе помоћу програма DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Инсталирај DDownloader &Player за гледање видео снимака током преузимања
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Покрени DDM при покретању система &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Покрени DDownloader при покретању система &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Неколико опција
 ;en ChoicesDesc={#AppName} can set these up for you.

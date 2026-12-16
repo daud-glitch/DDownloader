@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Maori: tools/installer/languages.py
+; DDownloader Download Manager's installer in Maori: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=E tango ana i a %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Whakaritea te whakauru &pūtirotiro (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Whakatuwheratia ngā kōnae .&torrent me ngā hononga autō ki a DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Whakatuwheratia ngā kōnae .&torrent me ngā hononga autō ki a DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Tāutahia a DDownloader &Player hei mātakitaki i ngā ataata i te wā e tikiake ana
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Tīmatahia a DDM ina tīmata a &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Tīmatahia a DDownloader ina tīmata a &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Ētahi kōwhiringa
 ;en ChoicesDesc={#AppName} can set these up for you.

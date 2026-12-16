@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Albanian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Albanian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Po çinstalohet %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Konfiguro integrimin e &shfletuesit (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Hap skedarët .&torrent dhe lidhjet magnet me DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Hap skedarët .&torrent dhe lidhjet magnet me DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Instalo DDownloader &Player për të parë video gjatë shkarkimit
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Nis DDM kur niset &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Nis DDownloader kur niset &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Disa zgjedhje
 ;en ChoicesDesc={#AppName} can set these up for you.

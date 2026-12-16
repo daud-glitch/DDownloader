@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Kazakh: tools/installer/languages.py
+; DDownloader Download Manager's installer in Kazakh: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 жойылуда.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&Браузер интеграциясын орнату (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent файлдары мен магнит сілтемелерін DDM арқылы ашу
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent файлдары мен магнит сілтемелерін DDownloader арқылы ашу
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Бейнелерді жүктеп алу кезінде көру үшін DDownloader &Player орнату
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows іске қосылғанда DDM бағдарламасын іске қосу
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows іске қосылғанда DDownloader бағдарламасын іске қосу
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Бірнеше параметр
 ;en ChoicesDesc={#AppName} can set these up for you.

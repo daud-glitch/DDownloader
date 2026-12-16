@@ -388,26 +388,7 @@ impl GalleryDialog {
         )[..] else {
             unreachable!("three buttons")
         };
-        let helpers_at = winui::buttons_from_left(
-            &p,
-            11.0,
-            8.0,
-            &[("Helpers...", 90.0)],
-            now_at.0 - 8.0 - 11.0,
-        )[0];
-        if winui::button(
-            ui,
-            r(o, helpers_at.0, 182.0, helpers_at.1, 21.0),
-            "Helpers...",
-            ButtonKind::Normal,
-            false,
-            None,
-        )
-        .clicked()
-            && self.helpers.is_none()
-        {
-            self.helpers = Some(crate::helpers::Programs::new());
-        }
+        // Helpers... not shown (same as Download video): autohelpers cover yt-dlp/ffmpeg.
         let ready = readable && self.install.is_none() && self.check.is_none();
         let kind = |default: bool| match (ready, default) {
             (false, _) => ButtonKind::Disabled,

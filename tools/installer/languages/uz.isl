@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Uzbek: tools/installer/languages.py
+; DDownloader Download Manager's installer in Uzbek: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 oʻchirilmoqda.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&Brauzer integratsiyasini sozlash (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent fayllari va magnet havolalarini DDM bilan ochish
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent fayllari va magnet havolalarini DDownloader bilan ochish
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Videolarni yuklab olish vaqtida koʻrish uchun DDownloader &Player oʻrnatish
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows ishga tushganda DDM-ni ishga tushirish
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows ishga tushganda DDownloader-ni ishga tushirish
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Bir nechta tanlov
 ;en ChoicesDesc={#AppName} can set these up for you.

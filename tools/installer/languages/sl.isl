@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Slovenian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Slovenian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Nastavi integracijo &brskalnika (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Odpri datoteke .&torrent in magnetne povezave z aplikacijo DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Odpri datoteke .&torrent in magnetne povezave z aplikacijo DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Namesti DDownloader &Player za ogled videoposnetkov med prenosom
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Zaženi DDM ob zagonu sistema &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Zaženi DDownloader ob zagonu sistema &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Nekaj možnosti
 ;en ChoicesDesc={#AppName} can set these up for you.

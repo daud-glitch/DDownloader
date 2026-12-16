@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Japanese: tools/installer/languages.py
+; DDownloader Download Manager's installer in Japanese: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=ブラウザー統合をセットアップする(&B) (Chrome、Edge、Brave、Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM で .torrent ファイルとマグネット リンクを開く(&T)
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader で .torrent ファイルとマグネット リンクを開く(&T)
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ダウンロード中の動画を視聴できる DDownloader Player をインストールする(&P)
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Windows の起動時に DDM を起動する(&W)
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Windows の起動時に DDownloader を起動する(&W)
 ;en ChoicesTitle=A few choices
 ChoicesTitle=いくつかのオプション
 ;en ChoicesDesc={#AppName} can set these up for you.

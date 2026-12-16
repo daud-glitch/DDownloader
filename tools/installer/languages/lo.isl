@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Lao: tools/installer/languages.py
+; DDownloader Download Manager's installer in Lao: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=ກຳລັງຖອນການຕິດຕ
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=ຕັ້ງຄ່າການເຊື່ອມໂຍງ&ບຣາວເຊີ (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=ເປີດໄຟລ໌ .&torrent ແລະ ລິ້ງແມັກເນັດດ້ວຍ DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=ເປີດໄຟລ໌ .&torrent ແລະ ລິ້ງແມັກເນັດດ້ວຍ DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ຕິດຕັ້ງ DDownloader &Player ເພື່ອເບິ່ງວິດີໂອໃນຂະນະດາວໂຫຼດ
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=ເລີ່ມ DDM ເມື່ອ &Windows ເລີ່ມຕົ້ນ
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=ເລີ່ມ DDownloader ເມື່ອ &Windows ເລີ່ມຕົ້ນ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ຕົວເລືອກບາງຢ່າງ
 ;en ChoicesDesc={#AppName} can set these up for you.

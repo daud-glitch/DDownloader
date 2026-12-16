@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Finnish: tools/installer/languages.py
+; DDownloader Download Manager's installer in Finnish: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Määritä &selainintegrointi (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Avaa .&torrent-tiedostot ja magnet-linkit DDM:llä
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Avaa .&torrent-tiedostot ja magnet-linkit DDownloader:llä
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Asenna DDownloader &Player, niin voit katsoa videoita jo latauksen aikana
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Käynnistä DDM, kun &Windows käynnistyy
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Käynnistä DDownloader, kun &Windows käynnistyy
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Muutama valinta
 ;en ChoicesDesc={#AppName} can set these up for you.

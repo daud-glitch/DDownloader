@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Estonian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Estonian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Eemaldan %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Seadista &brauseri integreerimine (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Ava .&torrent-failid ja magnetlingid DDM-iga
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Ava .&torrent-failid ja magnetlingid DDownloader-iga
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Installi DDownloader &Player, et vaadata videoid juba allalaadimise ajal
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Käivita DDM &Windowsi käivitumisel
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Käivita DDownloader &Windowsi käivitumisel
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Mõned valikud
 ;en ChoicesDesc={#AppName} can set these up for you.

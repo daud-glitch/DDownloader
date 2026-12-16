@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Greek: tools/installer/languages.py
+; DDownloader Download Manager's installer in Greek: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Απεγκατάσταση %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Ρύθμιση ενσωμάτωσης &προγράμματος περιήγησης (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Άνοιγμα αρχείων .&torrent και συνδέσμων magnet με το DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Άνοιγμα αρχείων .&torrent και συνδέσμων magnet με το DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Εγκατάσταση του DDownloader &Player για παρακολούθηση βίντεο κατά τη λήψη τους
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Εκκίνηση του DDM όταν ξεκινούν τα &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Εκκίνηση του DDownloader όταν ξεκινούν τα &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Μερικές επιλογές
 ;en ChoicesDesc={#AppName} can set these up for you.

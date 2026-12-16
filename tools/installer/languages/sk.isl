@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Slovak: tools/installer/languages.py
+; DDownloader Download Manager's installer in Slovak: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Nastaviť integráciu &prehliadača (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Otvárať súbory .&torrent a magnetické odkazy pomocou aplikácie DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Otvárať súbory .&torrent a magnetické odkazy pomocou aplikácie DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Nainštalovať DDownloader &Player na sledovanie videí už počas sťahovania
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Spúšťať aplikáciu DDM pri spustení systému &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Spúšťať aplikáciu DDownloader pri spustení systému &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Niekoľko možností
 ;en ChoicesDesc={#AppName} can set these up for you.

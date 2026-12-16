@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Nepali: tools/installer/languages.py
+; DDownloader Download Manager's installer in Nepali: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 अनइन्स्टल गर्द�
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ब्राउजर एकीकरण सेटअप गर्नुहोस् (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM सँग .&torrent फाइलहरू र म्याग्नेट लिङ्कहरू खोल्नुहोस्
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader सँग .&torrent फाइलहरू र म्याग्नेट लिङ्कहरू खोल्नुहोस्
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=डाउनलोड हुँदै गर्दा भिडियो हेर्न DDownloader &Player स्थापना गर्नुहोस्
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows सुरु हुँदा DDM सुरु गर्नुहोस्
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows सुरु हुँदा DDownloader सुरु गर्नुहोस्
 ;en ChoicesTitle=A few choices
 ChoicesTitle=केही विकल्पहरू
 ;en ChoicesDesc={#AppName} can set these up for you.

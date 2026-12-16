@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Marathi: tools/installer/languages.py
+; DDownloader Download Manager's installer in Marathi: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 अनइंस्टॉल करत आ�
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ब्राउझर एकत्रीकरण सेट करा (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM सह .&torrent फाइल्स आणि मॅग्नेट लिंक्स उघडा
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader सह .&torrent फाइल्स आणि मॅग्नेट लिंक्स उघडा
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=डाउनलोड होत असतानाच व्हिडिओ पाहण्यासाठी DDownloader &Player इंस्टॉल करा
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows सुरू झाल्यावर DDM सुरू करा
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows सुरू झाल्यावर DDownloader सुरू करा
 ;en ChoicesTitle=A few choices
 ChoicesTitle=काही पर्याय
 ;en ChoicesDesc={#AppName} can set these up for you.

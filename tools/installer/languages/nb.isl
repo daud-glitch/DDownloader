@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Norwegian Bokmål: tools/installer/languages.py
+; DDownloader Download Manager's installer in Norwegian Bokmål: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Konfigurer &nettleserintegrasjon (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Åpne .&torrent-filer og magnetlenker med DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Åpne .&torrent-filer og magnetlenker med DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Installer DDownloader &Player for å se videoer mens de lastes ned
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Start DDM når &Windows starter
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Start DDownloader når &Windows starter
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Noen valg
 ;en ChoicesDesc={#AppName} can set these up for you.

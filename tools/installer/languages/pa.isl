@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Punjabi: tools/installer/languages.py
+; DDownloader Download Manager's installer in Punjabi: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 ਅਣਇੰਸਟਾਲ ਕਰ ਰਿਹ�
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ਬ੍ਰਾਊਜ਼ਰ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਸੈੱਟਅੱਪ ਕਰੋ (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM ਨਾਲ .&torrent ਫ਼ਾਈਲਾਂ ਅਤੇ ਮੈਗਨੈੱਟ ਲਿੰਕ ਖੋਲ੍ਹੋ
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader ਨਾਲ .&torrent ਫ਼ਾਈਲਾਂ ਅਤੇ ਮੈਗਨੈੱਟ ਲਿੰਕ ਖੋਲ੍ਹੋ
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ਡਾਊਨਲੋਡ ਦੌਰਾਨ ਵੀਡੀਓ ਦੇਖਣ ਲਈ DDownloader &Player ਇੰਸਟਾਲ ਕਰੋ
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=ਜਦੋਂ &Windows ਸ਼ੁਰੂ ਹੋਵੇ ਤਾਂ DDM ਸ਼ੁਰੂ ਕਰੋ
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=ਜਦੋਂ &Windows ਸ਼ੁਰੂ ਹੋਵੇ ਤਾਂ DDownloader ਸ਼ੁਰੂ ਕਰੋ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ਕੁਝ ਚੋਣਾਂ
 ;en ChoicesDesc={#AppName} can set these up for you.

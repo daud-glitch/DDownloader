@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Basque: tools/installer/languages.py
+; DDownloader Download Manager's installer in Basque: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 desinstalatzen.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Konfiguratu &arakatzailearen integrazioa (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Ireki .&torrent fitxategiak eta magnet estekak DDM-ekin
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Ireki .&torrent fitxategiak eta magnet estekak DDownloader-ekin
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Instalatu DDownloader &Player bideoak deskargatzen ari diren bitartean ikusteko
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Hasi DDM &Windows hasten denean
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Hasi DDownloader &Windows hasten denean
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Aukera batzuk
 ;en ChoicesDesc={#AppName} can set these up for you.

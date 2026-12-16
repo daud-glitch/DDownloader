@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Kannada: tools/installer/languages.py
+; DDownloader Download Manager's installer in Kannada: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 ಅನ್ನು ಅನ್‌ಇನ್‌�
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ಬ್ರೌಸರ್ ಏಕೀಕರಣವನ್ನು ಹೊಂದಿಸಿ (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM ನೊಂದಿಗೆ .&torrent ಫೈಲ್‌ಗಳು ಮತ್ತು ಮ್ಯಾಗ್ನೆಟ್ ಲಿಂಕ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader ನೊಂದಿಗೆ .&torrent ಫೈಲ್‌ಗಳು ಮತ್ತು ಮ್ಯಾಗ್ನೆಟ್ ಲಿಂಕ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ಡೌನ್‌ಲೋಡ್ ಆಗುವಾಗಲೇ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಲು DDownloader &Player ಅನ್ನು ಸ್ಥಾಪಿಸಿ
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows ಪ್ರಾರಂಭವಾದಾಗ DDM ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows ಪ್ರಾರಂಭವಾದಾಗ DDownloader ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ಕೆಲವು ಆಯ್ಕೆಗಳು
 ;en ChoicesDesc={#AppName} can set these up for you.

@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Odia: tools/installer/languages.py
+; DDownloader Download Manager's installer in Odia: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 ଅନଇନଷ୍ଟଲ୍ କରାଯ�
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ବ୍ରାଉଜର୍ ଇଣ୍ଟିଗ୍ରେସନ୍ ସେଟ୍ ଅପ୍ କରନ୍ତୁ (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM ସହିତ .&torrent ଫାଇଲ୍ ଏବଂ ମ୍ୟାଗ୍ନେଟ୍ ଲିଙ୍କ୍ ଖୋଲନ୍ତୁ
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader ସହିତ .&torrent ଫାଇଲ୍ ଏବଂ ମ୍ୟାଗ୍ନେଟ୍ ଲିଙ୍କ୍ ଖୋଲନ୍ତୁ
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ଡାଉନଲୋଡ୍ ହେଉଥିବା ବେଳେ ଭିଡିଓ ଦେଖିବା ପାଇଁ DDownloader &Player ଇନଷ୍ଟଲ୍ କରନ୍ତୁ
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows ଆରମ୍ଭ ହେଲେ DDM ଆରମ୍ଭ କରନ୍ତୁ
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows ଆରମ୍ଭ ହେଲେ DDownloader ଆରମ୍ଭ କରନ୍ତୁ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=କିଛି ବିକଳ୍ପ
 ;en ChoicesDesc={#AppName} can set these up for you.

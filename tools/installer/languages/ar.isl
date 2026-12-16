@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Arabic: tools/installer/languages.py
+; DDownloader Download Manager's installer in Arabic: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=إعداد الربط &بالمستعرض (Chrome، Edge، Brave، Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=فتح ملفات .&torrent والروابط المغناطيسية باستخدام DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=فتح ملفات .&torrent والروابط المغناطيسية باستخدام DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=تثبيت DDownloader &Player لمشاهدة مقاطع الفيديو أثناء تنزيلها
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=بدء تشغيل DDM عند بدء تشغيل &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=بدء تشغيل DDownloader عند بدء تشغيل &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=بعض الخيارات
 ;en ChoicesDesc={#AppName} can set these up for you.

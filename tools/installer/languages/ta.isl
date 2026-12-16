@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Tamil: tools/installer/languages.py
+; DDownloader Download Manager's installer in Tamil: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&உலாவி ஒருங்கிணைப்பை அமைக்கவும் (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM மூலம் .&torrent கோப்புகளையும் மேக்னட் இணைப்புகளையும் திறக்கவும்
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader மூலம் .&torrent கோப்புகளையும் மேக்னட் இணைப்புகளையும் திறக்கவும்
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=பதிவிறக்கும்போதே வீடியோக்களைப் பார்க்க DDownloader &Player ஐ நிறுவவும்
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows தொடங்கும்போது DDM-ஐத் தொடங்கவும்
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows தொடங்கும்போது DDownloader-ஐத் தொடங்கவும்
 ;en ChoicesTitle=A few choices
 ChoicesTitle=சில தேர்வுகள்
 ;en ChoicesDesc={#AppName} can set these up for you.

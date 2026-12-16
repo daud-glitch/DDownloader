@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Galician: tools/installer/languages.py
+; DDownloader Download Manager's installer in Galician: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Desinstalando %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Configurar a integración do &navegador (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Abrir ficheiros .&torrent e ligazóns magnet con DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Abrir ficheiros .&torrent e ligazóns magnet con DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Instalar DDownloader &Player para ver vídeos mentres se descargan
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Iniciar DDM ao iniciar &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Iniciar DDownloader ao iniciar &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Algunhas opcións
 ;en ChoicesDesc={#AppName} can set these up for you.

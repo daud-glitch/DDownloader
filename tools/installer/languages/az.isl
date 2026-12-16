@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Azerbaijani: tools/installer/languages.py
+; DDownloader Download Manager's installer in Azerbaijani: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 silinir.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&Brauzer inteqrasiyasını quraşdırın (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent fayllarını və maqnit keçidlərini DDM ilə açın
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent fayllarını və maqnit keçidlərini DDownloader ilə açın
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Videoları endirilərkən izləmək üçün DDownloader &Player proqramını quraşdırın
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows işə düşəndə DDM proqramını başladın
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows işə düşəndə DDownloader proqramını başladın
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Bir neçə seçim
 ;en ChoicesDesc={#AppName} can set these up for you.

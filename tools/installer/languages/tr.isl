@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Turkish: tools/installer/languages.py
+; DDownloader Download Manager's installer in Turkish: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&Tarayıcı entegrasyonunu ayarla (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent dosyalarını ve mıknatıs bağlantılarını DDM ile aç
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent dosyalarını ve mıknatıs bağlantılarını DDownloader ile aç
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Videoları indirilirken izlemek için DDownloader &Player'ı yükle
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows başladığında DDM uygulamasını başlat
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows başladığında DDownloader uygulamasını başlat
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Birkaç seçenek
 ;en ChoicesDesc={#AppName} can set these up for you.

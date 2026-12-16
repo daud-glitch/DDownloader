@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Amharic: tools/installer/languages.py
+; DDownloader Download Manager's installer in Amharic: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,11 +292,11 @@ ShutdownBlockReasonUninstallingApp=%1 እየተራገፈ ነው።
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&የአሳሽ ውህደትን ያዋቅሩ (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
 TaskTorrents=.&torrent ፋይሎችን እና መግነጢሳዊ አገናኞችን በDDM ይክፈቱ
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ቪዲዮዎችን በማውረድ ላይ እያሉ ለመመልከት DDownloader &Playerን ይጫኑ
-;en TaskStartup=Start DDM when &Windows starts
+;en TaskStartup=Start DDownloader when &Windows starts
 TaskStartup=&Windows ሲጀምር DDMን ያስጀምሩ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ጥቂት ምርጫዎች

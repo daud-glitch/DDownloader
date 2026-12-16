@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Korean: tools/installer/languages.py
+; DDownloader Download Manager's installer in Korean: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=브라우저 통합 설정(&B) (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
 TaskTorrents=DDM에서 .torrent 파일 및 마그넷 링크 열기(&T)
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=다운로드 중에 동영상을 볼 수 있는 DDownloader Player 설치(&P)
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Windows 시작 시 DDM 시작(&W)
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Windows 시작 시 DDownloader 시작(&W)
 ;en ChoicesTitle=A few choices
 ChoicesTitle=몇 가지 선택 사항
 ;en ChoicesDesc={#AppName} can set these up for you.

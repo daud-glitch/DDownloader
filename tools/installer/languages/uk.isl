@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Ukrainian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Ukrainian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Налаштувати інтеграцію з &браузером (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Відкривати файли .&torrent і магнітні посилання за допомогою DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Відкривати файли .&torrent і магнітні посилання за допомогою DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Інсталювати DDownloader &Player, щоб дивитися відео просто під час завантаження
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Запускати DDM під час запуску &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Запускати DDownloader під час запуску &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Кілька налаштувань
 ;en ChoicesDesc={#AppName} can set these up for you.

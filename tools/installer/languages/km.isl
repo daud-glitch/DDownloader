@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Khmer: tools/installer/languages.py
+; DDownloader Download Manager's installer in Khmer: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=កំពុងលុបការដំឡើ
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=រៀបចំការរួមបញ្ចូល&កម្មវិធីរុករក (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=បើកឯកសារ .&torrent និងតំណម៉ាញេទិក ជាមួយ DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=បើកឯកសារ .&torrent និងតំណម៉ាញេទិក ជាមួយ DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ដំឡើង DDownloader &Player ដើម្បីមើលវីដេអូ ខណៈពេលកំពុងទាញយក
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=ចាប់ផ្ដើម DDM នៅពេល &Windows ចាប់ផ្ដើម
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=ចាប់ផ្ដើម DDownloader នៅពេល &Windows ចាប់ផ្ដើម
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ជម្រើសមួយចំនួន
 ;en ChoicesDesc={#AppName} can set these up for you.

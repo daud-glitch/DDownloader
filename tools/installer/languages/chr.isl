@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Cherokee: tools/installer/languages.py
+; DDownloader Download Manager's installer in Cherokee: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=ᎤᏕᎳᎰᏒᎢ %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ᏇᎶᏌ ᎢᏂᏖᏇᏏᏂ ᎠᏛᏅᎢᏍᏗ (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent ᏗᎪᏪᎵ ᎠᎴ ᎹᎩᏁᏘ ᎵᏂᎩ ᎠᏍᏚᎢᏍᏗ DDM ᎬᏗ
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent ᏗᎪᏪᎵ ᎠᎴ ᎹᎩᏁᏘ ᎵᏂᎩ ᎠᏍᏚᎢᏍᏗ DDownloader ᎬᏗ
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=DDownloader &Player ᎠᏛᏅᎢᏍᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎠᎪᏩᏛᏗ ᎢᏳᏃ ᎠᏂᎪᏩᏘᏍᎬ
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=DDM ᎠᎴᏅᏗ &Windows ᎤᎴᏅᎲ ᎢᏳᏃ
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=DDownloader ᎠᎴᏅᏗ &Windows ᎤᎴᏅᎲ ᎢᏳᏃ
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ᎢᎸᏍᎩ ᏗᏑᏰᏍᏗ
 ;en ChoicesDesc={#AppName} can set these up for you.

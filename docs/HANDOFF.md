@@ -2,20 +2,17 @@
 
 ## Objective
 
-Extension **1.0.1** only: lighter video-button load in empty iframes, without changing capture or native-host hand-off. App stays **1.0.0**.
+Installer rebrand leftovers + video Helpers hidden + install destination page.
 
 ## Latest
 
 | Item | Value |
 |---|---|
-| Extension | **1.0.1** — manifests + `target/extension` packs |
-| Opt | `extension/video/lazy.js` first in video content_scripts; `video.js` boots only when not deferred (or after media/`ddm-media`) |
-| Unchanged | `page.js` / `media.js` / background / native messaging — still every frame |
-| Pack | `tools/extension/pack.ps1 -Version 1.0.1 -AllowVersionMismatch` → `target/extension` (Cargo still 1.0.0) |
-| Tests | `node tools/extension/test.mjs` → **136 checks passed** (one prior flaky `players.mjs` order assert; re-run clean) |
+| Installer tasks | `TaskTorrents` / `TaskStartup`: **DDM → DDownloader** (`mdm.iss` + 85 `.isl`) |
+| Destination | `DisableDirPage=no` — user always picks install folder |
+| Helpers | Hidden on **Download video** and gallery dialogs (`videodlg/body.rs`, `gallerydlg.rs`); `/show video-helpers` still works |
+| App / extension | Still **1.0.0** |
 
-### Why
+### Next
 
-Empty child frames (ads/trackers) were running the full video-button stack. Top frame and frames that already have `<video>`/`<audio>` are unchanged. Connection to the app is untouched.
-
-**Next (optional):** ship extension 1.0.1 to stores / host ZIP; do not bump app until a full set rebuild.
+Rebuild Windows setup (`tools/installer/build.ps1` or Release) so the new `.iss` ships. App rebuild needed for Helpers hide.

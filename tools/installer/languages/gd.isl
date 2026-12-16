@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Scottish Gaelic: tools/installer/languages.py
+; DDownloader Download Manager's installer in Scottish Gaelic: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=A' dì-stàladh %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Suidhich amalachadh &brabhsair (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Fosgail faidhlichean .&torrent agus ceanglaichean magnet le DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Fosgail faidhlichean .&torrent agus ceanglaichean magnet le DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Stàlaich DDownloader &Player gus coimhead air bhidio fhad ’s a thathar gan luchdadh a-nuas
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Tòisich DDM nuair a thòisicheas &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Tòisich DDownloader nuair a thòisicheas &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Beagan roghainnean
 ;en ChoicesDesc={#AppName} can set these up for you.

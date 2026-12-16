@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Bangla: tools/installer/languages.py
+; DDownloader Download Manager's installer in Bangla: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 আনইনস্টল করা হচ�
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ব্রাউজার ইন্টিগ্রেশন সেট আপ করুন (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM দিয়ে .&torrent ফাইল এবং ম্যাগনেট লিঙ্ক খুলুন
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader দিয়ে .&torrent ফাইল এবং ম্যাগনেট লিঙ্ক খুলুন
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ডাউনলোড চলাকালীন ভিডিও দেখতে DDownloader &Player ইনস্টল করুন
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows চালু হলে DDM শুরু করুন
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows চালু হলে DDownloader শুরু করুন
 ;en ChoicesTitle=A few choices
 ChoicesTitle=কয়েকটি বিকল্প
 ;en ChoicesDesc={#AppName} can set these up for you.

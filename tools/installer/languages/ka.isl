@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Georgian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Georgian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1-ის დეინსტალაცი�
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ბრაუზერის ინტეგრაციის დაყენება (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent ფაილების და მაგნიტური ბმულების გახსნა DDM-ით
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent ფაილების და მაგნიტური ბმულების გახსნა DDownloader-ით
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=DDownloader &Player-ის დაყენება ვიდეოების ჩამოტვირთვისას საყურებლად
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=DDM-ის გაშვება &Windows-ის გაშვებისას
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=DDownloader-ის გაშვება &Windows-ის გაშვებისას
 ;en ChoicesTitle=A few choices
 ChoicesTitle=რამდენიმე არჩევანი
 ;en ChoicesDesc={#AppName} can set these up for you.

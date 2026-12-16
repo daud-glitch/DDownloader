@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Quechua: tools/installer/languages.py
+; DDownloader Download Manager's installer in Quechua: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,11 +292,11 @@ ShutdownBlockReasonUninstallingApp=%1 hurquchkan.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&Wamp'uqwan t'inkiyta allichay (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
 TaskTorrents=.&torrent willaykunata hinaspa magnet t'inkikunata DDMwan kichay
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Videokunata uraykachkaptin qhawanaykipaq DDownloader &Playerta churay
-;en TaskStartup=Start DDM when &Windows starts
+;en TaskStartup=Start DDownloader when &Windows starts
 TaskStartup=&Windows qallariptin DDMta qallariy
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Wakin akllanakuna

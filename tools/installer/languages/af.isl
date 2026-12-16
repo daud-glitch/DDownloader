@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Afrikaans: tools/installer/languages.py
+; DDownloader Download Manager's installer in Afrikaans: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Deïnstalleer %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Stel &blaaierintegrasie op (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Maak .&torrent-lêers en magneetskakels met DDM oop
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Maak .&torrent-lêers en magneetskakels met DDownloader oop
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Installeer DDownloader &Player om video's te kyk terwyl hulle aflaai
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Begin DDM wanneer &Windows begin
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Begin DDownloader wanneer &Windows begin
 ;en ChoicesTitle=A few choices
 ChoicesTitle='n Paar keuses
 ;en ChoicesDesc={#AppName} can set these up for you.

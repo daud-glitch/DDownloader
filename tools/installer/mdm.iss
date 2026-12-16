@@ -90,6 +90,8 @@ AppSupportURL=https://www.ddownloader.tech/help/
 AppUpdatesURL=https://www.ddownloader.tech/download.html
 AppCopyright=Copyright (C) 2026 Muhammad Daud
 DefaultDirName={autopf}\{#AppName}
+; Always show where to install (not only on a first install).
+DisableDirPage=no
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
@@ -150,8 +152,8 @@ SignedUninstaller=yes
 
 [CustomMessages]
 lang_en.TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
-lang_en.TaskTorrents=Open .&torrent files and magnet links with DDM
-lang_en.TaskStartup=Start DDM when &Windows starts
+lang_en.TaskTorrents=Open .&torrent files and magnet links with DDownloader
+lang_en.TaskStartup=Start DDownloader when &Windows starts
 lang_en.ChoicesTitle=A few choices
 lang_en.ChoicesDesc={#AppName} can set these up for you.
 lang_en.ToolsLater=Some parts will finish setting up the next time you're online.

@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Filipino: tools/installer/languages.py
+; DDownloader Download Manager's installer in Filipino: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Ina-uninstall ang %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=I-set up ang integrasyon ng &browser (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Buksan ang mga .&torrent file at magnet link gamit ang DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Buksan ang mga .&torrent file at magnet link gamit ang DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=I-install ang DDownloader &Player para manood ng mga video habang nagda-download ang mga ito
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Simulan ang DDM kapag nagsimula ang &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Simulan ang DDownloader kapag nagsimula ang &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Ilang pagpipilian
 ;en ChoicesDesc={#AppName} can set these up for you.

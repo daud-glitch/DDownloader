@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Latvian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Latvian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Atinstalē %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Iestatīt &pārlūkprogrammas integrāciju (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Atvērt .&torrent failus un magnētsaites ar DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Atvērt .&torrent failus un magnētsaites ar DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Instalēt DDownloader &Player, lai skatītos videoklipus lejupielādes laikā
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Palaist DDM, startējot &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Palaist DDownloader, startējot &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Dažas iespējas
 ;en ChoicesDesc={#AppName} can set these up for you.

@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Malay: tools/installer/languages.py
+; DDownloader Download Manager's installer in Malay: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Menyahpasang %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Sediakan penyepaduan &penyemak imbas (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Buka fail .&torrent dan pautan magnet dengan DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Buka fail .&torrent dan pautan magnet dengan DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Pasang DDownloader &Player untuk menonton video semasa ia dimuat turun
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Mulakan DDM apabila &Windows bermula
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Mulakan DDownloader apabila &Windows bermula
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Beberapa pilihan
 ;en ChoicesDesc={#AppName} can set these up for you.

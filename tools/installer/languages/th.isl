@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Thai: tools/installer/languages.py
+; DDownloader Download Manager's installer in Thai: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=ตั้งค่าการรวม&เบราว์เซอร์ (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=เปิดไฟล์ .&torrent และลิงก์แม่เหล็กด้วย DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=เปิดไฟล์ .&torrent และลิงก์แม่เหล็กด้วย DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ติดตั้ง DDownloader &Player เพื่อดูวิดีโอขณะกำลังดาวน์โหลด
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=เริ่ม DDM เมื่อ &Windows เริ่มทำงาน
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=เริ่ม DDownloader เมื่อ &Windows เริ่มทำงาน
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ตัวเลือกบางอย่าง
 ;en ChoicesDesc={#AppName} can set these up for you.

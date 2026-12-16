@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Luxembourgish: tools/installer/languages.py
+; DDownloader Download Manager's installer in Luxembourgish: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Deinstalléieren %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&Browser-Integratioun ariichten (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent-Dateien a Magnet-Linke mat DDM opmaachen
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent-Dateien a Magnet-Linke mat DDownloader opmaachen
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=DDownloader &Player installéieren, fir Videoen beim Eroflueden ze kucken
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=DDM mat &Windows starten
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=DDownloader mat &Windows starten
 ;en ChoicesTitle=A few choices
 ChoicesTitle=E puer Optiounen
 ;en ChoicesDesc={#AppName} can set these up for you.

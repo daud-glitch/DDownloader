@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Persian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Persian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -293,12 +293,12 @@ ShutdownBlockReasonUninstallingApp=در حال حذف نصب %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=تنظیم یکپارچه‌سازی &مرورگر (Chrome، Edge، Brave، Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=باز کردن فایل‌های .&torrent و لینک‌های مگنت با DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=باز کردن فایل‌های .&torrent و لینک‌های مگنت با DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=نصب DDownloader &Player برای تماشای ویدیوها هنگام بارگیری
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=شروع DDM هنگام راه‌اندازی &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=شروع DDownloader هنگام راه‌اندازی &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=چند گزینه
 ;en ChoicesDesc={#AppName} can set these up for you.

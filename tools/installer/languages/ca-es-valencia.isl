@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Valencian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Valencian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Desinstal·lant %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Configura la integració del &navegador (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Obri els fitxers .&torrent i els enllaços magnet amb DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Obri els fitxers .&torrent i els enllaços magnet amb DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Instal·la DDownloader &Player per a veure vídeos mentre es baixen
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Inicia DDM quan s’inicie &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Inicia DDownloader quan s’inicie &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Unes quantes opcions
 ;en ChoicesDesc={#AppName} can set these up for you.

@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Tatar: tools/installer/languages.py
+; DDownloader Download Manager's installer in Tatar: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 бетерелә.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&Браузер интеграциясен көйләү (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent файлларын һәм магнит сылтамаларын DDM белән ачу
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent файлларын һәм магнит сылтамаларын DDownloader белән ачу
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Видеоларны йөкләгәндә карау өчен DDownloader &Player урнаштыру
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows эшләтеп җибәрелгәндә DDM-ны эшләтеп җибәрү
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows эшләтеп җибәрелгәндә DDownloader-ны эшләтеп җибәрү
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Берничә сайлау
 ;en ChoicesDesc={#AppName} can set these up for you.

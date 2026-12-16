@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Belarusian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Belarusian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Выдаленне %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Наладзіць інтэграцыю з &браўзерам (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Адкрываць файлы .&torrent і магнітныя спасылкі з дапамогай DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Адкрываць файлы .&torrent і магнітныя спасылкі з дапамогай DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Усталяваць DDownloader &Player, каб глядзець відэа падчас спампоўвання
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Запускаць DDM пры запуску &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Запускаць DDownloader пры запуску &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Некалькі параметраў
 ;en ChoicesDesc={#AppName} can set these up for you.

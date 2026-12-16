@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Armenian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Armenian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Կարգավորել &դիտարկչի ինտեգրումը (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Բացել .&torrent ֆայլերը և մագնիսական հղումները DDM-ով
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Բացել .&torrent ֆայլերը և մագնիսական հղումները DDownloader-ով
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Տեղադրել DDownloader &Player-ը՝ տեսանյութերը ներբեռնման ընթացքում դիտելու համար
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Գործարկել DDM-ը &Windows-ը մեկնարկելիս
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Գործարկել DDownloader-ը &Windows-ը մեկնարկելիս
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Մի քանի ընտրանք
 ;en ChoicesDesc={#AppName} can set these up for you.

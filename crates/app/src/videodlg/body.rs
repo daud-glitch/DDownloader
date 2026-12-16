@@ -452,8 +452,8 @@ impl VideoDialog {
             (true, true) => ButtonKind::Default,
             (true, false) => ButtonKind::Normal,
         };
-        // The bottom row, each button as wide as its label in this language (#172): Helpers at the
-        // left, as wide as the room before Download Now allows.
+        // The bottom row: Download Now / Later / Cancel. Helpers... is not shown (autohelpers
+        // fetch yt-dlp/ffmpeg; advanced choice remains via /show video-helpers).
         let [now_at, later_at, cancel_at] = winui::buttons_to_right(
             &p,
             489.0,
@@ -463,27 +463,6 @@ impl VideoDialog {
         )[..] else {
             unreachable!("three buttons")
         };
-        let helpers_at = winui::buttons_from_left(
-            &p,
-            11.0,
-            8.0,
-            &[("Helpers...", 90.0)],
-            now_at.0 - 8.0 - 11.0,
-        )[0];
-        // Where yt-dlp and ffmpeg come from: DDownloader's own copies or the person's (#51).
-        if winui::button(
-            ui,
-            r(o, helpers_at.0, 358.0, helpers_at.1, 21.0),
-            // i18n: button in Download video: where DDownloader takes yt-dlp and ffmpeg from
-            "Helpers...",
-            ButtonKind::Normal,
-            false,
-            None,
-        )
-        .clicked()
-        {
-            self.open_helpers();
-        }
         let now = winui::button(
             ui,
             r(o, now_at.0, 358.0, now_at.1, 21.0),

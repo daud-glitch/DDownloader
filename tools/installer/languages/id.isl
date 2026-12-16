@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Indonesian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Indonesian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Menghapus instalasi %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Siapkan integrasi &browser (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Buka file .&torrent dan tautan magnet dengan DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Buka file .&torrent dan tautan magnet dengan DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Instal DDownloader &Player untuk menonton video saat sedang diunduh
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Mulai DDM saat &Windows dimulai
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Mulai DDownloader saat &Windows dimulai
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Beberapa pilihan
 ;en ChoicesDesc={#AppName} can set these up for you.

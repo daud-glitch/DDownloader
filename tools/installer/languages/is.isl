@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Icelandic: tools/installer/languages.py
+; DDownloader Download Manager's installer in Icelandic: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Afskrái %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Setja upp samþættingu &vafra (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Opna .&torrent skrár og segultengla með DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Opna .&torrent skrár og segultengla með DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Setja upp DDownloader &Player til að horfa á myndbönd meðan þau eru sótt
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Ræsa DDM þegar &Windows ræsist
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Ræsa DDownloader þegar &Windows ræsist
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Nokkrir valkostir
 ;en ChoicesDesc={#AppName} can set these up for you.

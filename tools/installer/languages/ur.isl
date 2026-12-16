@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Urdu: tools/installer/languages.py
+; DDownloader Download Manager's installer in Urdu: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -293,12 +293,12 @@ ShutdownBlockReasonUninstallingApp=%1 ان انسٹال ہو رہا ہے۔
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&براؤزر انٹیگریشن سیٹ اپ کریں (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=میگنیٹ لنکس اور .&torrent فائلیں DDM کے ساتھ کھولیں
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=میگنیٹ لنکس اور .&torrent فائلیں DDownloader کے ساتھ کھولیں
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ڈاؤن لوڈ کے دوران ویڈیوز دیکھنے کے لیے DDownloader &Player انسٹال کریں
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=جب &Windows شروع ہو تو DDM شروع کریں
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=جب &Windows شروع ہو تو DDownloader شروع کریں
 ;en ChoicesTitle=A few choices
 ChoicesTitle=چند اختیارات
 ;en ChoicesDesc={#AppName} can set these up for you.

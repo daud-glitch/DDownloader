@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Assamese: tools/installer/languages.py
+; DDownloader Download Manager's installer in Assamese: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 আনইনষ্টল কৰা হৈ�
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ব্ৰাউজাৰ ইন্টিগ্ৰেচন ছেট আপ কৰক (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM ৰ সৈতে .&torrent ফাইল আৰু মেগনেট লিংক খোলক
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader ৰ সৈতে .&torrent ফাইল আৰু মেগনেট লিংক খোলক
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ডাউনলোড হৈ থকাৰ সময়তে ভিডিঅ’ চাবলৈ DDownloader &Player ইনষ্টল কৰক
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows আৰম্ভ হ’লে DDM আৰম্ভ কৰক
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows আৰম্ভ হ’লে DDownloader আৰম্ভ কৰক
 ;en ChoicesTitle=A few choices
 ChoicesTitle=কেইটামান বিকল্প
 ;en ChoicesDesc={#AppName} can set these up for you.

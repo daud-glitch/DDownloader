@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Lithuanian: tools/installer/languages.py
+; DDownloader Download Manager's installer in Lithuanian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Šalinama %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Nustatyti &naršyklės integraciją (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Atidaryti .&torrent failus ir magnetinius saitus naudojant „DDM“
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Atidaryti .&torrent failus ir magnetinius saitus naudojant „DDownloader“
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Įdiegti „DDownloader &Player“, kad galėtumėte žiūrėti vaizdo įrašus jau atsisiunčiant
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Paleisti „DDM“ paleidžiant „&Windows“
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Paleisti „DDownloader“ paleidžiant „&Windows“
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Keletas parinkčių
 ;en ChoicesDesc={#AppName} can set these up for you.

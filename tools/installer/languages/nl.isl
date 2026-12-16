@@ -1,15 +1,15 @@
-﻿; DDownloader Download Manager's installer in Dutch: tools/installer/languages.py
+; DDownloader Download Manager's installer in Dutch: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&Browserintegratie instellen (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent-bestanden en magnet-links openen met DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent-bestanden en magnet-links openen met DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=DDownloader &Player installeren om video's al tijdens het downloaden te bekijken
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=DDM starten wanneer &Windows wordt gestart
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=DDownloader starten wanneer &Windows wordt gestart
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Een paar keuzes
 ;en ChoicesDesc={#AppName} can set these up for you.

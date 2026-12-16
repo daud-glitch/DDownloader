@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Malayalam: tools/installer/languages.py
+; DDownloader Download Manager's installer in Malayalam: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 അൺഇൻസ്റ്റാൾ ചെ�
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ബ്രൗസർ സംയോജനം സജ്ജീകരിക്കുക (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=.&torrent ഫയലുകളും മാഗ്നറ്റ് ലിങ്കുകളും DDM ഉപയോഗിച്ച് തുറക്കുക
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=.&torrent ഫയലുകളും മാഗ്നറ്റ് ലിങ്കുകളും DDownloader ഉപയോഗിച്ച് തുറക്കുക
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=ഡൗൺലോഡ് ചെയ്യുമ്പോൾത്തന്നെ വീഡിയോകൾ കാണാൻ DDownloader &Player ഇൻസ്റ്റാൾ ചെയ്യുക
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows ആരംഭിക്കുമ്പോൾ DDM ആരംഭിക്കുക
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows ആരംഭിക്കുമ്പോൾ DDownloader ആരംഭിക്കുക
 ;en ChoicesTitle=A few choices
 ChoicesTitle=ചില ഓപ്ഷനുകൾ
 ;en ChoicesDesc={#AppName} can set these up for you.

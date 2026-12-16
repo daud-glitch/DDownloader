@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Irish: tools/installer/languages.py
+; DDownloader Download Manager's installer in Irish: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=Ag díshuiteáil %1.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=Socraigh comhtháthú an &bhrabhsálaí (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=Oscail comhaid .&torrent agus naisc mhaighnéadacha le DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=Oscail comhaid .&torrent agus naisc mhaighnéadacha le DDownloader
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=Suiteáil DDownloader &Player chun féachaint ar fhíseáin le linn a n-íoslódála
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=Tosaigh DDM nuair a thosaíonn &Windows
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=Tosaigh DDownloader nuair a thosaíonn &Windows
 ;en ChoicesTitle=A few choices
 ChoicesTitle=Cúpla rogha
 ;en ChoicesDesc={#AppName} can set these up for you.

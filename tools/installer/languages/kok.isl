@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Konkani: tools/installer/languages.py
+; DDownloader Download Manager's installer in Konkani: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,12 +292,12 @@ ShutdownBlockReasonUninstallingApp=%1 अनइंस्टॉल करता.
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&ब्रावझर एकीकरण सेट करात (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
-TaskTorrents=DDM वापरून .&torrent फायली आनी मॅग्नेट दुवे उगडात
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
+TaskTorrents=DDownloader वापरून .&torrent फायली आनी मॅग्नेट दुवे उगडात
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=डाउनलोड जातना विड्यो पळोवपाक DDownloader &Player इन्स्टॉल करात
-;en TaskStartup=Start DDM when &Windows starts
-TaskStartup=&Windows सुरू जाता तेन्ना DDM सुरू करात
+;en TaskStartup=Start DDownloader when &Windows starts
+TaskStartup=&Windows सुरू जाता तेन्ना DDownloader सुरू करात
 ;en ChoicesTitle=A few choices
 ChoicesTitle=कांय पर्याय
 ;en ChoicesDesc={#AppName} can set these up for you.

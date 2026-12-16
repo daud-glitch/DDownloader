@@ -1,4 +1,4 @@
-﻿; DDownloader Download Manager's installer in Telugu: tools/installer/languages.py
+; DDownloader Download Manager's installer in Telugu: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -292,11 +292,11 @@ ShutdownBlockReasonUninstallingApp=%1 అన్‌ఇన్‌స్టాల్
 [CustomMessages]
 ;en TaskBrowser=Set up &browser integration (Chrome, Edge, Brave, Firefox)
 TaskBrowser=&బ్రౌజర్ అనుసంధానాన్ని సెటప్ చేయండి (Chrome, Edge, Brave, Firefox)
-;en TaskTorrents=Open .&torrent files and magnet links with DDM
+;en TaskTorrents=Open .&torrent files and magnet links with DDownloader
 TaskTorrents=DDMతో .&torrent ఫైల్‌లు మరియు మాగ్నెట్ లింక్‌లను తెరవండి
 ;en TaskPlayer=Install DDownloader &Player to watch videos as they download
 TaskPlayer=డౌన్‌లోడ్ అవుతుండగానే వీడియోలను చూడటానికి DDownloader &Playerని ఇన్‌స్టాల్ చేయండి
-;en TaskStartup=Start DDM when &Windows starts
+;en TaskStartup=Start DDownloader when &Windows starts
 TaskStartup=&Windows ప్రారంభమైనప్పుడు DDMని ప్రారంభించండి
 ;en ChoicesTitle=A few choices
 ChoicesTitle=కొన్ని ఎంపికలు
