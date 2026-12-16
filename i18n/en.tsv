@@ -2434,10 +2434,6 @@
 #. window title in helpers.rs
 #. window title: where DDownloader takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
 	Helpers	Helpers
-#. button in gallerydlg.rs; button in the Download video window
-#. button in Download video: where DDownloader takes yt-dlp and ffmpeg from
-#. the trailing ... means it opens a window: keep it
-	Helpers...	Helpers...
 #. text in the Find subtitles window (subtitles for a video from subtitle sites: the list's right-click, D in the DDownloader Player)
 #. Find subtitles window: a short mark beside a subtitle's language: made for the hearing impaired (sound descriptions); keep it two or three letters
 	HI	HI
