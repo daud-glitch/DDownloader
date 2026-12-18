@@ -8,7 +8,7 @@ name: CI
 # ddownloader-site folder and has no workflow in this repository.
 on:
   push:
-    branches: [main, rebrand-binaries, integrate/rebrand-media]
+    branches: [main, rebrand-binaries, integrate/rebrand-media, release/v1.0.1-chrome-integration]
     paths-ignore:
       - "docs/**"
       - "**/*.md"
