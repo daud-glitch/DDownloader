@@ -22,7 +22,7 @@ const ICONS = {
 // Store's (it updates itself) and the one loaded unpacked from DDownloader's folder
 // (crates/ipc/src/extension.rs STORE_ID and UNPACKED_ID; a test keeps them the same). With both
 // in one browser, only the first acts; the other stands aside and says to remove it (`copyState`).
-const STORE_COPY = "plmckdlgphkcfkifahbkonbibfedckih";
+const STORE_COPY = "kpbfagpjdfnkoefapplnhcmiekbaepgm";
 const UNPACKED_COPY = "nphkobgebehllokfnmfdchmcbolllkif";
 const COPIES = [STORE_COPY, UNPACKED_COPY];
 // Safari has no downloads API at all (nor proxy): it can't take a download from the browser, so

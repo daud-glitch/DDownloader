@@ -12,6 +12,15 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
   up to date. The website's Add to Firefox and its help pages say the same. A Firefox that won't
   use the store still takes the `.xpi` that comes with DDM.
 
+## [1.0.1] - 2026-12-18
+
+### Browser integration
+
+- Authorize DDownloader's published Chrome Web Store extension in the native messaging host; retain support for the bundled unpacked and existing Edge Store copies.
+- Offer the official Chrome listing. Correct its links and prefer the working store copy when both copies are installed.
+- Explain an unauthorized extension separately from an older application version. Installing this update refreshes Windows browser integration registration.
+- Prevent automatic Chrome Web Store uploads to an ID different from DDownloader's configured store item.
+
 ## [1.0.0] - TBD
 
 Windows installer on the `rebrand-binaries` UI baseline, with FFmpeg Lite / automatic fallback

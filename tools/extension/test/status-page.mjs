@@ -217,8 +217,8 @@ ok("the status page: the download for this computer's system");
   assert.deepEqual(buttons(p), []);
   plain(p);
   p = await at({ connected: false, why: "forbidden" });
-  assert.equal(p.els.headline.textContent, "Update DDownloader");
-  assert.equal(p.els.lead.textContent, english("page_lead_forbidden"));
+  assert.equal(p.els.headline.textContent, english("status_host_not_allowed"));
+  assert.equal(p.els.lead.textContent, english("page_lead_host_not_allowed"));
   assert.ok(!p.els.get.hidden);
   plain(p);
   p = await at({ connected: false, why: "too-large" });
@@ -280,10 +280,10 @@ ok("the status page: the download for this computer's system");
   assert.equal(n.buttons[0].textContent, english("page_reload"));
   n.buttons[0].click();
   assert.ok(n.page.opened.includes("reload"));
-  n = await notes({ store: "https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih", copy: "unpacked" });
+  n = await notes({ store: "https://chromewebstore.google.com/detail/ddownloader-download-manager/kpbfagpjdfnkoefapplnhcmiekbaepgm", copy: "unpacked" });
   assert.deepEqual(n.texts, [english("page_store")]);
   n.buttons[0].click();
-  assert.equal(n.page.opened.at(-1), "https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih");
+  assert.equal(n.page.opened.at(-1), "https://chromewebstore.google.com/detail/ddownloader-download-manager/kpbfagpjdfnkoefapplnhcmiekbaepgm");
   n = await notes({ temporary: true, browser: "firefox" }, { platform: "Win32", userAgent: "Firefox/145.0" });
   assert.deepEqual(n.texts, [english("page_temporary")]);
   assert.deepEqual([n.links[0].textContent, n.links[0].href], [english("page_learn_more"), "https://www.ddownloader.tech/extension#firefox-file"]);
@@ -315,7 +315,7 @@ ok("the status page: the download for this computer's system");
 // the unpacked copy once listed, never otherwise; nothing that opens DDM, no keys hint, no media
 // names.
 {
-  const page = runPage("options.js", { answer: (m) => (m.type === "state" ? { connected: true, app: "0.6.5", version: "0.6.5", paused: true, copy: "unpacked", store: "https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih" } : { ok: true }) });
+  const page = runPage("options.js", { answer: (m) => (m.type === "state" ? { connected: true, app: "0.6.5", version: "0.6.5", paused: true, copy: "unpacked", store: "https://chromewebstore.google.com/detail/ddownloader-download-manager/kpbfagpjdfnkoefapplnhcmiekbaepgm" } : { ok: true }) });
   await settle();
   assert.equal(page.els.take.checked, false);
   assert.ok(!page.els.store.hidden);

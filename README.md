@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  🧩 <b>Browser extension:</b> in the <a href="https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih">Chrome Web Store</a> for Chrome, Edge, Brave, Opera, Vivaldi and Helium,
+  🧩 <b>Browser extension:</b> in the <a href="https://chromewebstore.google.com/detail/ddownloader-download-manager/kpbfagpjdfnkoefapplnhcmiekbaepgm">Chrome Web Store</a> for Chrome, Edge, Brave, Opera, Vivaldi and Helium,
   and with DDownloader for Firefox (<a href="docs/guide-catch-browser-downloads.md">how to add it</a>).
 </p>
 

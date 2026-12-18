@@ -253,7 +253,7 @@ import { TOOLBAR_ITEMS, toolbarItems, button, STORE, UNPACKED, ownAsk } from "./
 // its button's menu and a note on its status and options pages; no badge, nothing opened). Not
 // the store's copy, not Firefox, nothing from an older DDM (no `store`) or another address.
 {
-  const page = "https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih";
+  const page = "https://chromewebstore.google.com/detail/ddownloader-download-manager/kpbfagpjdfnkoefapplnhcmiekbaepgm";
   const offer = async (options, firefox = false) => {
     const { api, calls, listeners } = fakeApi({ firefox, ...options });
     load(api, firefox);
@@ -272,7 +272,7 @@ import { TOOLBAR_ITEMS, toolbarItems, button, STORE, UNPACKED, ownAsk } from "./
     [{ id: STORE, rules: { store: page } }, false, "the store's copy"],
     [{ id: UNPACKED, rules: { store: page } }, true, "Firefox"],
     [{ id: UNPACKED }, false, "an older DDM, or not listed"],
-    [{ id: UNPACKED, rules: { store: "https://evil.test/detail/x/plmckdlgphkcfkifahbkonbibfedckih" } }, false, "another address"],
+    [{ id: UNPACKED, rules: { store: "https://evil.test/detail/x/kpbfagpjdfnkoefapplnhcmiekbaepgm" } }, false, "another address"],
   ]) {
     const none = await offer(options, firefox);
     assert.deepEqual([none.items.includes("mdm-toolbar-store"), none.store], [false, ""], why);

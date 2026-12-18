@@ -128,9 +128,9 @@ ask for: https://www.ddownloader.tech/privacy.html
    [Store listing texts](#store-listing-texts).
 5. **Distribution:** Public, all regions. **Submit for review** (a few days for a new item; its
    broad host access means a closer look).
-6. **Submitted on 2026-11-22**; the item's ID is `plmckdlgphkcfkifahbkonbibfedckih`. It is already
+6. **DDownloader's published Web Store item** has ID `kpbfagpjdfnkoefapplnhcmiekbaepgm`. It is already
    `STORE_ID` in `crates/ipc/src/extension.rs` (so the native host serves the store's copy the
-   moment it is published) and the repository variable `CWS_EXTENSION_ID`. **Listed:**
+   moment it is published); set the repository variable `CWS_EXTENSION_ID` to the same listed ID before enabling automatic uploads. **Listed:**
    `STORE_LISTED = true` in `crates/ipc/src/extension.rs`, so the website's Add to Chrome
    buttons and wording follow it, DDM's window offers the store's copy,
    Chrome is offered it at its next start, and the user guide gives the store's steps first

@@ -6,14 +6,14 @@
 pub const UNPACKED_ID: &str = "nphkobgebehllokfnmfdchmcbolllkif";
 /// Its ID in the Chrome Web Store, which signs it with the store's own key
 /// (tools/extension/pack.ps1 leaves the manifest's key out of the store's copy). [`store_id`] is
-/// `None` while this is not a valid ID (a placeholder), and then nothing names it. Submitted to
-/// the store on 2026-11-22 and listed once its review passed ([`STORE_LISTED`]): the native host
+/// `None` while this is not a valid ID (a placeholder), and then nothing names it. DDownloader's
+/// own listing has passed review ([`STORE_LISTED`]): the native host
 /// serves it, and the app, the website and the browsers offer it.
-pub const STORE_ID: &str = "plmckdlgphkcfkifahbkonbibfedckih";
+pub const STORE_ID: &str = "kpbfagpjdfnkoefapplnhcmiekbaepgm";
 /// Whether the store shows the listing (its review passed): the app and the website then link to
 /// it, and the browsers are offered it ([`store_page`], [`listed_store_id`]). Until then the app
 /// offers the bundled (unpacked) extension and its tutorial.
-pub const STORE_LISTED: bool = false;
+pub const STORE_LISTED: bool = true;
 /// Its IDs in Microsoft Edge Add-ons and Opera add-ons, which give their own; placeholders until
 /// listed there, never served then (`valid_id`).
 pub const OTHER_STORE_IDS: [&str; 2] = [

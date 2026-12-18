@@ -122,7 +122,7 @@ for (const [why, options] of [
     await settle();
   }
   assert.equal(store.status.why, why);
-  assert.deepEqual(button(calls), { badge: "!", color: "#C42B1C", title: `status_${why.replace(/-/g, "_")}\nclick_fix`, icon: "icons/icon-off-16.png" });
+  assert.deepEqual(button(calls), { badge: "!", color: "#C42B1C", title: `${why === "forbidden" ? "status_host_not_allowed" : `status_${why.replace(/-/g, "_")}`}\nclick_fix`, icon: "icons/icon-off-16.png" });
   await listeners.toolbar({ id: 5 });
   await settle();
   assert.equal(store.paused, undefined, "never toggled");

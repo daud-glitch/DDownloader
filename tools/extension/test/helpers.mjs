@@ -12,7 +12,7 @@ export const toolbarItems = (calls) => {
 const lastOf = (calls, kind) => (calls.filter((c) => c[0] === kind).at(-1) || [])[1];
 export const button = (calls) => ({ badge: lastOf(calls, "badge"), color: lastOf(calls, "badge-color"), title: lastOf(calls, "title"), icon: lastOf(calls, "icon") });
 // The copies' IDs (crates/ipc/src/extension.rs; a test below keeps background.js's the same).
-export const STORE = "plmckdlgphkcfkifahbkonbibfedckih";
+export const STORE = "kpbfagpjdfnkoefapplnhcmiekbaepgm";
 export const UNPACKED = "nphkobgebehllokfnmfdchmcbolllkif";
 export const ownAsk = (listeners, m, page = "install.html", id = "ours") =>
   new Promise((r) => listeners.message(m, { id, url: `chrome-extension://${id}/${page}` }, (v) => r(JSON.parse(JSON.stringify(v)))));

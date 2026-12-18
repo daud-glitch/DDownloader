@@ -23,7 +23,7 @@ Once it is set up, a download link goes like this:
 
 ## In Chrome, Edge, Brave, Opera, Vivaldi or Helium
 
-1. In DDM's **Add DDownloader to your browser** window, click **Add the extension** beside your browser. It opens the extension's page in the Chrome Web Store in that browser; you can also open [the page](https://chromewebstore.google.com/detail/ddownloader-download-manager/plmckdlgphkcfkifahbkonbibfedckih) yourself.
+1. In DDM's **Add DDownloader to your browser** window, click **Add the extension** beside your browser. It opens the extension's page in the Chrome Web Store in that browser; you can also open [the page](https://chromewebstore.google.com/detail/ddownloader-download-manager/kpbfagpjdfnkoefapplnhcmiekbaepgm) yourself.
 2. Click **Add to Chrome**, then **Add extension**. In Edge, first click **Allow extensions from other stores**; there the button is **Get**.
 3. DDM's window says **Connected**.
 4. Go to a web page and click a download link, for example a ZIP or an EXE: DDM opens **Download File Info**. Click **Start Download**.
