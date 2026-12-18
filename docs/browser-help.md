@@ -18,7 +18,7 @@ A click on the toolbar button turns taking downloads from this browser off and o
 | DDM isn't installed, or browser integration isn't set up | Grey, red **!** | Opens the status page | **DDownloader isn't installed**, a **Download DDownloader** button for your system (Windows setup, macOS .dmg, Linux AppImage, .deb or .rpm) and three short steps | Install DDM; the page changes by itself. [More](#not-installed) |
 | DDM didn't start in time | Grey, red **!** | Opens the status page | **DDownloader didn't start**: start it yourself, then **Try again** | [More](#not-running) |
 | The helper program stopped | Grey, red **!** | Opens the status page | **Something is blocking DDownloader**: security software; or install it again, with the download | [More](#host-failed) |
-| DDM doesn't accept this copy (DDM older than it) | Grey, red **!** | Opens the status page | **Update DDownloader**, with the download | [More](#forbidden) |
+| Native host does not authorize this copy | Grey, red **!** | Opens the status page | **Extension not recognized by DDownloader**, with the download | [More](#forbidden) |
 | A download's details were too large | Grey, red **!** | Opens the status page | **The last download couldn't go to DDownloader**, and **Try again** | [More](#too-large) |
 | DDM older than the extension | In colour; the tooltip says to update DDM | Turns it off and on | Installed, and **Help → Check for updates...** in DDM | [More](#update-app) |
 | DDM newer than the extension | In colour | Turns it off and on | Installed, and how to get the newer extension | [More](#extension-behind) |
@@ -74,7 +74,9 @@ The browser started DDM's helper, but it stopped before answering. Security soft
 
 ## DDM doesn't accept this copy of the extension {#forbidden}
 
-DDM's helper serves only its own extension. The browser says this copy isn't one it knows.
+DDM's helper serves only its own extension. The browser says this copy isn't one it knows. This is an authorization failure, not proof that the app's version is older.
+
+**DDownloader 1.0.0 users:** the official Chrome Web Store item was missing from the native host's allowed IDs. Install 1.0.1 or later with browser integration selected and restart Chrome. The bundled unpacked and supported Edge Store copies remain supported.
 
 - **DDM 0.2.x with the extension from the Chrome Web Store?** The store's copy needs a newer DDM:
   0.2.x knows only the copy in its own folder. Update DDM with **Help → Check for updates...**.

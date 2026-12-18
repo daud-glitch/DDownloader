@@ -202,8 +202,8 @@ function render(s) {
     $("headline").textContent = t("status_off_in_app");
     lead.textContent = t(`declined_${key(s.captureOff)}`);
   } else {
-    $("headline").textContent = t(`status_${key(state)}`);
-    lead.textContent = t(`page_lead_${key(state)}`);
+    $("headline").textContent = t(state === "forbidden" ? "status_host_not_allowed" : `status_${key(state)}`);
+    lead.textContent = t(state === "forbidden" ? "page_lead_host_not_allowed" : `page_lead_${key(state)}`);
   }
   // The switch: the same as a click on the toolbar button.
   $("toggle-row").hidden = !working;

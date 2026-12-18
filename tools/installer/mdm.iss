@@ -25,7 +25,7 @@
 ; data or its settings. The release build is the #else branch, unchanged by it.
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.0.1"
 #endif
 #define AppExe "ddownloader.exe"
 #define HostExe "ddownloader-nmhost.exe"

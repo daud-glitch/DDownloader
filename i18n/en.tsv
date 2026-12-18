@@ -6789,6 +6789,9 @@ extension	DDownloader	DDownloader
 #. headline of the extension's status page, and the first line of its toolbar button's tooltip: the browser tried to start the app for a download and gave up waiting; keep the name DDownloader as it is
 extension	DDownloader didn't start	DDownloader didn't start
 #. text in the browser extension
+#. status page explanation for an unauthorized native messaging connection, not a version comparison; keep the name DDownloader as it is
+extension	DDownloader does not accept this copy of the extension. Install the latest DDownloader with browser integration enabled, then restart your browser.	DDownloader does not accept this copy of the extension. Install the latest DDownloader with browser integration enabled, then restart your browser.
+#. text in the browser extension
 #. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name DDownloader as it is
 extension	DDownloader is busy with other videos	DDownloader is busy with other videos
 #. text in the browser extension
@@ -6875,6 +6878,9 @@ extension	Drag to move it along the video's edge	Drag to move it along the video
 #. text in the browser extension
 #. the address typed isn't an https:// address
 extension	Enter its https:// address.	Enter its https:// address.
+#. text in the browser extension
+#. headline and toolbar tooltip when the browser denies native messaging for this extension; keep the name DDownloader as it is
+extension	Extension not recognized by DDownloader	Extension not recognized by DDownloader
 #. text in the browser extension
 #. a button in the extension's toolbar panel: opens the extension's own options page
 extension	Extension options	Extension options

@@ -12,6 +12,8 @@ name: Release
 on:
   push:
     tags: ["v*"]
+    # Build an artifact for this isolated patch branch; never publish a tag or store update.
+    branches: [release/v1.0.1-chrome-integration]
   workflow_dispatch:
     inputs:
       require_windows_signing:
@@ -31,9 +33,39 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  ci-gate:
+    name: Wait for exact-commit CI on the patch branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Require successful CI before preparing the patch build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/release/v1.0.1-chrome-integration'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 120); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA" | jq -r --arg sha "$GITHUB_SHA" '[.workflow_runs[] | select(.head_sha == $sha and (.event == "push" or .event == "workflow_dispatch"))] | sort_by(.run_number) | last // {} | [.status // "not_started", .conclusion // ""] | @tsv')
+            status=${result%%$'\t'*}
+            conclusion=${result#*$'\t'}
+            echo "CI status: $status / $conclusion"
+            if [[ "$status" == "completed" ]]; then
+              [[ "$conclusion" == "success" ]] && exit 0
+              echo "::error::CI did not pass for this commit"
+              exit 1
+            fi
+            sleep 30
+          done
+          echo "::error::Timed out waiting for CI for this exact commit"
+          exit 1
+
   geo:
     # Manual Release builds from the branded baseline or the rebrand+media integrate branch.
-    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/rebrand-binaries' || github.ref == 'refs/heads/integrate/rebrand-media'
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/rebrand-binaries' || github.ref == 'refs/heads/integrate/rebrand-media' || github.ref == 'refs/heads/release/v1.0.1-chrome-integration'
     # Where a download's server is (#140): this month's IP-to-country table (DB-IP's IP to Country
     # Lite, CC BY 4.0) for every build. A failed download keeps the committed one, with a warning.
     runs-on: ubuntu-latest
@@ -55,7 +87,7 @@ jobs:
     uses: ./.github/workflows/ffmpeg-lite.yml
 
   windows:
-    needs: [geo, ffmpeg-lite]
+    needs: [geo, ffmpeg-lite, ci-gate]
     runs-on: windows-latest
     permissions:
       contents: read
@@ -130,7 +162,7 @@ jobs:
           $runsJson = gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}"
           if ($LASTEXITCODE -ne 0) { throw "Could not verify CI status" }
           $runs = @((ConvertFrom-Json ($runsJson -join "`n")).workflow_runs | Where-Object { $_.head_sha -eq "${{ github.sha }}" -and $_.event -in @("push", "workflow_dispatch") } | Sort-Object run_number -Descending)
-          $production = "${{ startsWith(github.ref, 'refs/tags/') || inputs.prepare_hosting_release == true || inputs.require_windows_signing == true }}" -eq "true"
+          $production = "${{ startsWith(github.ref, 'refs/tags/') || inputs.prepare_hosting_release == true || inputs.require_windows_signing == true || (github.event_name == 'push' && github.ref == 'refs/heads/release/v1.0.1-chrome-integration') }}" -eq "true"
           if ($production -and ($runs.Count -eq 0 -or $runs[0].status -ne "completed" -or $runs[0].conclusion -ne "success")) {
             throw "Production release requires successful completed CI for this exact commit"
           }
@@ -335,7 +367,16 @@ jobs:
           REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
           PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
           EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
-        run: ./tools/release/node_modules/.bin/chrome-webstore-upload --source target/extension/ddm-chrome-store.zip
+        shell: pwsh
+        run: |
+          $src = Get-Content crates/ipc/src/extension.rs -Raw
+          $expected = [regex]::Match($src, 'pub const STORE_ID: &str = "([a-p]{32})"').Groups[1].Value
+          if (-not $expected -or $env:EXTENSION_ID -cne $expected) {
+            Write-Warning "Chrome Store upload skipped: CWS_EXTENSION_ID does not match STORE_ID. Update the repository variable or submit the artifact manually."
+            exit 0
+          }
+          & ./tools/release/node_modules/.bin/chrome-webstore-upload --source target/extension/ddm-chrome-store.zip
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -519,7 +560,8 @@ jobs:
     needs: [windows, extension]
     if: >-
       success() && (startsWith(github.ref, 'refs/tags/') ||
-      (github.event_name == 'workflow_dispatch' && inputs.prepare_hosting_release == true))
+      (github.event_name == 'workflow_dispatch' && inputs.prepare_hosting_release == true) ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/release/v1.0.1-chrome-integration'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

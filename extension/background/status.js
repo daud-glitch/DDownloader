@@ -58,7 +58,7 @@ async function toolbarLook() {
     return { state: "duplicate", icon: "off", badge: "!", color: BADGE_AMBER, title: lines(t("status_duplicate"), t("click_fix")), click: "status" };
   }
   if (why && why !== "update-app") {
-    return { state: "problem", icon: "off", badge: "!", color: BADGE_RED, title: lines(t(`status_${why.replace(/-/g, "_")}`), t("click_fix")), click: "status" };
+    return { state: "problem", icon: "off", badge: "!", color: BADGE_RED, title: lines(t(why === "forbidden" ? "status_host_not_allowed" : `status_${why.replace(/-/g, "_")}`), t("click_fix")), click: "status" };
   }
   if (!remote && r && r.capture === false) {
     const reason = t(`declined_${String(r.captureOff || "browser").replace(/-/g, "_")}`);

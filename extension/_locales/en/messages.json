@@ -77,6 +77,10 @@
     "message": "DDownloader is installed",
     "description": "headline of the extension's status page when everything works; keep the name DDownloader as it is"
   },
+  "status_host_not_allowed": {
+    "message": "Extension not recognized by DDownloader",
+    "description": "headline and toolbar tooltip when the browser denies native messaging for this extension; keep the name DDownloader as it is"
+  },
   "status_forbidden": {
     "message": "Update DDownloader",
     "description": "headline of the extension's status page, and the first line of its toolbar button's tooltip: the app on this computer is too old for this extension; keep the name DDownloader as it is"
@@ -446,6 +450,10 @@
   "page_lead_host_failed": {
     "message": "Security software is the usual cause. Allow DDownloader in your antivirus program, or install it again.",
     "description": "the status page (an extension page that says whether the browser reaches DDownloader and how to fix it): the connection to the app failed; keep the name DDownloader as it is"
+  },
+  "page_lead_host_not_allowed": {
+    "message": "DDownloader does not accept this copy of the extension. Install the latest DDownloader with browser integration enabled, then restart your browser.",
+    "description": "status page explanation for an unauthorized native messaging connection, not a version comparison; keep the name DDownloader as it is"
   },
   "page_lead_forbidden": {
     "message": "This version of DDownloader is too old for this extension. Install the latest one.",

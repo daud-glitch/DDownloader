@@ -22,7 +22,7 @@ async function show() {
 // text}, or null while DDownloader takes this browser's downloads as it should (the switch says it all).
 function statusLine(s) {
   if (s.duplicate) return { kind: "warn", text: t("status_duplicate") };
-  if (!s.connected) return { kind: "bad", text: t(`status_${String(s.why || "not_installed").replace(/-/g, "_")}`) };
+  if (!s.connected) return { kind: "bad", text: t(s.why === "forbidden" ? "status_host_not_allowed" : `status_${String(s.why || "not_installed").replace(/-/g, "_")}`) };
   if (s.captureOff) return { kind: "warn", text: t("status_off_in_app") };
   if (s.remote) return { kind: "ok", text: t("status_remote", s.remote) };
   if (s.why === "update-app") return { kind: "warn", text: t("status_update_app") };

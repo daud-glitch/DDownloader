@@ -32,6 +32,14 @@ fn store_and_unpacked_extensions_both_allowed() {
         );
         assert!(our_caller(&[o]));
     }
+    // The public listing's actual ID must connect even when both copies are installed.
+    let official = origin("kpbfagpjdfnkoefapplnhcmiekbaepgm");
+    let upstream = origin("plmckdlgphkcfkifahbkonbibfedckih");
+    let allowed = manifest["allowed_origins"].as_array().unwrap();
+    assert!(allowed.contains(&serde_json::json!(official)));
+    assert!(our_caller(&[official]));
+    assert!(!allowed.contains(&serde_json::json!(upstream)));
+    assert!(!our_caller(&[upstream]));
     assert!(!our_caller(&[
         "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/".into()
     ]));
