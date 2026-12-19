@@ -1,0 +1,63 @@
+name: One-time approved old test artifact cleanup
+on:
+  push:
+    branches: ['maintenance/cleanup-old-test-artifacts-20261219']
+    paths: ['.github/workflows/cleanup-old-test-artifacts.yml']
+permissions:
+  actions: write
+jobs:
+  cleanup:
+    if: github.repository == 'daud-glitch/DDownloader' && github.ref == 'refs/heads/maintenance/cleanup-old-test-artifacts-20261219' && github.event.head_commit.message == 'Remove approved expired-purpose test artifacts from failed or cancelled runs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate approved artifact snapshot and delete only those IDs
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, urllib.request, urllib.error, time
+          repo = 'daud-glitch/DDownloader'
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          base = 'https://api.github.com/repos/' + repo
+          approved = json.loads('''[{"id":16684933333,"name":"geo-data","run":49132351892,"size":770455},{"id":16683622212,"name":"extension","run":49131919368,"size":1091125},{"id":16682050817,"name":"extension","run":49127658786,"size":1091125},{"id":16680482116,"name":"extension","run":49123475712,"size":1091128},{"id":16680111968,"name":"extension","run":49123329458,"size":1091125},{"id":16670258868,"name":"extension","run":49100408534,"size":1091128},{"id":16669962793,"name":"extension","run":49099940681,"size":1091129},{"id":16601987223,"name":"extension","run":48940478052,"size":1091128},{"id":16490381155,"name":"extension","run":48720201230,"size":1091127},{"id":16437686613,"name":"macos-arm64","run":48607084512,"size":23112096},{"id":16436953387,"name":"macos-x86_64","run":48607084512,"size":25730029},{"id":16434947396,"name":"linux","run":48607084512,"size":218099363},{"id":16434671543,"name":"extension","run":48607084512,"size":727228},{"id":16433803952,"name":"chrome-web-store","run":48607084512,"size":363822},{"id":16431750047,"name":"extension","run":48599203203,"size":1090897},{"id":16424342432,"name":"extension","run":48586946849,"size":1090897},{"id":16422113684,"name":"extension","run":48581138725,"size":1090896},{"id":16419896397,"name":"extension","run":48574468727,"size":1090896},{"id":16418433571,"name":"extension","run":48573669443,"size":1090897},{"id":16412158916,"name":"extension","run":48562127023,"size":1090898},{"id":16411178268,"name":"extension","run":48558287536,"size":1090897},{"id":16410594506,"name":"extension","run":48554547086,"size":1090898},{"id":16409352292,"name":"extension","run":48554435743,"size":1090897},{"id":16404466635,"name":"extension","run":48543417172,"size":1090896},{"id":16403889311,"name":"extension","run":48544246569,"size":1090897},{"id":16402377036,"name":"extension","run":48538922305,"size":1090898},{"id":16371839269,"name":"extension","run":48486640925,"size":1090898},{"id":16367684425,"name":"extension","run":48475879949,"size":1091128},{"id":16365617371,"name":"extension","run":48471139685,"size":1091128},{"id":16300302489,"name":"extension","run":48332754326,"size":1091129},{"id":16299297136,"name":"extension","run":48332466435,"size":1091128},{"id":16294532008,"name":"chrome-web-store","run":48320846019,"size":363894},{"id":16294073210,"name":"extension","run":48320846019,"size":727388},{"id":16293180101,"name":"extension","run":48316892360,"size":727388},{"id":16293120052,"name":"chrome-web-store","run":48316892360,"size":363893},{"id":16292198161,"name":"linux","run":48316892360,"size":218260931},{"id":16246061988,"name":"extension","run":48220365276,"size":1090894},{"id":16244833908,"name":"extension","run":48219989783,"size":1090893},{"id":16134865622,"name":"extension","run":47984836793,"size":1090893},{"id":16133026257,"name":"extension","run":47982039967,"size":1090892},{"id":16129926721,"name":"macos-arm64","run":47970726549,"size":45786629},{"id":16129394707,"name":"macos-x86_64","run":47970726549,"size":51494107},{"id":16128442703,"name":"windows","run":47970726549,"size":329770551},{"id":16128358256,"name":"linux","run":47970726549,"size":436460643},{"id":15859224117,"name":"windows","run":47367908089,"size":324925132},{"id":15858615759,"name":"extension","run":47367908089,"size":727225},{"id":15858390194,"name":"extension","run":47366193723,"size":1090893},{"id":15857703007,"name":"linux","run":47367908089,"size":436459492},{"id":15857463109,"name":"extension","run":47367926173,"size":1090893},{"id":15856313961,"name":"chrome-web-store","run":47367908089,"size":363823},{"id":15848422979,"name":"extension","run":47348504723,"size":1090893},{"id":15847767580,"name":"extension","run":47346656965,"size":1090913},{"id":15840499697,"name":"extension","run":47336940465,"size":1090896},{"id":15689736113,"name":"macos-x86_64","run":47038177263,"size":25730944},{"id":15687629053,"name":"macos-arm64","run":47038177263,"size":22718179},{"id":15687087949,"name":"linux","run":47038177263,"size":218193949},{"id":15686716211,"name":"chrome-web-store","run":47038177263,"size":363822},{"id":15686606428,"name":"extension","run":47038177263,"size":727227},{"id":15684240595,"name":"extension","run":47031090310,"size":1090898},{"id":15684149849,"name":"extension","run":47033333390,"size":1090897},{"id":15683534606,"name":"extension","run":47031989286,"size":1090898},{"id":15631361601,"name":"macos-x86_64","run":46917882503,"size":25730764},{"id":15626713045,"name":"linux","run":46917882503,"size":218196550},{"id":15626220680,"name":"extension","run":46917812265,"size":1090898},{"id":15625347536,"name":"chrome-web-store","run":46917882503,"size":363824},{"id":15625257721,"name":"extension","run":46917882503,"size":727228},{"id":15623998752,"name":"macos-x86_64","run":46908226025,"size":25730751},{"id":15623457781,"name":"macos-arm64","run":46908226025,"size":22718355},{"id":15622585931,"name":"linux","run":46908226025,"size":218191542},{"id":15618594870,"name":"extension","run":46908226025,"size":727228},{"id":15618264729,"name":"extension","run":46908171035,"size":1090898},{"id":15617794593,"name":"chrome-web-store","run":46908226025,"size":363823},{"id":15616507229,"name":"macos-arm64","run":46899238128,"size":22675571},{"id":15615927924,"name":"linux","run":46899238128,"size":218234825}]''')
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          def call(path, method='GET'):
+              request = urllib.request.Request(base + path, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      if method == 'DELETE':
+                          assert response.status == 204
+                          return True
+                      return json.load(response)
+              except urllib.error.HTTPError as e:
+                  if e.code == 404:
+                      return None
+                  raise
+          validated = []
+          runs = {}
+          for item in approved:
+              artifact = call('/actions/artifacts/' + str(item['id']))
+              if artifact is None:
+                  print('Already absent:', item['id'])
+                  continue
+              run_id = artifact.get('workflow_run', {}).get('id')
+              assert run_id == item['run']
+              assert artifact['name'] == item['name'] and artifact['size_in_bytes'] == item['size']
+              assert artifact['created_at'] < '2026-12-14T00:00:00Z'
+              if run_id not in runs:
+                  runs[run_id] = call('/actions/runs/' + str(run_id))
+              run = runs[run_id]
+              assert run and run['status'] == 'completed' and run['conclusion'] in ('failure', 'cancelled')
+              validated.append(item)
+          print('Validated', len(validated), 'artifacts,', sum(a['size'] for a in validated), 'bytes')
+          deleted = []
+          for item in validated:
+              if call('/actions/artifacts/' + str(item['id']), 'DELETE'):
+                  deleted.append(item)
+                  print('Deleted ID', item['id'], 'bytes', item['size'])
+              time.sleep(1)
+          remaining = [item['id'] for item in validated if call('/actions/artifacts/' + str(item['id'])) is not None]
+          print('Verified removed:', len(validated) - len(remaining))
+          print('Deleted bytes:', sum(x['size'] for x in deleted))
+          assert not remaining, remaining
